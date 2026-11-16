@@ -11,7 +11,6 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import *  # noqa
 import pages_a, pages_b, pages_c, pages_d, pages_e, pages_f  # noqa
 
-VERSION = 'v0.6'
 
 # Contents hub: grouped by the proposed top-level navigation, so the hub doubles as the sitemap
 SITEMAP = [
@@ -33,7 +32,7 @@ SITEMAP = [
         ('join.html', 'Join (multi-step form)', 'Grade, details, journals, payment by card, Direct Debit or invoice', 'REQ-186, REQ-082, REQ-084, REQ-086'),
     ]),
     ('Professional development', [
-        ('professional-development.html', 'Professional development hub', 'Use-based hub: status, CPD, accreditation, courses', 'REQ-034'),
+        ('professional-development.html', 'Professional development hub', 'Use-based hub: status, accreditation, courses', 'REQ-034'),
         ('chartered-statistician.html', 'Chartered Statistician (content page)', 'Standard content page template, one per qualification', 'REQ-029, REQ-013'),
         ('graduate-statistician.html', 'Graduate Statistician', 'Same template', 'REQ-029'),
         ('data-analyst.html', 'Data Analyst', 'Same template', 'REQ-029'),
@@ -86,7 +85,6 @@ SITEMAP = [
         ('myrss-bookings.html', 'My events and training', 'Upcoming, past, payment status', 'REQ-180, REQ-208, REQ-219'),
         ('myrss-payments.html', 'Payments and receipts', 'Every invoice and receipt, and how membership is paid', 'REQ-181, REQ-188'),
         ('myrss-accreditation.html', 'Accreditation applications', 'Current and past applications for accreditation contacts', 'REQ-190'),
-        ('myrss-cpd.html', 'CPD record', 'Add, edit, download', 'REQ-195'),
         ('myrss-groups.html', 'Sections and groups', 'Subscriptions and mailing lists', 'REQ-182'),
         ('myrss-preferences.html', 'Newsletters and preferences', 'Opt in and out', 'REQ-159, REQ-160'),
     ]),
@@ -117,7 +115,7 @@ def hub():
         <select data-persona-select aria-label="View the site as">
           <option value="guest">Signed out</option>
           <option value="registered">Registered, not a member</option>
-          <option value="member">Member (CStat)</option>
+          <option value="member">Member</option>
           <option value="lapsed">Lapsed member</option>
         </select>
       </label>
@@ -190,18 +188,13 @@ def hub():
       {groups}
 
       <section>
-        <h2 class="section-title">Not in this draft</h2>
+        <h2 class="section-title">Not shown</h2>
         <ul class="wf-hub-list">
           <li><p>Could requirements, including ClerksWell's REQ-276 to REQ-291, and the Won't requirements. Where a Could would change a page, or a page shows its simplest form, a "Proposed" note says so.</p></li>
           <li><p>Back-office and CMS functions (workflow, permissions, media library, newsletter editor, reporting). These are shown as CMS notes on the pages they affect.</p></li>
           <li><p>The embedded conference programme (Phase 2 in the SoW).</p></li>
           <li><p>Journeys for administrators, such as creating and sending newsletters and managing advertising. These are shown as CMS notes.</p></li>
         </ul>
-      </section>
-
-      <section>
-        <h2 class="section-title">Change log</h2>
-        <ol class="changelog"><li>v0.1: complete draft from the draft requirements catalogue and the immersion findings.</li><li>v0.2: navigation moves into a menu below 1200px; header shrinks to one 64px row on scroll; event type filter and more discussion meetings; one listing per course; check-your-answers shows everything entered; question on fees and concessions; calendar labels shortened at a word; side menus clear the header.</li><li>v0.3: compact header switches without disappearing; payment added to joining, course booking, basket checkout, donations, renewal, invoices and job adverts, via a hosted payment page and a confirmation page.</li><li>v0.4: menu and Events/Resources search boxes fixed; menu labels are buttons; separate qualification pages and Get involved pages; course date, price and delegates carry through booking and the basket; full date with waiting list; conference tickets priced by viewer; empty basket state; tab ARIA; Coulds labelled Proposed; requirement citations checked; consistency fixes.</li><li>v0.5: search rebuilt to ClerksWell's search standard: ranking by page type, grouped suggestions, tabs with counts, filter layouts, copy link, section searches that widen, browse before typing, surname A to Z, advanced search builder with a live count, and a page showing how search is configured.</li><li>v0.6: checked against RSS's key processes and user journeys. Added the accreditation application (with save and return and uploads) and an applications list in MyRSS; a short booking for free events; Payments and receipts in MyRSS; invoices for Direct Debit payments; two-step verification and other sign-in providers at sign-in; profile photo, specialisations and sign-in security in the profile; Sign out in the header.</li></ol>
       </section>
     </div>
   </main>
@@ -264,7 +257,7 @@ def requirements():
                     where.setdefault(f'REQ-{i:03d}', set()).add(f)
     hubtxt = open(os.path.join(SRC, 'index.html'), encoding='utf-8').read()
     lines = ['# RSS website requirements: prototype trace', '',
-             'Generated from the draft requirements catalogue (ClerksWell review copy). The catalogue is being revised; this trace will be regenerated from the revised set.', '',
+             'Generated from the requirements catalogue (ClerksWell review copy). The catalogue is being revised; this trace will be regenerated from the revised set.', '',
              'Only Must and Should requirements are prototyped. "Shown in" lists the source files whose annotations reference the requirement; "not shown" usually means a platform, CMS or non-functional requirement with no front-end expression.', '']
     counts = {'shown': 0, 'not': 0}
     for prio in ('Must', 'Should'):

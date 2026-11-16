@@ -77,9 +77,9 @@ def s4s():
                 <button class="btn" type="submit">Send request</button>
                 <p class="form-success" hidden>Thank you. We'll be in touch within ten working days.</p>
               </form></article>
-            <article class="card"><h2 class="card-title">Members: volunteer</h2><p class="card-text">Give a few hours to a project that matches your skills. Volunteering counts towards CPD.</p>
+            <article class="card"><h2 class="card-title">Members: volunteer</h2><p class="card-text">Give a few hours to a project that matches your skills.</p>
               <p data-show-for="member" hidden><a class="btn" href="#">Register as a volunteer</a></p>
-              <p data-show-for="guest registered lapsed"><a href="~/pages/sign-in.html">Sign in</a> as a member to volunteer.</p></article>
+              <p data-show-for="guest"><a href="~/pages/sign-in.html">Sign in</a> as a member to volunteer.</p><p data-show-for="registered" hidden>Volunteering is for members. <a href="~/pages/join.html">Become a member</a>.</p><p data-show-for="lapsed" hidden><a href="~/pages/myrss.html#renew">Renew your membership</a> to volunteer.</p></article>
           </div>
           {n("Requests go to the programme team through the form builder, with spam protection.", "REQ-082, REQ-085")}
         </article>

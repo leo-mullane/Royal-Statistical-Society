@@ -18,14 +18,14 @@
 
       <div data-show-for="guest" class="locked">
         <h1>MyRSS</h1>
-        <p>Sign in to manage your membership, bookings, CPD and preferences.</p>
+        <p>Sign in to manage your membership, bookings, payments and preferences.</p>
         <p><a class="btn" href="~/pages/sign-in.html">Sign in</a> <a href="~/pages/sign-in.html">Create an account</a></p>
         <div class="wf-note" data-note="8"><span class="wf-note-label">Proposed</span>Signed-out visitors see what MyRSS is and how to get in, rather than being redirected (the simplest form of ClerksWell's Could, REQ-280). Use View as in the dark bar to see the signed-in versions. <span class="wf-req">REQ-178, REQ-280</span></div>
       </div>
       <div class="myrss-layout" data-show-for="registered member lapsed" hidden>
         <nav class="sidenav" aria-label="MyRSS">
           <h2>MyRSS</h2>
-          <ul><li><a href="~/pages/myrss.html" aria-current="page">Dashboard</a></li><li><a href="~/pages/myrss-profile.html">Profile and directory listings</a></li><li><a href="~/pages/myrss-bookings.html">My events and training</a></li><li><a href="~/pages/myrss-payments.html">Payments and receipts</a></li><li><a href="~/pages/myrss-cpd.html">CPD record</a></li><li><a href="~/pages/myrss-groups.html">Sections and groups</a></li><li><a href="~/pages/myrss-preferences.html">Newsletters and preferences</a></li><li><a href="~/pages/home.html" data-sign-out>Sign out</a></li></ul>
+          <ul><li><a href="~/pages/myrss.html" aria-current="page">Dashboard</a></li><li><a href="~/pages/myrss-profile.html">Profile and directory listings</a></li><li><a href="~/pages/myrss-bookings.html">My events and training</a></li><li><a href="~/pages/myrss-payments.html">Payments and receipts</a></li><li><a href="~/pages/myrss-groups.html">Sections and groups</a></li><li><a href="~/pages/myrss-preferences.html">Newsletters and preferences</a></li><li data-show-for="registered" hidden><a href="~/pages/myrss-accreditation.html">Accreditation applications</a></li><li><a href="~/pages/home.html" data-sign-out>Sign out</a></li></ul>
         </nav>
         <div>
           <h1>Dashboard</h1>
@@ -33,7 +33,7 @@
           <!-- Member banner (REQ-179) -->
           <div class="member-banner" data-show-for="member" hidden>
             <div class="wf-placeholder avatar">Photo</div>
-            <div><p><strong>Dr Alex Morgan</strong> <span class="status-pill">Active</span></p><p class="meta-row"><span>Fellow, Chartered Statistician (CStat)</span><span>Full rate</span><span>Membership no. 01234567</span></p><p class="wf-meta">Renews 1 January 2027 by Direct Debit</p></div>
+            <div><p><strong data-member-name>Dr Alex Morgan</strong> <span class="status-pill">Active</span></p><p class="meta-row"><span data-member-grade>Fellow, Chartered Statistician (CStat)</span><span>Full rate</span><span>Membership no. 01234567</span></p><p class="wf-meta" data-joined="no">Renews 1 January 2027 by Direct Debit</p><p class="wf-meta" data-joined="yes" hidden>Joined today. Renews 1 January 2028</p></div>
             <div class="stack"><a href="~/pages/myrss-profile.html">Edit profile</a><a href="#applications">Apply for professional status</a><a href="#">Download e-certificate</a></div>
           </div>
           <div class="member-banner" data-show-for="lapsed" hidden>
@@ -62,10 +62,9 @@
           <div class="dash-grid" style="margin-top:1.5rem">
             <article class="card"><h2 class="card-title">My bookings</h2><ul class="stack card-text"><li>Discussion meeting: evaluating large language models, 4 Nov 2026 <span class="status-pill">Free</span></li><li>Introduction to R, 10 to 11 Nov 2026 <span class="status-pill">Paid</span></li><li>RSS Conference 2027, 6 to 9 Sep 2027 <span class="status-pill warn">Invoice unpaid</span></li></ul><a class="card-link" href="~/pages/myrss-bookings.html">All bookings</a></article>
             <article class="card" data-show-for="member lapsed"><h2 class="card-title">My publications</h2><p class="card-text" data-show-for="member">Series A, B and C online <span class="status-pill">Active</span></p><p class="card-text" data-show-for="lapsed" hidden>Access paused until you renew</p><a class="card-link" href="~/pages/publications.html">Read journals</a></article>
-            <article class="card" data-show-for="member lapsed"><h2 class="card-title">CPD this year</h2><p class="card-text">18 of 30 hours recorded</p><a class="card-link" href="~/pages/myrss-cpd.html">Your CPD record</a></article>
             <article class="card" data-show-for="member lapsed"><h2 class="card-title">My sections and groups</h2><p class="card-text">Medical Section, Merseyside Local Group</p><a class="card-link" href="~/pages/myrss-groups.html">Manage</a></article>
             <article class="card"><h2 class="card-title">Newsletters</h2><p class="card-text">2 newsletters</p><a class="card-link" href="~/pages/myrss-preferences.html">Preferences</a></article>
-            <article class="card" data-show-for="member" hidden id="applications"><h2 class="card-title">Applications</h2><p class="card-text">You hold CStat. No applications in progress.</p><a class="card-link" href="~/pages/data-science-professional.html">Add Data Science Professional status</a></article>
+            <article class="card" data-show-for="member" hidden id="applications"><h2 class="card-title">Applications</h2><div data-grade="cstat"><p class="card-text">You hold CStat. No applications in progress.</p><a class="card-link" href="~/pages/data-science-professional.html">Add Data Science Professional status</a></div><div data-grade="other" hidden><p class="card-text">No applications in progress.</p><a class="card-link" href="~/pages/professional-development.html">Apply for professional status</a></div></article>
           </div>
           <div class="wf-note" data-note="4"><span class="wf-note-label">Behaviour</span>Existing MyRSS self-service functions, regrouped as a dashboard: profile, newsletter preferences, bookings, directory inclusion and payments. All read and write Dynamics in near real time. <span class="wf-req">REQ-173, REQ-176, REQ-180, REQ-199</span></div>
 
@@ -82,7 +81,7 @@
           <section id="information-centre" style="margin-top:2rem" data-show-for="member" hidden aria-labelledby="ic">
             <h2 class="section-title" id="ic">Information centre</h2>
             <form class="filter-bar" role="search"><div class="field"><label for="ic-q">Search documents</label><input type="search" id="ic-q"></div><div class="field"><label for="ic-d">Date</label><select id="ic-d"><option>Any time</option><option>Past year</option></select></div></form>
-            <ul class="stack" style="margin-top:1rem"><li><a href="#">CPD guidance for CStat holders (PDF)</a> <span class="wf-meta">March 2026</span></li><li><a href="#">Code of conduct (PDF)</a> <span class="wf-meta">January 2026</span></li></ul>
+            <ul class="stack" style="margin-top:1rem"><li><a href="#">Guidance for CStat holders (PDF)</a> <span class="wf-meta">March 2026</span></li><li><a href="#">Code of conduct (PDF)</a> <span class="wf-meta">January 2026</span></li></ul>
             <div class="wf-note" data-note="6"><span class="wf-note-label">Behaviour</span>Searchable repository of member documents. <span class="wf-req">REQ-185</span></div>
           </section>
 

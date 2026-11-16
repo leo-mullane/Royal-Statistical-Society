@@ -413,12 +413,12 @@ window.RSS_INDEX = [
   "type": "Page",
   "title": "Professional development",
   "url": "professional-development.html",
-  "summary": "Professional status, CPD and accreditation for statisticians and data scientists.",
+  "summary": "Professional status, training and accreditation for statisticians and data scientists.",
   "meta": [
    "Page",
    "Professional development"
   ],
-  "tags": "gradstat data analyst cpd professional Professional development",
+  "tags": "gradstat data analyst professional status Professional development",
   "body": "",
   "facets": {
    "ctype": [
@@ -755,7 +755,7 @@ window.RSS_INDEX = [
   "type": "Page",
   "title": "MyRSS",
   "url": "myrss.html",
-  "summary": "Manage your membership, bookings, CPD and preferences.",
+  "summary": "Manage your membership, bookings, payments and preferences.",
   "meta": [
    "Page",
    "MyRSS"

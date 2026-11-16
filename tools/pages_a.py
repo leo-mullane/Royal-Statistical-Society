@@ -38,11 +38,11 @@ def home():
           </form>
           <p data-show-for="guest registered"><a class="btn" href="~/pages/join.html">Join the RSS</a> <a class="btn btn-secondary" href="~/pages/events.html">Find an event or course</a></p>
           <div class="panel surface" data-show-for="member" hidden>
-            <p><strong>Welcome back, Dr Alex Morgan.</strong> Your membership renews on 1 January 2027. You have 3 bookings coming up, and one invoice to pay.</p>
+            <p><strong>Welcome back, <span data-member-name>Dr Alex Morgan</span>.</strong> Your membership renews on 1 January <span data-joined="no">2027</span><span data-joined="yes" hidden>2028</span>. You have 3 bookings coming up, and one invoice to pay.</p>
             <a href="~/pages/myrss.html">Go to MyRSS</a>
           </div>
           <div class="panel surface" data-show-for="lapsed" hidden>
-            <p><strong>Your membership lapsed on 30 September 2026.</strong> Renew to keep your Fellowship, CPD record and journal access.</p>
+            <p><strong>Your membership lapsed on 30 September 2026.</strong> Renew to keep your Fellowship, professional status and journal access.</p>
             <a class="btn" href="~/pages/myrss.html#renew">Renew now</a>
           </div>
           {n("The welcome panel changes with the viewer. Use <strong>View as</strong> in the dark bar to see the signed-out, member and lapsed versions.", "REQ-101, REQ-109, REQ-178")}
@@ -60,7 +60,7 @@ def home():
         <div class="task-grid">
           <a class="task" href="~/pages/join.html">Join the RSS<span>Grades, fees and how to apply</span></a>
           <a class="task" href="~/pages/events.html">Find an event or course<span>Discussion meetings, section events and training</span></a>
-          <a class="task" href="~/pages/chartered-statistician.html">Become a Chartered Statistician<span>Professional status and CPD</span></a>
+          <a class="task" href="~/pages/chartered-statistician.html">Become a Chartered Statistician<span>Professional status and how to apply</span></a>
           <a class="task" href="~/pages/find-an-expert.html">Find an expert<span>Search the Professional Register</span></a>
           <a class="task" href="~/pages/groups.html">Find a group near you<span>Sections, local groups and SIGs</span></a>
           <a class="task" href="~/pages/publications.html">Read our journals<span>Series A, B and C, and Significance</span></a>
@@ -311,7 +311,7 @@ def membership():
           <h1>Membership</h1>
           <p class="lead">Join a community of 10,000 statisticians and data scientists in more than 50 countries.</p>
           <p data-show-for="guest registered"><a class="btn" href="~/pages/join.html">Join now</a> <a class="btn btn-secondary" href="~/pages/grades-fees.html">Grades and fees</a></p>
-          <p data-show-for="member" hidden><span class="status-pill">You are a member: CStat</span> <a href="~/pages/myrss.html">Manage your membership</a></p>
+          <p data-show-for="member" hidden><span class="status-pill">You are a member: <span data-member-grade-short>CStat</span></span> <a href="~/pages/myrss.html">Manage your membership</a></p>
           <p data-show-for="lapsed" hidden><a class="btn" href="~/pages/myrss.html#renew">Renew your membership</a></p>
         </div>
         <div class="wf-placeholder ratio-16-9">Image 16:9</div>
@@ -323,7 +323,7 @@ def membership():
         <div class="grid grid-3">
           <article class="card"><h3 class="card-title">Professional recognition</h3><p class="card-text">Use the letters after your name and work towards GradStat, CStat or Data Analyst status.</p></article>
           <article class="card"><h3 class="card-title">Journals and Significance</h3><p class="card-text">Online access to Series A, B and C, and Significance in print and online.</p></article>
-          <article class="card"><h3 class="card-title">Training at member rates</h3><p class="card-text">Around 25% off public courses, and CPD you can record in MyRSS.</p></article>
+          <article class="card"><h3 class="card-title">Training at member rates</h3><p class="card-text">Around 25% off public courses, with your training history kept in MyRSS.</p></article>
           <article class="card"><h3 class="card-title">Sections and local groups</h3><p class="card-text">Meetings, newsletters and networks in your field and near you.</p></article>
           <article class="card"><h3 class="card-title">A voice in policy</h3><p class="card-text">Contribute to consultation responses and campaigns.</p></article>
           <article class="card"><h3 class="card-title">Directories</h3><p class="card-text">Be listed in the Fellows Directory, and in the Consultants Directory if you offer consultancy.</p></article>
@@ -404,6 +404,18 @@ def join():
     grade_radios = ''.join(f'<label class="radio-card"><input type="radio" name="grade" value="{k}" data-price="{p}" required data-error="Choose a membership grade"> <strong>{e(t)}</strong>{e(s)} <span class="wf-meta">£{p} a year</span></label>' for k, t, s, p in GRADES)
     body = f'''
       <h1>Join the RSS</h1>
+      <div data-show-for="member" hidden class="locked">
+        <h2>You are already a member</h2>
+        <p>You are signed in as a member, so there is nothing to join. You can manage your membership, or apply for professional status, in MyRSS.</p>
+        <p><a class="btn" href="~/pages/myrss.html">Go to MyRSS</a> <a href="~/pages/professional-development.html">Professional status</a></p>
+      </div>
+      <div data-show-for="lapsed" hidden class="locked">
+        <h2>Welcome back</h2>
+        <p>Your membership has lapsed. You don't need to join again: renewing restores your grade, membership number and journal access.</p>
+        <p><a class="btn" href="~/pages/myrss.html#renew">Renew your membership</a></p>
+      </div>
+      {n("A signed-in member or lapsed member who reaches the join page is told so and sent to MyRSS or renewal, rather than being offered the form. Use View as to compare.", "REQ-178, REQ-188")}
+      <div data-show-for="guest registered">
       <p class="lead">It takes about 10 minutes. You can save your application and come back to it.</p>
       <ol class="steps" aria-label="Application progress">
         <li>Membership</li><li>Your details</li><li>Journals and newsletters</li><li>Payment</li><li>Check and confirm</li>
@@ -509,6 +521,7 @@ def join():
           {n("Save and resume emails a link to the saved application.", "REQ-082")}
           {n("RSS staff edit headings, hints and help text in the form builder without a developer, and can save forms as templates.", "REQ-083, REQ-098", "CMS")}
         </aside>
+      </div>
       </div>
 '''
     page('join.html', 'Join the RSS', body, 'membership', [('Membership', '~/pages/membership.html'), ('Join', None)])

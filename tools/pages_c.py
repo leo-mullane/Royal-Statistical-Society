@@ -354,7 +354,9 @@ def publications():
         <article class="card"><div class="wf-placeholder ratio-4-3">Journal cover</div><h2 class="card-title">Series C: Applied Statistics</h2><p class="card-text">Statistics applied to real problems.</p><a class="card-link" href="#">Read Series C</a></article>
       </section>
       <div class="panel surface" data-show-for="member" hidden><p><strong>You have online access to Series A, B and C.</strong> Use 'Read' and you will be signed in at OUP automatically.</p></div>
-      <div class="panel surface" data-show-for="guest registered lapsed"><p>Members read every journal online free. <a href="~/pages/sign-in.html">Sign in</a> or <a href="~/pages/join.html">join</a>.</p></div>
+      <div class="panel surface" data-show-for="guest"><p>Members read every journal online free. <a href="~/pages/sign-in.html">Sign in</a> or <a href="~/pages/join.html">join</a>.</p></div>
+      <div class="panel surface" data-show-for="registered" hidden><p>Members read every journal online free. <a href="~/pages/join.html">Become a member</a> to get access.</p></div>
+      <div class="panel surface" data-show-for="lapsed" hidden><p>Your journal access is paused. <a href="~/pages/myrss.html#renew">Renew your membership</a> to read every journal online again.</p></div>
       {n("Members are signed in to the publisher (OUP) automatically, and content unlocks according to member type or paid subscription. Active subscriptions show in MyRSS.", "REQ-198, REQ-199", "Integration")}
       <section id="significance" class="content-highlight">
         <div class="wf-placeholder ratio-16-9">Significance cover</div>

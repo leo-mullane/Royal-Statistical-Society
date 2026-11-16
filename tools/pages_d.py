@@ -25,7 +25,7 @@ def resources():
       <section class="panel surface">
         <h2>Information centre</h2>
         <p data-show-for="member">Member documents: guidance, templates and past committee papers. <a href="~/pages/myrss.html#information-centre">Open the information centre</a></p>
-        <p data-show-for="guest registered lapsed">A searchable library of documents for members. <a href="~/pages/sign-in.html">Sign in</a> to use it.</p>
+        <p data-show-for="guest">A searchable library of documents for members. <a href="~/pages/sign-in.html">Sign in</a> to use it.</p><p data-show-for="registered" hidden>A searchable library of documents for members. <a href="~/pages/join.html">Become a member</a> to use it.</p><p data-show-for="lapsed" hidden>A searchable library of documents for members. <a href="~/pages/myrss.html#renew">Renew your membership</a> to use it.</p>
         {n("Searchable, filterable repository of downloadable documents for members.", "REQ-185, REQ-178")}
       </section>
 '''
@@ -102,7 +102,7 @@ def experts():
           {n("Members offering statistical consultancy, searchable by area of work, name and place. Members manage their own listing in MyRSS; staff approve it.", "REQ-194, REQ-196")}
         </div>
         <div class="tab-panel" id="d-fellows">
-          <div data-show-for="guest registered lapsed" class="locked"><h2>For members only</h2><p>The Fellows Directory lists members who have chosen to be included. <a href="~/pages/sign-in.html">Sign in</a> or <a href="~/pages/join.html">join</a> to search it.</p></div>
+          <div data-show-for="guest registered lapsed" class="locked"><h2>For members only</h2><p>The Fellows Directory lists members who have chosen to be included. <span data-show-for="guest"><a href="~/pages/sign-in.html">Sign in</a> or <a href="~/pages/join.html">join</a> to search it.</span><span data-show-for="registered" hidden><a href="~/pages/join.html">Become a member</a> to search it.</span><span data-show-for="lapsed" hidden><a href="~/pages/myrss.html#renew">Renew your membership</a> to search it.</span></p></div>
           <div data-show-for="member" hidden>{listing('fellows')}</div>
           {n("The Fellows Directory is visible only to signed-in members. Switch View as to Member to see it.", "REQ-193, REQ-178")}
           {n("Showing non-members what they are missing, instead of sending them back to the home page, is ClerksWell's suggestion REQ-280 (a Could). This locked state is the simplest version of it.", "REQ-280", "Proposed")}
@@ -278,7 +278,7 @@ def sign_in():
         <aside class="panel surface">
           <h2 class="h4">Prototype: sign in as</h2>
           <ul class="stack">
-            <li><a href="~/pages/myrss.html" data-sign-in-as="member">A member (CStat)</a></li>
+            <li><a href="~/pages/myrss.html" data-sign-in-as="member">A member</a></li>
             <li><a href="~/pages/myrss.html" data-sign-in-as="registered">A registered non-member</a></li>
             <li><a href="~/pages/myrss.html" data-sign-in-as="lapsed">A lapsed member</a></li>
           </ul>
@@ -305,13 +305,15 @@ def sign_in():
 
 def myrss_shell(current, inner, n, title):
     links = [('myrss.html', 'Dashboard'), ('myrss-profile.html', 'Profile and directory listings'), ('myrss-bookings.html', 'My events and training'),
-             ('myrss-payments.html', 'Payments and receipts'), ('myrss-cpd.html', 'CPD record'), ('myrss-groups.html', 'Sections and groups'), ('myrss-preferences.html', 'Newsletters and preferences')]
+             ('myrss-payments.html', 'Payments and receipts'), ('myrss-groups.html', 'Sections and groups'), ('myrss-preferences.html', 'Newsletters and preferences')]
     cur = ' aria-current="page"'
     lis = ''.join(f'<li><a href="~/pages/{f}"{cur if f == current else ""}>{e(t)}</a></li>' for f, t in links)
+    acur = cur if current == 'myrss-accreditation.html' else ''
+    lis += f'<li data-show-for="registered" hidden><a href="~/pages/myrss-accreditation.html"{acur}>Accreditation applications</a></li>'
     return f'''
       <div data-show-for="guest" class="locked">
         <h1>MyRSS</h1>
-        <p>Sign in to manage your membership, bookings, CPD and preferences.</p>
+        <p>Sign in to manage your membership, bookings, payments and preferences.</p>
         <p><a class="btn" href="~/pages/sign-in.html">Sign in</a> <a href="~/pages/sign-in.html">Create an account</a></p>
         {n("Signed-out visitors see what MyRSS is and how to get in, rather than being redirected (the simplest form of ClerksWell's Could, REQ-280). Use View as in the dark bar to see the signed-in versions.", "REQ-178, REQ-280", "Proposed")}
       </div>
@@ -334,7 +336,7 @@ def myrss():
           <!-- Member banner (REQ-179) -->
           <div class="member-banner" data-show-for="member" hidden>
             <div class="wf-placeholder avatar">Photo</div>
-            <div><p><strong>Dr Alex Morgan</strong> <span class="status-pill">Active</span></p><p class="meta-row"><span>Fellow, Chartered Statistician (CStat)</span><span>Full rate</span><span>Membership no. 01234567</span></p><p class="wf-meta">Renews 1 January 2027 by Direct Debit</p></div>
+            <div><p><strong data-member-name>Dr Alex Morgan</strong> <span class="status-pill">Active</span></p><p class="meta-row"><span data-member-grade>Fellow, Chartered Statistician (CStat)</span><span>Full rate</span><span>Membership no. 01234567</span></p><p class="wf-meta" data-joined="no">Renews 1 January 2027 by Direct Debit</p><p class="wf-meta" data-joined="yes" hidden>Joined today. Renews 1 January 2028</p></div>
             <div class="stack"><a href="~/pages/myrss-profile.html">Edit profile</a><a href="#applications">Apply for professional status</a><a href="#">Download e-certificate</a></div>
           </div>
           <div class="member-banner" data-show-for="lapsed" hidden>
@@ -363,10 +365,9 @@ def myrss():
           <div class="dash-grid" style="margin-top:1.5rem">
             <article class="card"><h2 class="card-title">My bookings</h2><ul class="stack card-text"><li>Discussion meeting: evaluating large language models, 4 Nov 2026 <span class="status-pill">Free</span></li><li>Introduction to R, 10 to 11 Nov 2026 <span class="status-pill">Paid</span></li><li>RSS Conference 2027, 6 to 9 Sep 2027 <span class="status-pill warn">Invoice unpaid</span></li></ul><a class="card-link" href="~/pages/myrss-bookings.html">All bookings</a></article>
             <article class="card" data-show-for="member lapsed"><h2 class="card-title">My publications</h2><p class="card-text" data-show-for="member">Series A, B and C online <span class="status-pill">Active</span></p><p class="card-text" data-show-for="lapsed" hidden>Access paused until you renew</p><a class="card-link" href="~/pages/publications.html">Read journals</a></article>
-            <article class="card" data-show-for="member lapsed"><h2 class="card-title">CPD this year</h2><p class="card-text">18 of 30 hours recorded</p><a class="card-link" href="~/pages/myrss-cpd.html">Your CPD record</a></article>
             <article class="card" data-show-for="member lapsed"><h2 class="card-title">My sections and groups</h2><p class="card-text">Medical Section, Merseyside Local Group</p><a class="card-link" href="~/pages/myrss-groups.html">Manage</a></article>
             <article class="card"><h2 class="card-title">Newsletters</h2><p class="card-text">2 newsletters</p><a class="card-link" href="~/pages/myrss-preferences.html">Preferences</a></article>
-            <article class="card" data-show-for="member" hidden id="applications"><h2 class="card-title">Applications</h2><p class="card-text">You hold CStat. No applications in progress.</p><a class="card-link" href="~/pages/data-science-professional.html">Add Data Science Professional status</a></article>
+            <article class="card" data-show-for="member" hidden id="applications"><h2 class="card-title">Applications</h2><div data-grade="cstat"><p class="card-text">You hold CStat. No applications in progress.</p><a class="card-link" href="~/pages/data-science-professional.html">Add Data Science Professional status</a></div><div data-grade="other" hidden><p class="card-text">No applications in progress.</p><a class="card-link" href="~/pages/professional-development.html">Apply for professional status</a></div></article>
           </div>
           {n("Existing MyRSS self-service functions, regrouped as a dashboard: profile, newsletter preferences, bookings, directory inclusion and payments. All read and write Dynamics in near real time.", "REQ-173, REQ-176, REQ-180, REQ-199")}
 
@@ -383,7 +384,7 @@ def myrss():
           <section id="information-centre" style="margin-top:2rem" data-show-for="member" hidden aria-labelledby="ic">
             <h2 class="section-title" id="ic">Information centre</h2>
             <form class="filter-bar" role="search"><div class="field"><label for="ic-q">Search documents</label><input type="search" id="ic-q"></div><div class="field"><label for="ic-d">Date</label><select id="ic-d"><option>Any time</option><option>Past year</option></select></div></form>
-            <ul class="stack" style="margin-top:1rem"><li><a href="#">CPD guidance for CStat holders (PDF)</a> <span class="wf-meta">March 2026</span></li><li><a href="#">Code of conduct (PDF)</a> <span class="wf-meta">January 2026</span></li></ul>
+            <ul class="stack" style="margin-top:1rem"><li><a href="#">Guidance for CStat holders (PDF)</a> <span class="wf-meta">March 2026</span></li><li><a href="#">Code of conduct (PDF)</a> <span class="wf-meta">January 2026</span></li></ul>
             {n("Searchable repository of member documents.", "REQ-185")}
           </section>
 
@@ -400,37 +401,39 @@ def myrss_profile():
     topic_checks = ''.join(f'<label class="check"><input type="checkbox" name="interests" value="{k}"{" checked" if k in ("health", "methods") else ""}> {e(v)}</label>' for k, v in TOPICS.items())
     inner = f'''
           <p class="lead">Keep your details up to date. Each section saves on its own.</p>
-          {n("All the existing profile functions are here.", "REQ-173")}
+          {n("All the existing profile functions are here. The details shown follow the viewer: switch View as to see the registered and lapsed versions.", "REQ-173")}
           {n("Splitting today's single page of 102 fields into short sections, each with its own save, is ClerksWell's suggestion REQ-282 (a Could). It is shown in its simplest form.", "REQ-282", "Proposed")}
           <div class="accordion">
             <div class="accordion-item open"><button class="accordion-title" type="button">Personal details <span class="accordion-icon" aria-hidden="true">&#9662;</span></button>
               <div class="accordion-content"><form data-validate novalidate>
-                <div class="field-row"><div class="field"><label for="p-first">First name</label><input type="text" id="p-first" name="first" value="Alex" required></div><div class="field"><label for="p-last">Last name</label><input type="text" id="p-last" name="last" value="Morgan" required></div></div>
-                <div class="field"><label for="p-email">Email</label><input type="email" id="p-email" name="email" value="alex.morgan@example.org" required></div>
+                <div class="field-row"><div class="field"><label for="p-first">First name</label><input type="text" id="p-first" name="first" value="Alex" data-profile="first" required></div><div class="field"><label for="p-last">Last name</label><input type="text" id="p-last" name="last" value="Morgan" data-profile="last" required></div></div>
+                <div class="field"><label for="p-email">Email</label><input type="email" id="p-email" name="email" value="alex.morgan@example.org" data-profile="email" required></div>
                 <button class="btn btn-small" type="submit">Save personal details</button><p class="form-success" hidden>Saved.</p></form></div></div>
             <div class="accordion-item"><button class="accordion-title" type="button">Profile photo <span class="accordion-icon" aria-hidden="true">&#9662;</span></button>
               <div class="accordion-content"><form data-validate novalidate>
                 <div class="photo-row"><div class="wf-placeholder avatar">Photo</div><div class="field"><label for="p-photo">Upload a new photo</label><input type="file" id="p-photo" name="photo" accept=".jpg,.jpeg,.png" required data-error="Choose a photo to upload"><p class="field-hint">JPG or PNG, up to 5 MB. You can crop it after uploading.</p></div></div>
-                <label class="check"><input type="checkbox" name="photo-dirs" checked> Show my photo in the directories I am listed in</label>
+                <label class="check" data-show-for="member"><input type="checkbox" name="photo-dirs" checked> Show my photo in the directories I am listed in</label>
                 <button class="btn btn-small" type="submit">Save photo</button> <button class="btn-link" type="button">Remove photo</button><p class="form-success" hidden>Saved.</p></form>
               {n("Uploads are checked for file type and signature and scanned for malware before they are stored. The photo appears on the member banner and, if the member chooses, in directory listings.", "REQ-173, REQ-254, REQ-258")}</div></div>
             <div class="accordion-item"><button class="accordion-title" type="button">Address <span class="accordion-icon" aria-hidden="true">&#9662;</span></button>
-              <div class="accordion-content"><form data-validate novalidate><div class="field"><label for="p-post">Postcode</label><div class="inline-field"><input type="text" id="p-post" name="postcode" value="EC1Y 8LX" required><button class="btn btn-secondary btn-small" type="button">Find address</button></div></div><button class="btn btn-small" type="submit">Save address</button><p class="form-success" hidden>Saved.</p></form></div></div>
+              <div class="accordion-content"><form data-validate novalidate><div class="field"><label for="p-post">Postcode</label><div class="inline-field"><input type="text" id="p-post" name="postcode" value="EC1Y 8LX" data-profile="postcode" required><button class="btn btn-secondary btn-small" type="button">Find address</button></div></div><button class="btn btn-small" type="submit">Save address</button><p class="form-success" hidden>Saved.</p></form></div></div>
             <div class="accordion-item"><button class="accordion-title" type="button">Employment <span class="accordion-icon" aria-hidden="true">&#9662;</span></button>
-              <div class="accordion-content"><form data-validate novalidate><div class="field"><label for="p-emp">Employer</label><input type="text" id="p-emp" name="employer" value="Northbridge NHS Foundation Trust"></div><div class="field"><label for="p-role">Job title</label><input type="text" id="p-role" name="role" value="Head of Statistics"></div><button class="btn btn-small" type="submit">Save employment</button><p class="form-success" hidden>Saved.</p></form></div></div>
+              <div class="accordion-content"><form data-validate novalidate><div class="field"><label for="p-emp">Employer</label><input type="text" id="p-emp" name="employer" value="Northbridge NHS Foundation Trust" data-profile="employer"></div><div class="field"><label for="p-role">Job title</label><input type="text" id="p-role" name="role" value="Head of Statistics" data-profile="role"></div><button class="btn btn-small" type="submit">Save employment</button><p class="form-success" hidden>Saved.</p></form></div></div>
             <div class="accordion-item"><button class="accordion-title" type="button">Specialisations and interests <span class="accordion-icon" aria-hidden="true">&#9662;</span></button>
               <div class="accordion-content"><form data-validate novalidate><fieldset class="field"><legend>Your areas of specialisation and interest</legend>{topic_checks}</fieldset><button class="btn btn-small" type="submit">Save specialisations</button><p class="form-success" hidden>Saved. Your recommendations will update.</p></form>
               {n("Interests drive personalisation.", "REQ-109")}
               {n("Using the site's topic list for interests, instead of today's 29 specialisations, is part of REQ-282 (a Could).", "REQ-282", "Proposed")}
               {n("Can the 29 areas of specialisation in Dynamics be replaced by the shared topic list, and what happens to existing data?", "REQ-109", "Open question")}</div></div>
             <div class="accordion-item"><button class="accordion-title" type="button">Directory listings <span class="accordion-icon" aria-hidden="true">&#9662;</span></button>
-              <div class="accordion-content"><form data-validate novalidate>
+              <div class="accordion-content"><div data-show-for="member"><form data-validate novalidate>
                 <label class="check"><input type="checkbox" name="dir" value="fellows" checked> Include me in the Fellows Directory (members only)</label>
                 <label class="check"><input type="checkbox" name="dir" value="register" checked> Show me on the public Professional Register</label>
                 <label class="check"><input type="checkbox" name="dir" value="consultants" data-reveal="consultant-detail"> List me in the Consultants Directory</label>
                 <div class="reveal" id="consultant-detail" hidden><div class="field"><label for="p-cons">Areas of consultancy</label><textarea id="p-cons" name="cons" rows="3"></textarea></div><p class="wf-meta">Listings are checked by staff before they appear.</p></div>
-                <button class="btn btn-small" type="submit">Save listings</button><p class="form-success" hidden>Saved.</p></form>
-              {n("Members manage their own directory listings.", "REQ-196, REQ-194")}</div></div>
+                <button class="btn btn-small" type="submit">Save listings</button><p class="form-success" hidden>Saved.</p></form></div>
+                <div data-show-for="registered" hidden class="locked"><p>Directory listings are for members. The Professional Register lists holders of professional status, and members can choose to appear in the Fellows Directory and the Consultants Directory. <a href="~/pages/join.html">Become a member</a>.</p></div>
+                <div data-show-for="lapsed" hidden class="locked"><p>Your directory listings are hidden while your membership is lapsed. <a href="~/pages/myrss.html#renew">Renew your membership</a> to show them again.</p></div>
+              {n("Members manage their own directory listings. Registered non-members and lapsed members see why the listings are not available to them. Use View as to compare.", "REQ-196, REQ-194, REQ-178")}</div></div>
             <div class="accordion-item"><button class="accordion-title" type="button">Sign-in and security <span class="accordion-icon" aria-hidden="true">&#9662;</span></button>
               <div class="accordion-content">
                 <form data-validate novalidate>
@@ -441,7 +444,7 @@ def myrss_profile():
                 <h3 class="h4">Two-step verification</h3>
                 <p><span class="status-pill">On</span> Authenticator app, added 12 March 2026. <a href="#">Replace app</a> &middot; <a href="#">Get new recovery codes</a></p>
                 <h3 class="h4">Connected sign-in accounts</h3>
-                <p>Microsoft (alex.morgan@example.org) <a href="#">Disconnect</a> &middot; <a href="#">Connect Google, LinkedIn or ORCID</a></p>
+                <p>Microsoft (<span data-profile-text="email">alex.morgan@example.org</span>) <a href="#">Disconnect</a> &middot; <a href="#">Connect Google, LinkedIn or ORCID</a></p>
                 {n("Members manage their own password, app-based two-step verification and any third-party sign-in accounts.", "REQ-075, REQ-080, REQ-081")}
               </div></div>
           </div>
@@ -461,11 +464,11 @@ def myrss_bookings():
               <table class="data-table"><thead><tr><th scope="col">Event or course</th><th scope="col">Date</th><th scope="col">Status</th><th scope="col"></th></tr></thead><tbody>
                 <tr><td><a href="~/pages/course.html">Introduction to R</a><br><span class="wf-meta">Online. Joining link emailed 9 November</span></td><td>10 to 11 Nov 2026</td><td><span class="status-pill">Paid</span></td><td><a href="#">Add to calendar</a><br><a href="#">Receipt (PDF)</a></td></tr>
                 <tr><td><a href="~/pages/event.html">Discussion meeting: evaluating large language models</a><br><span class="wf-meta">In person</span></td><td>4 Nov 2026</td><td><span class="status-pill">Free</span></td><td><a href="#">Add to calendar</a><br><a href="#">Cancel</a></td></tr>
-                <tr><td><a href="~/pages/conference.html">RSS Conference 2027: full</a></td><td>6 to 9 Sep 2027</td><td><span class="status-pill warn">Invoice unpaid</span></td><td><a class="btn btn-small" href="~/pages/pay.html?for=invoice&amp;amount=795.00&amp;desc=Invoice+RSS-INV-204517%3A+RSS+Conference+2027%2C+full+ticket&amp;method=card">Pay invoice</a><br><a href="#">Invoice (PDF)</a></td></tr>
+                <tr><td><a href="~/pages/conference.html">RSS Conference 2027: full</a></td><td>6 to 9 Sep 2027</td><td><span class="status-pill warn">Invoice unpaid</span></td><td><a class="btn btn-small" data-show-for="member" href="~/pages/pay.html?for=invoice&amp;amount=595.00&amp;desc=Invoice+RSS-INV-204517%3A+RSS+Conference+2027%2C+full+ticket&amp;method=card">Pay invoice: £595</a><a class="btn btn-small" data-show-for="registered lapsed" hidden href="~/pages/pay.html?for=invoice&amp;amount=795.00&amp;desc=Invoice+RSS-INV-204517%3A+RSS+Conference+2027%2C+full+ticket&amp;method=card">Pay invoice: £795</a><br><a href="#">Invoice (PDF)</a></td></tr>
               </tbody></table>
             </div>
             <div class="tab-panel" id="b-past">
-              <table class="data-table"><thead><tr><th scope="col">Event or course</th><th scope="col">Date</th><th scope="col">CPD</th><th scope="col"></th></tr></thead><tbody>
+              <table class="data-table"><thead><tr><th scope="col">Event or course</th><th scope="col">Date</th><th scope="col">Hours</th><th scope="col"></th></tr></thead><tbody>
                 <tr><td>Statistics and the climate emergency</td><td>14 Oct 2026</td><td>2 hours</td><td><a href="#">Watch recording</a></td></tr>
                 <tr><td>Practical survey design (course no longer offered)</td><td>3 Jun 2025</td><td>6 hours</td><td><a href="#">Certificate</a></td></tr>
               </tbody></table>
@@ -474,33 +477,6 @@ def myrss_bookings():
           {n("My Events and My Training in one place: booked, past and related items, with clear payment status and a prominent route to pay an outstanding invoice. Training history comes from Dynamics, so courses that are no longer published still appear.", "REQ-180, REQ-208, REQ-219")}
 '''
     page('myrss-bookings.html', 'My events and training', myrss_shell('myrss-bookings.html', inner, n, 'My events and training'), '', [('MyRSS', '~/pages/myrss.html'), ('My events and training', None)])
-
-
-def myrss_cpd():
-    n = Notes()
-    inner = f'''
-          <div class="results-bar"><p><strong>18 of 30 hours</strong> recorded for 2026</p><button class="btn" type="button" data-modal-open="cpd-modal">Add an activity</button></div>
-          <table class="data-table"><thead><tr><th scope="col">Date</th><th scope="col">Activity</th><th scope="col">Type</th><th scope="col">Hours</th><th scope="col"></th></tr></thead><tbody>
-            <tr><td>14 Oct 2026</td><td>Discussion meeting: Statistics and the climate emergency</td><td>Event</td><td>2</td><td><a href="#">Edit</a> &middot; <a href="#">Delete</a></td></tr>
-            <tr><td>2 Sep 2026</td><td>Reviewed a paper for Series C</td><td>Professional activity</td><td>6</td><td><a href="#">Edit</a> &middot; <a href="#">Delete</a></td></tr>
-            <tr><td>12 May 2026</td><td>Bayesian statistics with Stan</td><td>RSS course</td><td>10</td><td><a href="#">Edit</a> &middot; <a href="#">Delete</a></td></tr>
-          </tbody></table>
-          <form class="filter-bar" style="margin-top:1.5rem"><div class="field"><label for="cpd-from">From</label><input type="date" id="cpd-from" value="2026-01-01"></div><div class="field"><label for="cpd-to">To</label><input type="date" id="cpd-to" value="2026-12-31"></div><button class="btn btn-secondary" type="button">Download record (PDF)</button></form>
-          {n("Add, edit and delete CPD activities, and download a record for any period. RSS courses and events are added automatically when attended.", "REQ-195")}
-          <div class="wf-modal" id="cpd-modal" role="dialog" aria-modal="true" aria-labelledby="cpd-title">
-            <div class="wf-modal-panel">
-              <button class="wf-modal-close" type="button" aria-label="Close">&times;</button>
-              <h2 id="cpd-title">Add a CPD activity</h2>
-              <form data-validate novalidate>
-                <div class="field"><label for="cpd-act">Activity</label><input type="text" id="cpd-act" name="act" required></div>
-                <div class="field-row"><div class="field"><label for="cpd-date">Date</label><input type="date" id="cpd-date" name="date" required></div><div class="field"><label for="cpd-hrs">Hours</label><input type="number" id="cpd-hrs" name="hours" min="0.5" step="0.5" required></div></div>
-                <div class="field"><label for="cpd-type">Type</label><select id="cpd-type" name="type"><option>Course or event</option><option>Professional activity</option><option>Self-directed learning</option></select></div>
-                <button class="btn" type="submit">Add activity</button><p class="form-success" hidden>Added to your record.</p>
-              </form>
-            </div>
-          </div>
-'''
-    page('myrss-cpd.html', 'CPD record', myrss_shell('myrss-cpd.html', inner, n, 'CPD record'), '', [('MyRSS', '~/pages/myrss.html'), ('CPD record', None)])
 
 
 def myrss_groups():
@@ -561,7 +537,7 @@ def myrss_payments():
     n = Notes()
     inner = f'''
           <p class="lead">Every payment you have made to the Society, with an invoice or receipt for each.</p>
-          <section class="panel" data-show-for="member">
+          <section class="panel" data-show-for="member" data-joined="no">
             <h2 class="h4">How you pay for membership</h2>
             <p>Direct Debit, collected on 1 January each year. Account ending 4321.</p>
             <p><a href="#">Change bank details</a> &middot; <a href="~/pages/pay.html?for=renewal&amp;amount=230.00&amp;desc=RSS+membership+2027&amp;method=card">Pay by card instead</a></p>
@@ -573,10 +549,11 @@ def myrss_payments():
           <div class="table-wrap"><table class="data-table">
             <thead><tr><th scope="col">Date</th><th scope="col">What for</th><th scope="col">Amount</th><th scope="col">Paid by</th><th scope="col">Status</th><th scope="col">Document</th></tr></thead>
             <tbody>
-              <tr><td>28 Oct 2026</td><td>RSS Conference 2027, full ticket</td><td>£795.00</td><td>Invoice</td><td><span class="status-pill warn">Unpaid</span></td><td><a href="#">Invoice (PDF)</a> &middot; <a href="~/pages/pay.html?for=invoice&amp;amount=795.00&amp;desc=Invoice+RSS-INV-204517%3A+RSS+Conference+2027%2C+full+ticket&amp;method=card">Pay now</a></td></tr>
-              <tr><td>14 Oct 2026</td><td>Introduction to R, 10 to 11 Nov 2026</td><td>£345.00</td><td>Card</td><td><span class="status-pill">Paid</span></td><td><a href="#">Receipt (PDF)</a></td></tr>
-              <tr data-show-for="member"><td>2 Jan 2026</td><td>Membership 2026, Fellow with CStat</td><td>£230.00</td><td>Direct Debit</td><td><span class="status-pill">Paid</span></td><td><a href="#">Invoice (PDF)</a> &middot; <a href="#">Receipt (PDF)</a></td></tr>
-              <tr><td>3 Jun 2025</td><td>Practical survey design</td><td>£295.00</td><td>Card</td><td><span class="status-pill">Paid</span></td><td><a href="#">Receipt (PDF)</a></td></tr>
+              <tr data-show-for="member" data-joined="yes" hidden><td>30 Oct 2026</td><td>Membership 2027, <span data-member-grade>Fellow</span></td><td data-joined-amount></td><td data-joined-method></td><td><span class="status-pill">Paid</span></td><td><a href="#">Invoice (PDF)</a> &middot; <a href="#">Receipt (PDF)</a></td></tr>
+              <tr><td>28 Oct 2026</td><td>RSS Conference 2027, full ticket</td><td><span data-show-for="member">£595.00</span><span data-show-for="registered lapsed" hidden>£795.00</span></td><td>Invoice</td><td><span class="status-pill warn">Unpaid</span></td><td><a href="#">Invoice (PDF)</a> &middot; <a data-show-for="member" href="~/pages/pay.html?for=invoice&amp;amount=595.00&amp;desc=Invoice+RSS-INV-204517%3A+RSS+Conference+2027%2C+full+ticket&amp;method=card">Pay now</a><a data-show-for="registered lapsed" hidden href="~/pages/pay.html?for=invoice&amp;amount=795.00&amp;desc=Invoice+RSS-INV-204517%3A+RSS+Conference+2027%2C+full+ticket&amp;method=card">Pay now</a></td></tr>
+              <tr><td>14 Oct 2026</td><td>Introduction to R, 10 to 11 Nov 2026</td><td><span data-show-for="member">£345.00</span><span data-show-for="registered lapsed" hidden>£460.00</span></td><td>Card</td><td><span class="status-pill">Paid</span></td><td><a href="#">Receipt (PDF)</a></td></tr>
+              <tr data-show-for="member" data-joined="no"><td>2 Jan 2026</td><td>Membership 2026, Fellow with CStat</td><td>£230.00</td><td>Direct Debit</td><td><span class="status-pill">Paid</span></td><td><a href="#">Invoice (PDF)</a> &middot; <a href="#">Receipt (PDF)</a></td></tr>
+              <tr><td>3 Jun 2025</td><td>Practical survey design</td><td><span data-show-for="member">£295.00</span><span data-show-for="registered lapsed" hidden>£395.00</span></td><td>Card</td><td><span class="status-pill">Paid</span></td><td><a href="#">Receipt (PDF)</a></td></tr>
             </tbody>
           </table></div>
           {n("Invoices and receipts for joining, renewals, bookings, conference tickets, donations and job adverts, read from Dynamics. Unpaid invoices can be paid from here.", "REQ-181, REQ-188, REQ-208, REQ-091")}
@@ -587,6 +564,7 @@ def myrss_payments():
 def accreditation_apps():
     n = Notes()
     inner = f'''
+          <div data-show-for="registered">
           <p class="lead">Applications for University and AfDSP accreditation made by your organisation.</p>
           <p><a class="btn" href="~/pages/accreditation-apply.html">Start a new application</a></p>
           <div class="table-wrap"><table class="data-table">
@@ -597,8 +575,14 @@ def accreditation_apps():
               <tr><td>MSc Statistics</td><td>University accreditation</td><td><span class="status-pill">Accredited until 2030</span></td><td>4 Jul 2025</td><td><a href="#">View</a> &middot; <a href="#">Certificate (PDF)</a></td></tr>
             </tbody>
           </table></div>
+          </div>
+          <div data-show-for="member lapsed" hidden class="locked">
+            <h2>No applications</h2>
+            <p>This page is for the people who apply on behalf of a university or training provider. You are not recorded as an accreditation contact.</p>
+            <p><a href="~/pages/accreditation.html">About accreditation</a></p>
+          </div>
           {n("Applicants see their current and past applications and where each has reached: draft, submitted, under review (by the Professional Affairs Committee), further information requested, accredited. Staff manage them in the CMS.", "REQ-190")}
-          {n("This page appears in MyRSS only for people Dynamics records as an accreditation contact for their university or provider. They need a registered account, not membership.", "REQ-190, REQ-177", "Behaviour")}
+          {n("This page appears in the MyRSS menu only for people Dynamics records as an accreditation contact for their university or provider. They need a registered account, not membership. In the prototype the registered user (Sam Green, University of Eastwick) is that contact; use View as to compare.", "REQ-190, REQ-177", "Behaviour")}
           {n("Who applies, and is there an application fee to pay online?", "REQ-190", "Open question")}
 '''
     page('myrss-accreditation.html', 'Accreditation applications', myrss_shell('myrss-accreditation.html', inner, n, 'Accreditation applications'), '', [('MyRSS', '~/pages/myrss.html'), ('Accreditation applications', None)])
@@ -614,7 +598,6 @@ def build():
     myrss()
     myrss_profile()
     myrss_bookings()
-    myrss_cpd()
     myrss_groups()
     myrss_prefs()
     myrss_payments()

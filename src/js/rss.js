@@ -54,10 +54,26 @@
 
   /* --- Persona: who is viewing (REQ-109, REQ-177, REQ-178) --------------- */
   var PERSONA_NAMES = { guest: '', registered: '(Sam)', member: '(Dr Alex Morgan)', lapsed: '(Chris)' };
+  /* Sample people behind "View as". Signed-in pages fill from these. */
+  var PROFILES = {
+    member: { name: 'Dr Alex Morgan', first: 'Alex', last: 'Morgan', email: 'alex.morgan@example.org', employer: 'Northbridge NHS Foundation Trust', role: 'Head of Statistics', postcode: 'EC1Y 8LX' },
+    registered: { name: 'Sam Green', first: 'Sam', last: 'Green', email: 's.green@eastwick.example.ac.uk', employer: 'University of Eastwick', role: 'Programme Director, MSc Data Science', postcode: 'NR4 7TJ' },
+    lapsed: { name: 'Chris Patel', first: 'Chris', last: 'Patel', email: 'chris.patel@example.com', employer: 'Clearview Research', role: 'Survey Statistician', postcode: 'M1 4BT' }
+  };
+  var GRADES = {
+    fellow: ['Fellow', 'Fellow'], gradstat: ['Fellow, Graduate Statistician (GradStat)', 'GradStat'],
+    cstat: ['Fellow, Chartered Statistician (CStat)', 'CStat'], analyst: ['Data Analyst', 'Data Analyst'],
+    fis: ['Fellow or Member of an International Society', 'FIS/MIS'], student: ['e-Student', 'e-Student']
+  };
   function getPersona() {
     var fromUrl = params().get('as');
     if (fromUrl && PERSONA_NAMES.hasOwnProperty(fromUrl)) store('rss-persona', fromUrl);
     return store('rss-persona') || 'guest';
+  }
+  /* Someone who has just joined in this visit: the grade and name they chose
+     replace the sample member's, until View as or sign-in is used again. */
+  function joined() {
+    try { return JSON.parse(store('rss-joined') || 'null'); } catch (e) { return null; }
   }
   function applyPersona(p) {
     document.body.setAttribute('data-persona', p);
@@ -65,8 +81,26 @@
       var list = el.getAttribute('data-show-for').split(/\s+/);
       el.hidden = list.indexOf(p) === -1;
     });
-    $$('[data-persona-name]').forEach(function (el) { el.textContent = PERSONA_NAMES[p] || ''; });
+    var j = p === 'member' ? joined() : null;
+    var grade = j && GRADES[j.grade] ? j.grade : 'cstat';
+    var profile = PROFILES[p] || PROFILES.member;
+    if (j) profile = { name: j.name || profile.name, first: j.first || profile.first, last: j.last || profile.last, email: j.email || profile.email, employer: '', role: '', postcode: j.postcode || '' };
+    $$('[data-persona-name]').forEach(function (el) { el.textContent = j && j.name ? '(' + j.name + ')' : (PERSONA_NAMES[p] || ''); });
     $$('[data-persona-select]').forEach(function (s) { s.value = p; });
+    $$('[data-member-name]').forEach(function (el) { el.textContent = profile.name; });
+    $$('[data-member-grade]').forEach(function (el) { el.textContent = GRADES[grade][0]; });
+    $$('[data-member-grade-short]').forEach(function (el) { el.textContent = GRADES[grade][1]; });
+    $$('[data-grade]').forEach(function (el) { el.hidden = (el.getAttribute('data-grade') === 'cstat') !== (grade === 'cstat'); });
+    $$('[data-joined]').forEach(function (el) {
+      if (el.hidden && el.hasAttribute('data-show-for')) return;
+      el.hidden = (el.getAttribute('data-joined') === 'yes') !== !!j;
+    });
+    if (j) {
+      $$('[data-joined-amount]').forEach(function (el) { el.textContent = j.amount || ''; });
+      $$('[data-joined-method]').forEach(function (el) { el.textContent = j.method || ''; });
+    }
+    $$('[data-profile]').forEach(function (el) { el.value = profile[el.getAttribute('data-profile')] || ''; });
+    $$('[data-profile-text]').forEach(function (el) { el.textContent = profile[el.getAttribute('data-profile-text')] || ''; });
   }
   function initPersona() {
     var p = getPersona();
@@ -74,6 +108,7 @@
     $$('[data-persona-select]').forEach(function (s) {
       s.addEventListener('change', function () {
         store('rss-persona', s.value);
+        store('rss-joined', '');
         /* Reload so prices, bookings and gated content all follow the viewer */
         window.location.reload();
       });
@@ -82,11 +117,12 @@
       b.addEventListener('click', function (ev) {
         ev.preventDefault();
         store('rss-persona', b.getAttribute('data-sign-in-as'));
+        store('rss-joined', '');
         window.location.href = b.getAttribute('href');
       });
     });
     $$('[data-sign-out]').forEach(function (b) {
-      b.addEventListener('click', function () { store('rss-persona', 'guest'); });
+      b.addEventListener('click', function () { store('rss-persona', 'guest'); store('rss-joined', ''); });
     });
   }
 
@@ -481,6 +517,13 @@
     var desc = form.getAttribute('data-pay-desc') || 'Payment';
     var grade = $('input[name="grade"]:checked', form);
     if (grade) desc += ': ' + optionText(grade.closest('label'));
+    if (grade && form.getAttribute('data-pay-for') === 'join') {
+      var f = form.elements;
+      var first = f.first ? f.first.value.trim() : '', last = f.last ? f.last.value.trim() : '';
+      store('rss-pending-join', JSON.stringify({ grade: grade.value, first: first, last: last, name: (first + ' ' + last).trim(),
+        email: f.email ? f.email.value.trim() : '', postcode: f.postcode ? f.postcode.value.trim() : '',
+        amount: money2(amount), method: { card: 'Card', dd: 'Direct Debit', invoice: 'Invoice' }[method] || method }));
+    }
     var p = new URLSearchParams({ for: form.getAttribute('data-pay-for'), amount: amount.toFixed(2), desc: desc, method: method });
     window.location.href = (method === 'invoice' ? 'payment-complete.html?' : 'pay.html?') + p.toString();
   }
@@ -757,7 +800,17 @@
     });
     if (what === 'basket') { basket([]); store('rss-promo', ''); refreshBasketCount(); }
     /* In the prototype, joining or renewing makes you a member */
-    if (what === 'join' || what === 'renewal') applyPersona((store('rss-persona', 'member'), 'member'));
+    if (what === 'join') {
+      if (store('rss-pending-join')) { store('rss-joined', store('rss-pending-join')); store('rss-pending-join', ''); }
+      store('rss-persona', 'member'); applyPersona('member');
+    }
+    /* A lapsed member who renews is the same person, now a Fellow in good standing */
+    if (what === 'renewal' && getPersona() === 'lapsed') {
+      var c = PROFILES.lapsed;
+      store('rss-joined', JSON.stringify({ grade: 'fellow', first: c.first, last: c.last, name: c.name, email: c.email, postcode: c.postcode,
+        amount: money2(parseFloat(p.get('amount') || '0')), method: labels[method] || method }));
+      store('rss-persona', 'member'); applyPersona('member');
+    }
   }
 
   /* --- Cookie banner (REQ-248) ------------------------------------------ */
@@ -883,6 +936,64 @@
     update();
   }
 
+  /* --- Tabs: Left, Right, Home and End move between tabs ------------------ */
+  function initTabKeys() {
+    $$('[role="tablist"]').forEach(function (list) {
+      var tabs = $$('[role="tab"]', list);
+      function sync() { tabs.forEach(function (t) { t.setAttribute('tabindex', t.getAttribute('aria-selected') === 'true' ? '0' : '-1'); }); }
+      sync();
+      list.addEventListener('click', function () { window.setTimeout(sync, 0); });
+      list.addEventListener('keydown', function (e) {
+        var i = tabs.indexOf(document.activeElement);
+        if (i === -1) return;
+        var n = e.key === 'ArrowRight' ? (i + 1) % tabs.length : e.key === 'ArrowLeft' ? (i - 1 + tabs.length) % tabs.length :
+          e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : -1;
+        if (n === -1) return;
+        e.preventDefault();
+        tabs[n].click();
+        tabs[n].focus();
+        sync();
+      });
+    });
+  }
+
+  /* --- Dialogs: keep keyboard focus inside while one is open, and put it
+         back on the control that opened it when it closes ------------------ */
+  function initFocusTrap() {
+    var opener = null;
+    function current() {
+      var m = $('.wf-modal.open');
+      if (m) return m;
+      var o = $('#search-overlay');
+      return o && !o.hidden ? o : null;
+    }
+    function focusable(root) {
+      return $$('a[href], button, input, select, textarea, [tabindex]:not([tabindex="-1"])', root).filter(function (el) {
+        return !el.disabled && el.type !== 'hidden' && el.offsetParent !== null;
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var t = e.target.closest('[data-modal-open]');
+      if (t) opener = t;
+    }, true);
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Tab') return;
+      var box = current();
+      if (!box) return;
+      var f = focusable(box);
+      if (!f.length) { e.preventDefault(); return; }
+      var first = f[0], last = f[f.length - 1], a = document.activeElement;
+      if (!box.contains(a)) { e.preventDefault(); first.focus(); }
+      else if (e.shiftKey && (a === first || a.classList.contains('wf-modal-panel'))) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && a === last) { e.preventDefault(); first.focus(); }
+    });
+    $$('.wf-modal').forEach(function (m) {
+      new MutationObserver(function () {
+        if (!m.classList.contains('open') && opener && document.body.contains(opener)) { opener.focus(); opener = null; }
+      }).observe(m, { attributes: true, attributeFilter: ['class'] });
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     initNotes();
     initPersona();
@@ -897,5 +1008,7 @@
     initPayPage();
     initPaymentComplete();
     initMisc();
+    initTabKeys();
+    initFocusTrap();
   });
 })();

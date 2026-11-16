@@ -18,18 +18,19 @@
 
       <div data-show-for="guest" class="locked">
         <h1>MyRSS</h1>
-        <p>Sign in to manage your membership, bookings, CPD and preferences.</p>
+        <p>Sign in to manage your membership, bookings, payments and preferences.</p>
         <p><a class="btn" href="~/pages/sign-in.html">Sign in</a> <a href="~/pages/sign-in.html">Create an account</a></p>
         <div class="wf-note" data-note="4"><span class="wf-note-label">Proposed</span>Signed-out visitors see what MyRSS is and how to get in, rather than being redirected (the simplest form of ClerksWell's Could, REQ-280). Use View as in the dark bar to see the signed-in versions. <span class="wf-req">REQ-178, REQ-280</span></div>
       </div>
       <div class="myrss-layout" data-show-for="registered member lapsed" hidden>
         <nav class="sidenav" aria-label="MyRSS">
           <h2>MyRSS</h2>
-          <ul><li><a href="~/pages/myrss.html">Dashboard</a></li><li><a href="~/pages/myrss-profile.html">Profile and directory listings</a></li><li><a href="~/pages/myrss-bookings.html">My events and training</a></li><li><a href="~/pages/myrss-payments.html">Payments and receipts</a></li><li><a href="~/pages/myrss-cpd.html">CPD record</a></li><li><a href="~/pages/myrss-groups.html">Sections and groups</a></li><li><a href="~/pages/myrss-preferences.html">Newsletters and preferences</a></li><li><a href="~/pages/home.html" data-sign-out>Sign out</a></li></ul>
+          <ul><li><a href="~/pages/myrss.html">Dashboard</a></li><li><a href="~/pages/myrss-profile.html">Profile and directory listings</a></li><li><a href="~/pages/myrss-bookings.html">My events and training</a></li><li><a href="~/pages/myrss-payments.html">Payments and receipts</a></li><li><a href="~/pages/myrss-groups.html">Sections and groups</a></li><li><a href="~/pages/myrss-preferences.html">Newsletters and preferences</a></li><li data-show-for="registered" hidden><a href="~/pages/myrss-accreditation.html" aria-current="page">Accreditation applications</a></li><li><a href="~/pages/home.html" data-sign-out>Sign out</a></li></ul>
         </nav>
         <div>
           <h1>Accreditation applications</h1>
 
+          <div data-show-for="registered">
           <p class="lead">Applications for University and AfDSP accreditation made by your organisation.</p>
           <p><a class="btn" href="~/pages/accreditation-apply.html">Start a new application</a></p>
           <div class="table-wrap"><table class="data-table">
@@ -40,8 +41,14 @@
               <tr><td>MSc Statistics</td><td>University accreditation</td><td><span class="status-pill">Accredited until 2030</span></td><td>4 Jul 2025</td><td><a href="#">View</a> &middot; <a href="#">Certificate (PDF)</a></td></tr>
             </tbody>
           </table></div>
+          </div>
+          <div data-show-for="member lapsed" hidden class="locked">
+            <h2>No applications</h2>
+            <p>This page is for the people who apply on behalf of a university or training provider. You are not recorded as an accreditation contact.</p>
+            <p><a href="~/pages/accreditation.html">About accreditation</a></p>
+          </div>
           <div class="wf-note" data-note="1"><span class="wf-note-label">Behaviour</span>Applicants see their current and past applications and where each has reached: draft, submitted, under review (by the Professional Affairs Committee), further information requested, accredited. Staff manage them in the CMS. <span class="wf-req">REQ-190</span></div>
-          <div class="wf-note" data-note="2"><span class="wf-note-label">Behaviour</span>This page appears in MyRSS only for people Dynamics records as an accreditation contact for their university or provider. They need a registered account, not membership. <span class="wf-req">REQ-190, REQ-177</span></div>
+          <div class="wf-note" data-note="2"><span class="wf-note-label">Behaviour</span>This page appears in the MyRSS menu only for people Dynamics records as an accreditation contact for their university or provider. They need a registered account, not membership. In the prototype the registered user (Sam Green, University of Eastwick) is that contact; use View as to compare. <span class="wf-req">REQ-190, REQ-177</span></div>
           <div class="wf-note query" data-note="3"><span class="wf-note-label">Open question</span>Q: Who applies, and is there an application fee to pay online? <span class="wf-req">REQ-190</span></div>
 
         </div>

@@ -6,10 +6,9 @@ QUALS = [
     dict(file='chartered-statistician.html', title='Chartered Statistician (CStat)', short='Chartered Statistician', grade='cstat',
          lead="CStat is the Society's highest professional award. It shows employers and clients that you have the qualifications, experience and commitment to professional development of a senior statistician.",
          who='Statisticians with an approved degree and at least five years of professional experience', fee='£[fee] application fee, then the CStat annual fee',
-         time='Usually 8 to 12 weeks from a complete application', need='Degree certificate, CV, two referees, CPD record',
+         time='Usually 8 to 12 weeks from a complete application', need='Degree certificate, CV and two referees',
          faqs=[("My degree is not in statistics. Can I still apply?", "Yes, if your degree has enough statistical content. We assess each case."),
-               ("What counts as professional experience?", "Work in which you apply statistical methods and take responsibility for the results."),
-               ("How much CPD do I need to keep CStat?", "At least 30 hours a year, recorded in MyRSS.")]),
+               ("What counts as professional experience?", "Work in which you apply statistical methods and take responsibility for the results.")]),
     dict(file='graduate-statistician.html', title='Graduate Statistician (GradStat)', short='Graduate Statistician', grade='gradstat',
          lead='GradStat recognises a degree that meets our academic standard. It is the usual first step towards becoming a Chartered Statistician.',
          who='Graduates of an accredited degree, or a degree with enough statistical content', fee='£[fee] application fee, then the GradStat annual fee',
@@ -21,7 +20,7 @@ QUALS = [
          who='Analysts with relevant experience, or who have completed a Level 4 data analyst apprenticeship', fee='£[fee] application fee, then the Data Analyst annual fee',
          time='Usually 4 to 6 weeks', need='CV, a short statement of your work, and one referee or your apprenticeship certificate',
          faqs=[("Do I need a degree?", "No. Experience or an apprenticeship is enough."),
-               ("Can I go on to GradStat or CStat later?", "Yes. Your Data Analyst status and CPD count towards it.")]),
+               ("Can I go on to GradStat or CStat later?", "Yes. Your Data Analyst status and experience count towards it.")]),
     dict(file='data-science-professional.html', title='Data Science Professional', short='Data Science Professional', grade='dsp',
          lead='Data Science Professional (DSP) and Advanced Data Science Professional (AdvDSP) are awarded with the Alliance for Data Science Professionals, to a shared standard.',
          who='Data scientists who meet the Alliance standard, at practitioner (DSP) or advanced (AdvDSP) level', fee='£[fee] application fee',
@@ -30,7 +29,7 @@ QUALS = [
                ("Is AdvDSP being renamed?", "A change from AdvDSP to Chartered Data Science Professional (CDSP) is under discussion.")]),
 ]
 
-PD_NAV = [('professional-development.html', 'Overview')] + [(q['file'], q['title']) for q in QUALS] + [('professional-development.html#cpd', 'CPD'), ('accreditation.html', 'Accreditation')]
+PD_NAV = [('professional-development.html', 'Overview')] + [(q['file'], q['title']) for q in QUALS] + [('accreditation.html', 'Accreditation')]
 
 
 def pd_sidenav(current):
@@ -46,11 +45,11 @@ def pd_hub():
       <section class="hub-hero">
         <div>
           <h1>Professional development</h1>
-          <p class="lead">Professional status, CPD and accreditation for statisticians and data scientists, whether or not you are a member yet.</p>
+          <p class="lead">Professional status, training and accreditation for statisticians and data scientists, whether or not you are a member yet.</p>
         </div>
         <div class="wf-placeholder ratio-16-9">Image 16:9</div>
       </section>
-      {n("A use-based hub: a secondary home page for professional development, assembled from components. It sits at the top level rather than under Membership, because people look for CPD and status before they join.", "REQ-034, REQ-027")}
+      {n("A use-based hub: a secondary home page for professional development, assembled from components. It sits at the top level rather than under Membership, because people look for professional status and training before they join.", "REQ-034, REQ-027")}
 
       <!-- Professional status (REQ-187, REQ-192) -->
       <section aria-labelledby="status">
@@ -58,17 +57,7 @@ def pd_hub():
         <div class="grid grid-4">{cards}</div>
       </section>
 
-      <!-- CPD explained publicly; the record itself is in MyRSS (REQ-195) -->
-      <section id="cpd" aria-labelledby="cpd-title" class="content-highlight">
-        <div>
-          <h2 id="cpd-title">Continuing professional development (CPD)</h2>
-          <p>Holders of professional status record at least 30 hours of CPD a year. Courses, conferences, reviewing, mentoring and self-directed study all count. RSS courses and events are added to your record automatically.</p>
-          <p data-show-for="member lapsed" hidden><a class="btn" href="~/pages/myrss-cpd.html">Open your CPD record</a></p>
-          <p data-show-for="guest registered">Members keep their CPD record in MyRSS. <a href="~/pages/sign-in.html">Sign in</a> or <a href="~/pages/join.html">join</a>.</p>
-        </div>
-        <div class="wf-placeholder ratio-16-9">Image 16:9</div>
-      </section>
-      {n("CPD is explained to everyone; only the record itself is behind sign-in.", "REQ-195, REQ-178")}
+      {n("RSS is winding down its CPD scheme, so the hub has no CPD section and MyRSS has no CPD record. What do holders of professional status need to do to keep it once the scheme closes, and when does it close?", "REQ-195, REQ-187", "Open question")}
 
       <section class="grid grid-2" aria-label="Accreditation and the register">
         <article class="card"><h2 class="card-title">Accreditation</h2><p class="card-text">How universities and training providers get their programmes accredited.</p><a class="card-link" href="~/pages/accreditation.html">About accreditation</a></article>
@@ -77,7 +66,7 @@ def pd_hub():
 
       <!-- Training cross-promotion (REQ-220) -->
       <section aria-labelledby="pd-courses">
-        <h2 class="section-title" id="pd-courses">Courses that count towards CPD</h2>
+        <h2 class="section-title" id="pd-courses">Training courses</h2>
         <ul class="stack">{"".join(f'<li><a href="~/pages/course.html">{e(x["title"])}</a> <span class="wf-meta">{drange(x["date"], x["end"])}, {fmt_label(x["fmt"])}, {e(x.get("level", ""))}</span></li>' for x in EVENTS if x["kind"] == "course" and x["date"] >= TODAY)}</ul>
         <p><a href="~/pages/events.html?type=course">All training courses &rarr;</a></p>
         {n("Pulled from the shared tags, so the hub stays current without editing.", "REQ-220, REQ-017")}
@@ -89,7 +78,7 @@ def pd_hub():
 def qual_page(q):
     n = Notes()
     faqs = ''.join(f'<div class="accordion-item"><button class="accordion-title" type="button">{e(a)} <span class="accordion-icon" aria-hidden="true">&#9662;</span></button><div class="accordion-content"><p>{e(b)}</p></div></div>' for a, b in q['faqs'])
-    member_cta = ('<p data-show-for="member" hidden><span class="status-pill">You hold CStat</span> <a href="~/pages/myrss.html">Download your certificate</a></p>'
+    member_cta = ('<p data-show-for="member" hidden><span data-grade="cstat"><span class="status-pill">You hold CStat</span> <a href="~/pages/myrss.html">Download your certificate</a></span><span data-grade="other" hidden><a class="btn" href="~/pages/myrss.html#applications">Start your application in MyRSS</a></span></p>'
                   '<p data-show-for="lapsed" hidden><a class="btn" href="~/pages/myrss.html#renew">Renew to keep your status</a></p>') if q['grade'] == 'cstat' else \
                  '<p data-show-for="member lapsed" hidden><a class="btn" href="~/pages/myrss.html#applications">Start your application in MyRSS</a></p>'
     body = f'''
@@ -377,7 +366,8 @@ def course():
     radios = ''.join(f'<label class="radio-card"><input type="radio" name="date" value="{a}" data-date-choice="{drange(a, b)}" data-format="{fmt}" data-member="{m}" data-nonmember="{nm}"{" data-full" if full else ""}{" checked" if i == 0 else ""}> <strong>{drange(a, b)}</strong>{fmt[0].upper() + fmt[1:]} &middot; £{m} members, £{nm} non-members &middot; {st}</label>' for i, (a, b, fmt, st, m, nm, full) in enumerate(dates))
     body = f'''
       <article>
-        <p class="meta-row"><span class="tag">Training course</span><span class="tag">Foundation</span><span class="tag">Online and in person</span><span class="tag">12 CPD hours</span><span class="tag">Quality Mark</span></p>
+        <p class="meta-row"><span class="tag">Training course</span><span class="tag">Foundation</span><span class="tag">Online and in person</span><span class="tag">12 hours of learning</span><span class="tag">Quality Mark</span></p>
+        {n("Course pages showed CPD hours. With RSS's CPD scheme winding down, should courses still state hours of learning, for people who record CPD with other bodies or employers?", "REQ-214", "Open question")}
         <h1>Introduction to R</h1>
         <div class="split">
           <div class="prose">
@@ -435,13 +425,17 @@ def book():
       <h1>Book: Introduction to R</h1>
       <p class="lead" data-book-date>10 to 11 November 2026, online</p>
       <ol class="steps" aria-label="Booking progress"><li>Who is attending</li><li>Delegate details</li><li>Your organisation</li><li>Check and pay</li></ol>
+      {n("A signed-out visitor is asked to sign in or carry on as a guest; booking then creates a basic account, so every booking sits against a contact in Dynamics.", "REQ-076, REQ-154")}
       {n("Booking for yourself or for others, with the booker and each delegate kept separate. Delegates get their own account so the course appears in their MyRSS.", "REQ-215, REQ-216")}
       <div class="split">
         <form data-steps data-book-form data-course="Introduction to R" data-default-date="10 to 11 November 2026" data-default-format="online" data-member="345" data-nonmember="460" data-pay-for="course" data-pay-amount="345" data-pay-desc="Introduction to R" novalidate>
           <section class="form-step">
             <h2>Who is attending?</h2>
+            <div data-show-for="guest" class="panel">
+              <p><a href="~/pages/sign-in.html">Sign in</a> to use your saved details and get the member price if you are a member. Or carry on as a guest: we will create a free account so the booking, receipt and joining details appear in MyRSS.</p>
+            </div>
             <fieldset class="field"><legend>I am booking for</legend>
-              <label class="radio-card"><input type="radio" name="who" value="me" required data-error="Choose who you are booking for"> <strong>Myself</strong>We will use your MyRSS details</label>
+              <label class="radio-card"><input type="radio" name="who" value="me" required data-error="Choose who you are booking for"> <strong>Myself</strong><span data-show-for="registered member lapsed" hidden>We will use your MyRSS details</span><span data-show-for="guest">You will enter your details on the next step</span></label>
               <label class="radio-card"><input type="radio" name="who" value="others" data-reveal="others-note"> <strong>Someone else, or a group</strong>You pay; each delegate gets the joining details</label>
             </fieldset>
             <div class="reveal" id="others-note" hidden><p>You will add each delegate on the next step. We will create a basic account for each delegate and tell them why.</p>

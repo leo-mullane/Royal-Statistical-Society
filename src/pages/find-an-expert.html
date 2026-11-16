@@ -95,7 +95,7 @@
           <div class="wf-note" data-note="2"><span class="wf-note-label">Behaviour</span>Members offering statistical consultancy, searchable by area of work, name and place. Members manage their own listing in MyRSS; staff approve it. <span class="wf-req">REQ-194, REQ-196</span></div>
         </div>
         <div class="tab-panel" id="d-fellows" role="tabpanel" aria-labelledby="tab-d-fellows">
-          <div data-show-for="guest registered lapsed" class="locked"><h2>For members only</h2><p>The Fellows Directory lists members who have chosen to be included. <a href="~/pages/sign-in.html">Sign in</a> or <a href="~/pages/join.html">join</a> to search it.</p></div>
+          <div data-show-for="guest registered lapsed" class="locked"><h2>For members only</h2><p>The Fellows Directory lists members who have chosen to be included. <span data-show-for="guest"><a href="~/pages/sign-in.html">Sign in</a> or <a href="~/pages/join.html">join</a> to search it.</span><span data-show-for="registered" hidden><a href="~/pages/join.html">Become a member</a> to search it.</span><span data-show-for="lapsed" hidden><a href="~/pages/myrss.html#renew">Renew your membership</a> to search it.</span></p></div>
           <div data-show-for="member" hidden><section data-listing>
               <form class="filter-bar" role="search">
                 <div class="field"><label for="fellows-q">Name, skill or place</label><input type="search" id="fellows-q" data-filter="q" name="q"></div>
