@@ -2,8 +2,7 @@
 
 A clickable greyscale prototype of the new rss.org.uk (Royal Statistical Society), built by ClerksWell to agree structure, navigation and journeys before design.
 
-- **Phase:** v0.1, first draft (30 October 2026). Not yet reviewed with RSS.
-- **Scope:** Must and Should requirements from the draft requirements catalogue. Could requirements (including ClerksWell's REQ-276 to REQ-291) are flagged as "Proposed" notes where they would change a page, but are not built. The catalogue is being revised; regenerate the trace when it is.
+- **Scope:** Must and Should requirements from the requirements catalogue. Could requirements (including ClerksWell's REQ-276 to REQ-291) are flagged as "Proposed" notes where they would change a page, but are not built. The catalogue is being revised; regenerate the trace when it is.
 - **Fidelity:** greyscale, system fonts, labelled placeholders for all media. Visual design belongs in `src/css/theme.css`, which is deliberately empty.
 
 ## Viewing it

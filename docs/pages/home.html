@@ -20,7 +20,7 @@
         <select data-persona-select aria-label="View the site as">
           <option value="guest">Signed out</option>
           <option value="registered">Registered, not a member</option>
-          <option value="member">Member (CStat)</option>
+          <option value="member">Member</option>
           <option value="lapsed">Lapsed member</option>
         </select>
       </label>
@@ -103,7 +103,7 @@
               <div class="nav-flyout wide mega">
                 <div class="mega-intro">
                   <p class="mega-title">Professional development</p>
-                  <p>Professional status, CPD and accreditation for statisticians and data scientists.</p>
+                  <p>Professional status, training and accreditation for statisticians and data scientists.</p>
                   <a class="mega-overview" href="../pages/professional-development.html">Professional development overview &rarr;</a>
                 </div>
                 <div class="mega-cols">
@@ -114,7 +114,6 @@
                     <li><a href="../pages/data-science-professional.html">Data Science Professional</a></li>
                   </ul>
                   <ul>
-                    <li><a href="../pages/professional-development.html#cpd">CPD</a></li>
                     <li><a href="../pages/accreditation.html">Accreditation</a></li>
                     <li><a href="../pages/find-an-expert.html">Professional Register</a></li>
                     <li><a href="../pages/events.html?type=course">Training courses</a></li>
@@ -369,11 +368,11 @@
           </form>
           <p data-show-for="guest registered"><a class="btn" href="../pages/join.html">Join the RSS</a> <a class="btn btn-secondary" href="../pages/events.html">Find an event or course</a></p>
           <div class="panel surface" data-show-for="member" hidden>
-            <p><strong>Welcome back, Dr Alex Morgan.</strong> Your membership renews on 1 January 2027. You have 3 bookings coming up, and one invoice to pay.</p>
+            <p><strong>Welcome back, <span data-member-name>Dr Alex Morgan</span>.</strong> Your membership renews on 1 January <span data-joined="no">2027</span><span data-joined="yes" hidden>2028</span>. You have 3 bookings coming up, and one invoice to pay.</p>
             <a href="../pages/myrss.html">Go to MyRSS</a>
           </div>
           <div class="panel surface" data-show-for="lapsed" hidden>
-            <p><strong>Your membership lapsed on 30 September 2026.</strong> Renew to keep your Fellowship, CPD record and journal access.</p>
+            <p><strong>Your membership lapsed on 30 September 2026.</strong> Renew to keep your Fellowship, professional status and journal access.</p>
             <a class="btn" href="../pages/myrss.html#renew">Renew now</a>
           </div>
           <div class="wf-note" data-note="1"><span class="wf-note-label">Behaviour</span>The welcome panel changes with the viewer. Use <strong>View as</strong> in the dark bar to see the signed-out, member and lapsed versions. <span class="wf-req">REQ-101, REQ-109, REQ-178</span></div>
@@ -391,7 +390,7 @@
         <div class="task-grid">
           <a class="task" href="../pages/join.html">Join the RSS<span>Grades, fees and how to apply</span></a>
           <a class="task" href="../pages/events.html">Find an event or course<span>Discussion meetings, section events and training</span></a>
-          <a class="task" href="../pages/chartered-statistician.html">Become a Chartered Statistician<span>Professional status and CPD</span></a>
+          <a class="task" href="../pages/chartered-statistician.html">Become a Chartered Statistician<span>Professional status and how to apply</span></a>
           <a class="task" href="../pages/find-an-expert.html">Find an expert<span>Search the Professional Register</span></a>
           <a class="task" href="../pages/groups.html">Find a group near you<span>Sections, local groups and SIGs</span></a>
           <a class="task" href="../pages/publications.html">Read our journals<span>Series A, B and C, and Significance</span></a>

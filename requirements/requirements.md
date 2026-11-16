@@ -1,6 +1,6 @@
 # RSS website requirements: prototype trace
 
-Generated from the draft requirements catalogue (ClerksWell review copy). The catalogue is being revised; this trace will be regenerated from the revised set.
+Generated from the requirements catalogue (ClerksWell review copy). The catalogue is being revised; this trace will be regenerated from the revised set.
 
 Only Must and Should requirements are prototyped. "Shown in" lists the source files whose annotations reference the requirement; "not shown" usually means a platform, CMS or non-functional requirement with no front-end expression.
 
@@ -59,7 +59,7 @@ Only Must and Should requirements are prototyped. "Shown in" lists the source fi
 | REQ-073 | N | Security & compliance | No high/critical/medium pen-test or PCI findings at go-live. | not shown |
 | REQ-074 | F | Identity & access | Secure SSO for staff and key volunteers (with an M365 account in the RSS tenant) via Microsoft Entra ID, with MFA required. | sign-in.html |
 | REQ-075 | F | Identity & access / Header | Sign in / out for members and registered users, with app-based MFA support. | header.html, join.html, myrss-profile.html, sign-in.html |
-| REQ-076 | F | Identity & access | User registration: a non-member can create a basic account and later upgrade to full membership; includes password resets. | book-event.html, join.html, sign-in.html |
+| REQ-076 | F | Identity & access | User registration: a non-member can create a basic account and later upgrade to full membership; includes password resets. | book-event.html, book.html, join.html, sign-in.html |
 | REQ-077 | F | Identity & access | Ability to impersonate a CMS user (time-limited, audited, requires elevated approval) to replicate their experience for debugging. | not shown |
 | REQ-078 | F | Identity & access | Granular role-based permissions in the CMS for staff and key volunteers. | sign-in.html |
 | REQ-079 | F | Identity & access | Custom roles (e.g. for trustees/volunteers) definable and updatable by RSS web staff. | not shown |
@@ -111,7 +111,7 @@ Only Must and Should requirements are prototyped. "Shown in" lists the source fi
 | REQ-151 | F | Email automation / Membership | Replicate the automated renewals sequence: pre-renewal, renewal notice, prompts, outstanding-payment reminders, suspension and lapse notices (varying by member type and payment method). | myrss.html |
 | REQ-152 | F | Email automation | Replicate transactional and staff-notification emails: payment-successful, corporate joining invitation, payment-unsuccessful and abandoned-application alerts. | join.html, pay.html, payment-complete.html |
 | REQ-153 | F | Integrations | Integrate with the required platforms: Entra (SSO), Copilot (AI), M365/Exchange (email), Dynamics 365 (CRM), Power Automate, Elavon/Opayo (payments), Access Paysuite (Direct Debits), CookieYes, OUP, PushEngage, YouTube, SoundCloud, Meta, Google (ads/analytics/tag manager), LinkedIn, BlueSky, X, Loqate and KnowBot. | pay.html, search.html |
-| REQ-154 | F | Integrations / CRM | Two-way near-real-time sync with Dynamics 365 CRM for users, events, conference, training, publications access, newsletters, directory inclusions and group membership. | book-event.html, grades-fees.html |
+| REQ-154 | F | Integrations / CRM | Two-way near-real-time sync with Dynamics 365 CRM for users, events, conference, training, publications access, newsletters, directory inclusions and group membership. | book-event.html, book.html, grades-fees.html |
 | REQ-155 | F | Integrations / CRM | Identify API limitations, where the CMS is source of truth and why, data-synchronisation timeframes, and error handling/retry/fallback scenarios. | not shown |
 | REQ-159 | F | Newsletters | Newsletter opt-in/out controlled via MyRSS sign-up options, with an unsubscribe link in every newsletter. | footer.html, myrss-preferences.html |
 | REQ-160 | F | Newsletters | Mailing lists sync with CRM, where opt-in/outs are recorded. | footer.html, myrss-groups.html, myrss-preferences.html |
@@ -129,14 +129,14 @@ Only Must and Should requirements are prototyped. "Shown in" lists the source fi
 | REQ-175 | N | MyRSS portal | Fast page loads and filtering in MyRSS. | not shown |
 | REQ-176 | F | MyRSS portal / CRM | Two-way sync between MyRSS and Dynamics CRM in near-real-time. | myrss.html |
 | REQ-177 | F | MyRSS portal / Personalisation | Page/content-block visibility based on member type (e.g. Data Science Professionals see data-science resources). | chartered-statistician.html, data-analyst.html, data-science-professional.html, graduate-statistician.html, home.html, myrss-accreditation.html, myrss.html |
-| REQ-178 | F | MyRSS portal / Personalisation | Page/content-block visibility based on membership status (e.g. a lapsed member loses access until they have paid). | find-an-expert.html, home.html, myrss-accreditation.html, myrss-bookings.html, myrss-cpd.html, myrss-groups.html, myrss-payments.html, myrss-preferences.html, myrss-profile.html, myrss.html, professional-development.html, resources.html |
+| REQ-178 | F | MyRSS portal / Personalisation | Page/content-block visibility based on membership status (e.g. a lapsed member loses access until they have paid). | find-an-expert.html, home.html, join.html, myrss-accreditation.html, myrss-bookings.html, myrss-groups.html, myrss-payments.html, myrss-preferences.html, myrss-profile.html, myrss.html, resources.html |
 | REQ-179 | F | MyRSS portal | Member banner displaying name, type, category and number, with quick links to edit profile and apply for memberships, plus e-certificate download. | myrss.html |
 | REQ-180 | F | MyRSS portal / Events / Training | My Events and My Training areas displaying booked, past and related items. | myrss-bookings.html, myrss.html |
 | REQ-181 | F | MyRSS portal / Payments | Outstanding-balance dynamic area with a 'Pay now' pathway and clear payment-status indicators. | myrss-payments.html, myrss.html |
 | REQ-182 | F | MyRSS portal / Sections & Groups | Sections and groups page where members view subscriptions and select group mailing lists (tabs for Sections, SIGs, LGs). | myrss-groups.html |
 | REQ-186 | F | Membership / Join | Online joining: multi-part form capturing member type, payment type, journal subscriptions and newsletter subscriptions, directing to the payment gateway then MyRSS on success. | join.html |
 | REQ-187 | F | Membership / Join | Support 6 membership classes (Fellow, CStat, GradStat, Data Analyst, FIS/MIS, e-Student) and their grades, with correct joining and renewal fees, concessions, VAT codes and payment methods. | grades-fees.html, join.html, membership.html, professional-development.html |
-| REQ-188 | F | Membership / Renewal | Membership renewals via credit/debit card or Direct Debit, with invoice/receipt provided to the user. | myrss-payments.html, myrss.html, pay.html |
+| REQ-188 | F | Membership / Renewal | Membership renewals via credit/debit card or Direct Debit, with invoice/receipt provided to the user. | join.html, myrss-payments.html, myrss.html, pay.html |
 | REQ-189 | F | Membership / Payments | Pricing logic reflecting member grade/class including concessions (career break, EDA, new graduate, retired, student), 60+, honorary, compounder and staff rates. | grades-fees.html, join.html, membership.html |
 | REQ-190 | F | Accreditation | Accreditation applications (University and AfDSP) with admin management pages, past-applications views and PAC review workflow (in-progress, submitted, pending, awarded, rejected, filterable). | accreditation-apply.html, accreditation.html, myrss-accreditation.html |
 | REQ-192 | F | Professional services | Professional Register listing CStat, GradStat and Data Analyst holders, with search; able to show AdvDSP/ADSP and accommodate the AdvDSP -> CDSP (Chartered Data Science Professional) rename. | find-an-expert.html, professional-development.html |
@@ -239,7 +239,7 @@ Only Must and Should requirements are prototyped. "Shown in" lists the source fi
 | REQ-185 | F | MyRSS portal / Resources | Information centre: searchable repository of downloadable documents, filterable by date/search term. | myrss.html, resources.html |
 | REQ-191 | F | Accreditation | Expression-of-interest form for accreditation (University Accreditation / AfDSP). | accreditation.html |
 | REQ-194 | F | Professional services | Consultants Directory: searchable, filterable listing of qualified members offering statistical consultancy, with back-office management. | find-an-expert.html, myrss-profile.html |
-| REQ-195 | F | CPD / Professional services | CPD management: add CPD activities and view/edit/delete a dynamic CPD record, with downloadable activity records for a selected period. | myrss-cpd.html, professional-development.html |
+| REQ-195 | F | CPD / Professional services | CPD management: add CPD activities and view/edit/delete a dynamic CPD record, with downloadable activity records for a selected period. | professional-development.html |
 | REQ-207 | F | Events / Email automation | Suppress or customise payment-confirmation emails for free events and supplement CRM emails with clearer CMS-triggered or reminder emails. | book-event.html, event.html, payment-complete.html |
 | REQ-208 | F | Events / MyRSS portal | Improve My RSSEvents: clear payment-status indicators, prominent 'Pay outstanding invoice' pathways, and profile management for members and non-members. | myrss-bookings.html, myrss-payments.html |
 | REQ-210 | F | Events calendar | Fast events calendar offering both list and calendar views, showing upcoming and previous events, with different colours per event type. | events.html |
@@ -278,7 +278,7 @@ Only Must and Should requirements are prototyped. "Shown in" lists the source fi
 - REQ-276: Membership pathway finder: a short set of questions (career stage, qualifications, experience, data science focus) that recommends a membership grade and add-ons, shows the price including concessions, and starts the join form pre-filled. (grades-fees.html)
 - REQ-277: Allow applicants to start a GradStat, CStat or Data Analyst application within the joining journey, rather than joining then upgrading in MyRSS. (membership.html)
 - REQ-278: Staff-editable promoted results ('best bets') for priority searches such as join, renew, fees and CStat. (search-configuration.html)
-- REQ-280: Member-only features show a locked state explaining what they offer, with a join or renew route, instead of redirecting. (find-an-expert.html, myrss-accreditation.html, myrss-bookings.html, myrss-cpd.html, myrss-groups.html, myrss-payments.html, myrss-preferences.html, myrss-profile.html, myrss.html)
+- REQ-280: Member-only features show a locked state explaining what they offer, with a join or renew route, instead of redirecting. (find-an-expert.html, myrss-accreditation.html, myrss-bookings.html, myrss-groups.html, myrss-payments.html, myrss-preferences.html, myrss-profile.html, myrss.html)
 - REQ-281: MyRSS dashboard tailored by account type (member, lapsed member, registered non-member), leading with status, renewal, bookings and suggestions. (myrss.html)
 - REQ-282: One shared interests taxonomy used by the profile, newsletter preferences, personalisation and recommendations; profile split into short sections each with its own save. (myrss-profile.html)
 - REQ-283: Self-service change of payment method (card to Direct Debit and back) in MyRSS. (myrss-payments.html)
