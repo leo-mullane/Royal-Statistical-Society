@@ -312,7 +312,7 @@
   </div>
   <div class="flyout-backdrop" aria-hidden="true"></div>
 
-  <!-- Search overlay with type-ahead, quick links and curated suggested searches (REQ-037, REQ-041, REQ-043, REQ-045) -->
+  <!-- Search overlay with type-ahead, quick links and curated suggested searches (REQ-037, REQ-041, REQ-043) -->
   <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search the RSS website" hidden>
     <div class="container">
       <div class="search-overlay-head">
@@ -345,8 +345,8 @@
           </ul>
         </div>
       </div>
-      <div class="wf-note" data-note="S1"><span class="wf-note-label">Behaviour</span>Suggestions start at two characters, in a set order: topics, sections and groups first, then experts, then pages, events and documents. They match the start of a word, understand synonyms (try "ml" or "gradstat") and always end with "Search everything". Arrow keys, Enter and Escape work. <span class="wf-req">REQ-037, REQ-043, REQ-045</span></div>
-      <div class="wf-note" data-note="S2"><span class="wf-note-label">CMS</span>Suggested searches are curated by editors, informed by search analytics (click-through, not raw query counts), with a review and override screen. Never automatic, and never the names of people. <span class="wf-req">REQ-118</span></div>
+      <div class="wf-note" data-note="S1"><span class="wf-note-label">Behaviour</span>Suggestions start at two characters, in a set order: topics, sections and groups first, then experts, then pages, events and documents. They match the start of a word, understand synonyms (try "ml" or "gradstat") and always end with "Search everything". Arrow keys, Enter and Escape work. <span class="wf-req">REQ-037, REQ-043, REQ-041</span></div>
+      <div class="wf-note" data-note="S2"><span class="wf-note-label">CMS</span>Suggested searches are curated by editors, informed by search analytics (click-through, not raw query counts), with a review and override screen. Never automatic, and never the names of people. <span class="wf-req">REQ-117</span></div>
       <div class="wf-note" data-note="S3"><span class="wf-note-label">Behaviour</span>The search boxes in the Events and training and Resources menus are section searches: the same search, with a scope applied that shows as a chip and can be removed to search the whole site. <span class="wf-req">REQ-037, REQ-038</span></div>
     </div>
   </div>
@@ -455,7 +455,7 @@
               <p class="empty-state" data-empty hidden>Nobody matches. Try a broader search, or another directory.<span data-site-search-wrap hidden> Or <a data-site-search href="search.html">search the whole site</a>.</span></p>
             </section></div>
           <div class="wf-note" data-note="3"><span class="wf-note-label">Behaviour</span>The Fellows Directory is visible only to signed-in members. Switch View as to Member to see it. <span class="wf-req">REQ-193, REQ-178</span></div>
-          <div class="wf-note" data-note="4"><span class="wf-note-label">Proposed</span>Showing non-members what they are missing, instead of sending them back to the home page, is ClerksWell's suggestion REQ-280 (a Could). This locked state is the simplest version of it. <span class="wf-req">REQ-280</span></div>
+          <div class="wf-note" data-note="4"><span class="wf-note-label">Behaviour</span>Non-members see what a member-only feature offers and a route to join or renew, rather than being sent back to the home page. <span class="wf-req">REQ-280, REQ-178</span></div>
         </div>
       </div>
       <div class="wf-note" data-note="5"><span class="wf-note-label">Proposed</span>Each directory keeps its own search; nothing here searches all three at once. A single 'Find an expert' search across every directory is ClerksWell's suggestion REQ-284 (a Could), so it is not built. The tabs only put the existing directories on one page. <span class="wf-req">REQ-284</span></div>
@@ -529,14 +529,14 @@
     </div>
   </footer>
 
-  <!-- Front-end AI assistant (REQ-244) -->
+  <!-- Front-end AI assistant (REQ-041) -->
   <button class="chat-launcher" type="button" data-modal-open="chat-modal">Ask a question</button>
   <div class="wf-modal" id="chat-modal" role="dialog" aria-modal="true" aria-labelledby="chat-title">
     <div class="wf-modal-panel">
       <button class="wf-modal-close" type="button" aria-label="Close">&times;</button>
       <h2 id="chat-title">Ask a question</h2>
       <div class="wf-placeholder embed">AI assistant (KnowBot or successor)</div>
-      <p class="wf-note" data-note="A1"><span class="wf-note-label">Behaviour</span>A front-end assistant that answers questions from site content and tailors answers to signed-in members. KnowBot is still being evaluated; it should share the search index and the AI answer in search. <span class="wf-req">REQ-244, REQ-041</span></p>
+      <p class="wf-note" data-note="A1"><span class="wf-note-label">Behaviour</span>A front-end assistant that answers questions from site content and tailors answers to signed-in members. KnowBot is still being evaluated; it should share the search index and the AI answer in search. <span class="wf-req">REQ-041</span></p>
     </div>
   </div>
 

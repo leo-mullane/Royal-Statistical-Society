@@ -312,7 +312,7 @@
   </div>
   <div class="flyout-backdrop" aria-hidden="true"></div>
 
-  <!-- Search overlay with type-ahead, quick links and curated suggested searches (REQ-037, REQ-041, REQ-043, REQ-045) -->
+  <!-- Search overlay with type-ahead, quick links and curated suggested searches (REQ-037, REQ-041, REQ-043) -->
   <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search the RSS website" hidden>
     <div class="container">
       <div class="search-overlay-head">
@@ -345,8 +345,8 @@
           </ul>
         </div>
       </div>
-      <div class="wf-note" data-note="S1"><span class="wf-note-label">Behaviour</span>Suggestions start at two characters, in a set order: topics, sections and groups first, then experts, then pages, events and documents. They match the start of a word, understand synonyms (try "ml" or "gradstat") and always end with "Search everything". Arrow keys, Enter and Escape work. <span class="wf-req">REQ-037, REQ-043, REQ-045</span></div>
-      <div class="wf-note" data-note="S2"><span class="wf-note-label">CMS</span>Suggested searches are curated by editors, informed by search analytics (click-through, not raw query counts), with a review and override screen. Never automatic, and never the names of people. <span class="wf-req">REQ-118</span></div>
+      <div class="wf-note" data-note="S1"><span class="wf-note-label">Behaviour</span>Suggestions start at two characters, in a set order: topics, sections and groups first, then experts, then pages, events and documents. They match the start of a word, understand synonyms (try "ml" or "gradstat") and always end with "Search everything". Arrow keys, Enter and Escape work. <span class="wf-req">REQ-037, REQ-043, REQ-041</span></div>
+      <div class="wf-note" data-note="S2"><span class="wf-note-label">CMS</span>Suggested searches are curated by editors, informed by search analytics (click-through, not raw query counts), with a review and override screen. Never automatic, and never the names of people. <span class="wf-req">REQ-117</span></div>
       <div class="wf-note" data-note="S3"><span class="wf-note-label">Behaviour</span>The search boxes in the Events and training and Resources menus are section searches: the same search, with a scope applied that shows as a chip and can be removed to search the whole site. <span class="wf-req">REQ-037, REQ-038</span></div>
     </div>
   </div>
@@ -360,7 +360,7 @@
         <h1>MyRSS</h1>
         <p>Sign in to manage your membership, bookings, payments and preferences.</p>
         <p><a class="btn" href="../pages/sign-in.html">Sign in</a> <a href="../pages/sign-in.html">Create an account</a></p>
-        <div class="wf-note" data-note="4"><span class="wf-note-label">Proposed</span>Signed-out visitors see what MyRSS is and how to get in, rather than being redirected (the simplest form of ClerksWell's Could, REQ-280). Use View as in the dark bar to see the signed-in versions. <span class="wf-req">REQ-178, REQ-280</span></div>
+        <div class="wf-note" data-note="6"><span class="wf-note-label">Behaviour</span>Signed-out visitors see what MyRSS is and how to get in, rather than being redirected. Use View as in the dark bar to see the signed-in versions. <span class="wf-req">REQ-178, REQ-280</span></div>
       </div>
       <div class="myrss-layout" data-show-for="registered member lapsed" hidden>
         <nav class="sidenav" aria-label="MyRSS">
@@ -384,9 +384,11 @@
             <button class="btn" type="submit">Save preferences</button> <button class="btn-link" type="button">Unsubscribe from everything</button>
             <p class="form-success" hidden>Saved. Changes can take up to an hour to reach our mailing lists.</p>
           </form>
-          <div class="wf-note" data-note="1"><span class="wf-note-label">Behaviour</span>Opt-in and opt-out for every newsletter, recorded in Dynamics. Every newsletter carries an unsubscribe link back here. <span class="wf-req">REQ-159, REQ-160, REQ-110</span></div>
+          <div class="wf-note" data-note="1"><span class="wf-note-label">Integration</span>Opt-in and opt-out for every newsletter. RSS runs 55 of them, so they are grouped rather than listed flat. Dynamics is the master for subscriptions: a change here is written to the member record and the sending platform follows it. Every newsletter carries an unsubscribe link back to this page. <span class="wf-req">REQ-159, REQ-160, REQ-110</span></div>
           <div class="wf-note" data-note="2"><span class="wf-note-label">CMS</span>Newsletters are built in a drag-and-drop editor with templates that pull in upcoming events, training and tagged news, with reporting on every send. <span class="wf-req">REQ-161, REQ-162, REQ-164, REQ-166</span></div>
-          <div class="wf-note query" data-note="3"><span class="wf-note-label">Open question</span>Q: Which platform sends the staff and group newsletters (Customer Insights or a dedicated tool)? <span class="wf-req">REQ-110, REQ-158</span></div>
+          <div class="wf-note" data-note="3"><span class="wf-note-label">Integration</span>All website and newsletter email goes through a dedicated delivery service with its own sending IP, replacing Kentico's Office 365 basic-authentication sending before launch. Microsoft is disabling SMTP basic authentication by default from the end of December 2026. RSS's DPO has accepted EU data residency. <span class="wf-req">REQ-293, REQ-066</span></div>
+          <div class="wf-note query" data-note="4"><span class="wf-note-label">Open question</span>Q: Which platform sends the staff and group newsletters? RSS has confirmed it is not assuming a Dynamics Customer Insights licence, so a dedicated tool is the working assumption. <span class="wf-req">REQ-110, REQ-158</span></div>
+          <div class="wf-note" data-note="5"><span class="wf-note-label">Proposed</span>Automated nurture sequences for prospective members, feeding lead-generation campaigns through to joining, is a later phase (REQ-294, a Could). It depends on the platform decision above. <span class="wf-req">REQ-294, REQ-110</span></div>
 
         </div>
       </div>
@@ -460,14 +462,14 @@
     </div>
   </footer>
 
-  <!-- Front-end AI assistant (REQ-244) -->
+  <!-- Front-end AI assistant (REQ-041) -->
   <button class="chat-launcher" type="button" data-modal-open="chat-modal">Ask a question</button>
   <div class="wf-modal" id="chat-modal" role="dialog" aria-modal="true" aria-labelledby="chat-title">
     <div class="wf-modal-panel">
       <button class="wf-modal-close" type="button" aria-label="Close">&times;</button>
       <h2 id="chat-title">Ask a question</h2>
       <div class="wf-placeholder embed">AI assistant (KnowBot or successor)</div>
-      <p class="wf-note" data-note="A1"><span class="wf-note-label">Behaviour</span>A front-end assistant that answers questions from site content and tailors answers to signed-in members. KnowBot is still being evaluated; it should share the search index and the AI answer in search. <span class="wf-req">REQ-244, REQ-041</span></p>
+      <p class="wf-note" data-note="A1"><span class="wf-note-label">Behaviour</span>A front-end assistant that answers questions from site content and tailors answers to signed-in members. KnowBot is still being evaluated; it should share the search index and the AI answer in search. <span class="wf-req">REQ-041</span></p>
     </div>
   </div>
 
