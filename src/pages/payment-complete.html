@@ -69,6 +69,7 @@
             <p><a class="btn" href="~/pages/jobs.html">Back to jobs</a></p>
           </div>
           <div class="wf-note" data-note="2"><span class="wf-note-label">Behaviour</span>Every payment ends here, back on rss.org.uk: what happens next depends on what was bought. A confirmation email follows; free events have their own wording without payment language. <span class="wf-req">REQ-089, REQ-150, REQ-152, REQ-207</span></div>
+          <div class="wf-note" data-note="3"><span class="wf-note-label">Integration</span>The order is only marked paid on the provider's server-to-server notification, never on this redirect, so a closed browser or a lost connection cannot leave a payment taken but unrecorded. <span class="wf-req">REQ-087, REQ-086</span></div>
         </div>
         <aside class="panel surface" aria-label="Receipt">
           <h2 class="h4">Receipt</h2>
@@ -82,7 +83,7 @@
           <p data-pay-method-block="card"><a href="#">Download receipt (PDF)</a></p>
           <p data-pay-method-block="dd invoice" hidden><a href="#">Download invoice (PDF)</a></p>
           <p class="wf-meta">Every invoice and receipt is also kept in MyRSS under <a href="~/pages/myrss-payments.html">Payments and receipts</a>.</p>
-          <div class="wf-note" data-note="3"><span class="wf-note-label">Behaviour</span>Downloadable receipt that meets HMRC requirements, with VAT shown where it applies. The transaction is written to Dynamics and the purchase is tracked in analytics and ecommerce reporting. <span class="wf-req">REQ-087, REQ-091, REQ-114, REQ-116</span></div>
+          <div class="wf-note" data-note="4"><span class="wf-note-label">Behaviour</span>Downloadable receipt that meets HMRC requirements, with VAT shown where it applies. The transaction is written to Dynamics and the purchase is tracked in analytics and ecommerce reporting. <span class="wf-req">REQ-087, REQ-154, REQ-114, REQ-116</span></div>
         </aside>
       </section>
 

@@ -18,7 +18,8 @@
 
       <h1>How search is configured</h1>
       <p class="lead">Everything on this page is read from one configuration object that the search engine uses. Changing how search ranks, which synonyms it knows or which filters it offers means editing that data, not the code.</p>
-      <div class="wf-note" data-note="1"><span class="wf-note-label">CMS</span>In the build, these settings would be held in the CMS or the search service's configuration, so they can be changed without a release. Which of them editors can change themselves (for example synonyms and promoted results, both Coulds) is to be agreed. <span class="wf-req">REQ-037, REQ-047, REQ-278</span></div>
+      <div class="wf-note" data-note="1"><span class="wf-note-label">CMS</span>In the build, these settings would be held in the CMS or the search service's configuration, so they can be changed without a release. <span class="wf-req">REQ-037</span></div>
+      <div class="wf-note" data-note="2"><span class="wf-note-label">Proposed</span>Editor-maintained synonyms (REQ-047) and promoted results (REQ-278) are both Coulds. ClerksWell recommends making them Shoulds, since search for join, renew, fees and CStat depends on them, but which settings editors change themselves is still to be agreed. <span class="wf-req">REQ-047, REQ-278</span></div>
       <p class="wf-meta">All the people, employers and documents in the prototype are fictional.</p>
       <div id="config-app"></div>
 

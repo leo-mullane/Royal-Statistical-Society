@@ -34,7 +34,7 @@ def pay_page():
   <main id="main" data-pay-page>
     <div class="container">
       <h1>Pay the Royal Statistical Society</h1>
-      {n("This page is hosted by the payment provider (currently Elavon for cards, Access Paysuite for Direct Debit). RSS's site never handles card or bank details; it hands over the amount and reference, and the provider returns the result. Card payments use tokenisation, AVS, CVV and 3-D Secure.", "REQ-086, REQ-084, REQ-091", "Integration")}
+      {n("This page is hosted by the payment provider (currently Elavon for cards, Access Paysuite for Direct Debit). RSS's site never handles card or bank details; it hands over the amount and reference, and the provider returns the result. Card payments use tokenisation, AVS, CVV and 3-D Secure.", "REQ-086, REQ-084, REQ-154", "Integration")}
       {n("Confirm the card provider and product (Elavon bought Opayo) and whether the hosted page can carry RSS branding.", "REQ-086, REQ-153", "Open question")}
       <div class="pay-layout">
         <div>
@@ -72,7 +72,7 @@ def pay_page():
                 <div class="dd-guarantee"><strong>The Direct Debit Guarantee</strong><p>This Guarantee is offered by all banks and building societies that accept instructions to pay Direct Debits. You will be told in advance of any change to the amount, date or frequency. You can cancel at any time by contacting your bank.</p></div>
                 <p style="margin-top:1rem"><button class="btn" type="submit">Set up Direct Debit</button> <a href="#" data-pay-back>Cancel and go back</a></p>
               </form>
-              {n("Mandate set up through Access Paysuite, with instalments where offered. Confirmation of the mandate is emailed within three working days, as the scheme requires. Webhooks update Dynamics.", "REQ-084, REQ-091, REQ-188", "Integration")}
+              {n("Mandate set up through Access Paysuite, with instalments where offered. Confirmation of the mandate is emailed within three working days, as the scheme requires. Webhooks update Dynamics.", "REQ-084, REQ-154, REQ-188", "Integration")}
             </div>
           </div>
         </div>
@@ -162,6 +162,7 @@ def complete_page():
             <p><a class="btn" href="~/pages/jobs.html">Back to jobs</a></p>
           </div>
           {n("Every payment ends here, back on rss.org.uk: what happens next depends on what was bought. A confirmation email follows; free events have their own wording without payment language.", "REQ-089, REQ-150, REQ-152, REQ-207")}
+          {n("The order is only marked paid on the provider's server-to-server notification, never on this redirect, so a closed browser or a lost connection cannot leave a payment taken but unrecorded.", "REQ-087, REQ-086", "Integration")}
         </div>
         <aside class="panel surface" aria-label="Receipt">
           <h2 class="h4">Receipt</h2>
@@ -175,7 +176,7 @@ def complete_page():
           <p data-pay-method-block="card"><a href="#">Download receipt (PDF)</a></p>
           <p data-pay-method-block="dd invoice" hidden><a href="#">Download invoice (PDF)</a></p>
           <p class="wf-meta">Every invoice and receipt is also kept in MyRSS under <a href="~/pages/myrss-payments.html">Payments and receipts</a>.</p>
-          {n("Downloadable receipt that meets HMRC requirements, with VAT shown where it applies. The transaction is written to Dynamics and the purchase is tracked in analytics and ecommerce reporting.", "REQ-087, REQ-091, REQ-114, REQ-116")}
+          {n("Downloadable receipt that meets HMRC requirements, with VAT shown where it applies. The transaction is written to Dynamics and the purchase is tracked in analytics and ecommerce reporting.", "REQ-087, REQ-154, REQ-114, REQ-116")}
         </aside>
       </section>
 '''

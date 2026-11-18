@@ -84,7 +84,7 @@ def groups():
         {panel('sig', 'g-sigs')}
       </div>
       <div class="wf-placeholder embed">Map of local groups</div>
-      {n("Groups listed by type. Local groups can be filtered by region, including international groups; sections are UK-wide, so their tab has no region filter. A map view is shown as a placeholder.", "REQ-102, REQ-031")}
+      {n("Groups listed by type. Local groups can be filtered by region, including international groups; sections are UK-wide, so their tab has no region filter. A map view is shown as a placeholder.", "REQ-102, REQ-039")}
       {n("A full 'Find a group' finder with map is ClerksWell's suggestion REQ-285 (a Could); this page shows the basic listing.", "REQ-285", "Proposed")}
 '''
     page('groups.html', 'Sections and groups', body, 'get-involved', [('Get involved', '~/pages/get-involved.html'), ('Sections and groups', None)])
@@ -215,7 +215,7 @@ def policy():
         <p class="empty-state" data-empty hidden>No documents match. Try another topic or year.<span data-site-search-wrap hidden> Or <a data-site-search href="search.html">search the whole site</a>.</span></p>
         <p style="text-align:center"><button class="btn btn-secondary" type="button" data-more>Show more</button></p>
         {n("One library replaces the six category pages. Each item shows title, description, date, type, file type and size, with a download button. Text inside the PDFs is searchable from site search.", "REQ-252, REQ-044, REQ-140")}
-        {n("Publishing each output as a short HTML summary page with the PDF attached is ClerksWell's suggestion REQ-286 (a Could).", "REQ-286", "Proposed")}
+        {n("Each output also gets a short HTML summary page with the document attached, so people and AI tools can answer a question without opening the PDF.", "REQ-286, REQ-252")}
       </section>
 
       <section id="taskforces" class="grid grid-2">
@@ -254,7 +254,7 @@ def campaign():
       <section aria-labelledby="chart-title">
         <h2 class="section-title" id="chart-title">What the public told us</h2>
         <div class="wf-placeholder embed">Interactive chart (Flourish or Power BI) with a data table alternative</div>
-        {n("Interactive data visuals can be embedded, each with an accessible table and a download.", "REQ-108, REQ-157")}
+        {n("Interactive data visuals can be embedded, each with an accessible table and a download.", "REQ-108")}
       </section>
       <section aria-labelledby="timeline">
         <h2 class="section-title" id="timeline">Timeline</h2>
@@ -357,7 +357,7 @@ def publications():
       <div class="panel surface" data-show-for="guest"><p>Members read every journal online free. <a href="~/pages/sign-in.html">Sign in</a> or <a href="~/pages/join.html">join</a>.</p></div>
       <div class="panel surface" data-show-for="registered" hidden><p>Members read every journal online free. <a href="~/pages/join.html">Become a member</a> to get access.</p></div>
       <div class="panel surface" data-show-for="lapsed" hidden><p>Your journal access is paused. <a href="~/pages/myrss.html#renew">Renew your membership</a> to read every journal online again.</p></div>
-      {n("Members are signed in to the publisher (OUP) automatically, and content unlocks according to member type or paid subscription. Active subscriptions show in MyRSS.", "REQ-198, REQ-199", "Integration")}
+      {n("Members reach the publisher (OUP) through its Third Party Subscription script, which passes entitlement from the member record, so content unlocks according to member type or paid subscription without a second sign-in. Links out carry the referrer OUP needs. Active subscriptions show in MyRSS.", "REQ-198, REQ-173", "Integration")}
       <section id="significance" class="content-highlight">
         <div class="wf-placeholder ratio-16-9">Significance cover</div>
         <div><h2>Significance</h2><p>Our magazine for anyone interested in statistics and data, published with the American Statistical Association.</p><ul class="stack"><li><a href="#">The statistics of extreme heat</a></li><li><a href="#">How many people really live in London?</a></li></ul><a href="#">Go to significancemagazine.com</a></div>

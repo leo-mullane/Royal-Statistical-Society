@@ -26,7 +26,7 @@ def resources():
         <h2>Information centre</h2>
         <p data-show-for="member">Member documents: guidance, templates and past committee papers. <a href="~/pages/myrss.html#information-centre">Open the information centre</a></p>
         <p data-show-for="guest">A searchable library of documents for members. <a href="~/pages/sign-in.html">Sign in</a> to use it.</p><p data-show-for="registered" hidden>A searchable library of documents for members. <a href="~/pages/join.html">Become a member</a> to use it.</p><p data-show-for="lapsed" hidden>A searchable library of documents for members. <a href="~/pages/myrss.html#renew">Renew your membership</a> to use it.</p>
-        {n("Searchable, filterable repository of downloadable documents for members.", "REQ-185, REQ-178")}
+        {n("Searchable, filterable repository of downloadable documents for members. The same document library serves the policy library, with access controlled per document, so there is one place to manage files rather than two.", "REQ-185, REQ-178, REQ-252")}
       </section>
 '''
     page('resources.html', 'Resources', body, 'resources', [('Resources', None)])
@@ -105,7 +105,7 @@ def experts():
           <div data-show-for="guest registered lapsed" class="locked"><h2>For members only</h2><p>The Fellows Directory lists members who have chosen to be included. <span data-show-for="guest"><a href="~/pages/sign-in.html">Sign in</a> or <a href="~/pages/join.html">join</a> to search it.</span><span data-show-for="registered" hidden><a href="~/pages/join.html">Become a member</a> to search it.</span><span data-show-for="lapsed" hidden><a href="~/pages/myrss.html#renew">Renew your membership</a> to search it.</span></p></div>
           <div data-show-for="member" hidden>{listing('fellows')}</div>
           {n("The Fellows Directory is visible only to signed-in members. Switch View as to Member to see it.", "REQ-193, REQ-178")}
-          {n("Showing non-members what they are missing, instead of sending them back to the home page, is ClerksWell's suggestion REQ-280 (a Could). This locked state is the simplest version of it.", "REQ-280", "Proposed")}
+          {n("Non-members see what a member-only feature offers and a route to join or renew, rather than being sent back to the home page.", "REQ-280, REQ-178")}
         </div>
       </div>
       {n("Each directory keeps its own search; nothing here searches all three at once. A single 'Find an expert' search across every directory is ClerksWell's suggestion REQ-284 (a Could), so it is not built. The tabs only put the existing directories on one page.", "REQ-284", "Proposed")}
@@ -138,7 +138,7 @@ def jobs():
           <p class="result-count" data-count aria-live="polite"></p>
           <div>{items}</div>
           <p class="empty-state" data-empty hidden>No jobs match. <a href="#">Set up a job alert</a>.<span data-site-search-wrap hidden> Or <a data-site-search href="search.html">search the whole site</a>.</span></p>
-          {n("Recent posts with salary, location and employer. Featured (paid) posts come first. Each job unpublishes itself on its closing date.", "REQ-249, REQ-088")}
+          {n("Recent posts with salary, location and employer. Location is required on every advert, including remote roles, so the filter is reliable. Featured (paid) posts come first. Each job unpublishes itself on its closing date.", "REQ-249, REQ-088")}
         </section>
         <aside class="stack" id="advertise">
           <div class="panel surface"><h2 class="h4">Advertise a job</h2>
@@ -257,10 +257,10 @@ def sign_in():
                 <p class="wf-meta">Or sign in with</p>
                 <p class="chips"><a class="chip" href="#">Google</a> <a class="chip" href="#">Microsoft</a> <a class="chip" href="#">LinkedIn</a> <a class="chip" href="#">ORCID</a></p>
               </div>
-              {n("Sign-in with a third-party identity provider, linked to the member's record in Dynamics. Members can connect or disconnect providers in MyRSS (Profile, Sign-in and security).", "REQ-081")}
-              {n("Which providers does RSS want? Each one adds set-up and support, and depends on the identity provider chosen for members.", "REQ-081, REQ-075", "Open question")}
-              {n("Members and registered users sign in with email and password, with app-based MFA. The identity provider is still to be decided.", "REQ-075, REQ-081")}
-              {n("Which identity provider (Entra External ID or another), is MFA required or optional for members, and are existing passwords migrated or reset?", "REQ-075, REQ-148", "Open question")}
+              {n("Sign-in with a third-party identity provider is ClerksWell's recommendation for a later phase (REQ-081, a Could): none at launch, with ORCID the most likely candidate for RSS's audience. Shown here so the placement can be agreed.", "REQ-081", "Proposed")}
+              {n("Which providers, if any, does RSS want after launch? Each one adds set-up and support.", "REQ-081", "Open question")}
+              {n("Members and registered users sign in through Microsoft Entra External ID. App-based MFA is available to everyone and enforced for staff and administrators. Members set a new password the first time they sign in; their email address and username carry over.", "REQ-075, REQ-148")}
+              {n("RSS has agreed the approach but asked to discuss the implications of enforcing MFA for all members. No members use MFA today: in Kentico it is enforced only for administrators.", "REQ-075", "Open question")}
             </div>
             <div class="tab-panel" id="si-register">
               <form class="form-step" data-validate novalidate>
@@ -284,7 +284,7 @@ def sign_in():
           </ul>
           <hr>
           <p><a href="#">RSS staff and volunteers: sign in with Microsoft</a></p>
-          {n("Staff and key volunteers sign in to the CMS and portal with their RSS Microsoft 365 account (Entra ID), with MFA.", "REQ-074, REQ-078")}
+          {n("Staff and key volunteers sign in to the CMS and portal with their RSS Microsoft 365 account (Entra ID), with MFA.", "REQ-074, REQ-010")}
         </aside>
       </div>
       <div class="wf-modal" id="reset-modal" role="dialog" aria-modal="true" aria-labelledby="reset-title">
@@ -296,7 +296,7 @@ def sign_in():
             <button class="btn" type="submit">Send reset link</button>
             <p class="form-success" hidden>If an account exists for that address, we have sent a link. It expires in 30 minutes.</p>
           </form>
-          {n("Self-service reset with a time-limited link.", "REQ-080, REQ-150")}
+          {n("Self-service reset with a time-limited link.", "REQ-150")}
         </div>
       </div>
 '''
@@ -315,7 +315,7 @@ def myrss_shell(current, inner, n, title):
         <h1>MyRSS</h1>
         <p>Sign in to manage your membership, bookings, payments and preferences.</p>
         <p><a class="btn" href="~/pages/sign-in.html">Sign in</a> <a href="~/pages/sign-in.html">Create an account</a></p>
-        {n("Signed-out visitors see what MyRSS is and how to get in, rather than being redirected (the simplest form of ClerksWell's Could, REQ-280). Use View as in the dark bar to see the signed-in versions.", "REQ-178, REQ-280", "Proposed")}
+        {n("Signed-out visitors see what MyRSS is and how to get in, rather than being redirected. Use View as in the dark bar to see the signed-in versions.", "REQ-178, REQ-280")}
       </div>
       <div class="myrss-layout" data-show-for="registered member lapsed" hidden>
         <nav class="sidenav" aria-label="MyRSS">
@@ -350,7 +350,7 @@ def myrss():
             <div><a class="btn" href="~/pages/join.html">Become a member</a></div>
           </div>
           {n("Banner with name, membership type, category and number, quick links and the e-certificate. Content changes by membership status.", "REQ-179, REQ-177, REQ-178")}
-          {n("Only the banner, balance and a few cards change by account type here. Tailoring the whole dashboard by account type is ClerksWell's suggestion REQ-281 (a Could).", "REQ-281", "Proposed")}
+          {n("The dashboard is tailored by account type: member, lapsed member and registered non-member each lead with their own status and next action.", "REQ-281, REQ-177")}
 
           <!-- Outstanding balance and renewal (REQ-181, REQ-188) -->
           <section id="renew" class="panel" data-show-for="lapsed" hidden>
@@ -369,7 +369,7 @@ def myrss():
             <article class="card"><h2 class="card-title">Newsletters</h2><p class="card-text">2 newsletters</p><a class="card-link" href="~/pages/myrss-preferences.html">Preferences</a></article>
             <article class="card" data-show-for="member" hidden id="applications"><h2 class="card-title">Applications</h2><div data-grade="cstat"><p class="card-text">You hold CStat. No applications in progress.</p><a class="card-link" href="~/pages/data-science-professional.html">Add Data Science Professional status</a></div><div data-grade="other" hidden><p class="card-text">No applications in progress.</p><a class="card-link" href="~/pages/professional-development.html">Apply for professional status</a></div></article>
           </div>
-          {n("Existing MyRSS self-service functions, regrouped as a dashboard: profile, newsletter preferences, bookings, directory inclusion and payments. All read and write Dynamics in near real time.", "REQ-173, REQ-176, REQ-180, REQ-199")}
+          {n("Existing MyRSS self-service functions, regrouped as a dashboard: profile, newsletter preferences, bookings, directory inclusion and payments. All read and write Dynamics in near real time.", "REQ-173, REQ-154, REQ-180")}
 
           <section style="margin-top:2rem" data-show-for="member" hidden aria-labelledby="rec">
             <h2 class="section-title" id="rec">For you</h2>
@@ -378,7 +378,7 @@ def myrss():
               <article class="card"><p class="meta-row"><span class="tag">Event</span></p><h3 class="card-title"><a href="~/pages/event.html">Medical Section: Estimands in clinical trials</a></h3><p class="card-text">12 November 2026, online</p></article>
               <article class="card"><p class="meta-row"><span class="tag">Course</span></p><h3 class="card-title"><a href="~/pages/course.html">Survival analysis</a></h3><p class="card-text">14 to 15 January 2027</p></article>
             </div>
-            {n("Restricted content (recordings, training resources) and recommendations based on membership type and interests.", "REQ-183, REQ-109, REQ-111")}
+            {n("Restricted content (recordings, training resources) and recommendations based on membership type and interests.", "REQ-177, REQ-109, REQ-111")}
           </section>
 
           <section id="information-centre" style="margin-top:2rem" data-show-for="member" hidden aria-labelledby="ic">
@@ -402,7 +402,7 @@ def myrss_profile():
     inner = f'''
           <p class="lead">Keep your details up to date. Each section saves on its own.</p>
           {n("All the existing profile functions are here. The details shown follow the viewer: switch View as to see the registered and lapsed versions.", "REQ-173")}
-          {n("Splitting today's single page of 102 fields into short sections, each with its own save, is ClerksWell's suggestion REQ-282 (a Could). It is shown in its simplest form.", "REQ-282", "Proposed")}
+          {n("Today's single page of 102 fields and five Submit buttons becomes short sections, each saving on its own.", "REQ-282, REQ-173")}
           <div class="accordion">
             <div class="accordion-item open"><button class="accordion-title" type="button">Personal details <span class="accordion-icon" aria-hidden="true">&#9662;</span></button>
               <div class="accordion-content"><form data-validate novalidate>
@@ -422,7 +422,7 @@ def myrss_profile():
             <div class="accordion-item"><button class="accordion-title" type="button">Specialisations and interests <span class="accordion-icon" aria-hidden="true">&#9662;</span></button>
               <div class="accordion-content"><form data-validate novalidate><fieldset class="field"><legend>Your areas of specialisation and interest</legend>{topic_checks}</fieldset><button class="btn btn-small" type="submit">Save specialisations</button><p class="form-success" hidden>Saved. Your recommendations will update.</p></form>
               {n("Interests drive personalisation.", "REQ-109")}
-              {n("Using the site's topic list for interests, instead of today's 29 specialisations, is part of REQ-282 (a Could).", "REQ-282", "Proposed")}
+              {n("Interests use the site's one shared topic list, replacing today's 29 separate specialisations. Each specialisation is mapped to a topic and the values held in Dynamics are migrated.", "REQ-282, REQ-017")}
               {n("Can the 29 areas of specialisation in Dynamics be replaced by the shared topic list, and what happens to existing data?", "REQ-109", "Open question")}</div></div>
             <div class="accordion-item"><button class="accordion-title" type="button">Directory listings <span class="accordion-icon" aria-hidden="true">&#9662;</span></button>
               <div class="accordion-content"><div data-show-for="member"><form data-validate novalidate>
@@ -445,7 +445,7 @@ def myrss_profile():
                 <p><span class="status-pill">On</span> Authenticator app, added 12 March 2026. <a href="#">Replace app</a> &middot; <a href="#">Get new recovery codes</a></p>
                 <h3 class="h4">Connected sign-in accounts</h3>
                 <p>Microsoft (<span data-profile-text="email">alex.morgan@example.org</span>) <a href="#">Disconnect</a> &middot; <a href="#">Connect Google, LinkedIn or ORCID</a></p>
-                {n("Members manage their own password, app-based two-step verification and any third-party sign-in accounts.", "REQ-075, REQ-080, REQ-081")}
+                {n("Members manage their own password and app-based two-step verification. Connected third-party sign-in accounts are shown for a later phase (REQ-081, a Could).", "REQ-075, REQ-150")}
               </div></div>
           </div>
 '''
@@ -468,13 +468,13 @@ def myrss_bookings():
               </tbody></table>
             </div>
             <div class="tab-panel" id="b-past">
-              <table class="data-table"><thead><tr><th scope="col">Event or course</th><th scope="col">Date</th><th scope="col">Hours</th><th scope="col"></th></tr></thead><tbody>
-                <tr><td>Statistics and the climate emergency</td><td>14 Oct 2026</td><td>2 hours</td><td><a href="#">Watch recording</a></td></tr>
-                <tr><td>Practical survey design (course no longer offered)</td><td>3 Jun 2025</td><td>6 hours</td><td><a href="#">Certificate</a></td></tr>
+              <table class="data-table"><thead><tr><th scope="col">Event or course</th><th scope="col">Date</th><th scope="col">Format</th><th scope="col"></th></tr></thead><tbody>
+                <tr><td>Statistics and the climate emergency</td><td>14 Oct 2026</td><td>Online</td><td><a href="#">Watch recording</a></td></tr>
+                <tr><td>Practical survey design (course no longer offered)</td><td>3 Jun 2025</td><td>In person</td><td><a href="#">Certificate</a></td></tr>
               </tbody></table>
             </div>
           </div>
-          {n("My Events and My Training in one place: booked, past and related items, with clear payment status and a prominent route to pay an outstanding invoice. Training history comes from Dynamics, so courses that are no longer published still appear.", "REQ-180, REQ-208, REQ-219")}
+          {n("My Events and My Training in one place: booked, past and related items, with clear payment status and a prominent route to pay an outstanding invoice. Training history comes from Dynamics, so courses that are no longer published still appear.", "REQ-180, REQ-181")}
 '''
     page('myrss-bookings.html', 'My events and training', myrss_shell('myrss-bookings.html', inner, n, 'My events and training'), '', [('MyRSS', '~/pages/myrss.html'), ('My events and training', None)])
 
@@ -525,9 +525,11 @@ def myrss_prefs():
             <button class="btn" type="submit">Save preferences</button> <button class="btn-link" type="button">Unsubscribe from everything</button>
             <p class="form-success" hidden>Saved. Changes can take up to an hour to reach our mailing lists.</p>
           </form>
-          {n("Opt-in and opt-out for every newsletter, recorded in Dynamics. Every newsletter carries an unsubscribe link back here.", "REQ-159, REQ-160, REQ-110")}
+          {n("Opt-in and opt-out for every newsletter. RSS runs 55 of them, so they are grouped rather than listed flat. Dynamics is the master for subscriptions: a change here is written to the member record and the sending platform follows it. Every newsletter carries an unsubscribe link back to this page.", "REQ-159, REQ-160, REQ-110", "Integration")}
           {n("Newsletters are built in a drag-and-drop editor with templates that pull in upcoming events, training and tagged news, with reporting on every send.", "REQ-161, REQ-162, REQ-164, REQ-166", "CMS")}
-          {n("Which platform sends the staff and group newsletters (Customer Insights or a dedicated tool)?", "REQ-110, REQ-158", "Open question")}
+          {n("All website and newsletter email goes through a dedicated delivery service with its own sending IP, replacing Kentico's Office 365 basic-authentication sending before launch. Microsoft is disabling SMTP basic authentication by default from the end of December 2026. RSS's DPO has accepted EU data residency.", "REQ-293, REQ-066", "Integration")}
+          {n("Which platform sends the staff and group newsletters? RSS has confirmed it is not assuming a Dynamics Customer Insights licence, so a dedicated tool is the working assumption.", "REQ-110, REQ-158", "Open question")}
+          {n("Automated nurture sequences for prospective members, feeding lead-generation campaigns through to joining, is a later phase (REQ-294, a Could). It depends on the platform decision above.", "REQ-294, REQ-110", "Proposed")}
 '''
     page('myrss-preferences.html', 'Newsletters and preferences', myrss_shell('myrss-preferences.html', inner, n, 'Newsletters and preferences'), '', [('MyRSS', '~/pages/myrss.html'), ('Preferences', None)])
 
@@ -542,6 +544,8 @@ def myrss_payments():
             <p>Direct Debit, collected on 1 January each year. Account ending 4321.</p>
             <p><a href="#">Change bank details</a> &middot; <a href="~/pages/pay.html?for=renewal&amp;amount=230.00&amp;desc=RSS+membership+2027&amp;method=card">Pay by card instead</a></p>
             {n("Changing between card and Direct Debit without contacting the membership team is ClerksWell's suggestion REQ-283 (a Could). It is shown in its simplest form.", "REQ-283", "Proposed")}
+            {n("The mandate is created in Dynamics and collected by Access Paysuite.", "REQ-086", "Integration")}
+            {n("An email address changed in MyRSS reaches Dynamics today but not the Access Paysuite mandate record. Propagating it is recorded as a Could (REQ-295), pending the Access Paysuite API and the outstanding decision about who collects bank details.", "REQ-295, REQ-086", "Proposed")}
           </section>
           <section class="panel" data-show-for="lapsed" hidden>
             <p><strong>£165.00 outstanding</strong> for your 2026 to 2027 membership. <a class="btn btn-small" href="~/pages/myrss.html#renew">Renew now</a></p>
@@ -556,7 +560,7 @@ def myrss_payments():
               <tr><td>3 Jun 2025</td><td>Practical survey design</td><td><span data-show-for="member">£295.00</span><span data-show-for="registered lapsed" hidden>£395.00</span></td><td>Card</td><td><span class="status-pill">Paid</span></td><td><a href="#">Receipt (PDF)</a></td></tr>
             </tbody>
           </table></div>
-          {n("Invoices and receipts for joining, renewals, bookings, conference tickets, donations and job adverts, read from Dynamics. Unpaid invoices can be paid from here.", "REQ-181, REQ-188, REQ-208, REQ-091")}
+          {n("Invoices and receipts for joining, renewals, bookings, conference tickets, donations and job adverts, read from Dynamics. Unpaid invoices can be paid from here.", "REQ-181, REQ-188, REQ-154")}
 '''
     page('myrss-payments.html', 'Payments and receipts', myrss_shell('myrss-payments.html', inner, n, 'Payments and receipts'), '', [('MyRSS', '~/pages/myrss.html'), ('Payments and receipts', None)])
 

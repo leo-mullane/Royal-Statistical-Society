@@ -994,6 +994,63 @@
     });
   }
 
+  // Membership pathway finder (REQ-276). Three questions recommend a grade.
+  function initPathfinder() {
+    var box = document.querySelector('[data-pathfinder]');
+    if (!box) return;
+    var out = box.querySelector('[data-pathfinder-result]');
+    var reset = box.querySelector('[data-pathfinder-reset]');
+
+    function answers() {
+      var a = {};
+      var checked = box.querySelectorAll('input[type=radio]:checked');
+      for (var i = 0; i < checked.length; i++) a[checked[i].name] = checked[i].value;
+      return a;
+    }
+
+    function recommend(a) {
+      if (!a.where || !a.stage || !a.goal) return null;
+      if (a.where === 'overseas') return 'fis';
+      if (a.stage === 'student') return 'student';
+      if (a.goal === 'chartered' && a.stage === 'experienced') return 'cstat';
+      if (a.goal === 'chartered') return 'gradstat';
+      if (a.goal === 'analyst') return 'analyst';
+      return 'fellow';
+    }
+
+    function show() {
+      var a = answers();
+      var key = recommend(a);
+      if (!key) { out.hidden = true; return; }
+      var panels = out.querySelectorAll('[data-grade-rec]');
+      for (var i = 0; i < panels.length; i++) {
+        panels[i].hidden = panels[i].getAttribute('data-grade-rec') !== key;
+      }
+      out.hidden = false;
+      var row = document.querySelector('[data-grade-row="' + key + '"]');
+      if (row) {
+        var rows = document.querySelectorAll('[data-grade-row]');
+        for (var j = 0; j < rows.length; j++) rows[j].classList.remove('is-highlighted');
+        row.classList.add('is-highlighted');
+      }
+    }
+
+    box.addEventListener('change', function (e) {
+      if (e.target && e.target.type === 'radio') show();
+    });
+    if (reset) {
+      reset.addEventListener('click', function () {
+        var all = box.querySelectorAll('input[type=radio]');
+        for (var i = 0; i < all.length; i++) all[i].checked = false;
+        out.hidden = true;
+        var rows = document.querySelectorAll('[data-grade-row]');
+        for (var j = 0; j < rows.length; j++) rows[j].classList.remove('is-highlighted');
+        var first = box.querySelector('input[type=radio]');
+        if (first) first.focus();
+      });
+    }
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     initNotes();
     initPersona();
@@ -1010,5 +1067,6 @@
     initMisc();
     initTabKeys();
     initFocusTrap();
+    initPathfinder();
   });
 })();

@@ -57,7 +57,7 @@ def pd_hub():
         <div class="grid grid-4">{cards}</div>
       </section>
 
-      {n("RSS is winding down its CPD scheme, so the hub has no CPD section and MyRSS has no CPD record. What do holders of professional status need to do to keep it once the scheme closes, and when does it close?", "REQ-195, REQ-187", "Open question")}
+      {n("RSS's CPD tool closes to new entries on 31 December 2026 and goes offline in March 2027, so the hub has no CPD section and MyRSS has no CPD record. CPD hours still appear on course descriptions. What do holders of professional status need to do to keep it once the tool closes?", "REQ-187, REQ-213", "Open question")}
 
       <section class="grid grid-2" aria-label="Accreditation and the register">
         <article class="card"><h2 class="card-title">Accreditation</h2><p class="card-text">How universities and training providers get their programmes accredited.</p><a class="card-link" href="~/pages/accreditation.html">About accreditation</a></article>
@@ -109,7 +109,7 @@ def qual_page(q):
           <h2>Frequently asked questions</h2>
           <div class="accordion">{faqs}</div>
           <div class="share-row" style="margin-top:2rem"><span class="wf-meta">Last reviewed 12 September 2026 by Professional Affairs</span></div>
-          {n("Every page has a named owner and a review date; the owner is reminded when it falls due.", "REQ-143, REQ-122", "CMS")}
+          {n("Every page has a named owner and a review date; the owner is reminded when it falls due.", "REQ-143", "CMS")}
         </article>
       </div>
 '''
@@ -149,7 +149,7 @@ def accreditation():
           <div class="field"><label for="ac-prog">Programme name and level (optional)</label><textarea id="ac-prog" name="programme" rows="3"></textarea></div>
           <button class="btn" type="submit">Send</button>
           <p class="form-success" hidden>Thank you. The accreditation team will reply within 10 working days.</p>
-          {n("Spam protection and server-side validation on every public form.", "REQ-191, REQ-085")}
+          {n("Spam protection and server-side validation on every public form, using a privacy-friendlier check (Cloudflare Turnstile or hidden honeypot fields) rather than reCAPTCHA.", "REQ-191, REQ-085")}
         </form>
       </div>
 '''
@@ -195,7 +195,7 @@ def events_hub():
           <article class="card"><div class="wf-placeholder ratio-16-9">Video 16:9</div><h3 class="card-title"><a href="#">Presidential address 2026</a></h3><p class="card-text">RSS Conference, Brighton</p></article>
           <article class="card"><div class="wf-placeholder ratio-16-9">Video 16:9</div><h3 class="card-title"><a href="#">Careers in official statistics</a></h3><p class="card-text">Young Statisticians Section</p></article>
         </div>
-        {n("Pulled from the RSS YouTube channel and played on the site, with captions. Some recordings are members only.", "REQ-107, REQ-183")}
+        {n("Pulled from the RSS YouTube channel and played on the site, with captions. Some recordings are members only.", "REQ-107, REQ-177")}
       </section>
 
       <section class="grid grid-2" id="in-house">
@@ -238,15 +238,15 @@ def finder():
     body = f'''
       <h1>Find an event or course</h1>
       <p class="lead">Events, discussion meetings and training courses in one list.</p>
-      <!-- Combined events and training finder (REQ-211, REQ-031, REQ-210) -->
+      <!-- Combined events and training finder (REQ-211, REQ-039) -->
       <section data-listing data-page-size="8">
         <form class="big-search" role="search">
           <label for="ev-q" class="visually-hidden">Search events and courses</label>
           <input type="search" id="ev-q" data-filter="q" placeholder="Search by keyword, speaker or organiser">
           <button class="btn" type="submit">Search</button>
         </form>
-        {n("Event type separates discussion meetings, section and local group meetings, public lectures and courses, so the menu can link straight to <a href=\'?sub=discussion-meeting\'>discussion meetings</a>. It comes from the event record, not the CRM category.", "REQ-211, REQ-031")}
-        {n("One finder for events and training. Filters are topic, format, audience, type and date, using the shared taxonomy. CRM categories ('Section Group Meeting', 'Other Event (non-RSS)') are kept behind the scenes as an 'organiser' field.", "REQ-211, REQ-031, REQ-213, REQ-017")}
+        {n("Event type separates discussion meetings, section and local group meetings, public lectures and courses, so the menu can link straight to <a href=\'?sub=discussion-meeting\'>discussion meetings</a>. It comes from the event record, not the CRM category.", "REQ-211, REQ-039")}
+        {n("One finder for events and training. Filters are topic, format, audience, type and date, using the shared taxonomy. CRM categories ('Section Group Meeting', 'Other Event (non-RSS)') are kept behind the scenes as an 'organiser' field.", "REQ-211, REQ-039, REQ-213, REQ-017")}
         <div class="finder">
           <aside class="facets" aria-label="Filter events and courses">
             <fieldset class="facet"><legend>Type</legend>
@@ -282,7 +282,7 @@ def finder():
               <div class="calendar-head"><button class="btn btn-secondary btn-small" type="button" data-cal-step="-1">&lsaquo; Previous</button><h2 data-cal-label>November 2026</h2><button class="btn btn-secondary btn-small" type="button" data-cal-step="1">Next &rsaquo;</button></div>
               <div class="calendar-grid" data-cal-grid></div>
               <p class="cal-legend"><span class="cal-item event">Event</span><span class="cal-item course">Training course</span></p>
-              {n("Month view with the same filters. Each item shows a quick snapshot on hover or focus and links to the full listing. Events and courses are told apart by a pattern here; in design, by colour.", "REQ-210, REQ-212")}
+              {n("Month view with the same filters. Each item shows a quick snapshot on hover or focus and links to the full listing. Events and courses are told apart by a pattern here; in design, by colour.", "REQ-211, REQ-212")}
             </div>
             {n("Each event appears once whatever its format, tagged Hybrid where it is. Multi-day courses appear once, not on every day. Fully booked courses stay listed with a waiting list.", "REQ-201, REQ-218, REQ-223")}
             {n("Availability labels on listings ('Few places left', 'Fully booked') are ClerksWell's suggestion REQ-289 (a Could). They are shown on two courses only to illustrate it.", "REQ-289", "Proposed")}
@@ -325,7 +325,7 @@ def event():
               <div class="tab-panel" id="ev-organiser"><p>Organised by the Royal Statistical Society. Questions: <a href="#">events@rss.org.uk</a></p></div>
               <div class="tab-panel" id="ev-costs"><p>Free for everyone. Booking is required for both in-person and online places.</p></div>
             </div>
-            {n("Tabbed detail for speakers, organiser and costs, as asked for in the events specification. Tabs stack as sections on mobile.", "REQ-209, REQ-103")}
+            {n("Tabbed detail for speakers, organiser and costs, as asked for in the events specification. Tabs stack as sections on mobile.", "REQ-209, REQ-211")}
             <div class="share-row"><span class="wf-meta">Share:</span><a href="#">LinkedIn</a><a href="#">Bluesky</a><a href="#">Email</a><button class="btn-link" type="button" data-copy-link>Copy link</button></div>
             {n("Share links use an automatically generated card: title, date and image.", "REQ-105, REQ-057")}
           </div>
@@ -366,8 +366,8 @@ def course():
     radios = ''.join(f'<label class="radio-card"><input type="radio" name="date" value="{a}" data-date-choice="{drange(a, b)}" data-format="{fmt}" data-member="{m}" data-nonmember="{nm}"{" data-full" if full else ""}{" checked" if i == 0 else ""}> <strong>{drange(a, b)}</strong>{fmt[0].upper() + fmt[1:]} &middot; £{m} members, £{nm} non-members &middot; {st}</label>' for i, (a, b, fmt, st, m, nm, full) in enumerate(dates))
     body = f'''
       <article>
-        <p class="meta-row"><span class="tag">Training course</span><span class="tag">Foundation</span><span class="tag">Online and in person</span><span class="tag">12 hours of learning</span><span class="tag">Quality Mark</span></p>
-        {n("Course pages showed CPD hours. With RSS's CPD scheme winding down, should courses still state hours of learning, for people who record CPD with other bodies or employers?", "REQ-214", "Open question")}
+        <p class="meta-row"><span class="tag">Training course</span><span class="tag">Foundation</span><span class="tag">Online and in person</span><span class="tag">12 CPD hours</span><span class="tag">Quality Mark</span></p>
+        {n("CPD hours stay on the course description. RSS has confirmed that recording CPD points against training is separate from the CPD tool being withdrawn, so members can still see what a course is worth to a record they keep elsewhere.", "REQ-213, REQ-214")}
         <h1>Introduction to R</h1>
         <div class="split">
           <div class="prose">
@@ -465,7 +465,7 @@ def book():
             <h2>Check and pay</h2>
             <div data-summary></div>
             <div class="field"><label for="b-code">Discount code (optional)</label><div class="inline-field"><input type="text" id="b-code" name="code"><button class="btn btn-secondary btn-small" type="button">Apply</button></div></div>
-            {n("Discount codes are entered here and validated with the payment provider. Member and early-bird prices are applied automatically.", "REQ-217, REQ-087")}
+            {n("Discount codes are entered here and validated with the payment provider. Member and early-bird prices are applied automatically.", "REQ-087")}
             <div class="field"><label class="check"><input type="checkbox" name="terms" required data-error="Accept the booking terms"> I accept the <a href="#">booking terms and cancellation policy</a></label></div>
             <div class="form-nav"><button class="btn btn-secondary" type="button" data-back>Back</button><button class="btn" type="submit">Continue to payment: <span data-book-total>£345</span></button></div>
           </section>
@@ -644,7 +644,8 @@ def accreditation_apply():
       <h1>Apply for accreditation</h1>
       <p class="lead">Your application saves as you go. You can leave and come back to it from MyRSS.</p>
       <ol class="steps" aria-label="Application progress"><li>Route</li><li>Your organisation</li><li>The programme</li><li>Evidence</li><li>Check and submit</li></ol>
-      {n("Online application for University and AfDSP accreditation by a signed-in contact. Each step saves to a draft, so an applicant can leave and return.", "REQ-190, REQ-082")}
+      {n("RSS asked for the two accreditation routes to be kept separate and each one simplified, so choosing a route here opens only that route's questions rather than a single long form covering both. Each step saves to a draft, so an applicant can leave and return.", "REQ-190, REQ-082")}
+      {n("The contact applies from a registered account, not a membership: a limited MyRSS with the accreditation pages and nothing else. Use View as to see it.", "REQ-190, REQ-177, REQ-178", "Behaviour")}
       <div class="split">
         <form data-steps novalidate>
           <section class="form-step">
@@ -694,6 +695,7 @@ def accreditation_apply():
           <p>You will need the programme handbook, module descriptors and a learning outcomes mapping.</p>
           <p class="wf-meta">Draft saved 2 November 2026, 14:32</p>
           {n("Is there an application fee? If so, it is paid on the submit step through the same payment page as every other purchase.", "REQ-190, REQ-086", "Open question")}
+          {n("RSS would like referees, assessors and Professional Affairs Committee members to do their part here too, rather than by email. That is new scope with a cost and timeline impact, so it is recorded as a Could pending costing (REQ-292). This prototype covers the applicant's side only.", "REQ-292, REQ-190", "Proposed")}
         </aside>
       </div>
 '''

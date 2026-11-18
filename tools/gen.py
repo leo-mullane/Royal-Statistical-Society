@@ -17,14 +17,14 @@ SITEMAP = [
     ('Global', [
         ('home.html', 'Home', 'Task-led home page, personalised for members, with events, training, news carousel and the RSS family', 'REQ-101, REQ-238, REQ-237, REQ-239, REQ-240'),
         ('search.html', 'Search: browse everything', 'With nothing typed, everything on the site by type, with counts', 'REQ-037, REQ-038'),
-        ('search.html?q=chartered+statistician', 'Search results', 'Ranked by page type, tabs with counts, filters with live counts, synonyms, spelling correction, text inside documents, AI summary', 'REQ-037 to REQ-046'),
+        ('search.html?q=chartered+statistician', 'Search results', 'Ranked by page type, tabs with counts, filters with live counts, synonyms, spelling correction, text inside documents, AI summary', 'REQ-037 to REQ-044, REQ-046'),
         ('search.html?scope=experts&q=clinical', 'Section search (Find an expert)', 'The same search with a scope applied, which can be widened to the whole site', 'REQ-037, REQ-038'),
         ('search-advanced.html', 'Advanced search', 'Build a search from conditions, with a live count and a plain-English readout', 'REQ-039'),
         ('search-configuration.html', 'How search is configured', 'Ranking, synonyms, filters and promoted results, read from the live configuration', 'REQ-037, REQ-047, REQ-278'),
         ('basket.html', 'Basket', 'Several purchases in one payment, with promo codes', 'REQ-094, REQ-087'),
         ('pay.html?for=join&amount=230.00&desc=RSS+membership+2027&method=card', 'Secure payment (payment provider)', 'Card with 3-D Secure, or Direct Debit mandate; a card ending 0002 is declined', 'REQ-084, REQ-086'),
         ('payment-complete.html?for=join&amount=230.00&desc=RSS+membership+2027&method=card&ref=RSS-104233', 'Payment complete', 'Confirmation and receipt, varying by what was bought', 'REQ-087, REQ-089'),
-        ('sign-in.html', 'Sign in and create an account', 'MFA, registration, password reset, staff sign-in', 'REQ-074 to REQ-080'),
+        ('sign-in.html', 'Sign in and create an account', 'MFA, registration, password reset, staff sign-in', 'REQ-074, REQ-075, REQ-076, REQ-148, REQ-150'),
     ]),
     ('Membership', [
         ('membership.html', 'Membership (section landing)', 'Benefits, grades, FAQs', 'REQ-187, REQ-104'),
@@ -42,10 +42,10 @@ SITEMAP = [
     ]),
     ('Events and training', [
         ('events-training.html', 'Events and training hub', 'Hub with pre-filtered views, conference, recordings', 'REQ-034, REQ-211, REQ-107'),
-        ('events.html', 'Find an event or course', 'One finder for events and training; list and calendar views', 'REQ-210, REQ-211, REQ-212, REQ-031'),
+        ('events.html', 'Find an event or course', 'One finder for events and training; list and calendar views', 'REQ-211, REQ-212, REQ-039'),
         ('event.html', 'Event page', 'One page per event, tabs, a booking button per format', 'REQ-201, REQ-202, REQ-209'),
         ('course.html', 'Course page', 'Every date and price on one page, waiting list', 'REQ-213, REQ-214, REQ-218'),
-        ('book.html', 'Book a course', 'Booking for yourself or others', 'REQ-215, REQ-216, REQ-217'),
+        ('book.html', 'Book a course', 'Booking for yourself or others', 'REQ-215, REQ-216, REQ-087'),
         ('book-event.html', 'Book a free event', 'Short booking with no payment step', 'REQ-206, REQ-207'),
         ('conference.html', 'RSS Conference 2027', 'Conference landing page', 'REQ-224 to REQ-233'),
         ('submit-event.html', 'Submit a group event', 'For group officers', 'REQ-203'),
@@ -82,7 +82,7 @@ SITEMAP = [
     ('MyRSS', [
         ('myrss.html', 'Dashboard', 'Member banner, balance and renewal, bookings, publications', 'REQ-173, REQ-179, REQ-181, REQ-188'),
         ('myrss-profile.html', 'Profile and directory listings', 'Sections that save separately: photo, specialisations, directory listings, sign-in and security', 'REQ-173, REQ-196, REQ-075'),
-        ('myrss-bookings.html', 'My events and training', 'Upcoming, past, payment status', 'REQ-180, REQ-208, REQ-219'),
+        ('myrss-bookings.html', 'My events and training', 'Upcoming, past, payment status', 'REQ-180, REQ-181'),
         ('myrss-payments.html', 'Payments and receipts', 'Every invoice and receipt, and how membership is paid', 'REQ-181, REQ-188'),
         ('myrss-accreditation.html', 'Accreditation applications', 'Current and past applications for accreditation contacts', 'REQ-190'),
         ('myrss-groups.html', 'Sections and groups', 'Subscriptions and mailing lists', 'REQ-182'),
@@ -128,7 +128,7 @@ def hub():
   <main id="main">
     <div class="container">
       <h1>Royal Statistical Society: website prototype</h1>
-      <p class="lead">A clickable greyscale prototype of the whole new rss.org.uk, for agreeing structure, navigation and journeys before design. It covers the Must and Should requirements. Could requirements, including ClerksWell's suggestions, are not built as features: where a page shows the simplest form of one (for example a locked state instead of a redirect), its note is marked Proposed with the requirement number.</p>
+      <p class="lead">A clickable greyscale prototype of the whole new rss.org.uk, for agreeing structure, navigation and journeys before design. It is built against ClerksWell's proposed requirements set: RSS's answers where they have been given, and ClerksWell's recommendation assumed agreed where they have not. It covers the Must and Should requirements. Could requirements are not built as features: where one would change a page, the note is marked Proposed with the requirement number, so the placement can be agreed without committing to the work.</p>
       <p><a class="btn" href="~/pages/home.html">Open the home page</a></p>
 
       <div class="contents-grid">
@@ -176,7 +176,7 @@ def hub():
               <li><p>Promoted results for named searches (REQ-278, a Could). One example is built: search for "renew".</p></li>
               <li><p>An editor-maintained synonym dictionary (REQ-047, a Could).</p></li>
               <li><p>Search across Significance and Real World Data Science (REQ-291, a Could).</p></li>
-              <li><p>Search analytics dashboards: top and zero-result searches (REQ-118, shown as a CMS note).</p></li>
+              <li><p>Search analytics dashboards: top and zero-result searches (REQ-117, shown as a CMS note).</p></li>
               <li><p>Saved searches and alerts, Word and PowerPoint text, location-aware search for local groups, and matching reference numbers.</p></li>
             </ul>
             <p>The AI summary (REQ-041) sits on top of the keyword search. All people, employers and documents in the search data are fictional.</p>
@@ -190,7 +190,7 @@ def hub():
       <section>
         <h2 class="section-title">Not shown</h2>
         <ul class="wf-hub-list">
-          <li><p>Could requirements, including ClerksWell's REQ-276 to REQ-291, and the Won't requirements. Where a Could would change a page, or a page shows its simplest form, a "Proposed" note says so.</p></li>
+          <li><p>Could requirements, and the Won't requirements. Where a Could would change a page, a "Proposed" note says so and the page shows the agreed behaviour without it.</p></li>
           <li><p>Back-office and CMS functions (workflow, permissions, media library, newsletter editor, reporting). These are shown as CMS notes on the pages they affect.</p></li>
           <li><p>The embedded conference programme (Phase 2 in the SoW).</p></li>
           <li><p>Journeys for administrators, such as creating and sending newsletters and managing advertising. These are shown as CMS notes.</p></li>
@@ -215,8 +215,8 @@ def library():
     body = f'''
       <h1>Module library</h1>
       <p class="lead">Every reusable component, shown once. Pages are composed from these; editors place and configure them in the CMS.</p>
-      {n("Components are reusable and editable, placed by drag and drop, each instance with its own content and links.", "REQ-013, REQ-018, REQ-019", "CMS")}
-      {n("Page templates are built from these modules, one per content type (news, events, courses, groups, committees, task forces, awards, campaigns, jobs, policy, press releases and more). RSS can clone and edit templates, including header and footer regions.", "REQ-011, REQ-026, REQ-100", "CMS")}
+      {n("Components are reusable and editable, placed by drag and drop, each instance with its own content and links.", "REQ-013, REQ-018", "CMS")}
+      {n("Page templates are built from these modules, one per content type (news, events, courses, groups, committees, task forces, awards, campaigns, jobs, policy, press releases and more). RSS can clone and edit templates, including header and footer regions.", "REQ-011, REQ-100", "CMS")}
       <h2 class="section-title">Card</h2><div class="module-demo"><div class="grid grid-3"><article class="card"><div class="wf-placeholder ratio-16-9">Image 16:9</div><p class="meta-row"><span class="tag">Type</span><span class="tag">Format</span></p><h3 class="card-title"><a href="#">Card title of a realistic length</a></h3><p class="card-text">Date or summary line</p></article></div></div>
       <h2 class="section-title">Task tile</h2><div class="module-demo"><div class="task-grid"><a class="task" href="#">Find an event or course<span>Short description</span></a></div></div>
       <h2 class="section-title">Listing item</h2><div class="module-demo"><article class="list-item"><div class="date-block"><span class="d">4</span><span class="m">Nov 2026</span></div><div><p class="meta-row"><span class="tag">Discussion meeting</span><span class="tag">Hybrid</span></p><h3><a href="#">Listing item title</a></h3><p class="meta-row"><span>Date and time</span><span>Place</span><span>Price</span></p></div><div class="list-actions"><a class="btn btn-small" href="#">Book</a></div></article></div>
@@ -242,8 +242,9 @@ def library():
 def requirements():
     """requirements/requirements.md: every Must and Should, and where it is shown."""
     import openpyxl
-    xlsx = os.environ.get('RSS_REQS', '/mnt/user-data/outputs/RSS Website Requirements - ClerksWell review.xlsx')
+    xlsx = os.environ.get('RSS_REQS', '/mnt/user-data/outputs/RSS requirements - proposed set.xlsx')
     wb = openpyxl.load_workbook(xlsx, read_only=True)
+    # Proposed set: ref, F/NF, area, requirement, MoSCoW, was, change, basis, note, open, question, response
     rows = [r for r in list(wb.worksheets[0].iter_rows(values_only=True))[1:] if r and r[0]]
     # Where each requirement is referenced in the source pages
     where = {}
@@ -255,26 +256,36 @@ def requirements():
                 rng = range(int(a), int(b) + 1) if b else [int(a)]
                 for i in rng:
                     where.setdefault(f'REQ-{i:03d}', set()).add(f)
-    hubtxt = open(os.path.join(SRC, 'index.html'), encoding='utf-8').read()
     lines = ['# RSS website requirements: prototype trace', '',
-             'Generated from the requirements catalogue (ClerksWell review copy). The catalogue is being revised; this trace will be regenerated from the revised set.', '',
-             'Only Must and Should requirements are prototyped. "Shown in" lists the source files whose annotations reference the requirement; "not shown" usually means a platform, CMS or non-functional requirement with no front-end expression.', '']
+             "Generated from ClerksWell's proposed requirements set: RSS's answers where they have been given, "
+             "and ClerksWell's recommendation assumed agreed where they have not.", '',
+             'Only Must and Should requirements are prototyped. "Shown in" lists the source files whose annotations '
+             'reference the requirement; "not shown" usually means a platform, CMS or non-functional requirement with '
+             'no front-end expression.', '']
     counts = {'shown': 0, 'not': 0}
     for prio in ('Must', 'Should'):
-        lines += [f'## {prio}', '', '| Ref | Type | Area | Requirement | Shown in |', '| --- | --- | --- | --- | --- |']
+        lines += [f'## {prio}', '', '| Ref | Type | Area | Proposed requirement | Shown in |', '| --- | --- | --- | --- | --- |']
         for r in rows:
-            if str(r[6]).strip() != prio:
+            if str(r[4]).strip() != prio:
                 continue
             ref = r[0]
             files = ', '.join(sorted(where.get(ref, [])))
             counts['shown' if files else 'not'] += 1
-            desc = (r[2] or '').replace('|', '/').replace('\n', ' ')
-            lines.append(f"| {ref} | {(r[1] or '')[:1]} | {(r[4] or '').replace('|', '/')} | {desc} | {files or 'not shown'} |")
+            desc = (r[3] or '').replace('|', '/').replace('\n', ' ')
+            lines.append(f"| {ref} | {(r[1] or '')[:1]} | {(r[2] or '').replace('|', '/')} | {desc} | {files or 'not shown'} |")
         lines.append('')
-    lines += ['## Could requirements referenced as "Proposed"', '']
+    lines += ['## Could requirements referenced in the prototype', '',
+              'Shown so their placement can be agreed, and annotated as proposals or later phases.', '']
     for r in rows:
-        if str(r[6]).strip() == 'Could' and r[0] in where:
-            lines.append(f"- {r[0]}: {(r[2] or '').replace(chr(10), ' ')} ({', '.join(sorted(where[r[0]]))})")
+        if str(r[4]).strip() == 'Could' and r[0] in where:
+            lines.append(f"- {r[0]}: {(r[3] or '').replace(chr(10), ' ')} ({', '.join(sorted(where[r[0]]))})")
+    lines += ['', '## Referenced but merged or out of scope', '']
+    stray = [r for r in rows if str(r[4]).strip() in ('Merged', "Won't") and r[0] in where]
+    if stray:
+        for r in stray:
+            lines.append(f"- {r[0]} ({str(r[4]).strip()}): referenced in {', '.join(sorted(where[r[0]]))}")
+    else:
+        lines.append('None. No merged or out-of-scope requirement is cited in the prototype.')
     os.makedirs(os.path.join(ROOT, 'requirements'), exist_ok=True)
     with open(os.path.join(ROOT, 'requirements', 'requirements.md'), 'w', encoding='utf-8') as fh:
         fh.write('\n'.join(lines) + '\n')

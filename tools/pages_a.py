@@ -50,9 +50,10 @@ def home():
         <div class="wf-placeholder ratio-4-3">Image or short muted video 4:3</div>
       </section>
       {n("The section you are in is marked in the main menu, and menu labels, order and promo slots are edited in the CMS.", "REQ-032, REQ-028", "CMS")}
-      {n("Editors can A/B test key blocks and calls to action on this page, and add tracking to any block, button or banner without a developer.", "REQ-023, REQ-115", "CMS")}
-      {n("Multilingual content is a Should. Which languages, and which parts of the site? A language switch would sit in the utility bar.", "REQ-125, REQ-127", "Open question")}
-      {n("The hero can carry a short looping video (RSS wishlist). It must have a pause control, captions where there is speech, and a still-image fallback on slow connections.", "REQ-013", "Proposed")}
+      {n("Editors can add tracking to any block, button or banner without a developer.", "REQ-115", "CMS")}
+      {n("A/B testing the blocks and calls to action is a later phase (REQ-023, a Could). RSS agreed to defer it, provided the move incurs no additional cost, until there is GA4 data to show what is worth testing.", "REQ-023, REQ-115", "Proposed")}
+      {n("English only at launch (REQ-125, REQ-127, now Coulds), with the content tree, URLs and templates built so a further language can be added without rework. RSS expects Chinese to be the most likely second language, with automated translation reviewed by the content team and an accuracy note. A language switch would sit in the utility bar.", "REQ-125, REQ-127", "Proposed")}
+      {n("The hero can carry a short looping video. It must have a pause control, captions where there is speech, and a still-image fallback on slow connections. Components like this are configured through governed style options, not free HTML and CSS.", "REQ-013, REQ-049")}
 
       <!-- Task-led entry points (REQ-238, REQ-027) -->
       <section aria-labelledby="tasks-title">
@@ -67,7 +68,7 @@ def home():
           <a class="task" href="~/pages/policy.html">Read our policy work<span>Responses, evidence and reports</span></a>
           <a class="task" href="~/pages/jobs.html">Find a job<span>Statistics and data science vacancies</span></a>
         </div>
-        {n("Editors choose the eight tasks and their order. Tiles are a reusable component, so a hub page can use the same block.", "REQ-238, REQ-018, REQ-019", "CMS")}
+        {n("Editors choose the eight tasks and their order. Tiles are a reusable component, so a hub page can use the same block.", "REQ-238, REQ-018", "CMS")}
       </section>
 
       <!-- Audience shortcuts (REQ-027, REQ-253) -->
@@ -121,7 +122,8 @@ def home():
             <p><a href="~/pages/events.html?type=course">All training courses &rarr;</a></p>
           </div>
         </div>
-        {n("Pulled automatically from the events and training data (Dynamics), soonest first. Editors can pin featured items. Events: 2 featured plus 4 standard. Training: 6 public courses.", "REQ-239, REQ-240, REQ-213")}
+        {n("Pulled automatically from the events and training data (Dynamics), soonest first. Editors can pin featured items. Events: 2 featured plus 4 standard. Training: 6 public courses.", "REQ-213, REQ-101")}
+        {n("Fixed Latest Events and Latest Training sections (REQ-239, REQ-240) are now Coulds: they are delivered as components editors can place, so the feature survives without fixing the home-page layout promised in REQ-101.", "REQ-239, REQ-240, REQ-101", "Proposed")}
       </section>
 
       <!-- News carousel (REQ-237) -->
@@ -136,7 +138,8 @@ def home():
           <div class="carousel-indicators"></div>
         </div>
         <p><a href="~/pages/news.html">All news &rarr;</a></p>
-        {n("Four stories, featured first, each with its date and a linked category. Does not auto-advance, so nobody has to chase it.", "REQ-237, REQ-235")}
+        {n("Four stories, featured first, each with its date and a linked category. Does not auto-advance, so nobody has to chase it.", "REQ-235")}
+        {n("A fixed news carousel (REQ-237) is now a Could, delivered as a component editors can place. Carousels are used sparingly for accessibility.", "REQ-237, REQ-101", "Proposed")}
       </section>
 
       <!-- From the RSS family of sites (REQ-020, REQ-033) -->
@@ -187,7 +190,7 @@ def home():
 def search_page():
     n = Notes()
     body = f'''
-      <!-- Site search results (REQ-037 to REQ-046). All state is in the URL. -->
+      <!-- Site search results (REQ-037 to REQ-044, REQ-046). All state is in the URL. -->
       <section id="search-app" class="search-app">
         <h1 id="sr-title">Search</h1>
         <p class="lead" id="sr-intro" hidden></p>
@@ -241,9 +244,9 @@ def search_page():
         </div>
         <div id="sr-browse" hidden></div>
         {n("Filters show live counts, worked out with every other filter applied except their own. Values that would return nothing are hidden, as is a filter left with one option. Long filters show five values, with Show all and a box to filter within them. Every filter applied shows as a chip you can remove.", "REQ-039")}
-        {n("Matched words are highlighted, synonyms included. A spelling correction is tried only when a search finds nothing, with a notice and a link back to the exact search. Synonyms (for example CStat and Chartered Statistician) are used automatically and the page says so. A search with no results offers a correction, a broader search, routes into the site and a contact.", "REQ-042, REQ-043, REQ-045, REQ-046")}
+        {n("Matched words are highlighted, synonyms included. A spelling correction is tried only when a search finds nothing, with a notice and a link back to the exact search. Synonyms (for example CStat and Chartered Statistician) are used automatically and the page says so. A search with no results offers a correction, a broader search, routes into the site and a contact.", "REQ-042, REQ-043, REQ-041, REQ-046")}
         {n("The synonym list here is fixed in configuration. A dictionary that editors maintain in the CMS is REQ-047, a Could.", "REQ-047", "Proposed")}
-        {n("Search queries, zero-result searches and click-through feed the editorial dashboards, and inform the curated suggested searches.", "REQ-118", "CMS")}
+        {n("Search queries, zero-result searches and click-through feed the editorial dashboards, and inform the curated suggested searches.", "REQ-117", "CMS")}
         <p class="wf-meta"><a href="~/pages/search-configuration.html">How search is configured</a></p>
       </section>
 '''
@@ -285,7 +288,8 @@ def search_config():
     body = f'''
       <h1>How search is configured</h1>
       <p class="lead">Everything on this page is read from one configuration object that the search engine uses. Changing how search ranks, which synonyms it knows or which filters it offers means editing that data, not the code.</p>
-      {n("In the build, these settings would be held in the CMS or the search service\'s configuration, so they can be changed without a release. Which of them editors can change themselves (for example synonyms and promoted results, both Coulds) is to be agreed.", "REQ-037, REQ-047, REQ-278", "CMS")}
+      {n("In the build, these settings would be held in the CMS or the search service\'s configuration, so they can be changed without a release.", "REQ-037", "CMS")}
+      {n("Editor-maintained synonyms (REQ-047) and promoted results (REQ-278) are both Coulds. ClerksWell recommends making them Shoulds, since search for join, renew, fees and CStat depends on them, but which settings editors change themselves is still to be agreed.", "REQ-047, REQ-278", "Proposed")}
       <p class="wf-meta">All the people, employers and documents in the prototype are fictional.</p>
       <div id="config-app"></div>
 '''
@@ -355,6 +359,7 @@ def membership():
           <div class="accordion-item"><button class="accordion-title" type="button">My employer pays for my membership. What do I do? <span class="accordion-icon" aria-hidden="true">&#9662;</span></button><div class="accordion-content"><p>Choose 'Invoice my organisation' at the payment step and give us their details.</p></div></div>
         </div>
         {n("FAQs are a reusable accordion component; editors add, reorder and remove questions.", "REQ-104, REQ-013", "CMS")}
+        {n("Employer-paid membership runs through the invitation journey and an invoice, managed by the membership team. An organisation administrator managing its own members and paying for several people at once is a nice to have for a later phase (REQ-296, a Could).", "REQ-296, REQ-186", "Proposed")}
       </section>
 '''
     page('membership.html', 'Membership', body, 'membership', [('Membership', None)])
@@ -362,7 +367,13 @@ def membership():
 
 def grades_fees():
     n = Notes()
-    rows = ''.join(f'<tr><th scope="row">{e(t)}</th><td>{e(s)}</td><td>£{p}</td><td>£{round(p*0.75)}</td></tr>' for _, t, s, p in GRADES)
+    rows = ''.join(f'<tr data-grade-row="{k}"><th scope="row">{e(t)}</th><td>{e(s)}</td><td>£{p}</td><td>£{round(p*0.75)}</td></tr>' for k, t, s, p in GRADES)
+    recs = ''.join(
+        f'<div data-grade-rec="{k}" hidden><p><strong>{e(t)}</strong> looks like the right grade for you.</p>'
+        f'<p>{e(s)}</p><p><strong>£{p} a year</strong>, or £{round(p*0.75)} with a concession.</p>'
+        f'<p><a class="btn" href="~/pages/join.html?grade={k}">Join as {e(t.split(" (")[0])}</a> '
+        f'<a href="#fees-table">Compare every grade</a></p></div>'
+        for k, t, s, p in GRADES)
     body = f'''
       <div class="with-sidenav">
         <nav class="sidenav" aria-label="Membership">
@@ -379,8 +390,42 @@ def grades_fees():
           <h1>Membership grades and fees</h1>
           <p class="lead">Fees for 2027. Prices include journal access for your grade.</p>
           {n("Section navigation in the left column, generated from the page tree. On mobile it moves above the content.", "REQ-029")}
+          <!-- Membership pathway finder (REQ-276) -->
+          <section class="pathfinder" aria-labelledby="pf-title" data-pathfinder>
+            <h2 class="h4" id="pf-title">Not sure which grade to choose?</h2>
+            <p>Answer three questions and we will suggest a grade. You can still choose any grade you are eligible for.</p>
+            <fieldset>
+              <legend>Where do you work or study?</legend>
+              <div class="radio-cards">
+                <label class="radio-card"><input type="radio" name="where" value="uk"> <strong>In the UK or Ireland</strong></label>
+                <label class="radio-card"><input type="radio" name="where" value="overseas"> <strong>Outside the UK and Ireland</strong></label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Where are you in your career?</legend>
+              <div class="radio-cards">
+                <label class="radio-card"><input type="radio" name="stage" value="student"> <strong>Studying full time</strong></label>
+                <label class="radio-card"><input type="radio" name="stage" value="early"> <strong>Graduated, under five years' experience</strong></label>
+                <label class="radio-card"><input type="radio" name="stage" value="experienced"> <strong>Five years' experience or more</strong></label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>What do you want most from membership?</legend>
+              <div class="radio-cards">
+                <label class="radio-card"><input type="radio" name="goal" value="chartered"> <strong>A professional award</strong><span class="wf-meta">Chartered or Graduate status</span></label>
+                <label class="radio-card"><input type="radio" name="goal" value="analyst"> <strong>Recognition for working with data</strong></label>
+                <label class="radio-card"><input type="radio" name="goal" value="community"> <strong>Journals, events and the community</strong></label>
+              </div>
+            </fieldset>
+            <div class="pathfinder-result" data-pathfinder-result hidden aria-live="polite">
+              {recs}
+              <p><button class="btn btn-secondary btn-small" type="button" data-pathfinder-reset>Start again</button></p>
+            </div>
+          </section>
+          {n("Three questions recommend a grade and highlight it in the table below, for people who do not know what Fellow, GradStat and CStat mean. Nothing is hidden: every grade stays visible and the recommendation is advisory. Eligibility is still checked in the join journey.", "REQ-276, REQ-187")}
+          {n("Editors maintain the questions, the answers and the grade each combination recommends, so the rules change without a developer.", "REQ-276, REQ-104", "CMS")}
           <!-- Fees table (REQ-187, REQ-189) -->
-          <div class="table-wrap"><table class="data-table">
+          <div class="table-wrap" id="fees-table"><table class="data-table">
             <thead><tr><th scope="col">Grade</th><th scope="col">Who it is for</th><th scope="col">Annual fee</th><th scope="col">With a concession</th></tr></thead>
             <tbody>{rows}</tbody>
           </table></div>
@@ -392,7 +437,6 @@ def grades_fees():
           <h2 id="students">Students</h2>
           <p>e-Student membership costs £25 a year and includes digital journals, events at student rates and the Young Statisticians Section.</p>
           <p><a class="btn" href="~/pages/join.html">Join now</a></p>
-          {n("A membership pathway finder (questions that recommend a grade) is ClerksWell's suggestion REQ-276 (a Could), so this page uses a comparison table instead.", "REQ-276", "Proposed")}
         </div>
       </div>
 '''
@@ -420,7 +464,7 @@ def join():
       <ol class="steps" aria-label="Application progress">
         <li>Membership</li><li>Your details</li><li>Journals and newsletters</li><li>Payment</li><li>Check and confirm</li>
       </ol>
-      {n("Multi-step form built with the form builder: required fields marked, hints inline, an error summary at the top of each step, and save-and-resume. Try continuing without choosing a grade.", "REQ-186, REQ-082, REQ-050, REQ-097")}
+      {n("Multi-step form built with the form builder: required fields marked, hints inline, an error summary at the top of each step, and save-and-resume. Try continuing without choosing a grade.", "REQ-186, REQ-082, REQ-049, REQ-097")}
       <div class="split">
         <!-- Online joining form (REQ-186) -->
         <form data-steps data-pay-for="join" data-pay-desc="RSS membership 2027" novalidate>
@@ -490,7 +534,7 @@ def join():
             <div class="reveal" id="invoice-options" hidden>
               <div class="field"><label for="po">Purchase order number (optional)</label><input type="text" id="po" name="po"></div>
             </div>
-            {n("Card payments redirect to the PCI DSS gateway (Elavon) and back. Direct Debit mandates and instalments are set up through Access Paysuite. Both write back to Dynamics.", "REQ-084, REQ-086, REQ-091", "Integration")}
+            {n("Card payments redirect to the PCI DSS gateway (Elavon) and back. Direct Debit mandates and instalments are set up through Access Paysuite. Both write back to Dynamics.", "REQ-084, REQ-086, REQ-154", "Integration")}
             {n("Is joining by organisation invoice offered today? It is included here as an option to confirm.", "REQ-186", "Open question")}
             <div class="form-nav"><button class="btn btn-secondary" type="button" data-back>Back</button><button class="btn" type="button" data-next>Continue</button></div>
           </section>
@@ -499,7 +543,7 @@ def join():
             <h2>Check your answers</h2>
             <div data-summary></div>
             <p class="panel surface">Total to pay today: <strong data-total>£0</strong></p>
-            {n("Everything entered so far, grouped by step, each with a Change link that returns to that step.", "REQ-186, REQ-050")}
+            {n("Everything entered so far, grouped by step, each with a Change link that returns to that step.", "REQ-186, REQ-049")}
             <div class="field"><label class="check"><input type="checkbox" name="declare" required data-error="Confirm that you agree to the Society's charter and code of conduct"> I agree to abide by the Society's charter, bylaws and code of conduct</label></div>
             <div class="form-nav"><button class="btn btn-secondary" type="button" data-back>Back</button><button class="btn" type="submit">Continue to payment</button></div>
             {n("Card and Direct Debit go to the payment provider's secure page and back to a confirmation page. Invoice skips payment and confirms the application.", "REQ-186, REQ-086, REQ-084")}

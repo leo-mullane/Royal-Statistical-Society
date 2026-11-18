@@ -22,7 +22,7 @@ CONFIG = {
     # Points for a match in each field, plus bonuses for the whole title
     'fieldWeights': {'title': 10, 'tags': 4, 'summary': 2, 'body': 1, 'exactTitle': 60, 'titlePrefix': 12},
     'stopWords': ['and', 'the', 'of', 'for', 'in', 'a', 'an', 'to', 'on', 'with', 'by', 'at', 'is', 'how', 'do', 'i', 'what', 'my', 'rss'],
-    # Each group: any member finds the others (REQ-045). Longest phrases are read first.
+    # Each group: any member finds the others (REQ-041). Longest phrases are read first.
     'synonyms': [
         ['chartered statistician', 'cstat'],
         ['graduate statistician', 'gradstat'],

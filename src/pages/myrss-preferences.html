@@ -20,7 +20,7 @@
         <h1>MyRSS</h1>
         <p>Sign in to manage your membership, bookings, payments and preferences.</p>
         <p><a class="btn" href="~/pages/sign-in.html">Sign in</a> <a href="~/pages/sign-in.html">Create an account</a></p>
-        <div class="wf-note" data-note="4"><span class="wf-note-label">Proposed</span>Signed-out visitors see what MyRSS is and how to get in, rather than being redirected (the simplest form of ClerksWell's Could, REQ-280). Use View as in the dark bar to see the signed-in versions. <span class="wf-req">REQ-178, REQ-280</span></div>
+        <div class="wf-note" data-note="6"><span class="wf-note-label">Behaviour</span>Signed-out visitors see what MyRSS is and how to get in, rather than being redirected. Use View as in the dark bar to see the signed-in versions. <span class="wf-req">REQ-178, REQ-280</span></div>
       </div>
       <div class="myrss-layout" data-show-for="registered member lapsed" hidden>
         <nav class="sidenav" aria-label="MyRSS">
@@ -44,9 +44,11 @@
             <button class="btn" type="submit">Save preferences</button> <button class="btn-link" type="button">Unsubscribe from everything</button>
             <p class="form-success" hidden>Saved. Changes can take up to an hour to reach our mailing lists.</p>
           </form>
-          <div class="wf-note" data-note="1"><span class="wf-note-label">Behaviour</span>Opt-in and opt-out for every newsletter, recorded in Dynamics. Every newsletter carries an unsubscribe link back here. <span class="wf-req">REQ-159, REQ-160, REQ-110</span></div>
+          <div class="wf-note" data-note="1"><span class="wf-note-label">Integration</span>Opt-in and opt-out for every newsletter. RSS runs 55 of them, so they are grouped rather than listed flat. Dynamics is the master for subscriptions: a change here is written to the member record and the sending platform follows it. Every newsletter carries an unsubscribe link back to this page. <span class="wf-req">REQ-159, REQ-160, REQ-110</span></div>
           <div class="wf-note" data-note="2"><span class="wf-note-label">CMS</span>Newsletters are built in a drag-and-drop editor with templates that pull in upcoming events, training and tagged news, with reporting on every send. <span class="wf-req">REQ-161, REQ-162, REQ-164, REQ-166</span></div>
-          <div class="wf-note query" data-note="3"><span class="wf-note-label">Open question</span>Q: Which platform sends the staff and group newsletters (Customer Insights or a dedicated tool)? <span class="wf-req">REQ-110, REQ-158</span></div>
+          <div class="wf-note" data-note="3"><span class="wf-note-label">Integration</span>All website and newsletter email goes through a dedicated delivery service with its own sending IP, replacing Kentico's Office 365 basic-authentication sending before launch. Microsoft is disabling SMTP basic authentication by default from the end of December 2026. RSS's DPO has accepted EU data residency. <span class="wf-req">REQ-293, REQ-066</span></div>
+          <div class="wf-note query" data-note="4"><span class="wf-note-label">Open question</span>Q: Which platform sends the staff and group newsletters? RSS has confirmed it is not assuming a Dynamics Customer Insights licence, so a dedicated tool is the working assumption. <span class="wf-req">REQ-110, REQ-158</span></div>
+          <div class="wf-note" data-note="5"><span class="wf-note-label">Proposed</span>Automated nurture sequences for prospective members, feeding lead-generation campaigns through to joining, is a later phase (REQ-294, a Could). It depends on the platform decision above. <span class="wf-req">REQ-294, REQ-110</span></div>
 
         </div>
       </div>
