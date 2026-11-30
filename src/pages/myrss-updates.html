@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Member Update | Royal Statistical Society (prototype)</title>
+  <link rel="stylesheet" href="~/css/base.css">
+  <link rel="stylesheet" href="~/css/components.css">
+  <link rel="stylesheet" href="~/css/rss.css">
+  <link rel="stylesheet" href="~/css/theme.css">
+</head>
+<body data-section="">
+  <!-- @@include header.html -->
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><ul class="breadcrumb-list"><li class="breadcrumb-item"><a href="~/pages/home.html">Home</a></li><li class="breadcrumb-item"><a href="~/pages/myrss.html">MyRSS</a></li><li class="breadcrumb-item" aria-current="page">Member Update</li></ul></nav>
+
+      <div data-show-for="guest" class="locked">
+        <h1>MyRSS</h1>
+        <p>Sign in to manage your membership, bookings, payments and preferences.</p>
+        <p><a class="btn" href="~/pages/sign-in.html">Sign in</a> <a href="~/pages/sign-in.html">Create an account</a></p>
+        <div class="wf-note" data-note="4"><span class="wf-note-label">Behaviour</span>Signed-out visitors see what MyRSS is and how to get in, rather than being redirected. Use View as in the dark bar to see the signed-in versions. <span class="wf-req">REQ-178, REQ-280</span></div>
+      </div>
+      <div class="myrss-layout" data-show-for="registered member lapsed" hidden>
+        <nav class="sidenav" aria-label="MyRSS">
+          <h2>MyRSS</h2>
+          <ul><li><a href="~/pages/myrss.html">Dashboard</a></li><li><a href="~/pages/myrss-profile.html">Profile and directory listings</a></li><li><a href="~/pages/myrss-bookings.html">My events and training</a></li><li><a href="~/pages/myrss-payments.html">Payments and receipts</a></li><li><a href="~/pages/myrss-groups.html">Sections and groups</a></li><li><a href="~/pages/myrss-preferences.html">Newsletters and preferences</a></li><li><a href="~/pages/myrss-discounts.html">Member discounts</a></li><li><a href="~/pages/myrss-updates.html" aria-current="page">Member Update</a></li><li data-show-for="member lapsed" hidden><a href="~/pages/myrss-apply.html">Professional award applications</a></li><li data-show-for="registered" hidden><a href="~/pages/myrss-accreditation.html">Accreditation applications</a></li><li><a href="~/pages/home.html" data-sign-out>Sign out</a></li></ul>
+        </nav>
+        <div>
+          <h1>Member Update</h1>
+
+          <p class="lead">Every issue of Member Update, the newsletter for Fellows.</p>
+          <div class="wf-note" data-note="1"><span class="wf-note-label">Behaviour</span>Added after RSS's feedback: Member Update was missing from MyRSS. It is the archive of the member newsletter, so members can read back issues without searching their email. <span class="wf-req">REQ-159, REQ-173</span></div>
+          <table class="data-table">
+            <thead><tr><th scope="col">Issue</th><th scope="col">Sent</th><th scope="col"></th></tr></thead>
+            <tbody>
+              <tr><td>November 2026</td><td>24 November 2026</td><td><a href="#">Read online</a></td></tr>
+              <tr><td>October 2026</td><td>27 October 2026</td><td><a href="#">Read online</a></td></tr>
+              <tr><td>September 2026</td><td>29 September 2026</td><td><a href="#">Read online</a></td></tr>
+            </tbody>
+          </table>
+          <div class="wf-note" data-note="2"><span class="wf-note-label">Integration</span>Issues are published from the newsletter platform, so an issue is written once and read here as a web page as well as by email. <span class="wf-req">REQ-161, REQ-110</span></div>
+          <div class="wf-note" data-note="3"><span class="wf-note-label">Behaviour</span>Manage which newsletters you get in <a href="~/pages/myrss-preferences.html">Newsletters and preferences</a>. <span class="wf-req">REQ-159</span></div>
+
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- @@include footer.html -->
+  <script src="~/js/data.js"></script>
+  <script src="~/js/search-engine.js"></script>
+  <script src="~/js/wireframe.js"></script>
+  <script src="~/js/rss.js"></script>
+  <script src="~/js/search-ui.js"></script>
+</body>
+</html>

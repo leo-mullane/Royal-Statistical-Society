@@ -115,7 +115,12 @@
       if (t.length < R.minLength || STOP.indexOf(t) >= 0) return t;
       if (vocabWords.some(function (w) { return w.indexOf(t) === 0; })) return t;
       var best = null;
-      var bestD = (t.length >= R.longFrom ? R.maxDistanceLong : R.maxDistance) + 1;
+      /* A short word must be a close match: allowing two changes in a
+         four-letter word corrected "gdpr" to "gaps", which is worse than
+         saying nothing was found (RSS feedback, item 1). */
+      var allowed = t.length >= R.longFrom ? R.maxDistanceLong
+                  : (t.length >= (R.shortFrom || 6) ? R.maxDistance : 1);
+      var bestD = allowed + 1;
       vocabWords.forEach(function (w) {
         if (Math.abs(w.length - t.length) > R.lengthWindow) return;
         var dist = lev(t, w);
@@ -160,12 +165,45 @@
     return concepts;
   }
 
+  /* Singular and plural find each other, so "data gap" and "data gaps" return
+     the same results (RSS feedback, item 1). Light and reversible: we only
+     fold a trailing s, es or ies, and only on words long enough for it to be
+     safe, so "bias" and "series" are left alone. */
+  function stem(w) {
+    if (w.length > 4 && /ies$/.test(w)) return w.slice(0, -3) + 'y';
+    if (w.length > 4 && /(ses|xes|zes|ches|shes)$/.test(w)) return w.slice(0, -2);
+    if (w.length > 3 && /[^s]s$/.test(w)) return w.slice(0, -1);
+    return w;
+  }
+
+  function stemPhrase(phrase) {
+    var out = phrase.split(' ').map(stem).join(' ');
+    return out === phrase ? null : out;
+  }
+
   /* Short terms (3 letters or fewer, e.g. "ai", "r") match whole words only;
      longer terms match the start of a word. Phrases match exactly. */
-  function has(text, phrase, exact) {
+  function hasRaw(text, phrase, exact) {
     if (!text) return false;
     if (exact || phrase.length <= 3) return (' ' + text + ' ').indexOf(' ' + phrase + ' ') >= 0;
     return (' ' + text).indexOf(' ' + phrase) >= 0;
+  }
+
+  /* Cache the stemmed form of each field, so folding costs one pass per field
+     rather than one per query term. */
+  var stemCache = {};
+  function stemmed(text) {
+    if (!text) return '';
+    if (!stemCache.hasOwnProperty(text)) stemCache[text] = text.split(' ').map(stem).join(' ');
+    return stemCache[text];
+  }
+
+  function has(text, phrase, exact) {
+    if (hasRaw(text, phrase, exact)) return true;
+    var sp = stemPhrase(phrase);
+    var st = stemmed(text);
+    if (sp && hasRaw(st, sp, exact)) return true;
+    return hasRaw(st, phrase, exact);
   }
 
   function scoreDoc(doc, concepts, nq, synHits, excludes) {

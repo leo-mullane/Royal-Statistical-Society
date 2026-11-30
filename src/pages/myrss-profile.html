@@ -25,7 +25,7 @@
       <div class="myrss-layout" data-show-for="registered member lapsed" hidden>
         <nav class="sidenav" aria-label="MyRSS">
           <h2>MyRSS</h2>
-          <ul><li><a href="~/pages/myrss.html">Dashboard</a></li><li><a href="~/pages/myrss-profile.html" aria-current="page">Profile and directory listings</a></li><li><a href="~/pages/myrss-bookings.html">My events and training</a></li><li><a href="~/pages/myrss-payments.html">Payments and receipts</a></li><li><a href="~/pages/myrss-groups.html">Sections and groups</a></li><li><a href="~/pages/myrss-preferences.html">Newsletters and preferences</a></li><li data-show-for="registered" hidden><a href="~/pages/myrss-accreditation.html">Accreditation applications</a></li><li><a href="~/pages/home.html" data-sign-out>Sign out</a></li></ul>
+          <ul><li><a href="~/pages/myrss.html">Dashboard</a></li><li><a href="~/pages/myrss-profile.html" aria-current="page">Profile and directory listings</a></li><li><a href="~/pages/myrss-bookings.html">My events and training</a></li><li><a href="~/pages/myrss-payments.html">Payments and receipts</a></li><li><a href="~/pages/myrss-groups.html">Sections and groups</a></li><li><a href="~/pages/myrss-preferences.html">Newsletters and preferences</a></li><li><a href="~/pages/myrss-discounts.html">Member discounts</a></li><li><a href="~/pages/myrss-updates.html">Member Update</a></li><li data-show-for="member lapsed" hidden><a href="~/pages/myrss-apply.html">Professional award applications</a></li><li data-show-for="registered" hidden><a href="~/pages/myrss-accreditation.html">Accreditation applications</a></li><li><a href="~/pages/home.html" data-sign-out>Sign out</a></li></ul>
         </nav>
         <div>
           <h1>Profile and directory listings</h1>
@@ -54,7 +54,7 @@
               <div class="wf-note" data-note="4"><span class="wf-note-label">Behaviour</span>Interests drive personalisation. <span class="wf-req">REQ-109</span></div>
               <div class="wf-note" data-note="5"><span class="wf-note-label">Behaviour</span>Interests use the site's one shared topic list, replacing today's 29 separate specialisations. Each specialisation is mapped to a topic and the values held in Dynamics are migrated. RSS confirmed the Head of Content owns the topic list, and the Web and Multimedia Manager can also update it. <span class="wf-req">REQ-282, REQ-017</span></div>
               <div class="wf-note query" data-note="6"><span class="wf-note-label">Open question</span>Q: Can the 29 areas of specialisation in Dynamics be replaced by the shared topic list, and what happens to existing data? <span class="wf-req">REQ-109</span></div></div></div>
-            <div class="accordion-item"><button class="accordion-title" type="button">Directory listings <span class="accordion-icon" aria-hidden="true">&#9662;</span></button>
+            <div class="accordion-item" id="directories"><button class="accordion-title" type="button">Directory listings <span class="accordion-icon" aria-hidden="true">&#9662;</span></button>
               <div class="accordion-content"><div data-show-for="member"><form data-validate novalidate>
                 <label class="check"><input type="checkbox" name="dir" value="fellows" checked> Include me in the Fellows Directory (members only)</label>
                 <label class="check"><input type="checkbox" name="dir" value="register" checked> Show me on the public Professional Register</label>

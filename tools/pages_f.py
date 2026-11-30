@@ -18,18 +18,34 @@ def honours():
       <div class="with-sidenav">
         {gi_sidenav('honours.html')}
         <article>
-          <h1>Honours and awards</h1>
-          <p class="lead">Each year the Society recognises outstanding contributions to statistics and data science, from lifetime achievement to early-career research.</p>
+          <h1>Honours, awards and prizes</h1>
+          <p class="lead">Each year the Society recognises outstanding contributions to statistics and data science, from lifetime achievement to early-career research, and celebrates excellent statistical work wherever it is done.</p>
           {n("Standard content page in the Get involved section. The list of honours and their criteria is to be supplied by RSS.", "REQ-029, REQ-011", "CMS")}
+          <div class="grid grid-2">
+            <article class="card"><h2 class="card-title">Honours for members</h2><p class="card-text">The Guy Medals, other medals and prizes, and Honorary Fellowship.</p><p><a class="card-link" href="#our-honours">Our honours</a></p></article>
+            <article class="card" id="excellence"><h2 class="card-title">Statistical Excellence Awards</h2><p class="card-text">Open awards recognising excellent statistical work in journalism, in business, in official statistics and by early-career statisticians. Anyone can enter or be nominated.</p><p><a class="card-link" href="#excellence-detail">Categories, deadlines and how to enter</a></p></article>
+          </div>
+          {n("Added after Paul\'s feedback: there was no reference anywhere to the Statistical Excellence Awards. They are a different thing from the member honours, with their own audiences and entry routes, so the page now separates the two rather than mixing them.", "REQ-029, REQ-011")}
           <section class="panel surface"><h2 class="h4">Nominations for 2027</h2><p>Nominations are open until 31 January 2027. Anyone may nominate a member; self-nominations are not accepted.</p>
             <p><a class="btn" href="#">Download the nomination form (Word)</a></p></section>
           {n("Online nomination and entry forms, replacing the Word download, are ClerksWell's suggestion REQ-287 (a Could), so they are not built.", "REQ-287", "Proposed")}
-          <h2>Our honours</h2>
+          <h2 id="our-honours">Our honours</h2>
           <div class="accordion">
             <div class="accordion-item"><button class="accordion-title" type="button">The Guy Medals (Gold, Silver and Bronze) <span class="accordion-icon" aria-hidden="true">&#9662;</span></button><div class="accordion-content"><p>The Society's highest honours, for contributions to statistics. Criteria and past winners to be supplied by RSS.</p></div></div>
             <div class="accordion-item"><button class="accordion-title" type="button">Other medals and prizes <span class="accordion-icon" aria-hidden="true">&#9662;</span></button><div class="accordion-content"><p>The full list, with criteria and past winners, to be supplied by RSS.</p></div></div>
             <div class="accordion-item"><button class="accordion-title" type="button">Honorary Fellowship <span class="accordion-icon" aria-hidden="true">&#9662;</span></button><div class="accordion-content"><p>Placeholder text to be supplied by RSS.</p></div></div>
           </div>
+          <h2 id="excellence-detail">Statistical Excellence Awards</h2>
+          <p>Four open awards, judged each year. Entries and nominations come from outside the membership as well as from members.</p>
+          <div class="accordion">
+            <div class="accordion-item"><button class="accordion-title" type="button">Statistical Excellence in Journalism <span class="accordion-icon" aria-hidden="true">&#9662;</span></button><div class="accordion-content"><p>For reporting that uses statistics well. Criteria, judges and deadlines to be supplied by RSS.</p></div></div>
+            <div class="accordion-item"><button class="accordion-title" type="button">Statistical Excellence in Business <span class="accordion-icon" aria-hidden="true">&#9662;</span></button><div class="accordion-content"><p>For statistical work that changed a commercial decision. Criteria to be supplied by RSS.</p></div></div>
+            <div class="accordion-item"><button class="accordion-title" type="button">Statistical Excellence in Official Statistics <span class="accordion-icon" aria-hidden="true">&#9662;</span></button><div class="accordion-content"><p>For work in or with government statistical services. Criteria to be supplied by RSS.</p></div></div>
+            <div class="accordion-item"><button class="accordion-title" type="button">Early Career Statistical Excellence <span class="accordion-icon" aria-hidden="true">&#9662;</span></button><div class="accordion-content"><p>For statisticians in the first years of their career. Criteria to be supplied by RSS.</p></div></div>
+          </div>
+          <p><a class="btn" href="#">Enter or nominate</a> <a href="#">Past winners</a></p>
+          {n("Each award is a content item with its own criteria, judges, deadline and entry route, so a category can open and close without a developer. The awards also need a home in the main menu: our recommendation is under Get involved, alongside Honours.", "REQ-011, REQ-027, REQ-029", "CMS")}
+          {n("Which Statistical Excellence Award categories are running for 2027, and do entries come through the website or by email? If they come through the website, online entry forms are REQ-287 (a Could).", "REQ-287, REQ-082", "Open question")}
           <h2>Past winners</h2>
           <p>An archive of past winners, searchable by year and award, will sit here.</p>
         </article>

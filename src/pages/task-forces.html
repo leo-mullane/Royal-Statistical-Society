@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task forces | Royal Statistical Society (prototype)</title>
+  <link rel="stylesheet" href="~/css/base.css">
+  <link rel="stylesheet" href="~/css/components.css">
+  <link rel="stylesheet" href="~/css/rss.css">
+  <link rel="stylesheet" href="~/css/theme.css">
+</head>
+<body data-section="policy">
+  <!-- @@include header.html -->
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><ul class="breadcrumb-list"><li class="breadcrumb-item"><a href="~/pages/home.html">Home</a></li><li class="breadcrumb-item"><a href="~/pages/policy.html">Policy and research</a></li><li class="breadcrumb-item" aria-current="page">Task forces</li></ul></nav>
+
+      <div class="with-sidenav">
+        <nav class="sidenav" aria-label="Policy and research">
+          <h2>Policy and research</h2>
+          <ul>
+            <li><a href="~/pages/policy.html">Policy and research</a></li>
+            <li><a href="~/pages/policy.html#library">Policy library</a></li>
+            <li><a href="~/pages/task-forces.html" aria-current="page">Task forces</a></li>
+            <li><a href="~/pages/policy.html#contact">Contact the policy team</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h1>Task forces</h1>
+          <p class="lead">Time-limited groups brought together to work on a single issue, each with its own remit, membership and outputs.</p>
+          <div class="wf-note" data-note="1"><span class="wf-note-label">Behaviour</span>Added after RSS's feedback: the Task forces card on the policy page linked to nothing. This is the page it needed. It reuses the listing template, so a task force is a content item with a status, a remit and its outputs rather than a hand-built page. <span class="wf-req">REQ-252, REQ-011, REQ-039</span></div>
+          <section data-listing>
+            <form class="filter-bar" role="search">
+              <div class="field"><label for="tf-q">Search task forces</label><input type="search" id="tf-q" data-filter="q"></div>
+              <div class="field"><label for="tf-s">Status</label><select id="tf-s" data-filter="status"><option value="">Any status</option><option value="open">Open</option><option value="closed">Closed</option></select></div>
+            </form>
+            <p class="result-count" data-count aria-live="polite"></p>
+            <div><article class="list-item no-thumb" data-item data-status="open" data-title="AI Task Force" data-text="AI Task Force How statistical thinking should shape the regulation and evaluation of AI systems."><div><p class="meta-row"><span class="tag">Open</span><span>2025</span></p><h3><a href="~/pages/campaign.html">AI Task Force</a></h3><p>How statistical thinking should shape the regulation and evaluation of AI systems.</p><p><a href="~/pages/campaign.html">Its work and outputs</a></p></div></article><article class="list-item no-thumb" data-item data-status="closed" data-title="Covid-19 Task Force" data-text="Covid-19 Task Force Rapid statistical advice during the pandemic, and a review of what was learned."><div><p class="meta-row"><span class="tag">Closed</span><span>2020 to 2023</span></p><h3><a href="~/pages/campaign.html">Covid-19 Task Force</a></h3><p>Rapid statistical advice during the pandemic, and a review of what was learned.</p><p><a href="~/pages/campaign.html">Its work and outputs</a></p></div></article><article class="list-item no-thumb" data-item data-status="open" data-title="Data Science Task Force" data-text="Data Science Task Force The skills, standards and career paths of data science in the UK."><div><p class="meta-row"><span class="tag">Open</span><span>2024</span></p><h3><a href="~/pages/campaign.html">Data Science Task Force</a></h3><p>The skills, standards and career paths of data science in the UK.</p><p><a href="~/pages/campaign.html">Its work and outputs</a></p></div></article><article class="list-item no-thumb" data-item data-status="closed" data-title="Statistics and the Law Task Force" data-text="Statistics and the Law Task Force The use and misuse of statistical evidence in the courts."><div><p class="meta-row"><span class="tag">Closed</span><span>2021 to 2024</span></p><h3><a href="~/pages/campaign.html">Statistics and the Law Task Force</a></h3><p>The use and misuse of statistical evidence in the courts.</p><p><a href="~/pages/campaign.html">Its work and outputs</a></p></div></article></div>
+            <p class="empty-state" data-empty hidden>No task forces match. Try another word or status.</p>
+          </section>
+          <div class="wf-note" data-note="2"><span class="wf-note-label">Behaviour</span>Closed task forces stay published with their outputs, rather than disappearing, because their reports are still cited. Content retiring itself (REQ-279) applies to expired events, not to this. <span class="wf-req">REQ-252, REQ-279</span></div>
+          <section class="panel surface" style="margin-top:2rem">
+            <h2 class="h4">Suggest a task force</h2>
+            <p>Members can propose a subject for a future task force.</p>
+            <p><a href="~/pages/policy.html#contact">Contact the policy team</a></p>
+          </section>
+          <div class="wf-note query" data-note="3"><span class="wf-note-label">Open question</span>Q: Is a task force a content type of its own, or a variant of the committee type? Either works; it decides whether the two listings share a template. <span class="wf-req">REQ-011</span></div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- @@include footer.html -->
+  <script src="~/js/data.js"></script>
+  <script src="~/js/search-engine.js"></script>
+  <script src="~/js/wireframe.js"></script>
+  <script src="~/js/rss.js"></script>
+  <script src="~/js/search-ui.js"></script>
+</body>
+</html>

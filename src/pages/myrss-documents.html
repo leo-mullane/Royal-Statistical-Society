@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Information centre | Royal Statistical Society (prototype)</title>
+  <link rel="stylesheet" href="~/css/base.css">
+  <link rel="stylesheet" href="~/css/components.css">
+  <link rel="stylesheet" href="~/css/rss.css">
+  <link rel="stylesheet" href="~/css/theme.css">
+</head>
+<body data-section="">
+  <!-- @@include header.html -->
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><ul class="breadcrumb-list"><li class="breadcrumb-item"><a href="~/pages/home.html">Home</a></li><li class="breadcrumb-item"><a href="~/pages/myrss.html">MyRSS</a></li><li class="breadcrumb-item" aria-current="page">Information centre</li></ul></nav>
+
+      <div data-show-for="guest" class="locked">
+        <h1>MyRSS</h1>
+        <p>Sign in to manage your membership, bookings, payments and preferences.</p>
+        <p><a class="btn" href="~/pages/sign-in.html">Sign in</a> <a href="~/pages/sign-in.html">Create an account</a></p>
+        <div class="wf-note" data-note="5"><span class="wf-note-label">Behaviour</span>Signed-out visitors see what MyRSS is and how to get in, rather than being redirected. Use View as in the dark bar to see the signed-in versions. <span class="wf-req">REQ-178, REQ-280</span></div>
+      </div>
+      <div class="myrss-layout" data-show-for="registered member lapsed" hidden>
+        <nav class="sidenav" aria-label="MyRSS">
+          <h2>MyRSS</h2>
+          <ul><li><a href="~/pages/myrss.html">Dashboard</a></li><li><a href="~/pages/myrss-profile.html">Profile and directory listings</a></li><li><a href="~/pages/myrss-bookings.html">My events and training</a></li><li><a href="~/pages/myrss-payments.html">Payments and receipts</a></li><li><a href="~/pages/myrss-groups.html">Sections and groups</a></li><li><a href="~/pages/myrss-preferences.html">Newsletters and preferences</a></li><li><a href="~/pages/myrss-discounts.html">Member discounts</a></li><li><a href="~/pages/myrss-updates.html">Member Update</a></li><li data-show-for="member lapsed" hidden><a href="~/pages/myrss-apply.html">Professional award applications</a></li><li data-show-for="registered" hidden><a href="~/pages/myrss-accreditation.html">Accreditation applications</a></li><li><a href="~/pages/home.html" data-sign-out>Sign out</a></li></ul>
+        </nav>
+        <div>
+          <h1>Information centre</h1>
+
+          <div data-show-for="registered" class="locked">
+            <p>The information centre is for members. <a href="~/pages/join.html">Become a member</a> to use it.</p>
+          </div>
+          <div data-show-for="member lapsed">
+            <p class="lead">Guidance, templates, committee papers and other member-only documents.</p>
+            <section data-listing data-page-size="6" aria-labelledby="ic-title">
+              <h2 class="visually-hidden" id="ic-title">Documents</h2>
+              <form class="filter-bar" role="search">
+                <div class="field"><label for="ic-q">Search documents</label><input type="search" id="ic-q" data-filter="q"></div>
+                <div class="field"><label for="ic-year">Year</label><select id="ic-year" data-filter="year"><option value="">Any year</option><option>2026</option><option>2025</option></select></div>
+                <div class="field"><label for="ic-sort">Sort</label><select id="ic-sort" data-list-sort><option value="latest">Newest first</option><option value="oldest">Oldest first</option><option value="title">Title A to Z</option></select></div>
+              </form>
+              <fieldset class="chips" style="margin:1rem 0"><legend class="visually-hidden">Document type</legend><label class="chip"><input type="checkbox" data-filter="dkind" value="guidance"> Guidance</label><label class="chip"><input type="checkbox" data-filter="dkind" value="governance"> Governance</label><label class="chip"><input type="checkbox" data-filter="dkind" value="handbook"> Handbook</label><label class="chip"><input type="checkbox" data-filter="dkind" value="template"> Template</label><label class="chip"><input type="checkbox" data-filter="dkind" value="papers"> Committee papers</label></fieldset>
+              <div class="active-filters" data-chips></div>
+              <p class="result-count" data-count aria-live="polite"></p>
+              <div><article class="list-item no-thumb" data-item data-dkind="papers" data-date="2026-10-02" data-year="2026" data-title="Council papers, October 2026" data-text="Council papers, October 2026 Papers and minutes from the October meeting of Council. Committee papers"><div><p class="meta-row"><span class="tag">Committee papers</span><span class="wf-meta">PDF, 2.4 MB</span></p><h3><a href="#">Council papers, October 2026</a></h3><p>Papers and minutes from the October meeting of Council.</p><p class="wf-meta">2 October 2026</p></div></article><article class="list-item no-thumb" data-item data-dkind="papers" data-date="2026-06-06" data-year="2026" data-title="Council papers, June 2026" data-text="Council papers, June 2026 Papers and minutes from the June meeting of Council. Committee papers"><div><p class="meta-row"><span class="tag">Committee papers</span><span class="wf-meta">PDF, 2.1 MB</span></p><h3><a href="#">Council papers, June 2026</a></h3><p>Papers and minutes from the June meeting of Council.</p><p class="wf-meta">6 June 2026</p></div></article><article class="list-item no-thumb" data-item data-dkind="governance" data-date="2026-04-30" data-year="2026" data-title="Annual report 2025" data-text="Annual report 2025 The annual report and accounts. Governance"><div><p class="meta-row"><span class="tag">Governance</span><span class="wf-meta">PDF, 3.1 MB</span></p><h3><a href="#">Annual report 2025</a></h3><p>The annual report and accounts.</p><p class="wf-meta">30 April 2026</p></div></article><article class="list-item no-thumb" data-item data-dkind="guidance" data-date="2026-03-12" data-year="2026" data-title="Guidance for CStat holders" data-text="Guidance for CStat holders How to keep your status and what the standard expects. Guidance"><div><p class="meta-row"><span class="tag">Guidance</span><span class="wf-meta">PDF, 420 KB</span></p><h3><a href="#">Guidance for CStat holders</a></h3><p>How to keep your status and what the standard expects.</p><p class="wf-meta">12 March 2026</p></div></article><article class="list-item no-thumb" data-item data-dkind="governance" data-date="2026-01-20" data-year="2026" data-title="Code of conduct" data-text="Code of conduct The conduct expected of members and the process if a concern is raised. Governance"><div><p class="meta-row"><span class="tag">Governance</span><span class="wf-meta">PDF, 180 KB</span></p><h3><a href="#">Code of conduct</a></h3><p>The conduct expected of members and the process if a concern is raised.</p><p class="wf-meta">20 January 2026</p></div></article><article class="list-item no-thumb" data-item data-dkind="handbook" data-date="2025-11-04" data-year="2025" data-title="Section officer handbook" data-text="Section officer handbook Running a section: meetings, finances, newsletters and events. Handbook"><div><p class="meta-row"><span class="tag">Handbook</span><span class="wf-meta">PDF, 1.2 MB</span></p><h3><a href="#">Section officer handbook</a></h3><p>Running a section: meetings, finances, newsletters and events.</p><p class="wf-meta">4 November 2025</p></div></article><article class="list-item no-thumb" data-item data-dkind="template" data-date="2025-09-18" data-year="2025" data-title="Local group event template" data-text="Local group event template A template for promoting a local group meeting. Template"><div><p class="meta-row"><span class="tag">Template</span><span class="wf-meta">Word, 90 KB</span></p><h3><a href="#">Local group event template</a></h3><p>A template for promoting a local group meeting.</p><p class="wf-meta">18 September 2025</p></div></article><article class="list-item no-thumb" data-item data-dkind="template" data-date="2025-08-11" data-year="2025" data-title="Expenses claim form" data-text="Expenses claim form For volunteers claiming agreed expenses. Template"><div><p class="meta-row"><span class="tag">Template</span><span class="wf-meta">Word, 60 KB</span></p><h3><a href="#">Expenses claim form</a></h3><p>For volunteers claiming agreed expenses.</p><p class="wf-meta">11 August 2025</p></div></article></div>
+              <p class="empty-state" data-empty hidden>No documents match. Try another word or year.</p>
+              <p style="text-align:center"><button class="btn btn-secondary" type="button" data-more>Show more</button></p>
+            </section>
+          </div>
+          <div class="wf-note" data-note="1"><span class="wf-note-label">Behaviour</span>The search and filters work here, using the same listing behaviour as the policy library: typing filters as you go, the count updates, chips show what is applied and the type filters have live counts. On the dashboard it was a static list with a search box that did nothing. <span class="wf-req">REQ-185, REQ-039, REQ-011</span></div>
+          <div class="wf-note query" data-note="2"><span class="wf-note-label">Open question</span>Q: The default view lists everything, which is deliberate: a library people browse is more useful open than empty. Teresa asked whether it should start blank. Tell us which you prefer and we will set it. <span class="wf-req">REQ-185</span></div>
+          <div class="wf-note" data-note="3"><span class="wf-note-label">CMS</span>One document library serves both this and the public policy library, with access set per document, so there is one place to manage files. <span class="wf-req">REQ-185, REQ-252, REQ-178</span></div>
+          <div class="wf-note query" data-note="4"><span class="wf-note-label">Open question</span>Q: What retention periods apply to these documents, and who owns them? RSS's DPO is setting retention. <span class="wf-req">REQ-259</span></div>
+
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- @@include footer.html -->
+  <script src="~/js/data.js"></script>
+  <script src="~/js/search-engine.js"></script>
+  <script src="~/js/wireframe.js"></script>
+  <script src="~/js/rss.js"></script>
+  <script src="~/js/search-ui.js"></script>
+</body>
+</html>

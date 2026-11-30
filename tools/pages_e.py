@@ -33,10 +33,17 @@ def pay_page():
   </div>
   <main id="main" data-pay-page>
     <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <ul class="breadcrumb-list">
+          <li class="breadcrumb-item"><a href="~/pages/basket.html">Basket</a></li>
+          <li class="breadcrumb-item" aria-current="page">Payment</li>
+        </ul>
+      </nav>
       <h1>Pay the Royal Statistical Society</h1>
       {n("This page is hosted by the payment provider: Opayo, Elavon's gateway, for cards, and Access Paysuite for Direct Debit. RSS's site never handles card details; it hands over the amount and reference, and the provider returns the result. Card payments use tokenisation, AVS, CVV and 3-D Secure.", "REQ-086, REQ-084, REQ-154", "Integration")}
       {n("RSS clarified the relationship: Opayo is the gateway product line and Elavon the merchant services and acquiring provider, so there is one relationship rather than two. ClerksWell's technical review assumes Umbraco Commerce with the Opayo and Elavon provider.", "REQ-086, REQ-087", "Integration")}
-      {n("Can the hosted payment page carry RSS branding?", "REQ-086", "Open question")}
+      {n("Teresa said the route back to the basket was too easy to miss. It is now a button rather than a text link, with a breadcrumb at the top. How much of this we control depends on the payment provider's own hosted page, which is the next question.", "REQ-094, REQ-086", "Behaviour")}
+      {n("Can the hosted payment page carry RSS branding, and can we add our own breadcrumb and return link to it?", "REQ-086", "Open question")}
       {n("Prices and concessions come from Dynamics, which RSS agreed. Where promo codes are held is still open: ClerksWell's technical review puts them in Umbraco Commerce, which is simpler to build but means codes are created and reported there rather than in the CRM.", "REQ-087, REQ-086", "Open question")}
       <div class="pay-layout">
         <div>
@@ -58,7 +65,8 @@ def pay_page():
                   <div class="field"><label for="cc-cvc">Security code</label><input type="text" id="cc-cvc" name="cvc" required inputmode="numeric" autocomplete="cc-csc"><p class="field-hint">The last 3 digits on the back</p></div>
                 </div>
                 <div class="field"><label for="cc-post">Billing postcode</label><input type="text" id="cc-post" name="postcode" required autocomplete="postal-code"></div>
-                <p><button class="btn" type="submit">Pay <span data-pay-amount></span></button> <a href="#" data-pay-back>Cancel and go back</a></p>
+                <p><button class="btn" type="submit">Pay <span data-pay-amount></span></button></p>
+                <p><a class="btn btn-secondary btn-small" href="#" data-pay-back>Cancel and return to your basket</a></p>
               </form>
               {n("Try any card number to see 3-D Secure and a successful payment, or one ending 0002 to see a decline. A declined or abandoned payment triggers the payment-unsuccessful or abandoned-application email.", "REQ-089, REQ-152")}
             </div>
@@ -72,7 +80,8 @@ def pay_page():
                 <div class="field"><label for="dd-sched">Collection</label><select id="dd-sched" name="schedule"><option>Annually, on 1 January</option><option>Quarterly instalments</option><option>Monthly</option></select></div>
                 <div class="field"><label class="check"><input type="checkbox" name="sole" required data-error="Confirm you can authorise Direct Debits on this account"> I am the account holder and the only person needed to authorise Direct Debits from this account</label></div>
                 <div class="dd-guarantee"><strong>The Direct Debit Guarantee</strong><p>This Guarantee is offered by all banks and building societies that accept instructions to pay Direct Debits. You will be told in advance of any change to the amount, date or frequency. You can cancel at any time by contacting your bank.</p></div>
-                <p style="margin-top:1rem"><button class="btn" type="submit">Set up Direct Debit</button> <a href="#" data-pay-back>Cancel and go back</a></p>
+                <p style="margin-top:1rem"><button class="btn" type="submit">Set up Direct Debit</button></p>
+                <p><a class="btn btn-secondary btn-small" href="#" data-pay-back>Cancel and return to your basket</a></p>
               </form>
               {n("Mandate set up through Access Paysuite, with instalments where offered. Confirmation of the mandate is emailed within three working days, as the scheme requires. Webhooks update Dynamics.", "REQ-084, REQ-154, REQ-188", "Integration")}
             </div>

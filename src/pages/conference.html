@@ -27,7 +27,7 @@
         <div class="wf-placeholder ratio-16-9">Image or video 16:9</div>
       </section>
       <div class="wf-note" data-note="1"><span class="wf-note-label">Behaviour</span>'Book now' is the primary call to action, high contrast and repeated at key points down the page. <span class="wf-req">REQ-225</span></div>
-      <nav class="audience-strip" aria-label="On this page"><a href="#key-dates">Key dates</a><a href="#speakers">Speakers</a><a href="#programme">Programme</a><a href="#tickets">Tickets</a><a href="#attending">Attending</a><a href="#sponsors">Sponsors</a><a href="#future">Future conferences</a></nav>
+      <nav class="audience-strip" aria-label="On this page"><a href="#key-dates">Key dates</a><a href="#speakers">Speakers</a><a href="#programme">Programme</a><a href="#tickets">Tickets</a><a href="#attending">Attending</a><a href="#submissions">Submit a talk</a><a href="#organisers">Organisers</a><a href="#sponsors">Sponsorship</a><a href="#future">Future conferences</a></nav>
 
       <section class="grid grid-3" id="key-dates" aria-label="Key dates">
         <div class="stat-item"><div class="stat-value">15 Jan</div><div class="stat-title">Call for talks opens</div></div>
@@ -81,11 +81,65 @@
         <div class="wf-note" data-note="6"><span class="wf-note-label">Behaviour</span>Attendee information: the app, logistics and FAQs. <span class="wf-req">REQ-227</span></div>
       </section>
 
+      <section id="submissions" aria-labelledby="sub-title">
+        <h2 class="section-title" id="sub-title">Submit a session, talk or poster</h2>
+        <div class="grid grid-3">
+          <article class="card"><h3 class="card-title">Invited sessions</h3><p class="card-text">Propose a themed session with several speakers. Closes 31 January 2027.</p><p><a class="card-link" href="#">Submission guidance and form</a></p></article>
+          <article class="card"><h3 class="card-title">Contributed talks</h3><p class="card-text">Offer a 20-minute talk on your own work. Closes 28 February 2027.</p><p><a class="card-link" href="#">Submission guidance and form</a></p></article>
+          <article class="card"><h3 class="card-title">Posters</h3><p class="card-text">Present a poster in the exhibition hall. Closes 31 March 2027.</p><p><a class="card-link" href="#">Submission guidance and form</a></p></article>
+        </div>
+        <div class="wf-note" data-note="7"><span class="wf-note-label">CMS</span>Added after Paul's feedback: there was nowhere for submission information or links. Each call for submissions is a content block with its own deadline, so the section can open and close through the year without a developer. <span class="wf-req">REQ-226, REQ-011</span></div>
+        <div class="wf-note query" data-note="8"><span class="wf-note-label">Open question</span>Q: Do submissions run through Umbraco Forms on the website, or through a separate abstract management system? If the latter, this section links out to it. <span class="wf-req">REQ-226, REQ-082</span></div>
+      </section>
+
+      <section id="organisers" aria-labelledby="org-title">
+        <h2 class="section-title" id="org-title">Committee and organisers</h2>
+        <p>The Conference Board, the programme committee and the staff team behind the conference.</p>
+        <p><a class="btn btn-secondary" href="#">Who organises the conference</a></p>
+        <div class="wf-note" data-note="9"><span class="wf-note-label">Behaviour</span>Moved out of the sponsors section after Paul's feedback, where it sat oddly, into a section of its own with a visible link. <span class="wf-req">REQ-231, REQ-233</span></div>
+      </section>
+
       <section id="sponsors" aria-labelledby="spn-title">
-        <h2 class="section-title" id="spn-title">Sponsors and exhibitors</h2>
-        <div class="grid grid-4"><div class="wf-placeholder logo">Sponsor logo</div><div class="wf-placeholder logo">Sponsor logo</div><div class="wf-placeholder logo">Sponsor logo</div><div class="wf-placeholder logo">Sponsor logo</div><div class="wf-placeholder logo">Sponsor logo</div><div class="wf-placeholder logo">Sponsor logo</div><div class="wf-placeholder logo">Sponsor logo</div><div class="wf-placeholder logo">Sponsor logo</div></div>
-        <p><a href="#">Committee and organisers</a></p>
-        <div class="wf-note" data-note="7"><span class="wf-note-label">CMS</span>Named non-developer owners upload sponsor logos, with size guidance and automatic optimisation. The Conference Board is listed on its own page. <span class="wf-req">REQ-231, REQ-232</span></div>
+        <h2 class="section-title" id="spn-title">Sponsorship and exhibiting</h2>
+        <div class="grid grid-2">
+          <article class="card">
+            <h3 class="card-title">Sponsors</h3>
+            <p class="card-text">Packages from headline sponsorship to session and prize sponsorship.</p>
+            <div class="grid grid-3"><div class="wf-placeholder logo">Sponsor logo</div><div class="wf-placeholder logo">Sponsor logo</div><div class="wf-placeholder logo">Sponsor logo</div></div>
+          </article>
+          <article class="card">
+            <h3 class="card-title">Exhibitors</h3>
+            <p class="card-text">Stands in the exhibition hall, where delegates spend their breaks.</p>
+            <div class="grid grid-3"><div class="wf-placeholder logo">Exhibitor logo</div><div class="wf-placeholder logo">Exhibitor logo</div><div class="wf-placeholder logo">Exhibitor logo</div></div>
+          </article>
+        </div>
+        <div class="split" style="margin-top:1.5rem">
+          <div>
+            <h3 class="h4">Interested in sponsoring or exhibiting?</h3>
+            <p><a href="#">Download the sponsorship and exhibition brochure (PDF)</a></p>
+            <form class="panel" data-validate novalidate>
+              <div class="field"><label for="sp-name">Name</label><input type="text" id="sp-name" name="name" required></div>
+              <div class="field"><label for="sp-org">Organisation</label><input type="text" id="sp-org" name="org" required></div>
+              <div class="field"><label for="sp-email">Email</label><input type="email" id="sp-email" name="email" required></div>
+              <div class="field"><label for="sp-int">What are you interested in?</label>
+                <select id="sp-int" name="interest" required>
+                  <option value="">Choose one</option>
+                  <option>Sponsorship</option>
+                  <option>Exhibiting</option>
+                  <option>Both</option>
+                </select></div>
+              <div class="field"><label for="sp-msg">Anything else (optional)</label><textarea id="sp-msg" name="msg" rows="3"></textarea></div>
+              <button class="btn" type="submit">Send enquiry</button>
+              <p class="form-success" hidden>Thank you. The conference team will reply within three working days.</p>
+            </form>
+          </div>
+          <div>
+            <div class="wf-placeholder ratio-16-9">Sponsorship video 16:9</div>
+            <p class="wf-meta">The promotional video for sponsors sits here, with a transcript below it.</p>
+          </div>
+        </div>
+        <div class="wf-note" data-note="10"><span class="wf-note-label">Behaviour</span>Rebuilt after Paul's feedback: sponsors and exhibitors are now listed separately, there is a brochure download, an enquiry form like the in-house training one, and a slot for the sponsorship video. The media slot takes an image or a video, so the same block serves both. <span class="wf-req">REQ-231, REQ-232, REQ-082, REQ-013</span></div>
+        <div class="wf-note" data-note="11"><span class="wf-note-label">CMS</span>Named non-developer owners upload sponsor and exhibitor logos, with size guidance and automatic optimisation. <span class="wf-req">REQ-231, REQ-232</span></div>
       </section>
 
       <section id="future" aria-labelledby="fut-title">
@@ -93,7 +147,7 @@
         <table class="data-table"><thead><tr><th scope="col">Year</th><th scope="col">Where</th><th scope="col">When</th></tr></thead>
           <tbody><tr><td>2027</td><td>Edinburgh</td><td>6 to 9 September</td></tr><tr><td>2028</td><td>Venue to be announced</td><td>September</td></tr><tr><td>2029</td><td>Venue to be announced</td><td>September</td></tr><tr><td>2030</td><td>Venue to be announced</td><td>September</td></tr></tbody></table>
         <p><a href="#">Past conferences archive</a></p>
-        <div class="wf-note" data-note="8"><span class="wf-note-label">Behaviour</span>The next four years, plus an archive of past conferences. <span class="wf-req">REQ-233</span></div>
+        <div class="wf-note" data-note="12"><span class="wf-note-label">Behaviour</span>The next four years, plus an archive of past conferences. <span class="wf-req">REQ-233</span></div>
       </section>
 
     </div>

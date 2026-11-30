@@ -185,7 +185,7 @@ def write_data():
                         facets=dict(ctype=[kind], etype=[sub], format=[fmt_label(ev['fmt'])], when=[when], topic=topic_labels(ev['topics']),
                                     audience=aud(ev['aud']), year=[ev['date'][:4]], access=['Public'])))
     for n in NEWS:
-        t = n.get('rawtype') or {'news': 'News', 'press': 'Press release', 'callout': 'Member callout'}[n['kind']]
+        t = n.get('rawtype') or {'news': 'News', 'group': 'Section and group news', 'callout': 'Member callout'}[n['kind']]
         access = 'Members only' if n['kind'] == 'callout' else 'Public'
         idx.append(dict(id='news-' + n['id'], cat='news', tier='News', type=t, title=n['title'], url='article.html',
                         summary=n['summary'], date=n['date'], meta=[t, d(n['date'])] + ([n['source']] if n.get('source') else []),

@@ -192,8 +192,22 @@ def policy():
           <h1>Policy and research</h1>
           <p class="lead">We use evidence and our members' expertise to improve how statistics are produced and used in public life.</p>
         </div>
-        <div class="wf-placeholder ratio-16-9">Image 16:9</div>
+        <div class="wf-placeholder ratio-16-9">Image or video 16:9</div>
       </section>
+      {n("Annie asked for the media slot at the top of the page to take a video as well as an image. It is one media block: an editor chooses an image or a video, and a video gets a poster frame, a pause control and captions.", "REQ-013, REQ-049", "CMS")}
+
+      <!-- Spotlight: one chosen piece of work, placed by an editor (item 64) -->
+      <section class="content-highlight" aria-labelledby="spot-title">
+        <div class="wf-placeholder ratio-16-9">Image or video 16:9</div>
+        <div>
+          <p class="meta-row"><span class="tag">Spotlight</span><span class="tag">Statistics and AI</span></p>
+          <h2 class="section-title" id="spot-title">Statistics and AI: what the public should expect</h2>
+          <p>Our current campaign, setting out the standards people should expect when AI is used to produce official figures.</p>
+          <p><a class="btn" href="~/pages/campaign.html">Read the campaign</a> <a href="~/pages/policy.html#library">All our outputs</a></p>
+        </div>
+      </section>
+      {n("Annie asked for a way to spotlight a chosen piece of work, such as the latest campaign or something in the news. This is one block an editor places and points at any piece of content: a campaign, a report, a consultation response or an article. It is the same block the home page uses, so it is configured, not rebuilt.", "REQ-101, REQ-011, REQ-013", "CMS")}
+      {n("Should the spotlight be a single item, or a rotating set an editor orders? One item is clearer and we recommend it; a set needs a rule for what shows first.", "REQ-101", "Open question")}
       <section class="grid grid-3" id="areas" aria-label="Policy areas">
         <article class="card"><h2 class="card-title">Official statistics</h2><p class="card-text">The quality and independence of national statistics.</p></article>
         <article class="card"><h2 class="card-title">Statistics and AI</h2><p class="card-text"><a href="~/pages/campaign.html">Our campaign</a> on AI in the production of statistics.</p></article>
@@ -220,12 +234,66 @@ def policy():
       </section>
 
       <section id="taskforces" class="grid grid-2">
-        <article class="card"><h2 class="card-title">Task forces</h2><p class="card-text">Time-limited groups on a single issue, such as the Covid-19 Task Force and the AI Task Force.</p><a class="card-link" href="#">Current task forces</a></article>
-        <article class="card" id="contact"><h2 class="card-title">Contact the policy team</h2><p class="card-text">For evidence requests, briefings and consultations.</p><a class="card-link" href="#">policy@rss.org.uk</a></article>
+        <article class="card"><h2 class="card-title">Task forces</h2><p class="card-text">Time-limited groups on a single issue, such as the Covid-19 Task Force and the AI Task Force.</p><a class="card-link" href="~/pages/task-forces.html">Current task forces</a></article>
+        <article class="card" id="contact"><h2 class="card-title">Contact the policy team</h2><p class="card-text">For evidence requests, briefings and consultations.</p><a class="card-link" href="mailto:policy@rss.org.uk">policy@rss.org.uk</a></article>
       </section>
 '''
     page('policy.html', 'Policy and research', body, 'policy', [('Policy and research', None)])
 
+
+
+def task_forces():
+    """Task forces listing (feedback item 2)."""
+    n = Notes()
+    TF = [
+        ('AI Task Force', 'Open', '2025', 'How statistical thinking should shape the regulation and evaluation of AI systems.'),
+        ('Covid-19 Task Force', 'Closed', '2020 to 2023', 'Rapid statistical advice during the pandemic, and a review of what was learned.'),
+        ('Data Science Task Force', 'Open', '2024', 'The skills, standards and career paths of data science in the UK.'),
+        ('Statistics and the Law Task Force', 'Closed', '2021 to 2024', 'The use and misuse of statistical evidence in the courts.'),
+    ]
+    rows = ''.join(
+        f'<article class="list-item no-thumb" data-item data-status="{status.lower()}" '
+        f'data-title="{e(title)}" data-text="{e(title + " " + summary)}">'
+        f'<div><p class="meta-row"><span class="tag">{e(status)}</span><span>{e(years)}</span></p>'
+        f'<h3><a href="~/pages/campaign.html">{e(title)}</a></h3><p>{e(summary)}</p>'
+        f'<p><a href="~/pages/campaign.html">Its work and outputs</a></p></div></article>'
+        for title, status, years, summary in TF)
+    body = f'''
+      <div class="with-sidenav">
+        <nav class="sidenav" aria-label="Policy and research">
+          <h2>Policy and research</h2>
+          <ul>
+            <li><a href="~/pages/policy.html">Policy and research</a></li>
+            <li><a href="~/pages/policy.html#library">Policy library</a></li>
+            <li><a href="~/pages/task-forces.html" aria-current="page">Task forces</a></li>
+            <li><a href="~/pages/policy.html#contact">Contact the policy team</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h1>Task forces</h1>
+          <p class="lead">Time-limited groups brought together to work on a single issue, each with its own remit, membership and outputs.</p>
+          {n("Added after RSS's feedback: the Task forces card on the policy page linked to nothing. This is the page it needed. It reuses the listing template, so a task force is a content item with a status, a remit and its outputs rather than a hand-built page.", "REQ-252, REQ-011, REQ-039")}
+          <section data-listing>
+            <form class="filter-bar" role="search">
+              <div class="field"><label for="tf-q">Search task forces</label><input type="search" id="tf-q" data-filter="q"></div>
+              <div class="field"><label for="tf-s">Status</label><select id="tf-s" data-filter="status"><option value="">Any status</option><option value="open">Open</option><option value="closed">Closed</option></select></div>
+            </form>
+            <p class="result-count" data-count aria-live="polite"></p>
+            <div>{rows}</div>
+            <p class="empty-state" data-empty hidden>No task forces match. Try another word or status.</p>
+          </section>
+          {n("Closed task forces stay published with their outputs, rather than disappearing, because their reports are still cited. Content retiring itself (REQ-279) applies to expired events, not to this.", "REQ-252, REQ-279")}
+          <section class="panel surface" style="margin-top:2rem">
+            <h2 class="h4">Suggest a task force</h2>
+            <p>Members can propose a subject for a future task force.</p>
+            <p><a href="~/pages/policy.html#contact">Contact the policy team</a></p>
+          </section>
+          {n("Is a task force a content type of its own, or a variant of the committee type? Either works; it decides whether the two listings share a template.", "REQ-011", "Open question")}
+        </div>
+      </div>
+'''
+    page('task-forces.html', 'Task forces', body, 'policy',
+         [('Policy and research', '~/pages/policy.html'), ('Task forces', None)])
 
 def campaign():
     n = Notes()
@@ -275,7 +343,7 @@ def campaign():
 
 def news():
     n = Notes()
-    kinds = {'news': 'News', 'press': 'Press release', 'callout': 'Member callout'}
+    kinds = {'news': 'News', 'group': 'Section and group news', 'callout': 'Member callout'}
     feat = [x for x in NEWS if x.get('featured')][0]
     items = ''
     for x in NEWS:
@@ -297,7 +365,7 @@ def news():
       <section data-listing data-page-size="6">
         <form class="filter-bar" role="search">
           <div class="field"><label for="n-q">Search news</label><input type="search" id="n-q" data-filter="q"></div>
-          <div class="field"><label for="n-type">Type</label><select id="n-type" data-filter="type"><option value="">All types</option><option value="news">News</option><option value="press">Press releases</option><option value="callout">Member callouts</option></select></div>
+          <div class="field"><label for="n-type">Type</label><select id="n-type" data-filter="type"><option value="">All types</option><option value="news">News</option><option value="group">Section and group news</option><option value="callout">Member callouts</option></select></div>
           <div class="field"><label for="n-topic">Topic</label><select id="n-topic" data-filter="topic"><option value="">All topics</option>{topic_opts}</select></div>
           <div class="field"><label for="n-sort">Sort</label><select id="n-sort" data-list-sort><option value="latest">Most recent</option><option value="oldest">Oldest</option><option value="title">Title A to Z</option></select></div>
         </form>
@@ -330,7 +398,7 @@ def article():
             <ol><li>Restore confidence in labour market statistics.</li><li>Give the statistical system the funding to modernise.</li><li>Make the independence of statistics clearer in law.</li></ol>
             <blockquote class="wf-quote"><p>"Good statistics are a public good. This report is a chance to put users first."</p><cite>RSS spokesperson</cite></blockquote>
             <h2>Notes to editors</h2>
-            <p>For interviews, contact the press office on <a href="#">press@rss.org.uk</a>.</p>
+            <p>For interviews, contact the press office on <a href="mailto:press@rss.org.uk">press@rss.org.uk</a>.</p>
           </div>
         </div>
         <aside class="stack">
@@ -378,6 +446,7 @@ def build():
     group()
     donate()
     policy()
+    task_forces()
     campaign()
     news()
     article()

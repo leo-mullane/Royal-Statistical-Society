@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Professional award applications | Royal Statistical Society (prototype)</title>
+  <link rel="stylesheet" href="~/css/base.css">
+  <link rel="stylesheet" href="~/css/components.css">
+  <link rel="stylesheet" href="~/css/rss.css">
+  <link rel="stylesheet" href="~/css/theme.css">
+</head>
+<body data-section="">
+  <!-- @@include header.html -->
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><ul class="breadcrumb-list"><li class="breadcrumb-item"><a href="~/pages/home.html">Home</a></li><li class="breadcrumb-item"><a href="~/pages/myrss.html">MyRSS</a></li><li class="breadcrumb-item" aria-current="page">Professional award applications</li></ul></nav>
+
+      <div data-show-for="guest" class="locked">
+        <h1>MyRSS</h1>
+        <p>Sign in to manage your membership, bookings, payments and preferences.</p>
+        <p><a class="btn" href="~/pages/sign-in.html">Sign in</a> <a href="~/pages/sign-in.html">Create an account</a></p>
+        <div class="wf-note" data-note="10"><span class="wf-note-label">Behaviour</span>Signed-out visitors see what MyRSS is and how to get in, rather than being redirected. Use View as in the dark bar to see the signed-in versions. <span class="wf-req">REQ-178, REQ-280</span></div>
+      </div>
+      <div class="myrss-layout" data-show-for="registered member lapsed" hidden>
+        <nav class="sidenav" aria-label="MyRSS">
+          <h2>MyRSS</h2>
+          <ul><li><a href="~/pages/myrss.html">Dashboard</a></li><li><a href="~/pages/myrss-profile.html">Profile and directory listings</a></li><li><a href="~/pages/myrss-bookings.html">My events and training</a></li><li><a href="~/pages/myrss-payments.html">Payments and receipts</a></li><li><a href="~/pages/myrss-groups.html">Sections and groups</a></li><li><a href="~/pages/myrss-preferences.html">Newsletters and preferences</a></li><li><a href="~/pages/myrss-discounts.html">Member discounts</a></li><li><a href="~/pages/myrss-updates.html">Member Update</a></li><li data-show-for="member lapsed" hidden><a href="~/pages/myrss-apply.html" aria-current="page">Professional award applications</a></li><li data-show-for="registered" hidden><a href="~/pages/myrss-accreditation.html">Accreditation applications</a></li><li><a href="~/pages/home.html" data-sign-out>Sign out</a></li></ul>
+        </nav>
+        <div>
+          <h1>Professional award applications</h1>
+
+          <p class="lead">Apply for a professional award, and follow an application you have already started.</p>
+          <div class="wf-note" data-note="1"><span class="wf-note-label">Behaviour</span>RSS confirmed professional awards are applied for from MyRSS once you are a Fellow, not chosen at joining. This page is the Fellow route Stella asked for: non-members are sent to join first, Fellows come straight here. It appears in the MyRSS menu for members and lapsed members only. <span class="wf-req">REQ-190, REQ-186, REQ-177</span></div>
+          <section class="panel">
+            <h2 class="h4">In progress</h2>
+            <table class="data-table">
+              <thead><tr><th scope="col">Award</th><th scope="col">Started</th><th scope="col">Status</th><th scope="col"></th></tr></thead>
+              <tbody>
+                <tr><td>Chartered Statistician (CStat)</td><td>14 November 2026</td><td><span class="status-pill warn">Draft, not submitted</span></td><td><a href="#apply-form">Continue</a></td></tr>
+              </tbody>
+            </table>
+            <div class="wf-note" data-note="2"><span class="wf-note-label">Integration</span>Applications save as a draft at every step, so an applicant can leave and return. Status comes from Dynamics, where the Professional Services team and the Professional Affairs Committee record progress. <span class="wf-req">REQ-082, REQ-190, REQ-154</span></div>
+          </section>
+          <section class="panel" data-grade="cstat">
+            <h2 class="h4">Awards you already hold</h2>
+            <p><span class="status-pill">CStat</span> awarded 3 March 2024. <a href="#">Download your certificate</a></p>
+            <div class="wf-note query" data-note="3"><span class="wf-note-label">Open question</span>Q: Where are e-certificates generated today, the website or Dynamics, and does the template change? <span class="wf-req">REQ-179</span></div>
+          </section>
+          <section id="apply-form">
+            <h2>Start an application</h2>
+            <ol class="steps" aria-label="Application progress"><li>Award</li><li>Your experience</li><li>Qualifications</li><li>Referees</li><li>Evidence</li><li>Check and submit</li></ol>
+            <form data-steps novalidate>
+              <section class="form-step">
+                <h3>Which award are you applying for?</h3>
+                <fieldset class="field"><legend class="visually-hidden">Award</legend>
+                  <div class="radio-cards">
+                    <label class="radio-card"><input type="radio" name="award" value="gradstat" required data-error="Choose an award"> <strong>Graduate Statistician (GradStat)</strong>A degree that meets our academic standard</label>
+                    <label class="radio-card"><input type="radio" name="award" value="cstat"> <strong>Chartered Statistician (CStat)</strong>Qualifications plus five years of experience</label>
+                    <label class="radio-card"><input type="radio" name="award" value="analyst"> <strong>Data Analyst</strong>For people working with data at any level</label>
+                    <label class="radio-card"><input type="radio" name="award" value="dsp"> <strong>Advanced Data Science Professional (AdvDSP)</strong>Through the Alliance for Data Science Professionals</label>
+                  </div>
+                </fieldset>
+                <div class="wf-note" data-note="4"><span class="wf-note-label">CMS</span>Award names are editable labels, so AdvDSP becoming CDSP needs no development. RSS confirmed this applies to the register and the application portal. <span class="wf-req">REQ-192</span></div>
+                <div class="wf-note query" data-note="5"><span class="wf-note-label">Open question</span>Q: What is the application fee for each award, and is it paid at submission through the same payment page as everything else? <span class="wf-req">REQ-190, REQ-086</span></div>
+                <div class="form-nav"><span></span><button class="btn" type="button" data-next>Continue</button></div>
+              </section>
+              <section class="form-step" hidden>
+                <h3>Your experience</h3>
+                <div class="field"><label for="ap-role">Current role and employer</label><input type="text" id="ap-role" name="role" required></div>
+                <div class="field"><label for="ap-years">Years of relevant experience</label><input type="number" id="ap-years" name="years" min="0" max="60" required></div>
+                <div class="field"><label for="ap-summary">How your work meets the standard</label><textarea id="ap-summary" name="summary" rows="5" required></textarea>
+                  <p class="field-hint">Your profile details are already filled in from your membership record, so you do not retype them.</p></div>
+                <div class="form-nav"><button class="btn btn-secondary" type="button" data-back>Back</button><button class="btn" type="button" data-next>Continue</button></div>
+              </section>
+              <section class="form-step" hidden>
+                <h3>Qualifications</h3>
+                <div class="field"><label for="ap-qual">Qualification</label><input type="text" id="ap-qual" name="qual" required></div>
+                <div class="field"><label for="ap-inst">Awarding institution</label><input type="text" id="ap-inst" name="inst" required></div>
+                <div class="field"><label for="ap-year">Year awarded</label><input type="number" id="ap-year" name="year" min="1950" max="2027" required></div>
+                <p><button class="btn btn-secondary btn-small" type="button">Add another qualification</button></p>
+                <div class="form-nav"><button class="btn btn-secondary" type="button" data-back>Back</button><button class="btn" type="button" data-next>Continue</button></div>
+              </section>
+              <section class="form-step" hidden>
+                <h3>Referees</h3>
+                <div class="field"><label for="ap-ref1">Referee name</label><input type="text" id="ap-ref1" name="ref1" required></div>
+                <div class="field"><label for="ap-ref1e">Referee email</label><input type="email" id="ap-ref1e" name="ref1e" required></div>
+                <div class="wf-note" data-note="6"><span class="wf-note-label">Proposed</span>Having referees, assessors and Professional Affairs Committee members complete their part inside the portal is REQ-292, a Could pending costing. Shown here as the point where it would attach: today the referee is emailed a form. <span class="wf-req">REQ-292, REQ-190</span></div>
+                <div class="form-nav"><button class="btn btn-secondary" type="button" data-back>Back</button><button class="btn" type="button" data-next>Continue</button></div>
+              </section>
+              <section class="form-step" hidden>
+                <h3>Evidence</h3>
+                <div class="field"><label for="ap-cv">Upload your CV</label><input type="file" id="ap-cv" name="cv"></div>
+                <div class="field"><label for="ap-evid">Supporting evidence (optional)</label><input type="file" id="ap-evid" name="evidence" multiple></div>
+                <div class="wf-note" data-note="7"><span class="wf-note-label">Behaviour</span>Uploads are restricted to accepted file types, checked by file signature and scanned for malware before they are stored. <span class="wf-req">REQ-254, REQ-258, REQ-259</span></div>
+                <div class="form-nav"><button class="btn btn-secondary" type="button" data-back>Back</button><button class="btn" type="button" data-next>Continue</button></div>
+              </section>
+              <section class="form-step" hidden>
+                <h3>Check and submit</h3>
+                <p>Check your answers before you submit. You can change any section.</p>
+                <button class="btn" type="submit">Submit application</button>
+                <p class="form-success" hidden>Application submitted. You will get an email confirming it, and you can follow its progress here.</p>
+                <div class="form-nav"><button class="btn btn-secondary" type="button" data-back>Back</button><span></span></div>
+              </section>
+            </form>
+            <div class="wf-note" data-note="8"><span class="wf-note-label">Behaviour</span>One application template serves all four awards, with only the relevant questions shown for each. That is the simplification RSS asked for. <span class="wf-req">REQ-190, REQ-082</span></div>
+            <div class="wf-note query" data-note="9"><span class="wf-note-label">Open question</span>Q: Which questions differ between the four awards? We need the application forms and assessment criteria to finish this step. <span class="wf-req">REQ-190</span></div>
+          </section>
+
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- @@include footer.html -->
+  <script src="~/js/data.js"></script>
+  <script src="~/js/search-engine.js"></script>
+  <script src="~/js/wireframe.js"></script>
+  <script src="~/js/rss.js"></script>
+  <script src="~/js/search-ui.js"></script>
+</body>
+</html>

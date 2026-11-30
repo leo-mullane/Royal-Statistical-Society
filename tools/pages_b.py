@@ -78,9 +78,9 @@ def pd_hub():
 def qual_page(q):
     n = Notes()
     faqs = ''.join(f'<div class="accordion-item"><button class="accordion-title" type="button">{e(a)} <span class="accordion-icon" aria-hidden="true">&#9662;</span></button><div class="accordion-content"><p>{e(b)}</p></div></div>' for a, b in q['faqs'])
-    member_cta = ('<p data-show-for="member" hidden><span data-grade="cstat"><span class="status-pill">You hold CStat</span> <a href="~/pages/myrss.html">Download your certificate</a></span><span data-grade="other" hidden><a class="btn" href="~/pages/myrss.html#applications">Start your application in MyRSS</a></span></p>'
+    member_cta = ('<p data-show-for="member" hidden><span data-grade="cstat"><span class="status-pill">You hold CStat</span> <a href="~/pages/myrss.html">Download your certificate</a></span><span data-grade="other" hidden><a class="btn" href="~/pages/myrss-apply.html">Start your application in MyRSS</a></span></p>'
                   '<p data-show-for="lapsed" hidden><a class="btn" href="~/pages/myrss.html#renew">Renew to keep your status</a></p>') if q['grade'] == 'cstat' else \
-                 '<p data-show-for="member lapsed" hidden><a class="btn" href="~/pages/myrss.html#applications">Start your application in MyRSS</a></p>'
+                 '<p data-show-for="member lapsed" hidden><a class="btn" href="~/pages/myrss-apply.html">Start your application in MyRSS</a></p>'
     body = f'''
       <div class="with-sidenav">
         {pd_sidenav(q['file'])}
@@ -103,9 +103,13 @@ def qual_page(q):
             <p>You apply from MyRSS once you are a member. Your application is assessed by the Professional Affairs Committee, which may ask for more evidence.</p>
             <p>Once awarded, you will appear on the public Professional Register unless you choose not to.</p>
           </div>
-          <p data-show-for="guest registered"><a class="btn" href="~/pages/join.html">Join, then apply</a></p>
+          <div class="grid grid-2">
+            <article class="card"><h3 class="card-title">If you are already a Fellow</h3><p class="card-text">Apply from MyRSS. Your membership details are already filled in.</p><p><a class="card-link" href="~/pages/myrss-apply.html">Start your application</a></p></article>
+            <article class="card"><h3 class="card-title">If you are not a member yet</h3><p class="card-text">Join as a Fellow first, then apply. You can do both in one sitting.</p><p><a class="card-link" href="~/pages/join.html">Join as a Fellow</a></p></article>
+          </div>
+          <p data-show-for="guest registered"><a class="btn" href="~/pages/join.html">Join as a Fellow</a></p>
           {member_cta}
-          {n("The call to action changes with the viewer: non-members are sent to join first; members go to the application in MyRSS, or are told they already hold the status.", "REQ-109, REQ-177")}
+          {n("Stella asked for the two routes to be shown rather than implied. Both are now on the page for every reader, and the button below still changes with the viewer: non-members are sent to join, Fellows go straight to the application in MyRSS, and someone who already holds the award is told so. Use View as to compare.", "REQ-109, REQ-177, REQ-186", "Behaviour")}
           <h2>Frequently asked questions</h2>
           <div class="accordion">{faqs}</div>
           <div class="share-row" style="margin-top:2rem"><span class="wf-meta">Last reviewed 12 September 2026 by Professional Affairs</span></div>
@@ -177,16 +181,17 @@ def events_hub():
             <input type="search" id="hub-ev-q" name="q" placeholder="Find an event or course">
             <button class="btn" type="submit">Find</button>
           </form>
+          <p><a class="btn" href="~/pages/events.html">Browse all events and courses</a></p>
           <p class="chips"><a class="chip" href="~/pages/events.html?type=event">Events</a> <a class="chip" href="~/pages/events.html?type=course">Training courses</a> <a class="chip" href="~/pages/events.html?sub=discussion-meeting">Discussion meetings</a> <a class="chip" href="~/pages/events.html?fmt=online">Online</a> <a class="chip" href="~/pages/events.html?when=month">This month</a></p>
         </div>
         <div class="wf-placeholder ratio-16-9">Image 16:9</div>
       </section>
-      {n("Hub page for events and training. The chips open the finder already filtered, so a training newsletter can link straight to courses only.", "REQ-034, REQ-211")}
+      {n("Hub page for events and training. Paul said the route to the full listing was hidden below the Coming up section, so there is now a button at the top as well as one below. The chips open the finder already filtered, so a training newsletter can link straight to courses only.", "REQ-034, REQ-211")}
 
       <section aria-labelledby="ev-feat">
         <h2 class="section-title" id="ev-feat">Coming up</h2>
         <div class="grid grid-3">{"".join(f'<article class="card"><div class="wf-placeholder ratio-16-9">Image 16:9</div><p class="meta-row"><span class="tag">{e(x["sub"])}</span><span class="tag">{fmt_label(x["fmt"])}</span></p><h3 class="card-title"><a href="~/pages/{event_url(x)}">{e(x["title"])}</a></h3><p class="card-text">{drange(x["date"], x["end"])}</p></article>' for x in feat)}</div>
-        <p><a href="~/pages/events.html">See all events and courses &rarr;</a></p>
+        <p><a class="btn btn-secondary" href="~/pages/events.html">See all events and courses</a></p>
       </section>
 
       <section class="content-highlight">
@@ -206,7 +211,7 @@ def events_hub():
 
       <section class="grid grid-2" id="in-house">
         <article class="card"><h2 class="card-title">In-house training</h2><p class="card-text">Any of our courses can be run for your team, online or at your offices.</p><a class="card-link" href="~/pages/about.html#contact">Ask about in-house training</a></article>
-        <article class="card"><h2 class="card-title">Running a section or group event?</h2><p class="card-text">Submit it for the calendar. Free and charged events are both welcome.</p><a class="card-link" href="~/pages/submit-event.html">Submit an event</a></article>
+        <article class="card" data-show-for="member lapsed"><h2 class="card-title">Running a section or group event?</h2><p class="card-text">Section and local group officers can submit a free event for the calendar.</p><a class="card-link" href="~/pages/submit-event.html">Submit an event</a></article>
       </section>
 '''
     page('events-training.html', 'Events and training', body, 'events-training', [('Events and training', None)])
@@ -225,7 +230,7 @@ def finder():
         short = trunc(x['title'].split(':')[-1].strip(), 34)
         snapshot = f"{x['title']}. {drange(x['date'], x['end'])}. {x['time']}. {fmt_label(x['fmt'])}. {x['price']}"
         items += f'''
-            <article class="list-item" data-item data-sid="event-{x['id']}" data-kind="{x['kind']}" data-type="{x['kind']}" data-topic="{' '.join(x['topics'])}" data-fmt="{x['fmt']}" data-sub="{slug(x.get('sub', ''))}" data-audience="{' '.join(x['aud'])}"
+            <article class="list-item" data-item data-sid="event-{x['id']}" data-kind="{x['kind']}" data-type="{x['kind']}" data-topic="{' '.join(x['topics'])}" data-fmt="{x['fmt']}" data-sub="{slug(x.get('sub', ''))}" data-level="{slug(x.get('level', ''))}" data-audience="{' '.join(x['aud'])}"
               data-date="{x['date']}" data-end="{x['end']}" data-title="{e(x['title'])}" data-text="{e(text)}" data-short="{e(short)}" data-snapshot="{e(snapshot)}">
               <div class="date-block" aria-hidden="true"><span class="d">{int(dd)}</span><span class="m">{MONTHS[int(m)-1][:3]} {y}</span></div>
               <div>
@@ -242,8 +247,8 @@ def finder():
     sub_checks = ''.join(f'<label class="check"><input type="checkbox" data-filter="sub" value="{slug(s)}"> {e(s)}</label>' for s in subs)
     aud_checks = ''.join(f'<label class="check"><input type="checkbox" data-filter="audience" value="{k}"> {e(v)}</label>' for k, v in AUDIENCES.items() if k in ('professionals', 'students', 'educators', 'policymakers', 'public'))
     body = f'''
-      <h1>Find an event or course</h1>
-      <p class="lead">Events, discussion meetings and training courses in one list.</p>
+      <h1 data-finder-title>Find an event or course</h1>
+      <p class="lead" data-finder-lead>Events, discussion meetings and training courses in one list.</p>
       <!-- Combined events and training finder (REQ-211, REQ-039) -->
       <section data-listing data-page-size="8">
         <form class="big-search" role="search">
@@ -251,6 +256,8 @@ def finder():
           <input type="search" id="ev-q" data-filter="q" placeholder="Search by keyword, speaker or organiser">
           <button class="btn" type="submit">Search</button>
         </form>
+        {n("Course level was added after Paul's feedback, so someone can look for an introductory course without reading every description. Software and subject groupings come from the shared topic list rather than a second list of their own.", "REQ-211, REQ-039, REQ-017")}
+        {n("Teresa said the menu links all landed on a page that looked identical. The heading, the standfirst and the applied filter chips now change with the view, so arriving from Training courses says so.", "REQ-211, REQ-107, REQ-039", "Behaviour")}
         {n("Event type separates discussion meetings, section and local group meetings, public lectures and courses, so the menu can link straight to <a href=\'?sub=discussion-meeting\'>discussion meetings</a>. It comes from the event record, not the CRM category.", "REQ-211, REQ-039")}
         {n("One finder for events and training. Filters are topic, format, audience, type and date, using the shared taxonomy. CRM categories ('Section Group Meeting', 'Other Event (non-RSS)') are kept behind the scenes as an 'organiser' field.", "REQ-211, REQ-039, REQ-213, REQ-017")}
         {n("Is the shared taxonomy mastered in Umbraco or in Dynamics? Event tagging, group newsletters and personalisation all depend on the answer. ClerksWell recommends Umbraco, because editors maintain the tags daily and the Head of Content owns them.", "REQ-017, REQ-155", "Open question")}
@@ -267,6 +274,11 @@ def finder():
               <label class="check"><input type="checkbox" data-filter="fmt" value="in-person"> In person</label>
               <label class="check"><input type="checkbox" data-filter="fmt" value="online"> Online</label>
               <label class="check"><input type="checkbox" data-filter="fmt" value="hybrid"> Hybrid</label>
+            </fieldset>
+            <fieldset class="facet"><legend>Course level</legend>
+              <label class="check"><input type="checkbox" data-filter="level" value="foundation"> Foundation</label>
+              <label class="check"><input type="checkbox" data-filter="level" value="intermediate"> Intermediate</label>
+              <label class="check"><input type="checkbox" data-filter="level" value="advanced"> Advanced</label>
             </fieldset>
             <fieldset class="facet"><legend>Topic</legend>{topic_checks}</fieldset>
             <fieldset class="facet"><legend>Who it is for</legend>{aud_checks}</fieldset>
@@ -327,12 +339,13 @@ def event():
               </div>
               <div class="tab-panel" id="ev-speakers"><div class="grid grid-2">
                 <div class="card"><div class="wf-placeholder avatar">Photo</div><h3 class="card-title">Dr Imogen Hale</h3><p class="card-text">Author, University of Eastwick</p></div>
-                <div class="card"><div class="wf-placeholder avatar">Photo</div><h3 class="card-title">Professor Daniel Mensah</h3><p class="card-text">Proposer of the vote of thanks</p></div>
+                <div class="card speaker-no-photo"><h3 class="card-title">Professor Daniel Mensah</h3><p class="card-text">Proposer of the vote of thanks</p></div>
               </div></div>
-              <div class="tab-panel" id="ev-organiser"><p>Organised by the Royal Statistical Society. Questions: <a href="#">events@rss.org.uk</a></p></div>
+              <div class="tab-panel" id="ev-organiser"><p>Organised by the Royal Statistical Society. Questions: <a href="mailto:events@rss.org.uk">events@rss.org.uk</a></p></div>
               <div class="tab-panel" id="ev-costs"><p>Free for everyone. Booking is required for both in-person and online places.</p></div>
             </div>
-            {n("Tabbed detail for speakers, organiser and costs, as asked for in the events specification. Tabs stack as sections on mobile.", "REQ-209, REQ-211")}
+            {n("Tabbed detail for speakers, organiser and costs, from the events specification. RSS has since said it is happy to review a version without tabs, with dates, price and booking at the top and the detail in sections below, which is our recommendation. Tabs stack as sections on mobile.", "REQ-209, REQ-211, REQ-230")}
+            {n("Paul asked whether a speaker photograph can be switched off when there is no image. It can: the second speaker here has none, and the card closes up rather than leaving a blank box.", "REQ-202, REQ-013", "Behaviour")}
             <div class="share-row"><span class="wf-meta">Share:</span><a href="#">LinkedIn</a><a href="#">Bluesky</a><a href="#">Email</a><button class="btn-link" type="button" data-copy-link>Copy link</button></div>
             {n("Share links use an automatically generated card: title, date and image.", "REQ-105, REQ-057")}
           </div>
@@ -534,7 +547,7 @@ def conference():
         <div class="wf-placeholder ratio-16-9">Image or video 16:9</div>
       </section>
       {n("'Book now' is the primary call to action, high contrast and repeated at key points down the page.", "REQ-225")}
-      <nav class="audience-strip" aria-label="On this page"><a href="#key-dates">Key dates</a><a href="#speakers">Speakers</a><a href="#programme">Programme</a><a href="#tickets">Tickets</a><a href="#attending">Attending</a><a href="#sponsors">Sponsors</a><a href="#future">Future conferences</a></nav>
+      <nav class="audience-strip" aria-label="On this page"><a href="#key-dates">Key dates</a><a href="#speakers">Speakers</a><a href="#programme">Programme</a><a href="#tickets">Tickets</a><a href="#attending">Attending</a><a href="#submissions">Submit a talk</a><a href="#organisers">Organisers</a><a href="#sponsors">Sponsorship</a><a href="#future">Future conferences</a></nav>
 
       <section class="grid grid-3" id="key-dates" aria-label="Key dates">
         <div class="stat-item"><div class="stat-value">15 Jan</div><div class="stat-title">Call for talks opens</div></div>
@@ -588,11 +601,65 @@ def conference():
         {n("Attendee information: the app, logistics and FAQs.", "REQ-227")}
       </section>
 
+      <section id="submissions" aria-labelledby="sub-title">
+        <h2 class="section-title" id="sub-title">Submit a session, talk or poster</h2>
+        <div class="grid grid-3">
+          <article class="card"><h3 class="card-title">Invited sessions</h3><p class="card-text">Propose a themed session with several speakers. Closes 31 January 2027.</p><p><a class="card-link" href="#">Submission guidance and form</a></p></article>
+          <article class="card"><h3 class="card-title">Contributed talks</h3><p class="card-text">Offer a 20-minute talk on your own work. Closes 28 February 2027.</p><p><a class="card-link" href="#">Submission guidance and form</a></p></article>
+          <article class="card"><h3 class="card-title">Posters</h3><p class="card-text">Present a poster in the exhibition hall. Closes 31 March 2027.</p><p><a class="card-link" href="#">Submission guidance and form</a></p></article>
+        </div>
+        {n("Added after Paul\'s feedback: there was nowhere for submission information or links. Each call for submissions is a content block with its own deadline, so the section can open and close through the year without a developer.", "REQ-226, REQ-011", "CMS")}
+        {n("Do submissions run through Umbraco Forms on the website, or through a separate abstract management system? If the latter, this section links out to it.", "REQ-226, REQ-082", "Open question")}
+      </section>
+
+      <section id="organisers" aria-labelledby="org-title">
+        <h2 class="section-title" id="org-title">Committee and organisers</h2>
+        <p>The Conference Board, the programme committee and the staff team behind the conference.</p>
+        <p><a class="btn btn-secondary" href="#">Who organises the conference</a></p>
+        {n("Moved out of the sponsors section after Paul\'s feedback, where it sat oddly, into a section of its own with a visible link.", "REQ-231, REQ-233")}
+      </section>
+
       <section id="sponsors" aria-labelledby="spn-title">
-        <h2 class="section-title" id="spn-title">Sponsors and exhibitors</h2>
-        <div class="grid grid-4">{"".join('<div class="wf-placeholder logo">Sponsor logo</div>' for _ in range(8))}</div>
-        <p><a href="#">Committee and organisers</a></p>
-        {n("Named non-developer owners upload sponsor logos, with size guidance and automatic optimisation. The Conference Board is listed on its own page.", "REQ-231, REQ-232", "CMS")}
+        <h2 class="section-title" id="spn-title">Sponsorship and exhibiting</h2>
+        <div class="grid grid-2">
+          <article class="card">
+            <h3 class="card-title">Sponsors</h3>
+            <p class="card-text">Packages from headline sponsorship to session and prize sponsorship.</p>
+            <div class="grid grid-3">{"".join('<div class="wf-placeholder logo">Sponsor logo</div>' for _ in range(3))}</div>
+          </article>
+          <article class="card">
+            <h3 class="card-title">Exhibitors</h3>
+            <p class="card-text">Stands in the exhibition hall, where delegates spend their breaks.</p>
+            <div class="grid grid-3">{"".join('<div class="wf-placeholder logo">Exhibitor logo</div>' for _ in range(3))}</div>
+          </article>
+        </div>
+        <div class="split" style="margin-top:1.5rem">
+          <div>
+            <h3 class="h4">Interested in sponsoring or exhibiting?</h3>
+            <p><a href="#">Download the sponsorship and exhibition brochure (PDF)</a></p>
+            <form class="panel" data-validate novalidate>
+              <div class="field"><label for="sp-name">Name</label><input type="text" id="sp-name" name="name" required></div>
+              <div class="field"><label for="sp-org">Organisation</label><input type="text" id="sp-org" name="org" required></div>
+              <div class="field"><label for="sp-email">Email</label><input type="email" id="sp-email" name="email" required></div>
+              <div class="field"><label for="sp-int">What are you interested in?</label>
+                <select id="sp-int" name="interest" required>
+                  <option value="">Choose one</option>
+                  <option>Sponsorship</option>
+                  <option>Exhibiting</option>
+                  <option>Both</option>
+                </select></div>
+              <div class="field"><label for="sp-msg">Anything else (optional)</label><textarea id="sp-msg" name="msg" rows="3"></textarea></div>
+              <button class="btn" type="submit">Send enquiry</button>
+              <p class="form-success" hidden>Thank you. The conference team will reply within three working days.</p>
+            </form>
+          </div>
+          <div>
+            <div class="wf-placeholder ratio-16-9">Sponsorship video 16:9</div>
+            <p class="wf-meta">The promotional video for sponsors sits here, with a transcript below it.</p>
+          </div>
+        </div>
+        {n("Rebuilt after Paul\'s feedback: sponsors and exhibitors are now listed separately, there is a brochure download, an enquiry form like the in-house training one, and a slot for the sponsorship video. The media slot takes an image or a video, so the same block serves both.", "REQ-231, REQ-232, REQ-082, REQ-013")}
+        {n("Named non-developer owners upload sponsor and exhibitor logos, with size guidance and automatic optimisation.", "REQ-231, REQ-232", "CMS")}
       </section>
 
       <section id="future" aria-labelledby="fut-title">
@@ -627,15 +694,18 @@ def submit_event():
           <label class="check"><input type="radio" name="fmt" value="online"> Online</label>
           <label class="check"><input type="radio" name="fmt" value="hybrid"> Hybrid</label>
         </fieldset>
-        <fieldset class="field"><legend>Is there a charge?</legend>
-          <label class="check"><input type="radio" name="charge" value="free" required data-error="Tell us whether the event is free"> Free</label>
-          <label class="check"><input type="radio" name="charge" value="paid" data-reveal="charge-detail"> Charged</label>
-        </fieldset>
-        <div class="reveal" id="charge-detail" hidden>
-          <div class="field"><label for="se-price">Prices (member and non-member)</label><input type="text" id="se-price" name="price"></div>
-          {n("RSS was explicit: sections and groups never handle bookings or payments themselves. Every registration, charged or free, goes through the website into Dynamics, so there is no external booking link option. Extra registration questions are added to Dynamics where it can hold them, kept in the CMS for a set period if not, and never emailed to organisers.", "REQ-203, REQ-205")}
+        <div class="field" id="se-loc-field"><label for="se-location">Location</label><input type="text" id="se-location" name="location" required data-error="Give a location, or the platform if the event is online"><p class="field-hint">A venue and town for an in-person event, or the platform if it is online. Location is required on every listing, so the finder\'s place filter works.</p></div>
+        <div class="field"><label for="se-speakers">Speakers</label><textarea id="se-speakers" name="speakers" rows="3"></textarea><p class="field-hint">One per line: name, role and organisation. These appear on the event page.</p></div>
+        {n("Added after Paul\'s feedback: the submission form had no box for location or speakers, although the listing showed both. Speaker photographs are optional and the layout copes without them (see the event page).", "REQ-203, REQ-204, REQ-249")}
+        <div class="panel surface">
+          <p><strong>Free events only.</strong> Section and local group events submitted here must be free to attend. If you want to charge, contact the events team and they will set the event up, because prices cannot be added to a web-submitted event afterwards.</p>
+          <p><a href="mailto:events@rss.org.uk">events@rss.org.uk</a></p>
         </div>
-        <fieldset class="field"><legend>Topics</legend>{topic_checks}</fieldset>
+        {n("Changed after Paul\'s feedback: the charge question has gone. Today only free group events can be submitted, because the CRM cannot add pricing to an event created from the website, so offering it would create events that staff have to duplicate by hand. Registration for these free events still runs through the website into Dynamics.", "REQ-203, REQ-205, REQ-154")}
+        {n("Is lifting that CRM limitation in scope, so officers can submit charged events directly? And separately, Paul raised how external events, where RSS does not handle registration, should be submitted. Neither is current functionality.", "REQ-203", "Open question")}
+        <fieldset class="field"><legend>Topics</legend>{topic_checks}
+          <p class="field-hint">The same topic list the rest of the site uses, so a tagged event appears on matching topic and group pages. Paul asked where it comes from: it is the shared taxonomy in REQ-017, owned by the Head of Content.</p>
+        </fieldset>
         <div class="field"><label for="se-desc">Description</label><textarea id="se-desc" name="desc" rows="5" required></textarea></div>
         <div class="field"><label for="se-file">Flyer or programme (optional)</label><input type="file" id="se-file" name="file" accept=".pdf,.docx,.jpg,.png"><p class="field-hint">PDF, DOCX, JPG or PNG, up to 25 MB.</p></div>
         {n("Uploads accept only approved file types and sizes; names are normalised and double extensions rejected.", "REQ-254, REQ-255, REQ-257")}

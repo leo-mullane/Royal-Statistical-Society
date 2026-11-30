@@ -24,6 +24,7 @@
             <li><a href="#strategy">Strategy</a></li>
             <li><a href="#governance">Governance</a></li>
             <li><a href="#reports">Annual reports</a></li>
+            <li><a href="#people">Our people</a></li>
             <li><a href="#advertise">Advertise with us</a></li>
             <li><a href="#contact">Contact us</a></li>
             <li><a href="#security">Report a security issue</a></li>
@@ -39,11 +40,30 @@
           <div class="accordion"><div class="accordion-item"><button class="accordion-title" type="button">Council and trustees <span class="accordion-icon" aria-hidden="true">&#9662;</span></button><div class="accordion-content"><p>List of trustees with roles and terms.</p></div></div><div class="accordion-item"><button class="accordion-title" type="button">Committees <span class="accordion-icon" aria-hidden="true">&#9662;</span></button><div class="accordion-content"><p>Committees and their terms of reference.</p></div></div></div>
           <h2 id="reports">Annual reports</h2>
           <ul><li><a href="#">Annual report and accounts 2025 (PDF, 2.1 MB)</a></li><li><a href="#">Annual report and accounts 2024 (PDF, 1.9 MB)</a></li></ul>
+          <h2 id="people">Our people</h2>
+          <p>Who to contact, by team. Every team has a named inbox, and staff profiles carry a role and a short description of what they cover.</p>
+          <table class="data-table">
+            <thead><tr><th scope="col">Team</th><th scope="col">What they cover</th><th scope="col">Contact</th></tr></thead>
+            <tbody>
+              <tr><td>Membership</td><td>Joining, renewals, concessions, member records</td><td><a href="mailto:membership@rss.org.uk">membership@rss.org.uk</a><br>020 7638 8998</td></tr>
+              <tr><td>Professional Services</td><td>CStat, GradStat, Data Analyst, accreditation</td><td><a href="mailto:profservices@rss.org.uk">profservices@rss.org.uk</a></td></tr>
+              <tr><td>Events and training</td><td>Conference, meetings, courses, bookings</td><td><a href="mailto:events@rss.org.uk">events@rss.org.uk</a></td></tr>
+              <tr><td>Policy and research</td><td>Consultations, briefings, evidence</td><td><a href="mailto:policy@rss.org.uk">policy@rss.org.uk</a></td></tr>
+              <tr><td>Press office</td><td>Media enquiries and expert comment</td><td><a href="mailto:press@rss.org.uk">press@rss.org.uk</a><br>07700 900000 (out of hours)</td></tr>
+              <tr><td>Groups and volunteering</td><td>Sections, local groups, Statisticians for Society</td><td><a href="mailto:groups@rss.org.uk">groups@rss.org.uk</a></td></tr>
+            </tbody>
+          </table>
+          <p><a href="#">Staff directory, by team</a> &middot; <a href="#">Council and committee members</a></p>
+          <div class="wf-note" data-note="1"><span class="wf-note-label">Behaviour</span>Added after RSS's feedback: there was no staff page and no contact details anywhere, only a form. This is a team-by-team directory with a named inbox and phone number for each, which is what most people want, plus a route into individual staff profiles. Addresses and numbers here are placeholders. <span class="wf-req">REQ-029, REQ-011</span></div>
+          <div class="wf-note" data-note="2"><span class="wf-note-label">CMS</span>Staff profiles are a content type, so the directory builds itself from them: add a person once, with a team and a role, and they appear here and anywhere else the team is listed. <span class="wf-req">REQ-011, REQ-017</span></div>
+          <div class="wf-note query" data-note="3"><span class="wf-note-label">Open question</span>Q: Which staff should be listed individually, and which teams want a shared inbox only? We also need the real addresses and numbers. <span class="wf-req">REQ-029</span></div>
           <h2 id="advertise">Advertise with us</h2>
           <p>Banner and sponsored placements on the website and in newsletters.</p>
-          <div class="wf-note" data-note="1"><span class="wf-note-label">Behaviour</span>Advertising slots on the website and in newsletters, with impressions and click-throughs reported. <span class="wf-req">REQ-093</span></div>
-          <div class="wf-note" data-note="2"><span class="wf-note-label">Behaviour</span>Banner advert income is included in ecommerce reporting. <span class="wf-req">REQ-116</span></div>
+          <div class="wf-note" data-note="4"><span class="wf-note-label">Behaviour</span>Advertising slots on the website and in newsletters, with impressions and click-throughs reported. <span class="wf-req">REQ-093</span></div>
+          <div class="wf-note" data-note="5"><span class="wf-note-label">Behaviour</span>Banner advert income is included in ecommerce reporting. <span class="wf-req">REQ-116</span></div>
           <h2 id="contact">Contact us</h2>
+          <p>Head office: Royal Statistical Society, 12 Errol Street, London EC1Y 8LX. Switchboard 020 7638 8998, Monday to Friday, 9am to 5pm. General enquiries <a href="mailto:rss@rss.org.uk">rss@rss.org.uk</a>. For a specific team, see <a href="#people">Our people</a>.</p>
+          <p>Or send us a message and it will reach the right team:</p>
           <form class="panel" data-validate novalidate>
             <div class="field"><label for="c-topic">What is it about?</label><select id="c-topic" name="topic" required><option value="">Choose a topic</option><option>Membership</option><option>Events and training</option><option>Professional status</option><option>Media enquiry</option><option>Something else</option></select></div>
             <div class="field"><label for="c-name">Name</label><input type="text" id="c-name" name="name" required></div>
@@ -52,10 +72,10 @@
             <button class="btn" type="submit">Send</button>
             <p class="form-success" hidden>Thank you. We have emailed you a copy and will reply within three working days.</p>
           </form>
-          <div class="wf-note" data-note="3"><span class="wf-note-label">Behaviour</span>Each topic goes to the right team. A confirmation email is sent automatically. <span class="wf-req">REQ-150, REQ-082, REQ-085</span></div>
+          <div class="wf-note" data-note="6"><span class="wf-note-label">Behaviour</span>Each topic goes to the right team. A confirmation email is sent automatically. <span class="wf-req">REQ-150, REQ-082, REQ-085</span></div>
           <h2 id="security">Report a security issue</h2>
-          <p>If you think you have found a vulnerability in our website, <a href="#">report it using this form</a>. Please do not disclose it publicly until we have responded.</p>
-          <div class="wf-note" data-note="4"><span class="wf-note-label">Behaviour</span>Vulnerability reporting form, linked from the footer. <span class="wf-req">REQ-069</span></div>
+          <p>If you think you have found a vulnerability in our website, <a href="mailto:security@rss.org.uk">email security@rss.org.uk</a>. Please do not disclose it publicly until we have responded.</p>
+          <div class="wf-note" data-note="7"><span class="wf-note-label">Behaviour</span>Vulnerability reporting form, linked from the footer. <span class="wf-req">REQ-069</span></div>
         </div>
       </div>
 

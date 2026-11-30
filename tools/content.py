@@ -118,7 +118,7 @@ EVENTS = [
 ]
 
 NEWS = [
-    dict(id='stats-commission', kind='press', title='RSS responds to the Statistics Commission report', date='2026-10-28', topics=['official'], featured=True,
+    dict(id='stats-commission', kind='news', title='RSS responds to the Statistics Commission report', date='2026-10-28', topics=['official'], featured=True,
          summary='The Society welcomes the report\'s focus on user needs and sets out three priorities for implementation.'),
     dict(id='guy-medals', kind='news', title='Nominations open for the 2027 Guy Medals', date='2026-10-22', topics=['methods'],
          summary='Nominate a colleague for the Society\'s highest honours. Nominations close on 31 January 2027.'),
@@ -128,13 +128,23 @@ NEWS = [
          summary='Help journalists and the public understand the numbers. Applications close on 30 November.'),
     dict(id='data-analyst', kind='news', title='Data Analyst professional status: what has changed', date='2026-10-09', topics=['datasci'],
          summary='Simpler evidence requirements and a new route for apprentices, from 1 November.'),
-    dict(id='lfs-statement', kind='press', rawtype='Statement', title='Statement on the Labour Force Survey', date='2026-10-02', topics=['official', 'social'],
+    dict(id='lfs-statement', kind='news', title='Statement on the Labour Force Survey', date='2026-10-02', topics=['official', 'social'],
          summary='The Society\'s response to the latest update on the quality of labour market statistics.'),
     dict(id='rwds-validation', kind='news', title='From Real World Data Science: validating clinical prediction models', date='2026-09-25', topics=['health', 'datasci'], source='Real World Data Science',
          summary='A practical checklist for anyone building or buying a clinical risk model.'),
+    dict(id='mersey-prize', kind='group', title='Merseyside Local Group announces its 2026 prize winner', date='2026-09-20', topics=['public'],
+         summary='The group\'s annual prize for an outstanding student project goes to a dissertation on hospital waiting times.'),
+    dict(id='official-stats-agm', kind='group', title='Official Statistics Section: AGM papers published', date='2026-09-12', topics=['official'],
+         summary='Papers and nominations for the section AGM in November are now available to members.'),
+    dict(id='schools-resources', kind='news', title='New classroom resources for teaching data handling', date='2026-10-30', topics=['education', 'public'],
+         summary='Free lesson plans and datasets for key stages 3 and 4, written with teachers.'),
+    dict(id='business-forecasting', kind='news', title='Guidance on forecasting for business planning', date='2026-10-12', topics=['business', 'methods'],
+         summary='What boards should ask of a forecast, and the uncertainty they should expect to see.'),
+    dict(id='rse-computing', kind='news', title='Statistical computing: reproducibility guidance updated', date='2026-09-28', topics=['computing', 'datasci'],
+         summary='Updated advice on version control, environments and sharing code alongside published analysis.'),
     dict(id='keynotes', kind='news', title='First keynote speakers announced for RSS Conference 2027', date='2026-09-18', topics=['methods'],
          summary='Three plenary speakers confirmed for Edinburgh, with the call for talks opening in January.'),
-    dict(id='medical-committee', kind='callout', title='Medical Section seeks new committee members', date='2026-09-10', topics=['health'],
+    dict(id='medical-committee', kind='group', title='Medical Section seeks new committee members', date='2026-09-10', topics=['health'],
          summary='Two committee places are open for 2027. Members of any grade can stand.'),
 ]
 
@@ -194,9 +204,6 @@ GROUPS = [
     dict(id='nigeria', kind='local', title='Nigeria Local Group', region='International', topics=['public']),
     dict(id='singapore', kind='local', title='Singapore Local Group', region='International', topics=['public']),
     dict(id='quality', kind='sig', title='Quality Improvement SIG', region='UK-wide', topics=['business']),
-    dict(id='sports', kind='sig', title='Statistics in Sport SIG', region='UK-wide', topics=['public']),
-    dict(id='history', kind='sig', title='History of Statistics SIG', region='UK-wide', topics=['public']),
-    dict(id='primary-health', kind='sig', title='Primary Health Care SIG', region='UK-wide', topics=['health']),
 ]
 GROUP_KINDS = {'section': 'Section', 'local': 'Local group', 'sig': 'Special interest group'}
 

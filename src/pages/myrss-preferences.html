@@ -25,14 +25,14 @@
       <div class="myrss-layout" data-show-for="registered member lapsed" hidden>
         <nav class="sidenav" aria-label="MyRSS">
           <h2>MyRSS</h2>
-          <ul><li><a href="~/pages/myrss.html">Dashboard</a></li><li><a href="~/pages/myrss-profile.html">Profile and directory listings</a></li><li><a href="~/pages/myrss-bookings.html">My events and training</a></li><li><a href="~/pages/myrss-payments.html">Payments and receipts</a></li><li><a href="~/pages/myrss-groups.html">Sections and groups</a></li><li><a href="~/pages/myrss-preferences.html" aria-current="page">Newsletters and preferences</a></li><li data-show-for="registered" hidden><a href="~/pages/myrss-accreditation.html">Accreditation applications</a></li><li><a href="~/pages/home.html" data-sign-out>Sign out</a></li></ul>
+          <ul><li><a href="~/pages/myrss.html">Dashboard</a></li><li><a href="~/pages/myrss-profile.html">Profile and directory listings</a></li><li><a href="~/pages/myrss-bookings.html">My events and training</a></li><li><a href="~/pages/myrss-payments.html">Payments and receipts</a></li><li><a href="~/pages/myrss-groups.html">Sections and groups</a></li><li><a href="~/pages/myrss-preferences.html" aria-current="page">Newsletters and preferences</a></li><li><a href="~/pages/myrss-discounts.html">Member discounts</a></li><li><a href="~/pages/myrss-updates.html">Member Update</a></li><li data-show-for="member lapsed" hidden><a href="~/pages/myrss-apply.html">Professional award applications</a></li><li data-show-for="registered" hidden><a href="~/pages/myrss-accreditation.html">Accreditation applications</a></li><li><a href="~/pages/home.html" data-sign-out>Sign out</a></li></ul>
         </nav>
         <div>
           <h1>Newsletters and preferences</h1>
 
           <form data-validate novalidate>
             <fieldset class="field"><legend>Newsletters</legend>
-              <label class="check"><input type="checkbox" name="nl" checked> Members</label>
+              <label class="check"><input type="checkbox" name="nl" checked> RSS member newsletter</label>
               <label class="check"><input type="checkbox" name="nl" checked> Events</label>
               <label class="check"><input type="checkbox" name="nl"> Training</label>
               <label class="check"><input type="checkbox" name="nl"> Conference</label>
@@ -42,10 +42,11 @@
               <label class="check"><input type="checkbox" name="other"> Offers from partners</label>
               <label class="check"><input type="checkbox" name="other" checked> Requests to take part in research</label>
             </fieldset>
-            <button class="btn" type="submit">Save preferences</button> <button class="btn-link" type="button">Unsubscribe from everything</button>
+            <button class="btn" type="submit">Save preferences</button> <button class="btn-link" type="button" data-unsub-all>Unsubscribe from everything</button>
+            <p class="form-success" data-unsub-done hidden>You have been unsubscribed from every RSS newsletter. Tick any box above and save to start receiving one again.</p>
             <p class="form-success" hidden>Saved. Changes can take up to an hour to reach our mailing lists.</p>
           </form>
-          <div class="wf-note" data-note="1"><span class="wf-note-label">Integration</span>RSS confirmed MyRSS offers these five newsletters: Members, Events, Training, Conference and Statisticians for Society. The footer sign-up offers the same five. Dynamics is the master for subscriptions, so a change here is written to the member record and the sending platform follows it. Every newsletter carries an unsubscribe link back to this page. <span class="wf-req">REQ-159, REQ-160, REQ-245</span></div>
+          <div class="wf-note" data-note="1"><span class="wf-note-label">Integration</span>RSS confirmed MyRSS offers these five newsletters: the RSS member newsletter, Events, Training, Conference and Statisticians for Society. Renamed from the old monthly news title at RSS's request, since it is not monthly. The footer sign-up offers the same five. Dynamics is the master for subscriptions, so a change here is written to the member record and the sending platform follows it. Every newsletter carries an unsubscribe link back to this page. <span class="wf-req">REQ-159, REQ-160, REQ-245</span></div>
           <div class="wf-note" data-note="2"><span class="wf-note-label">Behaviour</span>Section and local group newsletters are separate: there are 55 of those, subscribed through Sections and groups rather than listed here. <span class="wf-req">REQ-163, REQ-167, REQ-182</span></div>
           <div class="wf-note" data-note="3"><span class="wf-note-label">CMS</span>Newsletters are built in a drag-and-drop editor with templates that pull in upcoming events, training and tagged news, with reporting on every send. <span class="wf-req">REQ-161, REQ-162, REQ-164, REQ-166</span></div>
           <div class="wf-note" data-note="4"><span class="wf-note-label">Integration</span>All website and newsletter email goes through a dedicated delivery service with its own sending IP, replacing Kentico's Office 365 basic-authentication sending before launch. Microsoft is disabling SMTP basic authentication by default from the end of December 2026. RSS's DPO has accepted EU data residency. <span class="wf-req">REQ-293, REQ-066</span></div>

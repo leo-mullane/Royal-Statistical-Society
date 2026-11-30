@@ -34,7 +34,7 @@ def resources():
 
 def journalists():
     n = Notes()
-    press = [x for x in NEWS if x['kind'] == 'press']
+    press = [x for x in NEWS if x['kind'] == 'news'][:4]
     body = f'''
       <div class="split">
         <div>
@@ -48,7 +48,7 @@ def journalists():
             <ul class="stack"><li><a href="~/pages/policy.html">Briefing: understanding excess deaths</a></li><li><a href="#">A journalist's guide to risk</a></li><li><a href="#">Ten questions to ask of any statistic</a></li></ul></section>
         </div>
         <aside class="stack">
-          <div class="panel surface"><h2 class="h4">Press office</h2><p><a href="#">press@rss.org.uk</a><br>020 7638 8998 (placeholder)<br>Out of hours: 07700 900000 (placeholder)</p></div>
+          <div class="panel surface"><h2 class="h4">Press office</h2><p><a href="mailto:press@rss.org.uk">press@rss.org.uk</a><br>020 7638 8998 (placeholder)<br>Out of hours: 07700 900000 (placeholder)</p></div>
           <div class="panel"><h2 class="h4">Find an expert for comment</h2><p>Our Statistical Ambassadors are trained to work with the media.</p><a href="~/pages/find-an-expert.html">Search experts</a></div>
         </aside>
       </div>
@@ -87,6 +87,20 @@ def experts():
     body = f'''
       <h1>Find an expert</h1>
       <p class="lead">Check someone's professional status, or find a qualified statistician to work with.</p>
+      <div class="grid grid-3">
+        <article class="card"><h2 class="card-title">Professional Register</h2><p class="card-text">The public record of who holds CStat, GradStat, Data Analyst and AdvDSP. Use it to verify a qualification.</p></article>
+        <article class="card"><h2 class="card-title">Consultants Directory</h2><p class="card-text">Members who offer statistical consultancy, for anyone looking to commission work.</p></article>
+        <article class="card"><h2 class="card-title">Fellows Directory</h2><p class="card-text">A members-only directory for finding and contacting other Fellows.</p></article>
+      </div>
+      {n("Stella asked for more on what each register and directory is for, since the three serve different purposes. A short card each, above the tabs, does that without a separate page.", "REQ-192, REQ-194, REQ-193")}
+      <div class="panel surface" data-show-for="member lapsed" hidden>
+        <h2 class="h4">Your own listings</h2>
+        <p>You choose which of these you appear in, and what they show. Nothing is published without your consent.</p>
+        <p><a class="btn btn-secondary" href="~/pages/myrss-profile.html#directories">Manage your listings in MyRSS</a></p>
+      </div>
+      <p data-show-for="guest" class="wf-meta">Members choose whether to appear in these directories, and manage their own entry in MyRSS.</p>
+      {n("Added after Stella\'s feedback: the page now links members to MyRSS to opt in or out and update their entry. It shows for members and lapsed members, with a line of explanation for everyone else. Use View as to compare.", "REQ-196, REQ-193, REQ-011", "Behaviour")}
+      {n("Is \"Find an expert\" the right name, given it covers verifying a qualification as well as hiring someone? Stella asked us to propose alternatives, and where else on the site it should be offered. Our suggestion: keep one page, name it \"Registers and directories\" in the Resources menu, and link to it from Membership, Professional development and For journalists.", "REQ-192, REQ-253, REQ-027", "Open question")}
       <div class="tabs" role="tablist">
         <button class="tab active" type="button" data-tab="d-register" data-tab-key="register">Professional Register</button>
         <button class="tab" type="button" data-tab="d-consultants" data-tab-key="consultants">Consultants Directory</button>
@@ -109,6 +123,7 @@ def experts():
         </div>
       </div>
       {n("Each directory keeps its own search; nothing here searches all three at once. A single 'Find an expert' search across every directory is ClerksWell's suggestion REQ-284 (a Could), so it is not built. The tabs only put the existing directories on one page.", "REQ-284", "Proposed")}
+      {n("Stella asked whether the default list should be blank until someone searches. We show it because a register people browse is more useful open than empty, and an empty page gives no sense of what is in it. The order is not a ranking: it is the index order. If you would rather it started blank, we will set it that way.", "REQ-192, REQ-037", "Open question")}
 '''
     page('find-an-expert.html', 'Find an expert', body, 'resources', [('Resources', '~/pages/resources.html'), ('Find an expert', None)])
 
@@ -192,6 +207,7 @@ def about():
             <li><a href="#strategy">Strategy</a></li>
             <li><a href="#governance">Governance</a></li>
             <li><a href="#reports">Annual reports</a></li>
+            <li><a href="#people">Our people</a></li>
             <li><a href="#advertise">Advertise with us</a></li>
             <li><a href="#contact">Contact us</a></li>
             <li><a href="#security">Report a security issue</a></li>
@@ -207,11 +223,30 @@ def about():
           <div class="accordion"><div class="accordion-item"><button class="accordion-title" type="button">Council and trustees <span class="accordion-icon" aria-hidden="true">&#9662;</span></button><div class="accordion-content"><p>List of trustees with roles and terms.</p></div></div><div class="accordion-item"><button class="accordion-title" type="button">Committees <span class="accordion-icon" aria-hidden="true">&#9662;</span></button><div class="accordion-content"><p>Committees and their terms of reference.</p></div></div></div>
           <h2 id="reports">Annual reports</h2>
           <ul><li><a href="#">Annual report and accounts 2025 (PDF, 2.1 MB)</a></li><li><a href="#">Annual report and accounts 2024 (PDF, 1.9 MB)</a></li></ul>
+          <h2 id="people">Our people</h2>
+          <p>Who to contact, by team. Every team has a named inbox, and staff profiles carry a role and a short description of what they cover.</p>
+          <table class="data-table">
+            <thead><tr><th scope="col">Team</th><th scope="col">What they cover</th><th scope="col">Contact</th></tr></thead>
+            <tbody>
+              <tr><td>Membership</td><td>Joining, renewals, concessions, member records</td><td><a href="mailto:membership@rss.org.uk">membership@rss.org.uk</a><br>020 7638 8998</td></tr>
+              <tr><td>Professional Services</td><td>CStat, GradStat, Data Analyst, accreditation</td><td><a href="mailto:profservices@rss.org.uk">profservices@rss.org.uk</a></td></tr>
+              <tr><td>Events and training</td><td>Conference, meetings, courses, bookings</td><td><a href="mailto:events@rss.org.uk">events@rss.org.uk</a></td></tr>
+              <tr><td>Policy and research</td><td>Consultations, briefings, evidence</td><td><a href="mailto:policy@rss.org.uk">policy@rss.org.uk</a></td></tr>
+              <tr><td>Press office</td><td>Media enquiries and expert comment</td><td><a href="mailto:press@rss.org.uk">press@rss.org.uk</a><br>07700 900000 (out of hours)</td></tr>
+              <tr><td>Groups and volunteering</td><td>Sections, local groups, Statisticians for Society</td><td><a href="mailto:groups@rss.org.uk">groups@rss.org.uk</a></td></tr>
+            </tbody>
+          </table>
+          <p><a href="#">Staff directory, by team</a> &middot; <a href="#">Council and committee members</a></p>
+          {n("Added after RSS\'s feedback: there was no staff page and no contact details anywhere, only a form. This is a team-by-team directory with a named inbox and phone number for each, which is what most people want, plus a route into individual staff profiles. Addresses and numbers here are placeholders.", "REQ-029, REQ-011")}
+          {n("Staff profiles are a content type, so the directory builds itself from them: add a person once, with a team and a role, and they appear here and anywhere else the team is listed.", "REQ-011, REQ-017", "CMS")}
+          {n("Which staff should be listed individually, and which teams want a shared inbox only? We also need the real addresses and numbers.", "REQ-029", "Open question")}
           <h2 id="advertise">Advertise with us</h2>
           <p>Banner and sponsored placements on the website and in newsletters.</p>
           {n("Advertising slots on the website and in newsletters, with impressions and click-throughs reported.", "REQ-093")}
           {n("Banner advert income is included in ecommerce reporting.", "REQ-116")}
           <h2 id="contact">Contact us</h2>
+          <p>Head office: Royal Statistical Society, 12 Errol Street, London EC1Y 8LX. Switchboard 020 7638 8998, Monday to Friday, 9am to 5pm. General enquiries <a href="mailto:rss@rss.org.uk">rss@rss.org.uk</a>. For a specific team, see <a href="#people">Our people</a>.</p>
+          <p>Or send us a message and it will reach the right team:</p>
           <form class="panel" data-validate novalidate>
             <div class="field"><label for="c-topic">What is it about?</label><select id="c-topic" name="topic" required><option value="">Choose a topic</option><option>Membership</option><option>Events and training</option><option>Professional status</option><option>Media enquiry</option><option>Something else</option></select></div>
             <div class="field"><label for="c-name">Name</label><input type="text" id="c-name" name="name" required></div>
@@ -222,7 +257,7 @@ def about():
           </form>
           {n("Each topic goes to the right team. A confirmation email is sent automatically.", "REQ-150, REQ-082, REQ-085")}
           <h2 id="security">Report a security issue</h2>
-          <p>If you think you have found a vulnerability in our website, <a href="#">report it using this form</a>. Please do not disclose it publicly until we have responded.</p>
+          <p>If you think you have found a vulnerability in our website, <a href="mailto:security@rss.org.uk">email security@rss.org.uk</a>. Please do not disclose it publicly until we have responded.</p>
           {n("Vulnerability reporting form, linked from the footer.", "REQ-069")}
         </div>
       </div>
@@ -305,9 +340,12 @@ def sign_in():
 
 def myrss_shell(current, inner, n, title):
     links = [('myrss.html', 'Dashboard'), ('myrss-profile.html', 'Profile and directory listings'), ('myrss-bookings.html', 'My events and training'),
-             ('myrss-payments.html', 'Payments and receipts'), ('myrss-groups.html', 'Sections and groups'), ('myrss-preferences.html', 'Newsletters and preferences')]
+             ('myrss-payments.html', 'Payments and receipts'), ('myrss-groups.html', 'Sections and groups'), ('myrss-preferences.html', 'Newsletters and preferences'),
+             ('myrss-discounts.html', 'Member discounts'), ('myrss-updates.html', 'Member Update')]
     cur = ' aria-current="page"'
     lis = ''.join(f'<li><a href="~/pages/{f}"{cur if f == current else ""}>{e(t)}</a></li>' for f, t in links)
+    scur = cur if current == 'myrss-apply.html' else ''
+    lis += f'<li data-show-for="member lapsed" hidden><a href="~/pages/myrss-apply.html"{scur}>Professional award applications</a></li>'
     acur = cur if current == 'myrss-accreditation.html' else ''
     lis += f'<li data-show-for="registered" hidden><a href="~/pages/myrss-accreditation.html"{acur}>Accreditation applications</a></li>'
     return f'''
@@ -367,7 +405,7 @@ def myrss():
             <article class="card" data-show-for="member lapsed"><h2 class="card-title">My publications</h2><p class="card-text" data-show-for="member">Series A, B and C online <span class="status-pill">Active</span></p><p class="card-text" data-show-for="lapsed" hidden>Access paused until you renew</p><a class="card-link" href="~/pages/publications.html">Read journals</a></article>
             <article class="card" data-show-for="member lapsed"><h2 class="card-title">My sections and groups</h2><p class="card-text">Medical Section, Merseyside Local Group</p><a class="card-link" href="~/pages/myrss-groups.html">Manage</a></article>
             <article class="card"><h2 class="card-title">Newsletters</h2><p class="card-text">2 newsletters</p><a class="card-link" href="~/pages/myrss-preferences.html">Preferences</a></article>
-            <article class="card" data-show-for="member" hidden id="applications"><h2 class="card-title">Applications</h2><div data-grade="cstat"><p class="card-text">You hold CStat. No applications in progress.</p><a class="card-link" href="~/pages/data-science-professional.html">Add Data Science Professional status</a></div><div data-grade="other" hidden><p class="card-text">No applications in progress.</p><a class="card-link" href="~/pages/professional-development.html">Apply for professional status</a></div></article>
+            <article class="card" data-show-for="member" hidden id="applications"><h2 class="card-title">Professional awards</h2><div data-grade="cstat"><p class="card-text">You hold CStat. One application in progress.</p><a class="card-link" href="~/pages/myrss-apply.html">Manage your applications</a></div><div data-grade="other" hidden><p class="card-text">No applications in progress.</p><a class="card-link" href="~/pages/myrss-apply.html">Apply for a professional award</a></div></article>
           </div>
           {n("Existing MyRSS self-service functions, regrouped as a dashboard: profile, newsletter preferences, bookings, directory inclusion and payments. All read and write Dynamics in near real time.", "REQ-173, REQ-154, REQ-180")}
 
@@ -381,11 +419,11 @@ def myrss():
             {n("Restricted content (recordings, training resources) and recommendations based on membership type and interests.", "REQ-177, REQ-109, REQ-111")}
           </section>
 
-          <section id="information-centre" style="margin-top:2rem" data-show-for="member" hidden aria-labelledby="ic">
-            <h2 class="section-title" id="ic">Information centre</h2>
-            <form class="filter-bar" role="search"><div class="field"><label for="ic-q">Search documents</label><input type="search" id="ic-q"></div><div class="field"><label for="ic-d">Date</label><select id="ic-d"><option>Any time</option><option>Past year</option></select></div></form>
-            <ul class="stack" style="margin-top:1rem"><li><a href="#">Guidance for CStat holders (PDF)</a> <span class="wf-meta">March 2026</span></li><li><a href="#">Code of conduct (PDF)</a> <span class="wf-meta">January 2026</span></li></ul>
-            {n("Searchable repository of member documents.", "REQ-185")}
+          <section class="panel" id="information-centre" style="margin-top:2rem" data-show-for="member" hidden>
+            <h2 class="h4">Information centre</h2>
+            <p>Guidance, templates, committee papers and member-only documents.</p>
+            <p><a class="btn btn-secondary" href="~/pages/myrss-documents.html">Open the information centre</a></p>
+            {n("Moved off the dashboard after RSS\'s feedback: Teresa asked whether a searchable library belonged on a dashboard, and its search did not work. It is now its own page with the same filtering as the policy library, and the dashboard keeps a card that links to it.", "REQ-185, REQ-252")}
           </section>
 
           <section class="panel" style="margin-top:2rem" data-show-for="member" hidden>
@@ -424,7 +462,7 @@ def myrss_profile():
               {n("Interests drive personalisation.", "REQ-109")}
               {n("Interests use the site's one shared topic list, replacing today's 29 separate specialisations. Each specialisation is mapped to a topic and the values held in Dynamics are migrated. RSS confirmed the Head of Content owns the topic list, and the Web and Multimedia Manager can also update it.", "REQ-282, REQ-017")}
               {n("Can the 29 areas of specialisation in Dynamics be replaced by the shared topic list, and what happens to existing data?", "REQ-109", "Open question")}</div></div>
-            <div class="accordion-item"><button class="accordion-title" type="button">Directory listings <span class="accordion-icon" aria-hidden="true">&#9662;</span></button>
+            <div class="accordion-item" id="directories"><button class="accordion-title" type="button">Directory listings <span class="accordion-icon" aria-hidden="true">&#9662;</span></button>
               <div class="accordion-content"><div data-show-for="member"><form data-validate novalidate>
                 <label class="check"><input type="checkbox" name="dir" value="fellows" checked> Include me in the Fellows Directory (members only)</label>
                 <label class="check"><input type="checkbox" name="dir" value="register" checked> Show me on the public Professional Register</label>
@@ -483,17 +521,17 @@ def myrss_groups():
     n = Notes()
 
     def rows(kind):
-        return ''.join(f'<tr><td>{e(g["title"])}</td><td><label class="check"><input type="checkbox"{" checked" if g["id"] in ("medical", "merseyside") else ""}> Member</label></td><td><label class="check"><input type="checkbox"{" checked" if g["id"] == "medical" else ""}> Mailing list</label></td></tr>' for g in GROUPS if g['kind'] == kind)
+        return ''.join(f'<tr><td>{e(g["title"])}</td><td><label class="check"><input type="checkbox" name="sub-{g["id"]}"{" checked" if g["id"] in ("medical", "merseyside") else ""}> <span class="visually-hidden">Subscribe to {e(g["title"])}</span>Subscribe</label></td></tr>' for g in GROUPS if g['kind'] == kind)
 
     def table(kind):
-        return f'<table class="data-table"><thead><tr><th scope="col">Group</th><th scope="col">Membership</th><th scope="col">Email</th></tr></thead><tbody>{rows(kind)}</tbody></table>'
+        return f'<table class="data-table"><thead><tr><th scope="col">Group</th><th scope="col">Mailing list</th></tr></thead><tbody>{rows(kind)}</tbody></table>'
 
     inner = f'''
           <div data-show-for="registered" class="locked">Sections and groups are free for members. <a href="~/pages/join.html">Become a member</a>.</div>
           <div data-show-for="member lapsed">
             <div class="tabs" role="tablist">
               <button class="tab active" type="button" data-tab="mg-s">Sections</button>
-              <button class="tab" type="button" data-tab="mg-sig">Special interest groups</button>
+              <button class="tab" type="button" data-tab="mg-sig">Special interests</button>
               <button class="tab" type="button" data-tab="mg-l">Local groups</button>
             </div>
             <div>
@@ -501,9 +539,13 @@ def myrss_groups():
               <div class="tab-panel" id="mg-sig">{table('sig')}</div>
               <div class="tab-panel" id="mg-l">{table('local')}</div>
             </div>
-            <p><button class="btn" type="button">Save changes</button></p>
+            <form data-validate novalidate>
+              <p><button class="btn" type="submit">Save changes</button></p>
+              <p class="form-success" hidden>Saved. Your mailing list choices have been updated.</p>
+            </form>
           </div>
-          {n("Members see their subscriptions and choose group mailing lists, in tabs for sections, SIGs and local groups.", "REQ-182, REQ-160")}
+          {n("One tick box per group, as RSS asked: there is no separate idea of being a member of a group and subscribing to it, so the second column has gone.", "REQ-182, REQ-160")}
+          {n("RSS confirmed there is one special interest group, which will become a section. The group names in the prototype are sample content; the real set is the 43 groups listed on the current website.", "REQ-102, REQ-182")}
 '''
     page('myrss-groups.html', 'Sections and groups', myrss_shell('myrss-groups.html', inner, n, 'Sections and groups'), '', [('MyRSS', '~/pages/myrss.html'), ('Sections and groups', None)])
 
@@ -513,7 +555,7 @@ def myrss_prefs():
     inner = f'''
           <form data-validate novalidate>
             <fieldset class="field"><legend>Newsletters</legend>
-              <label class="check"><input type="checkbox" name="nl" checked> Members</label>
+              <label class="check"><input type="checkbox" name="nl" checked> RSS member newsletter</label>
               <label class="check"><input type="checkbox" name="nl" checked> Events</label>
               <label class="check"><input type="checkbox" name="nl"> Training</label>
               <label class="check"><input type="checkbox" name="nl"> Conference</label>
@@ -523,10 +565,11 @@ def myrss_prefs():
               <label class="check"><input type="checkbox" name="other"> Offers from partners</label>
               <label class="check"><input type="checkbox" name="other" checked> Requests to take part in research</label>
             </fieldset>
-            <button class="btn" type="submit">Save preferences</button> <button class="btn-link" type="button">Unsubscribe from everything</button>
+            <button class="btn" type="submit">Save preferences</button> <button class="btn-link" type="button" data-unsub-all>Unsubscribe from everything</button>
+            <p class="form-success" data-unsub-done hidden>You have been unsubscribed from every RSS newsletter. Tick any box above and save to start receiving one again.</p>
             <p class="form-success" hidden>Saved. Changes can take up to an hour to reach our mailing lists.</p>
           </form>
-          {n("RSS confirmed MyRSS offers these five newsletters: Members, Events, Training, Conference and Statisticians for Society. The footer sign-up offers the same five. Dynamics is the master for subscriptions, so a change here is written to the member record and the sending platform follows it. Every newsletter carries an unsubscribe link back to this page.", "REQ-159, REQ-160, REQ-245", "Integration")}
+          {n("RSS confirmed MyRSS offers these five newsletters: the RSS member newsletter, Events, Training, Conference and Statisticians for Society. Renamed from the old monthly news title at RSS's request, since it is not monthly. The footer sign-up offers the same five. Dynamics is the master for subscriptions, so a change here is written to the member record and the sending platform follows it. Every newsletter carries an unsubscribe link back to this page.", "REQ-159, REQ-160, REQ-245", "Integration")}
           {n("Section and local group newsletters are separate: there are 55 of those, subscribed through Sections and groups rather than listed here.", "REQ-163, REQ-167, REQ-182")}
           {n("Newsletters are built in a drag-and-drop editor with templates that pull in upcoming events, training and tagged news, with reporting on every send.", "REQ-161, REQ-162, REQ-164, REQ-166", "CMS")}
           {n("All website and newsletter email goes through a dedicated delivery service with its own sending IP, replacing Kentico's Office 365 basic-authentication sending before launch. Microsoft is disabling SMTP basic authentication by default from the end of December 2026. RSS's DPO has accepted EU data residency.", "REQ-293, REQ-066", "Integration")}
@@ -616,6 +659,192 @@ def accreditation_apps():
 '''
     page('myrss-accreditation.html', 'Accreditation applications', myrss_shell('myrss-accreditation.html', inner, n, 'Accreditation applications'), '', [('MyRSS', '~/pages/myrss.html'), ('Accreditation applications', None)])
 
+
+def myrss_apply():
+    """Professional award application, inside MyRSS (items 5, 13 and 25)."""
+    n = Notes()
+    inner = f'''
+          <p class="lead">Apply for a professional award, and follow an application you have already started.</p>
+          {n("RSS confirmed professional awards are applied for from MyRSS once you are a Fellow, not chosen at joining. This page is the Fellow route Stella asked for: non-members are sent to join first, Fellows come straight here. It appears in the MyRSS menu for members and lapsed members only.", "REQ-190, REQ-186, REQ-177", "Behaviour")}
+          <section class="panel">
+            <h2 class="h4">In progress</h2>
+            <table class="data-table">
+              <thead><tr><th scope="col">Award</th><th scope="col">Started</th><th scope="col">Status</th><th scope="col"></th></tr></thead>
+              <tbody>
+                <tr><td>Chartered Statistician (CStat)</td><td>14 November 2026</td><td><span class="status-pill warn">Draft, not submitted</span></td><td><a href="#apply-form">Continue</a></td></tr>
+              </tbody>
+            </table>
+            {n("Applications save as a draft at every step, so an applicant can leave and return. Status comes from Dynamics, where the Professional Services team and the Professional Affairs Committee record progress.", "REQ-082, REQ-190, REQ-154", "Integration")}
+          </section>
+          <section class="panel" data-grade="cstat">
+            <h2 class="h4">Awards you already hold</h2>
+            <p><span class="status-pill">CStat</span> awarded 3 March 2024. <a href="#">Download your certificate</a></p>
+            {n("Where are e-certificates generated today, the website or Dynamics, and does the template change?", "REQ-179", "Open question")}
+          </section>
+          <section id="apply-form">
+            <h2>Start an application</h2>
+            <ol class="steps" aria-label="Application progress"><li>Award</li><li>Your experience</li><li>Qualifications</li><li>Referees</li><li>Evidence</li><li>Check and submit</li></ol>
+            <form data-steps novalidate>
+              <section class="form-step">
+                <h3>Which award are you applying for?</h3>
+                <fieldset class="field"><legend class="visually-hidden">Award</legend>
+                  <div class="radio-cards">
+                    <label class="radio-card"><input type="radio" name="award" value="gradstat" required data-error="Choose an award"> <strong>Graduate Statistician (GradStat)</strong>A degree that meets our academic standard</label>
+                    <label class="radio-card"><input type="radio" name="award" value="cstat"> <strong>Chartered Statistician (CStat)</strong>Qualifications plus five years of experience</label>
+                    <label class="radio-card"><input type="radio" name="award" value="analyst"> <strong>Data Analyst</strong>For people working with data at any level</label>
+                    <label class="radio-card"><input type="radio" name="award" value="dsp"> <strong>Advanced Data Science Professional (AdvDSP)</strong>Through the Alliance for Data Science Professionals</label>
+                  </div>
+                </fieldset>
+                {n("Award names are editable labels, so AdvDSP becoming CDSP needs no development. RSS confirmed this applies to the register and the application portal.", "REQ-192", "CMS")}
+                {n("What is the application fee for each award, and is it paid at submission through the same payment page as everything else?", "REQ-190, REQ-086", "Open question")}
+                <div class="form-nav"><span></span><button class="btn" type="button" data-next>Continue</button></div>
+              </section>
+              <section class="form-step" hidden>
+                <h3>Your experience</h3>
+                <div class="field"><label for="ap-role">Current role and employer</label><input type="text" id="ap-role" name="role" required></div>
+                <div class="field"><label for="ap-years">Years of relevant experience</label><input type="number" id="ap-years" name="years" min="0" max="60" required></div>
+                <div class="field"><label for="ap-summary">How your work meets the standard</label><textarea id="ap-summary" name="summary" rows="5" required></textarea>
+                  <p class="field-hint">Your profile details are already filled in from your membership record, so you do not retype them.</p></div>
+                <div class="form-nav"><button class="btn btn-secondary" type="button" data-back>Back</button><button class="btn" type="button" data-next>Continue</button></div>
+              </section>
+              <section class="form-step" hidden>
+                <h3>Qualifications</h3>
+                <div class="field"><label for="ap-qual">Qualification</label><input type="text" id="ap-qual" name="qual" required></div>
+                <div class="field"><label for="ap-inst">Awarding institution</label><input type="text" id="ap-inst" name="inst" required></div>
+                <div class="field"><label for="ap-year">Year awarded</label><input type="number" id="ap-year" name="year" min="1950" max="2027" required></div>
+                <p><button class="btn btn-secondary btn-small" type="button">Add another qualification</button></p>
+                <div class="form-nav"><button class="btn btn-secondary" type="button" data-back>Back</button><button class="btn" type="button" data-next>Continue</button></div>
+              </section>
+              <section class="form-step" hidden>
+                <h3>Referees</h3>
+                <div class="field"><label for="ap-ref1">Referee name</label><input type="text" id="ap-ref1" name="ref1" required></div>
+                <div class="field"><label for="ap-ref1e">Referee email</label><input type="email" id="ap-ref1e" name="ref1e" required></div>
+                {n("Having referees, assessors and Professional Affairs Committee members complete their part inside the portal is REQ-292, a Could pending costing. Shown here as the point where it would attach: today the referee is emailed a form.", "REQ-292, REQ-190", "Proposed")}
+                <div class="form-nav"><button class="btn btn-secondary" type="button" data-back>Back</button><button class="btn" type="button" data-next>Continue</button></div>
+              </section>
+              <section class="form-step" hidden>
+                <h3>Evidence</h3>
+                <div class="field"><label for="ap-cv">Upload your CV</label><input type="file" id="ap-cv" name="cv"></div>
+                <div class="field"><label for="ap-evid">Supporting evidence (optional)</label><input type="file" id="ap-evid" name="evidence" multiple></div>
+                {n("Uploads are restricted to accepted file types, checked by file signature and scanned for malware before they are stored.", "REQ-254, REQ-258, REQ-259")}
+                <div class="form-nav"><button class="btn btn-secondary" type="button" data-back>Back</button><button class="btn" type="button" data-next>Continue</button></div>
+              </section>
+              <section class="form-step" hidden>
+                <h3>Check and submit</h3>
+                <p>Check your answers before you submit. You can change any section.</p>
+                <button class="btn" type="submit">Submit application</button>
+                <p class="form-success" hidden>Application submitted. You will get an email confirming it, and you can follow its progress here.</p>
+                <div class="form-nav"><button class="btn btn-secondary" type="button" data-back>Back</button><span></span></div>
+              </section>
+            </form>
+            {n("One application template serves all four awards, with only the relevant questions shown for each. That is the simplification RSS asked for.", "REQ-190, REQ-082")}
+            {n("Which questions differ between the four awards? We need the application forms and assessment criteria to finish this step.", "REQ-190", "Open question")}
+          </section>
+'''
+    page('myrss-apply.html', 'Professional award applications',
+         myrss_shell('myrss-apply.html', inner, n, 'Professional award applications'), '',
+         [('MyRSS', '~/pages/myrss.html'), ('Professional award applications', None)])
+
+
+def myrss_discounts():
+    """Member discounts (item 49)."""
+    n = Notes()
+    inner = f'''
+          <p class="lead">Discounts and offers included with your membership.</p>
+          {n("Added after RSS\'s feedback: Member Discounts was missing from MyRSS. RSS confirmed the page differs by membership class, so an e-Student sees a different set from a Fellow.", "REQ-281, REQ-173, REQ-178", "Behaviour")}
+          <div class="grid grid-2">
+            <article class="card"><h2 class="card-title">Publisher discounts</h2><p class="card-text">Reduced prices on statistics titles from selected publishers.</p><p><a class="card-link" href="#">See the offer</a></p></article>
+            <article class="card"><h2 class="card-title">Software</h2><p class="card-text">Member rates on statistical software licences.</p><p><a class="card-link" href="#">See the offer</a></p></article>
+            <article class="card" data-show-for="member"><h2 class="card-title">Conference rate</h2><p class="card-text">Member pricing on RSS Conference and training courses.</p><p><a class="card-link" href="~/pages/conference.html">Book at the member rate</a></p></article>
+            <article class="card"><h2 class="card-title">Partner offers</h2><p class="card-text">Offers from organisations we work with.</p><p><a class="card-link" href="#">See the offers</a></p></article>
+          </div>
+          {n("Each offer is a content item with an audience tag, so editors control which classes see which offer without a developer.", "REQ-011, REQ-178, REQ-017", "CMS")}
+          {n("Which discounts apply to which membership classes? We need the list to finish this page.", "REQ-281", "Open question")}
+'''
+    page('myrss-discounts.html', 'Member discounts',
+         myrss_shell('myrss-discounts.html', inner, n, 'Member discounts'), '',
+         [('MyRSS', '~/pages/myrss.html'), ('Member discounts', None)])
+
+
+def myrss_updates():
+    """Member Update newsletter archive (item 49)."""
+    n = Notes()
+    inner = f'''
+          <p class="lead">Every issue of Member Update, the newsletter for Fellows.</p>
+          {n("Added after RSS\'s feedback: Member Update was missing from MyRSS. It is the archive of the member newsletter, so members can read back issues without searching their email.", "REQ-159, REQ-173")}
+          <table class="data-table">
+            <thead><tr><th scope="col">Issue</th><th scope="col">Sent</th><th scope="col"></th></tr></thead>
+            <tbody>
+              <tr><td>November 2026</td><td>24 November 2026</td><td><a href="#">Read online</a></td></tr>
+              <tr><td>October 2026</td><td>27 October 2026</td><td><a href="#">Read online</a></td></tr>
+              <tr><td>September 2026</td><td>29 September 2026</td><td><a href="#">Read online</a></td></tr>
+            </tbody>
+          </table>
+          {n("Issues are published from the newsletter platform, so an issue is written once and read here as a web page as well as by email.", "REQ-161, REQ-110", "Integration")}
+          {n("Manage which newsletters you get in <a href=\"~/pages/myrss-preferences.html\">Newsletters and preferences</a>.", "REQ-159")}
+'''
+    page('myrss-updates.html', 'Member Update',
+         myrss_shell('myrss-updates.html', inner, n, 'Member Update'), '',
+         [('MyRSS', '~/pages/myrss.html'), ('Member Update', None)])
+
+
+def myrss_documents():
+    """Information centre: member documents, with a listing that works (item 26)."""
+    n = Notes()
+    DOCS = [
+        ('Guidance for CStat holders', 'guidance', '2026-03-12', 'PDF, 420 KB', 'How to keep your status and what the standard expects.'),
+        ('Code of conduct', 'governance', '2026-01-20', 'PDF, 180 KB', 'The conduct expected of members and the process if a concern is raised.'),
+        ('Section officer handbook', 'handbook', '2025-11-04', 'PDF, 1.2 MB', 'Running a section: meetings, finances, newsletters and events.'),
+        ('Local group event template', 'template', '2025-09-18', 'Word, 90 KB', 'A template for promoting a local group meeting.'),
+        ('Council papers, October 2026', 'papers', '2026-10-02', 'PDF, 2.4 MB', 'Papers and minutes from the October meeting of Council.'),
+        ('Council papers, June 2026', 'papers', '2026-06-06', 'PDF, 2.1 MB', 'Papers and minutes from the June meeting of Council.'),
+        ('Annual report 2025', 'governance', '2026-04-30', 'PDF, 3.1 MB', 'The annual report and accounts.'),
+        ('Expenses claim form', 'template', '2025-08-11', 'Word, 60 KB', 'For volunteers claiming agreed expenses.'),
+    ]
+    KINDS = {'guidance': 'Guidance', 'governance': 'Governance', 'handbook': 'Handbook',
+             'template': 'Template', 'papers': 'Committee papers'}
+    items = ''
+    for title, kind, date, fmt, summary in sorted(DOCS, key=lambda d: d[2], reverse=True):
+        items += (f'<article class="list-item no-thumb" data-item data-dkind="{kind}" '
+                  f'data-date="{date}" data-year="{date[:4]}" data-title="{e(title)}" '
+                  f'data-text="{e(title + " " + summary + " " + KINDS[kind])}">'
+                  f'<div><p class="meta-row"><span class="tag">{e(KINDS[kind])}</span>'
+                  f'<span class="wf-meta">{e(fmt)}</span></p>'
+                  f'<h3><a href="#">{e(title)}</a></h3><p>{e(summary)}</p>'
+                  f'<p class="wf-meta">{d(date)}</p></div></article>')
+    kind_checks = ''.join(
+        f'<label class="chip"><input type="checkbox" data-filter="dkind" value="{k}"> {e(v)}</label>'
+        for k, v in KINDS.items())
+    inner = f'''
+          <div data-show-for="registered" class="locked">
+            <p>The information centre is for members. <a href="~/pages/join.html">Become a member</a> to use it.</p>
+          </div>
+          <div data-show-for="member lapsed">
+            <p class="lead">Guidance, templates, committee papers and other member-only documents.</p>
+            <section data-listing data-page-size="6" aria-labelledby="ic-title">
+              <h2 class="visually-hidden" id="ic-title">Documents</h2>
+              <form class="filter-bar" role="search">
+                <div class="field"><label for="ic-q">Search documents</label><input type="search" id="ic-q" data-filter="q"></div>
+                <div class="field"><label for="ic-year">Year</label><select id="ic-year" data-filter="year"><option value="">Any year</option><option>2026</option><option>2025</option></select></div>
+                <div class="field"><label for="ic-sort">Sort</label><select id="ic-sort" data-list-sort><option value="latest">Newest first</option><option value="oldest">Oldest first</option><option value="title">Title A to Z</option></select></div>
+              </form>
+              <fieldset class="chips" style="margin:1rem 0"><legend class="visually-hidden">Document type</legend>{kind_checks}</fieldset>
+              <div class="active-filters" data-chips></div>
+              <p class="result-count" data-count aria-live="polite"></p>
+              <div>{items}</div>
+              <p class="empty-state" data-empty hidden>No documents match. Try another word or year.</p>
+              <p style="text-align:center"><button class="btn btn-secondary" type="button" data-more>Show more</button></p>
+            </section>
+          </div>
+          {n("The search and filters work here, using the same listing behaviour as the policy library: typing filters as you go, the count updates, chips show what is applied and the type filters have live counts. On the dashboard it was a static list with a search box that did nothing.", "REQ-185, REQ-039, REQ-011")}
+          {n("The default view lists everything, which is deliberate: a library people browse is more useful open than empty. Teresa asked whether it should start blank. Tell us which you prefer and we will set it.", "REQ-185", "Open question")}
+          {n("One document library serves both this and the public policy library, with access set per document, so there is one place to manage files.", "REQ-185, REQ-252, REQ-178", "CMS")}
+          {n("What retention periods apply to these documents, and who owns them? RSS's DPO is setting retention.", "REQ-259", "Open question")}
+'''
+    page('myrss-documents.html', 'Information centre',
+         myrss_shell('myrss-documents.html', inner, n, 'Information centre'), '',
+         [('MyRSS', '~/pages/myrss.html'), ('Information centre', None)])
+
 def build():
     resources()
     journalists()
@@ -631,3 +860,7 @@ def build():
     myrss_prefs()
     myrss_payments()
     accreditation_apps()
+    myrss_apply()
+    myrss_discounts()
+    myrss_updates()
+    myrss_documents()

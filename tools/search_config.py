@@ -40,7 +40,7 @@ CONFIG = {
         ['statistics', 'stats'],
     ],
     # Spelling correction: only when a search finds nothing (REQ-043)
-    'correction': {'minLength': 4, 'maxDistance': 2, 'maxDistanceLong': 3, 'longFrom': 7, 'lengthWindow': 2},
+    'correction': {'minLength': 4, 'maxDistance': 2, 'maxDistanceLong': 3, 'longFrom': 7, 'shortFrom': 6, 'lengthWindow': 2},
     'categories': [
         {'key': 'pages', 'label': 'Pages'},
         {'key': 'events', 'label': 'Events and training'},
