@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Professional award applications | Royal Statistical Society (prototype)</title>
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/rss.css">
+  <link rel="stylesheet" href="../css/theme.css">
+</head>
+<body data-section="">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Prototype bar: not part of the site. Contents link, viewer switch and notes toggle -->
+  <div class="proto-bar">
+    <div class="container proto-bar-inner">
+      <a class="proto-bar-home" href="../index.html">RSS prototype <span>contents</span></a>
+      <label class="proto-persona">View as
+        <select data-persona-select aria-label="View the site as">
+          <option value="guest">Signed out</option>
+          <option value="registered">Registered, not a member</option>
+          <option value="member">Member</option>
+          <option value="lapsed">Lapsed member</option>
+        </select>
+      </label>
+      <button type="button" class="notes-toggle" role="switch" aria-checked="false" data-notes-toggle>
+        <span class="notes-track" aria-hidden="true"><span class="notes-thumb"></span></span>
+        <span class="notes-label">Annotations off</span>
+      </button>
+    </div>
+  </div>
+
+
+
+  <div class="header-shell" data-header-shell>
+  <header class="site-header">
+    <!-- Utility bar: family of sites, social, basket, sign in, join (REQ-033, REQ-075, REQ-094, REQ-243) -->
+    <div class="utility-bar">
+      <div class="container utility-inner">
+        <nav class="family-nav" aria-label="RSS family of sites">
+          <span class="family-label">RSS family</span>
+          <a href="#">Significance</a>
+          <a href="#">Real World Data Science</a>
+          <a href="../pages/publications.html">RSS Publications</a>
+        </nav>
+        <ul class="utility-links">
+          <li class="social-links" aria-label="RSS on social media">
+            <a href="#" aria-label="Bluesky">Bs</a><a href="#" aria-label="LinkedIn">in</a><a href="#" aria-label="Facebook">f</a><a href="#" aria-label="X">X</a><a href="#" aria-label="YouTube">YT</a>
+          </li>
+          <li><a class="basket-link" href="../pages/basket.html">Basket <span class="basket-count" data-basket-count>0</span></a></li>
+          <li data-show-for="guest"><a href="../pages/sign-in.html">Sign in</a></li>
+          <li data-show-for="registered member lapsed"><a href="../pages/myrss.html">MyRSS <span class="persona-name" data-persona-name></span></a></li>
+          <li data-show-for="registered member lapsed"><a href="../pages/home.html" data-sign-out>Sign out</a></li>
+          <li data-show-for="guest registered"><a class="btn btn-small" href="../pages/join.html">Join the RSS</a></li>
+          <li data-show-for="lapsed"><a class="btn btn-small" href="../pages/myrss.html#renew">Renew</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="main-bar">
+      <div class="container main-inner">
+        <a class="site-logo" href="../pages/home.html" aria-label="Royal Statistical Society, home"><span class="wf-placeholder logo">Royal Statistical Society</span></a>
+
+        <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" data-nav-toggle>Menu</button>
+
+        <!-- Primary navigation: eight task-based sections replace the nine organisational ones (REQ-027, REQ-028, REQ-034) -->
+        <nav class="primary-nav" id="primary-nav" aria-label="Main">
+          <ul class="nav-list">
+
+            <li class="nav-item" data-section="membership">
+              <button class="nav-link" type="button" aria-expanded="false">Membership <span class="nav-caret" aria-hidden="true">&#9662;</span></button>
+              <div class="nav-flyout wide mega">
+                <div class="mega-intro">
+                  <p class="mega-title">Membership</p>
+                  <p>Join a community of 10,000 statisticians and data professionals.</p>
+                  <a class="mega-overview" href="../pages/membership.html">Membership overview &rarr;</a>
+                </div>
+                <div class="mega-cols">
+                  <ul>
+                    <li><a href="../pages/membership.html">Why join</a></li>
+                    <li><a href="../pages/grades-fees.html">Membership grades and fees</a></li>
+                    <li><a href="../pages/join.html">Join now</a></li>
+                    <li><a href="../pages/sign-in.html">Renew your membership</a></li>
+                  </ul>
+                  <ul>
+                    <li><a href="../pages/grades-fees.html#concessions">Concessions</a></li>
+                    <li><a href="../pages/grades-fees.html#students">Student membership</a></li>
+                    <li><a href="../pages/membership.html#faqs">Membership FAQs</a></li>
+                    <li><a href="../pages/myrss.html">MyRSS</a></li>
+                  </ul>
+                </div>
+                <div class="mega-promo">
+                  <div class="wf-placeholder ratio-16-9">Image 16:9</div>
+                  <p class="mega-promo-title"><a href="../pages/grades-fees.html">Which grade is right for me?</a></p>
+                  <p class="wf-meta">Editor-chosen promo slot</p>
+                </div>
+              </div>
+            </li>
+
+            <li class="nav-item" data-section="professional-development">
+              <button class="nav-link" type="button" aria-expanded="false">Professional development <span class="nav-caret" aria-hidden="true">&#9662;</span></button>
+              <div class="nav-flyout wide mega">
+                <div class="mega-intro">
+                  <p class="mega-title">Professional development</p>
+                  <p>Professional status, training and accreditation for statisticians and data scientists.</p>
+                  <a class="mega-overview" href="../pages/professional-development.html">Professional development overview &rarr;</a>
+                </div>
+                <div class="mega-cols">
+                  <ul>
+                    <li><a href="../pages/chartered-statistician.html">Chartered Statistician (CStat)</a></li>
+                    <li><a href="../pages/graduate-statistician.html">Graduate Statistician (GradStat)</a></li>
+                    <li><a href="../pages/data-analyst.html">Data Analyst</a></li>
+                    <li><a href="../pages/data-science-professional.html">Data Science Professional</a></li>
+                  </ul>
+                  <ul>
+                    <li><a href="../pages/accreditation.html">Accreditation</a></li>
+                    <li><a href="../pages/find-an-expert.html">Professional Register</a></li>
+                    <li><a href="../pages/events.html?type=course">Training courses</a></li>
+                  </ul>
+                </div>
+                <div class="mega-promo">
+                  <div class="wf-placeholder ratio-16-9">Image 16:9</div>
+                  <p class="mega-promo-title"><a href="../pages/chartered-statistician.html">How to become a Chartered Statistician</a></p>
+                  <p class="wf-meta">Editor-chosen promo slot</p>
+                </div>
+              </div>
+            </li>
+
+            <li class="nav-item" data-section="events-training">
+              <button class="nav-link" type="button" aria-expanded="false">Events and training <span class="nav-caret" aria-hidden="true">&#9662;</span></button>
+              <div class="nav-flyout wide mega">
+                <div class="mega-intro">
+                  <p class="mega-title">Events and training</p>
+                  <a class="mega-overview" href="../pages/events-training.html">Events and training overview &rarr;</a>
+                  <form class="mega-search" action="../pages/search.html" role="search">
+                    <label for="mega-events-q">Search events and training</label>
+                    <input type="hidden" name="scope" value="events">
+                    <div class="inline-field ta-wrap"><input type="search" id="mega-events-q" name="q" data-typeahead data-scope="events" placeholder="e.g. Bayesian, R, discussion meeting"><button class="btn btn-small" type="submit">Go</button></div>
+                  </form>
+                </div>
+                <div class="mega-cols">
+                  <ul>
+                    <li><a href="../pages/events.html">All events and courses</a></li>
+                    <li><a href="../pages/events.html?type=event">Events</a></li>
+                    <li><a href="../pages/events.html?type=course">Training courses</a></li>
+                    <li><a href="../pages/conference.html">RSS Conference 2027</a></li>
+                  </ul>
+                  <ul>
+                    <li><a href="../pages/events.html?sub=discussion-meeting">Discussion meetings</a></li>
+                    <li><a href="../pages/events-training.html#recordings">Recordings</a></li>
+                    <li><a href="../pages/events-training.html#in-house">In-house training</a></li>
+                  </ul>
+                </div>
+                <div class="mega-promo">
+                  <div class="wf-placeholder ratio-16-9">Image 16:9</div>
+                  <p class="mega-promo-title"><a href="../pages/conference.html">RSS Conference 2027, Edinburgh: book now</a></p>
+                  <p class="wf-meta">Editor-chosen promo slot</p>
+                </div>
+              </div>
+            </li>
+
+            <li class="nav-item" data-section="get-involved">
+              <button class="nav-link" type="button" aria-expanded="false">Get involved <span class="nav-caret" aria-hidden="true">&#9662;</span></button>
+              <div class="nav-flyout wide mega">
+                <div class="mega-intro">
+                  <p class="mega-title">Get involved</p>
+                  <p>Sections, local groups, volunteering and recognising the work of statisticians.</p>
+                  <a class="mega-overview" href="../pages/get-involved.html">Get involved overview &rarr;</a>
+                </div>
+                <div class="mega-cols">
+                  <ul>
+                    <li><a href="../pages/groups.html">Sections</a></li>
+                    <li><a href="../pages/groups.html?tab=local">Local groups</a></li>
+                    <li><a href="../pages/groups.html?tab=sigs">Special interests</a></li>
+                    <li><a href="../pages/get-involved.html#volunteering">Volunteering</a></li>
+                  </ul>
+                  <ul>
+                    <li><a href="../pages/honours.html">Honours and awards</a></li>
+                    <li><a href="../pages/honours.html#excellence">Statistical Excellence Awards</a></li>
+                    <li><a href="../pages/statistical-ambassadors.html">Statistical Ambassadors</a></li>
+                    <li><a href="../pages/statisticians-for-society.html">Statisticians for Society</a></li>
+                    <li><a href="../pages/donate.html">Donate</a></li>
+                  </ul>
+                </div>
+                <div class="mega-promo">
+                  <div class="wf-placeholder ratio-16-9">Image 16:9</div>
+                  <p class="mega-promo-title"><a href="../pages/groups.html">Find a section or local group near you</a></p>
+                  <p class="wf-meta">Editor-chosen promo slot</p>
+                </div>
+              </div>
+            </li>
+
+            <li class="nav-item" data-section="policy">
+              <button class="nav-link" type="button" aria-expanded="false">Policy and research <span class="nav-caret" aria-hidden="true">&#9662;</span></button>
+              <div class="nav-flyout wide mega">
+                <div class="mega-intro">
+                  <p class="mega-title">Policy and research</p>
+                  <p>Our evidence and advice to government, regulators and parliament.</p>
+                  <a class="mega-overview" href="../pages/policy.html">Policy and research overview &rarr;</a>
+                </div>
+                <div class="mega-cols">
+                  <ul>
+                    <li><a href="../pages/policy.html#library">Policy library</a></li>
+                    <li><a href="../pages/policy.html?ptype=consultation#library">Consultation responses</a></li>
+                    <li><a href="../pages/campaign.html">Campaigns</a></li>
+                  </ul>
+                  <ul>
+                    <li><a href="../pages/policy.html#taskforces">Task forces</a></li>
+                    <li><a href="../pages/policy.html#areas">Policy areas</a></li>
+                    <li><a href="../pages/policy.html#contact">Policy team</a></li>
+                  </ul>
+                </div>
+                <div class="mega-promo">
+                  <div class="wf-placeholder ratio-16-9">Image 16:9</div>
+                  <p class="mega-promo-title"><a href="../pages/campaign.html">Statistics and AI: what the public should expect</a></p>
+                  <p class="wf-meta">Editor-chosen promo slot</p>
+                </div>
+              </div>
+            </li>
+
+            <li class="nav-item" data-section="news">
+              <button class="nav-link" type="button" aria-expanded="false">News and publications <span class="nav-caret" aria-hidden="true">&#9662;</span></button>
+              <div class="nav-flyout wide mega">
+                <div class="mega-intro">
+                  <p class="mega-title">News and publications</p>
+                  <p>News from the Society, our journals and the RSS family of sites.</p>
+                  <a class="mega-overview" href="../pages/news.html">All news &rarr;</a>
+                </div>
+                <div class="mega-cols">
+                  <ul>
+                    <li><a href="../pages/news.html">News</a></li>
+                    <li><a href="../pages/news.html?type=press">Press releases</a></li>
+                    <li><a href="../pages/news.html?type=callout">Member callouts</a></li>
+                  </ul>
+                  <ul>
+                    <li><a href="../pages/publications.html">Journals</a></li>
+                    <li><a href="../pages/publications.html#significance">Significance</a></li>
+                    <li><a href="../pages/publications.html#rwds">Real World Data Science</a></li>
+                  </ul>
+                </div>
+                <div class="mega-promo">
+                  <div class="wf-placeholder ratio-16-9">Image 16:9</div>
+                  <p class="mega-promo-title"><a href="../pages/article.html">Statistics Commission report published</a></p>
+                  <p class="wf-meta">Editor-chosen promo slot</p>
+                </div>
+              </div>
+            </li>
+
+            <li class="nav-item" data-section="resources">
+              <button class="nav-link" type="button" aria-expanded="false">Resources <span class="nav-caret" aria-hidden="true">&#9662;</span></button>
+              <div class="nav-flyout wide mega">
+                <div class="mega-intro">
+                  <p class="mega-title">Resources</p>
+                  <a class="mega-overview" href="../pages/resources.html">Resources overview &rarr;</a>
+                  <form class="mega-search" action="../pages/search.html" role="search">
+                    <label for="mega-expert-q">Find an expert</label>
+                    <input type="hidden" name="scope" value="experts">
+                    <div class="inline-field ta-wrap"><input type="search" id="mega-expert-q" name="q" data-typeahead data-scope="experts" placeholder="Name, skill or area"><button class="btn btn-small" type="submit">Go</button></div>
+                  </form>
+                </div>
+                <div class="mega-cols">
+                  <ul>
+                    <li><a href="../pages/find-an-expert.html">Find an expert</a></li>
+                    <li><a href="../pages/jobs.html">Jobs and careers</a></li>
+                    <li><a href="../pages/myrss.html#information-centre">Information centre (members)</a></li>
+                  </ul>
+                  <ul>
+                    <li><a href="../pages/for-journalists.html">For journalists</a></li>
+                    <li><a href="../pages/resources.html#educators">For educators</a></li>
+                    <li><a href="../pages/resources.html#public">For the public</a></li>
+                  </ul>
+                </div>
+                <div class="mega-promo">
+                  <div class="wf-placeholder ratio-16-9">Image 16:9</div>
+                  <p class="mega-promo-title"><a href="../pages/jobs.html">Advertise a statistics or data job</a></p>
+                  <p class="wf-meta">Editor-chosen promo slot</p>
+                </div>
+              </div>
+            </li>
+
+            <li class="nav-item" data-section="about">
+              <button class="nav-link" type="button" aria-expanded="false">About <span class="nav-caret" aria-hidden="true">&#9662;</span></button>
+              <div class="nav-flyout wide mega">
+                <div class="mega-intro">
+                  <p class="mega-title">About the RSS</p>
+                  <p>A royal charter society founded in 1834.</p>
+                  <a class="mega-overview" href="../pages/about.html">About overview &rarr;</a>
+                </div>
+                <div class="mega-cols">
+                  <ul>
+                    <li><a href="../pages/about.html">Who we are</a></li>
+                    <li><a href="../pages/about.html#strategy">Strategy</a></li>
+                    <li><a href="../pages/about.html#governance">Governance</a></li>
+                  </ul>
+                  <ul>
+                    <li><a href="../pages/about.html#reports">Annual reports</a></li>
+                    <li><a href="../pages/about.html#advertise">Advertise with us</a></li>
+                    <li><a href="../pages/about.html#contact">Contact us</a></li>
+                  </ul>
+                </div>
+              </div>
+            </li>
+
+          </ul>
+        </nav>
+
+        <button type="button" class="search-toggle" data-search-open aria-haspopup="dialog" aria-controls="search-overlay">Search</button>
+      </div>
+    </div>
+  </header>
+  </div>
+  <div class="flyout-backdrop" aria-hidden="true"></div>
+
+  <!-- Search overlay with type-ahead, quick links and curated suggested searches (REQ-037, REQ-041, REQ-043) -->
+  <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search the RSS website" hidden>
+    <div class="container">
+      <div class="search-overlay-head">
+        <form class="search-overlay-form ta-wrap" action="../pages/search.html" role="search" data-overlay-form>
+          <label for="overlay-q" class="visually-hidden">Search the RSS website</label>
+          <input type="search" id="overlay-q" name="q" data-typeahead placeholder="Search events, courses, news, policy, experts and pages" aria-describedby="overlay-hint">
+          <button class="btn" type="submit">Search</button>
+        </form>
+        <button type="button" class="search-close" data-search-close aria-label="Close search">Close</button>
+      </div>
+      <p id="overlay-hint" class="wf-meta">Suggestions appear as you type. Press Enter to see all results.</p>
+      <div class="search-helpers" data-search-helpers>
+        <div>
+          <h2 class="helper-title">Quick links</h2>
+          <ul class="helper-links">
+            <li><a href="../pages/join.html">Join the RSS</a></li>
+            <li><a href="../pages/events.html">Find an event or course</a></li>
+            <li><a href="../pages/find-an-expert.html">Find an expert</a></li>
+            <li><a href="../pages/about.html#contact">Contact us</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2 class="helper-title">Suggested searches</h2>
+          <ul class="helper-chips">
+            <li><a href="../pages/search.html?q=chartered+statistician">Chartered Statistician</a></li>
+            <li><a href="../pages/search.html?q=membership+fees">Membership fees</a></li>
+            <li><a href="../pages/search.html?q=conference">RSS Conference 2027</a></li>
+            <li><a href="../pages/search.html?q=data+science+course">Data science courses</a></li>
+            <li><a href="../pages/search.html?q=AI">Statistics and AI</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="wf-note" data-note="S1"><span class="wf-note-label">Behaviour</span>Suggestions start at two characters, in a set order: topics, sections and groups first, then experts, then pages, events and documents. They match the start of a word, understand synonyms (try "ml" or "gradstat") and always end with "Search everything". Arrow keys, Enter and Escape work. <span class="wf-req">REQ-037, REQ-043, REQ-041</span></div>
+      <div class="wf-note" data-note="S2"><span class="wf-note-label">CMS</span>Suggested searches are curated by editors, informed by search analytics (click-through, not raw query counts), with a review and override screen. Never automatic, and never the names of people. <span class="wf-req">REQ-117</span></div>
+      <div class="wf-note" data-note="S3"><span class="wf-note-label">Behaviour</span>The search boxes in the Events and training and Resources menus are section searches: the same search, with a scope applied that shows as a chip and can be removed to search the whole site. <span class="wf-req">REQ-037, REQ-038</span></div>
+    </div>
+  </div>
+
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><ul class="breadcrumb-list"><li class="breadcrumb-item"><a href="../pages/home.html">Home</a></li><li class="breadcrumb-item"><a href="../pages/myrss.html">MyRSS</a></li><li class="breadcrumb-item" aria-current="page">Professional award applications</li></ul></nav>
+
+      <div data-show-for="guest" class="locked">
+        <h1>MyRSS</h1>
+        <p>Sign in to manage your membership, bookings, payments and preferences.</p>
+        <p><a class="btn" href="../pages/sign-in.html">Sign in</a> <a href="../pages/sign-in.html">Create an account</a></p>
+        <div class="wf-note" data-note="10"><span class="wf-note-label">Behaviour</span>Signed-out visitors see what MyRSS is and how to get in, rather than being redirected. Use View as in the dark bar to see the signed-in versions. <span class="wf-req">REQ-178, REQ-280</span></div>
+      </div>
+      <div class="myrss-layout" data-show-for="registered member lapsed" hidden>
+        <nav class="sidenav" aria-label="MyRSS">
+          <h2>MyRSS</h2>
+          <ul><li><a href="../pages/myrss.html">Dashboard</a></li><li><a href="../pages/myrss-profile.html">Profile and directory listings</a></li><li><a href="../pages/myrss-bookings.html">My events and training</a></li><li><a href="../pages/myrss-payments.html">Payments and receipts</a></li><li><a href="../pages/myrss-groups.html">Sections and groups</a></li><li><a href="../pages/myrss-preferences.html">Newsletters and preferences</a></li><li><a href="../pages/myrss-discounts.html">Member discounts</a></li><li><a href="../pages/myrss-updates.html">Member Update</a></li><li data-show-for="member lapsed" hidden><a href="../pages/myrss-apply.html" aria-current="page">Professional award applications</a></li><li data-show-for="registered" hidden><a href="../pages/myrss-accreditation.html">Accreditation applications</a></li><li><a href="../pages/home.html" data-sign-out>Sign out</a></li></ul>
+        </nav>
+        <div>
+          <h1>Professional award applications</h1>
+
+          <p class="lead">Apply for a professional award, and follow an application you have already started.</p>
+          <div class="wf-note" data-note="1"><span class="wf-note-label">Behaviour</span>RSS confirmed professional awards are applied for from MyRSS once you are a Fellow, not chosen at joining. This page is the Fellow route Stella asked for: non-members are sent to join first, Fellows come straight here. It appears in the MyRSS menu for members and lapsed members only. <span class="wf-req">REQ-190, REQ-186, REQ-177</span></div>
+          <section class="panel">
+            <h2 class="h4">In progress</h2>
+            <table class="data-table">
+              <thead><tr><th scope="col">Award</th><th scope="col">Started</th><th scope="col">Status</th><th scope="col"></th></tr></thead>
+              <tbody>
+                <tr><td>Chartered Statistician (CStat)</td><td>14 November 2026</td><td><span class="status-pill warn">Draft, not submitted</span></td><td><a href="#apply-form">Continue</a></td></tr>
+              </tbody>
+            </table>
+            <div class="wf-note" data-note="2"><span class="wf-note-label">Integration</span>Applications save as a draft at every step, so an applicant can leave and return. Status comes from Dynamics, where the Professional Services team and the Professional Affairs Committee record progress. <span class="wf-req">REQ-082, REQ-190, REQ-154</span></div>
+          </section>
+          <section class="panel" data-grade="cstat">
+            <h2 class="h4">Awards you already hold</h2>
+            <p><span class="status-pill">CStat</span> awarded 3 March 2024. <a href="#">Download your certificate</a></p>
+            <div class="wf-note query" data-note="3"><span class="wf-note-label">Open question</span>Q: Where are e-certificates generated today, the website or Dynamics, and does the template change? <span class="wf-req">REQ-179</span></div>
+          </section>
+          <section id="apply-form">
+            <h2>Start an application</h2>
+            <ol class="steps" aria-label="Application progress"><li>Award</li><li>Your experience</li><li>Qualifications</li><li>Referees</li><li>Evidence</li><li>Check and submit</li></ol>
+            <form data-steps novalidate>
+              <section class="form-step">
+                <h3>Which award are you applying for?</h3>
+                <fieldset class="field"><legend class="visually-hidden">Award</legend>
+                  <div class="radio-cards">
+                    <label class="radio-card"><input type="radio" name="award" value="gradstat" required data-error="Choose an award"> <strong>Graduate Statistician (GradStat)</strong>A degree that meets our academic standard</label>
+                    <label class="radio-card"><input type="radio" name="award" value="cstat"> <strong>Chartered Statistician (CStat)</strong>Qualifications plus five years of experience</label>
+                    <label class="radio-card"><input type="radio" name="award" value="analyst"> <strong>Data Analyst</strong>For people working with data at any level</label>
+                    <label class="radio-card"><input type="radio" name="award" value="dsp"> <strong>Advanced Data Science Professional (AdvDSP)</strong>Through the Alliance for Data Science Professionals</label>
+                  </div>
+                </fieldset>
+                <div class="wf-note" data-note="4"><span class="wf-note-label">CMS</span>Award names are editable labels, so AdvDSP becoming CDSP needs no development. RSS confirmed this applies to the register and the application portal. <span class="wf-req">REQ-192</span></div>
+                <div class="wf-note query" data-note="5"><span class="wf-note-label">Open question</span>Q: What is the application fee for each award, and is it paid at submission through the same payment page as everything else? <span class="wf-req">REQ-190, REQ-086</span></div>
+                <div class="form-nav"><span></span><button class="btn" type="button" data-next>Continue</button></div>
+              </section>
+              <section class="form-step" hidden>
+                <h3>Your experience</h3>
+                <div class="field"><label for="ap-role">Current role and employer</label><input type="text" id="ap-role" name="role" required></div>
+                <div class="field"><label for="ap-years">Years of relevant experience</label><input type="number" id="ap-years" name="years" min="0" max="60" required></div>
+                <div class="field"><label for="ap-summary">How your work meets the standard</label><textarea id="ap-summary" name="summary" rows="5" required></textarea>
+                  <p class="field-hint">Your profile details are already filled in from your membership record, so you do not retype them.</p></div>
+                <div class="form-nav"><button class="btn btn-secondary" type="button" data-back>Back</button><button class="btn" type="button" data-next>Continue</button></div>
+              </section>
+              <section class="form-step" hidden>
+                <h3>Qualifications</h3>
+                <div class="field"><label for="ap-qual">Qualification</label><input type="text" id="ap-qual" name="qual" required></div>
+                <div class="field"><label for="ap-inst">Awarding institution</label><input type="text" id="ap-inst" name="inst" required></div>
+                <div class="field"><label for="ap-year">Year awarded</label><input type="number" id="ap-year" name="year" min="1950" max="2027" required></div>
+                <p><button class="btn btn-secondary btn-small" type="button">Add another qualification</button></p>
+                <div class="form-nav"><button class="btn btn-secondary" type="button" data-back>Back</button><button class="btn" type="button" data-next>Continue</button></div>
+              </section>
+              <section class="form-step" hidden>
+                <h3>Referees</h3>
+                <div class="field"><label for="ap-ref1">Referee name</label><input type="text" id="ap-ref1" name="ref1" required></div>
+                <div class="field"><label for="ap-ref1e">Referee email</label><input type="email" id="ap-ref1e" name="ref1e" required></div>
+                <div class="wf-note" data-note="6"><span class="wf-note-label">Proposed</span>Having referees, assessors and Professional Affairs Committee members complete their part inside the portal is REQ-292, a Could pending costing. Shown here as the point where it would attach: today the referee is emailed a form. <span class="wf-req">REQ-292, REQ-190</span></div>
+                <div class="form-nav"><button class="btn btn-secondary" type="button" data-back>Back</button><button class="btn" type="button" data-next>Continue</button></div>
+              </section>
+              <section class="form-step" hidden>
+                <h3>Evidence</h3>
+                <div class="field"><label for="ap-cv">Upload your CV</label><input type="file" id="ap-cv" name="cv"></div>
+                <div class="field"><label for="ap-evid">Supporting evidence (optional)</label><input type="file" id="ap-evid" name="evidence" multiple></div>
+                <div class="wf-note" data-note="7"><span class="wf-note-label">Behaviour</span>Uploads are restricted to accepted file types, checked by file signature and scanned for malware before they are stored. <span class="wf-req">REQ-254, REQ-258, REQ-259</span></div>
+                <div class="form-nav"><button class="btn btn-secondary" type="button" data-back>Back</button><button class="btn" type="button" data-next>Continue</button></div>
+              </section>
+              <section class="form-step" hidden>
+                <h3>Check and submit</h3>
+                <p>Check your answers before you submit. You can change any section.</p>
+                <button class="btn" type="submit">Submit application</button>
+                <p class="form-success" hidden>Application submitted. You will get an email confirming it, and you can follow its progress here.</p>
+                <div class="form-nav"><button class="btn btn-secondary" type="button" data-back>Back</button><span></span></div>
+              </section>
+            </form>
+            <div class="wf-note" data-note="8"><span class="wf-note-label">Behaviour</span>One application template serves all four awards, with only the relevant questions shown for each. That is the simplification RSS asked for. <span class="wf-req">REQ-190, REQ-082</span></div>
+            <div class="wf-note query" data-note="9"><span class="wf-note-label">Open question</span>Q: Which questions differ between the four awards? We need the application forms and assessment criteria to finish this step. <span class="wf-req">REQ-190</span></div>
+          </section>
+
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer: secondary menu independent of the main menu, audiences, newsletter sign-up without login (REQ-245, REQ-246, REQ-247) -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-column">
+          <h2 class="footer-title">About the RSS</h2>
+          <ul>
+            <li><a href="../pages/about.html">Who we are</a></li>
+            <li><a href="../pages/about.html#governance">Governance</a></li>
+            <li><a href="../pages/about.html#reports">Annual reports</a></li>
+            <li><a href="../pages/about.html#advertise">Advertise with us</a></li>
+            <li><a href="../pages/about.html#contact">Contact us</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h2 class="footer-title">I am a&hellip;</h2>
+          <ul>
+            <li><a href="../pages/resources.html#students">Student or early-career statistician</a></li>
+            <li><a href="../pages/find-an-expert.html">Employer looking for expertise</a></li>
+            <li><a href="../pages/for-journalists.html">Journalist</a></li>
+            <li><a href="../pages/resources.html#educators">Educator</a></li>
+            <li><a href="../pages/policy.html">Policymaker</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h2 class="footer-title">Help and policies</h2>
+          <ul>
+            <li><a href="../pages/membership.html#faqs">Membership FAQs</a></li>
+            <li><a href="#">Accessibility statement</a></li>
+            <li><a href="#">Privacy notice</a></li>
+            <li><a href="#" data-cookie-settings>Cookie settings</a></li>
+            <li><a href="../pages/about.html#security">Report a security issue</a></li>
+          </ul>
+        </div>
+        <div class="footer-column">
+          <h2 class="footer-title">Stay in touch</h2>
+          <form class="newsletter-form" data-validate novalidate>
+            <div class="field">
+              <label for="footer-email">Email address</label>
+              <input type="email" id="footer-email" name="email" required autocomplete="email">
+            </div>
+            <fieldset class="field">
+              <legend>Send me</legend>
+              <label class="check"><input type="checkbox" name="list" value="members" checked> RSS member newsletter</label>
+              <label class="check"><input type="checkbox" name="list" value="events"> Events</label>
+              <label class="check"><input type="checkbox" name="list" value="training"> Training</label>
+              <label class="check"><input type="checkbox" name="list" value="conference"> Conference</label>
+              <label class="check"><input type="checkbox" name="list" value="s4s"> Statisticians for Society</label>
+            </fieldset>
+            <button class="btn btn-small" type="submit">Sign up</button>
+            <p class="form-success" hidden>Thank you. Please check your inbox to confirm your subscription.</p>
+          </form>
+          <p class="wf-note" data-note="F1"><span class="wf-note-label">Behaviour</span>No sign-in needed. Double opt-in confirmation email; the choice is recorded in Dynamics. The same five newsletters appear here and in MyRSS, which RSS confirmed. <span class="wf-req">REQ-245, REQ-150, REQ-159, REQ-160</span></p>
+        </div>
+      </div>
+      <div class="footer-family">
+        <span>The RSS family:</span>
+        <a href="#">Significance</a>
+        <a href="#">Real World Data Science</a>
+        <a href="../pages/publications.html">RSS Publications</a>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span data-year>2026</span> Royal Statistical Society. Registered charity no. [to confirm]</span>
+        <span>Prototype: structure only, not a design</span>
+      </div>
+      <p class="wf-note" data-note="F2"><span class="wf-note-label">CMS</span>Footer menu is managed separately from the main menu. The year updates automatically. <span class="wf-req">REQ-246, REQ-247</span></p>
+    </div>
+  </footer>
+
+  <!-- Front-end AI assistant (REQ-041) -->
+  <button class="chat-launcher" type="button" data-modal-open="chat-modal">Ask a question</button>
+  <div class="wf-modal" id="chat-modal" role="dialog" aria-modal="true" aria-labelledby="chat-title">
+    <div class="wf-modal-panel">
+      <button class="wf-modal-close" type="button" aria-label="Close">&times;</button>
+      <h2 id="chat-title">Ask a question</h2>
+      <div class="wf-placeholder embed">AI assistant (KnowBot or successor)</div>
+      <p class="wf-note" data-note="A1"><span class="wf-note-label">Behaviour</span>A front-end assistant that answers questions from site content and tailors answers to signed-in members. KnowBot is still being evaluated; it should share the search index and the AI answer in search. <span class="wf-req">REQ-041</span></p>
+    </div>
+  </div>
+
+  <!-- Cookie consent with an equally prominent reject option (REQ-248, REQ-113) -->
+  <div class="cookie-banner" role="region" aria-label="Cookie consent" data-cookie-banner hidden>
+    <div class="container cookie-inner">
+      <p>We use necessary cookies to make this site work. With your permission we'd also like to set analytics cookies to understand how the site is used.</p>
+      <div class="cookie-actions">
+        <button class="btn" type="button" data-cookie="accept">Accept all</button>
+        <button class="btn" type="button" data-cookie="reject">Reject all</button>
+        <button class="btn btn-secondary" type="button" data-modal-open="cookie-modal">Manage preferences</button>
+      </div>
+      <p class="wf-note" data-note="C1"><span class="wf-note-label">Behaviour</span>Accept and Reject are equal in weight. No analytics tags fire before consent; choices are logged. <span class="wf-req">REQ-248, REQ-113</span></p>
+    </div>
+  </div>
+  <div class="wf-modal" id="cookie-modal" role="dialog" aria-modal="true" aria-labelledby="cookie-modal-title">
+    <div class="wf-modal-panel">
+      <button class="wf-modal-close" type="button" aria-label="Close">&times;</button>
+      <h2 id="cookie-modal-title">Cookie preferences</h2>
+      <label class="check"><input type="checkbox" checked disabled> Strictly necessary (always on)</label>
+      <label class="check"><input type="checkbox" data-cookie-pref="analytics"> Analytics</label>
+      <label class="check"><input type="checkbox" data-cookie-pref="marketing"> Marketing and embedded video</label>
+      <p class="wf-meta">You can change these at any time from Cookie settings in the footer.</p>
+      <button class="btn" type="button" data-cookie="save">Save preferences</button>
+    </div>
+  </div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/search-engine.js"></script>
+  <script src="../js/wireframe.js"></script>
+  <script src="../js/rss.js"></script>
+  <script src="../js/search-ui.js"></script>
+</body>
+</html>

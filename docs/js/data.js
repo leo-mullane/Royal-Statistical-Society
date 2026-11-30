@@ -120,6 +120,7 @@ window.RSS_CONFIG = {
   "maxDistance": 2,
   "maxDistanceLong": 3,
   "longFrom": 7,
+  "shortFrom": 6,
   "lengthWindow": 2
  },
  "categories": [
@@ -2058,20 +2059,20 @@ window.RSS_INDEX = [
   "id": "news-stats-commission",
   "cat": "news",
   "tier": "News",
-  "type": "Press release",
+  "type": "News",
   "title": "RSS responds to the Statistics Commission report",
   "url": "article.html",
   "summary": "The Society welcomes the report's focus on user needs and sets out three priorities for implementation.",
   "date": "2026-10-28",
   "meta": [
-   "Press release",
+   "News",
    "28 October 2026"
   ],
   "tags": " Official statistics",
   "body": "",
   "facets": {
    "ctype": [
-    "Press release"
+    "News"
    ],
    "topic": [
     "Official statistics"
@@ -2209,20 +2210,20 @@ window.RSS_INDEX = [
   "id": "news-lfs-statement",
   "cat": "news",
   "tier": "News",
-  "type": "Statement",
+  "type": "News",
   "title": "Statement on the Labour Force Survey",
   "url": "article.html",
   "summary": "The Society's response to the latest update on the quality of labour market statistics.",
   "date": "2026-10-02",
   "meta": [
-   "Statement",
+   "News",
    "2 October 2026"
   ],
   "tags": " Official statistics Social statistics",
   "body": "",
   "facets": {
    "ctype": [
-    "Statement"
+    "News"
    ],
    "topic": [
     "Official statistics",
@@ -2269,6 +2270,159 @@ window.RSS_INDEX = [
   }
  },
  {
+  "id": "news-mersey-prize",
+  "cat": "news",
+  "tier": "News",
+  "type": "Section and group news",
+  "title": "Merseyside Local Group announces its 2026 prize winner",
+  "url": "article.html",
+  "summary": "The group's annual prize for an outstanding student project goes to a dissertation on hospital waiting times.",
+  "date": "2026-09-20",
+  "meta": [
+   "Section and group news",
+   "20 September 2026"
+  ],
+  "tags": " Public understanding of statistics",
+  "body": "",
+  "facets": {
+   "ctype": [
+    "Section and group news"
+   ],
+   "topic": [
+    "Public understanding of statistics"
+   ],
+   "year": [
+    "2026"
+   ],
+   "access": [
+    "Public"
+   ]
+  }
+ },
+ {
+  "id": "news-official-stats-agm",
+  "cat": "news",
+  "tier": "News",
+  "type": "Section and group news",
+  "title": "Official Statistics Section: AGM papers published",
+  "url": "article.html",
+  "summary": "Papers and nominations for the section AGM in November are now available to members.",
+  "date": "2026-09-12",
+  "meta": [
+   "Section and group news",
+   "12 September 2026"
+  ],
+  "tags": " Official statistics",
+  "body": "",
+  "facets": {
+   "ctype": [
+    "Section and group news"
+   ],
+   "topic": [
+    "Official statistics"
+   ],
+   "year": [
+    "2026"
+   ],
+   "access": [
+    "Public"
+   ]
+  }
+ },
+ {
+  "id": "news-schools-resources",
+  "cat": "news",
+  "tier": "News",
+  "type": "News",
+  "title": "New classroom resources for teaching data handling",
+  "url": "article.html",
+  "summary": "Free lesson plans and datasets for key stages 3 and 4, written with teachers.",
+  "date": "2026-10-30",
+  "meta": [
+   "News",
+   "30 October 2026"
+  ],
+  "tags": " Statistical education Public understanding of statistics",
+  "body": "",
+  "facets": {
+   "ctype": [
+    "News"
+   ],
+   "topic": [
+    "Statistical education",
+    "Public understanding of statistics"
+   ],
+   "year": [
+    "2026"
+   ],
+   "access": [
+    "Public"
+   ]
+  }
+ },
+ {
+  "id": "news-business-forecasting",
+  "cat": "news",
+  "tier": "News",
+  "type": "News",
+  "title": "Guidance on forecasting for business planning",
+  "url": "article.html",
+  "summary": "What boards should ask of a forecast, and the uncertainty they should expect to see.",
+  "date": "2026-10-12",
+  "meta": [
+   "News",
+   "12 October 2026"
+  ],
+  "tags": " Business and industry Methodology",
+  "body": "",
+  "facets": {
+   "ctype": [
+    "News"
+   ],
+   "topic": [
+    "Business and industry",
+    "Methodology"
+   ],
+   "year": [
+    "2026"
+   ],
+   "access": [
+    "Public"
+   ]
+  }
+ },
+ {
+  "id": "news-rse-computing",
+  "cat": "news",
+  "tier": "News",
+  "type": "News",
+  "title": "Statistical computing: reproducibility guidance updated",
+  "url": "article.html",
+  "summary": "Updated advice on version control, environments and sharing code alongside published analysis.",
+  "date": "2026-09-28",
+  "meta": [
+   "News",
+   "28 September 2026"
+  ],
+  "tags": " Statistical computing Data science and AI",
+  "body": "",
+  "facets": {
+   "ctype": [
+    "News"
+   ],
+   "topic": [
+    "Statistical computing",
+    "Data science and AI"
+   ],
+   "year": [
+    "2026"
+   ],
+   "access": [
+    "Public"
+   ]
+  }
+ },
+ {
   "id": "news-keynotes",
   "cat": "news",
   "tier": "News",
@@ -2302,20 +2456,20 @@ window.RSS_INDEX = [
   "id": "news-medical-committee",
   "cat": "news",
   "tier": "News",
-  "type": "Member callout",
+  "type": "Section and group news",
   "title": "Medical Section seeks new committee members",
   "url": "article.html",
   "summary": "Two committee places are open for 2027. Members of any grade can stand.",
   "date": "2026-09-10",
   "meta": [
-   "Member callout",
+   "Section and group news",
    "10 September 2026"
   ],
   "tags": " Medical and health statistics",
   "body": "",
   "facets": {
    "ctype": [
-    "Member callout"
+    "Section and group news"
    ],
    "topic": [
     "Medical and health statistics"
@@ -2324,7 +2478,7 @@ window.RSS_INDEX = [
     "2026"
    ],
    "access": [
-    "Members only"
+    "Public"
    ]
   }
  },
@@ -3529,111 +3683,6 @@ window.RSS_INDEX = [
    ],
    "topic": [
     "Business and industry"
-   ],
-   "audience": [
-    "Statisticians and data professionals"
-   ],
-   "access": [
-    "Public"
-   ]
-  }
- },
- {
-  "id": "group-sports",
-  "cat": "groups",
-  "tier": "Group",
-  "type": "Special interest group",
-  "title": "Statistics in Sport SIG",
-  "url": "group.html",
-  "summary": "Special interest group, UK-wide. News, events and how to join.",
-  "meta": [
-   "Special interest group",
-   "UK-wide"
-  ],
-  "tags": "Special interest group UK-wide Public understanding of statistics",
-  "body": "",
-  "facets": {
-   "ctype": [
-    "Special interest group"
-   ],
-   "gkind": [
-    "Special interest group"
-   ],
-   "region": [
-    "UK-wide"
-   ],
-   "topic": [
-    "Public understanding of statistics"
-   ],
-   "audience": [
-    "Statisticians and data professionals"
-   ],
-   "access": [
-    "Public"
-   ]
-  }
- },
- {
-  "id": "group-history",
-  "cat": "groups",
-  "tier": "Group",
-  "type": "Special interest group",
-  "title": "History of Statistics SIG",
-  "url": "group.html",
-  "summary": "Special interest group, UK-wide. News, events and how to join.",
-  "meta": [
-   "Special interest group",
-   "UK-wide"
-  ],
-  "tags": "Special interest group UK-wide Public understanding of statistics",
-  "body": "",
-  "facets": {
-   "ctype": [
-    "Special interest group"
-   ],
-   "gkind": [
-    "Special interest group"
-   ],
-   "region": [
-    "UK-wide"
-   ],
-   "topic": [
-    "Public understanding of statistics"
-   ],
-   "audience": [
-    "Statisticians and data professionals"
-   ],
-   "access": [
-    "Public"
-   ]
-  }
- },
- {
-  "id": "group-primary-health",
-  "cat": "groups",
-  "tier": "Group",
-  "type": "Special interest group",
-  "title": "Primary Health Care SIG",
-  "url": "group.html",
-  "summary": "Special interest group, UK-wide. News, events and how to join.",
-  "meta": [
-   "Special interest group",
-   "UK-wide"
-  ],
-  "tags": "Special interest group UK-wide Medical and health statistics",
-  "body": "",
-  "facets": {
-   "ctype": [
-    "Special interest group"
-   ],
-   "gkind": [
-    "Special interest group"
-   ],
-   "region": [
-    "UK-wide"
-   ],
-   "topic": [
-    "Medical and health statistics"
    ],
    "audience": [
     "Statisticians and data professionals"

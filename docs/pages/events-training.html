@@ -132,12 +132,12 @@
               <div class="nav-flyout wide mega">
                 <div class="mega-intro">
                   <p class="mega-title">Events and training</p>
+                  <a class="mega-overview" href="../pages/events-training.html">Events and training overview &rarr;</a>
                   <form class="mega-search" action="../pages/search.html" role="search">
                     <label for="mega-events-q">Search events and training</label>
                     <input type="hidden" name="scope" value="events">
                     <div class="inline-field ta-wrap"><input type="search" id="mega-events-q" name="q" data-typeahead data-scope="events" placeholder="e.g. Bayesian, R, discussion meeting"><button class="btn btn-small" type="submit">Go</button></div>
                   </form>
-                  <a class="mega-overview" href="../pages/events-training.html">Events and training overview &rarr;</a>
                 </div>
                 <div class="mega-cols">
                   <ul>
@@ -150,7 +150,6 @@
                     <li><a href="../pages/events.html?sub=discussion-meeting">Discussion meetings</a></li>
                     <li><a href="../pages/events-training.html#recordings">Recordings</a></li>
                     <li><a href="../pages/events-training.html#in-house">In-house training</a></li>
-                    <li><a href="../pages/submit-event.html">Submit a group event</a></li>
                   </ul>
                 </div>
                 <div class="mega-promo">
@@ -171,13 +170,14 @@
                 </div>
                 <div class="mega-cols">
                   <ul>
-                    <li><a href="../pages/groups.html">Sections and groups</a></li>
+                    <li><a href="../pages/groups.html">Sections</a></li>
                     <li><a href="../pages/groups.html?tab=local">Local groups</a></li>
-                    <li><a href="../pages/groups.html?tab=sigs">Special interest groups</a></li>
+                    <li><a href="../pages/groups.html?tab=sigs">Special interests</a></li>
                     <li><a href="../pages/get-involved.html#volunteering">Volunteering</a></li>
                   </ul>
                   <ul>
                     <li><a href="../pages/honours.html">Honours and awards</a></li>
+                    <li><a href="../pages/honours.html#excellence">Statistical Excellence Awards</a></li>
                     <li><a href="../pages/statistical-ambassadors.html">Statistical Ambassadors</a></li>
                     <li><a href="../pages/statisticians-for-society.html">Statisticians for Society</a></li>
                     <li><a href="../pages/donate.html">Donate</a></li>
@@ -252,12 +252,12 @@
               <div class="nav-flyout wide mega">
                 <div class="mega-intro">
                   <p class="mega-title">Resources</p>
+                  <a class="mega-overview" href="../pages/resources.html">Resources overview &rarr;</a>
                   <form class="mega-search" action="../pages/search.html" role="search">
                     <label for="mega-expert-q">Find an expert</label>
                     <input type="hidden" name="scope" value="experts">
                     <div class="inline-field ta-wrap"><input type="search" id="mega-expert-q" name="q" data-typeahead data-scope="experts" placeholder="Name, skill or area"><button class="btn btn-small" type="submit">Go</button></div>
                   </form>
-                  <a class="mega-overview" href="../pages/resources.html">Resources overview &rarr;</a>
                 </div>
                 <div class="mega-cols">
                   <ul>
@@ -365,16 +365,17 @@
             <input type="search" id="hub-ev-q" name="q" placeholder="Find an event or course">
             <button class="btn" type="submit">Find</button>
           </form>
+          <p><a class="btn" href="../pages/events.html">Browse all events and courses</a></p>
           <p class="chips"><a class="chip" href="../pages/events.html?type=event">Events</a> <a class="chip" href="../pages/events.html?type=course">Training courses</a> <a class="chip" href="../pages/events.html?sub=discussion-meeting">Discussion meetings</a> <a class="chip" href="../pages/events.html?fmt=online">Online</a> <a class="chip" href="../pages/events.html?when=month">This month</a></p>
         </div>
         <div class="wf-placeholder ratio-16-9">Image 16:9</div>
       </section>
-      <div class="wf-note" data-note="1"><span class="wf-note-label">Behaviour</span>Hub page for events and training. The chips open the finder already filtered, so a training newsletter can link straight to courses only. <span class="wf-req">REQ-034, REQ-211</span></div>
+      <div class="wf-note" data-note="1"><span class="wf-note-label">Behaviour</span>Hub page for events and training. Paul said the route to the full listing was hidden below the Coming up section, so there is now a button at the top as well as one below. The chips open the finder already filtered, so a training newsletter can link straight to courses only. <span class="wf-req">REQ-034, REQ-211</span></div>
 
       <section aria-labelledby="ev-feat">
         <h2 class="section-title" id="ev-feat">Coming up</h2>
         <div class="grid grid-3"><article class="card"><div class="wf-placeholder ratio-16-9">Image 16:9</div><p class="meta-row"><span class="tag">Discussion meeting</span><span class="tag">Hybrid</span></p><h3 class="card-title"><a href="../pages/event.html">Discussion meeting: Statistical aspects of evaluating large language models</a></h3><p class="card-text">4 November 2026</p></article><article class="card"><div class="wf-placeholder ratio-16-9">Image 16:9</div><p class="meta-row"><span class="tag">Public course</span><span class="tag">Online</span></p><h3 class="card-title"><a href="../pages/course.html">Introduction to R</a></h3><p class="card-text">10 to 11 November 2026</p></article><article class="card"><div class="wf-placeholder ratio-16-9">Image 16:9</div><p class="meta-row"><span class="tag">Section meeting</span><span class="tag">Hybrid</span></p><h3 class="card-title"><a href="../pages/event.html">Official Statistics Section: Census 2031 and the future of population statistics</a></h3><p class="card-text">26 November 2026</p></article></div>
-        <p><a href="../pages/events.html">See all events and courses &rarr;</a></p>
+        <p><a class="btn btn-secondary" href="../pages/events.html">See all events and courses</a></p>
       </section>
 
       <section class="content-highlight">
@@ -394,7 +395,7 @@
 
       <section class="grid grid-2" id="in-house">
         <article class="card"><h2 class="card-title">In-house training</h2><p class="card-text">Any of our courses can be run for your team, online or at your offices.</p><a class="card-link" href="../pages/about.html#contact">Ask about in-house training</a></article>
-        <article class="card"><h2 class="card-title">Running a section or group event?</h2><p class="card-text">Submit it for the calendar. Free and charged events are both welcome.</p><a class="card-link" href="../pages/submit-event.html">Submit an event</a></article>
+        <article class="card" data-show-for="member lapsed"><h2 class="card-title">Running a section or group event?</h2><p class="card-text">Section and local group officers can submit a free event for the calendar.</p><a class="card-link" href="../pages/submit-event.html">Submit an event</a></article>
       </section>
 
     </div>
@@ -443,7 +444,7 @@
             </div>
             <fieldset class="field">
               <legend>Send me</legend>
-              <label class="check"><input type="checkbox" name="list" value="members" checked> Members</label>
+              <label class="check"><input type="checkbox" name="list" value="members" checked> RSS member newsletter</label>
               <label class="check"><input type="checkbox" name="list" value="events"> Events</label>
               <label class="check"><input type="checkbox" name="list" value="training"> Training</label>
               <label class="check"><input type="checkbox" name="list" value="conference"> Conference</label>

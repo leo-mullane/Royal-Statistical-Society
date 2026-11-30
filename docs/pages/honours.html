@@ -132,12 +132,12 @@
               <div class="nav-flyout wide mega">
                 <div class="mega-intro">
                   <p class="mega-title">Events and training</p>
+                  <a class="mega-overview" href="../pages/events-training.html">Events and training overview &rarr;</a>
                   <form class="mega-search" action="../pages/search.html" role="search">
                     <label for="mega-events-q">Search events and training</label>
                     <input type="hidden" name="scope" value="events">
                     <div class="inline-field ta-wrap"><input type="search" id="mega-events-q" name="q" data-typeahead data-scope="events" placeholder="e.g. Bayesian, R, discussion meeting"><button class="btn btn-small" type="submit">Go</button></div>
                   </form>
-                  <a class="mega-overview" href="../pages/events-training.html">Events and training overview &rarr;</a>
                 </div>
                 <div class="mega-cols">
                   <ul>
@@ -150,7 +150,6 @@
                     <li><a href="../pages/events.html?sub=discussion-meeting">Discussion meetings</a></li>
                     <li><a href="../pages/events-training.html#recordings">Recordings</a></li>
                     <li><a href="../pages/events-training.html#in-house">In-house training</a></li>
-                    <li><a href="../pages/submit-event.html">Submit a group event</a></li>
                   </ul>
                 </div>
                 <div class="mega-promo">
@@ -171,13 +170,14 @@
                 </div>
                 <div class="mega-cols">
                   <ul>
-                    <li><a href="../pages/groups.html">Sections and groups</a></li>
+                    <li><a href="../pages/groups.html">Sections</a></li>
                     <li><a href="../pages/groups.html?tab=local">Local groups</a></li>
-                    <li><a href="../pages/groups.html?tab=sigs">Special interest groups</a></li>
+                    <li><a href="../pages/groups.html?tab=sigs">Special interests</a></li>
                     <li><a href="../pages/get-involved.html#volunteering">Volunteering</a></li>
                   </ul>
                   <ul>
                     <li><a href="../pages/honours.html">Honours and awards</a></li>
+                    <li><a href="../pages/honours.html#excellence">Statistical Excellence Awards</a></li>
                     <li><a href="../pages/statistical-ambassadors.html">Statistical Ambassadors</a></li>
                     <li><a href="../pages/statisticians-for-society.html">Statisticians for Society</a></li>
                     <li><a href="../pages/donate.html">Donate</a></li>
@@ -252,12 +252,12 @@
               <div class="nav-flyout wide mega">
                 <div class="mega-intro">
                   <p class="mega-title">Resources</p>
+                  <a class="mega-overview" href="../pages/resources.html">Resources overview &rarr;</a>
                   <form class="mega-search" action="../pages/search.html" role="search">
                     <label for="mega-expert-q">Find an expert</label>
                     <input type="hidden" name="scope" value="experts">
                     <div class="inline-field ta-wrap"><input type="search" id="mega-expert-q" name="q" data-typeahead data-scope="experts" placeholder="Name, skill or area"><button class="btn btn-small" type="submit">Go</button></div>
                   </form>
-                  <a class="mega-overview" href="../pages/resources.html">Resources overview &rarr;</a>
                 </div>
                 <div class="mega-cols">
                   <ul>
@@ -359,18 +359,34 @@
       <div class="with-sidenav">
         <nav class="sidenav" aria-label="Get involved"><h2>Get involved</h2><ul><li><a href="../pages/get-involved.html">Overview</a></li><li><a href="../pages/groups.html">Sections and groups</a></li><li><a href="../pages/get-involved.html#volunteering">Volunteering</a></li><li><a href="../pages/honours.html" aria-current="page">Honours and awards</a></li><li><a href="../pages/statistical-ambassadors.html">Statistical Ambassadors</a></li><li><a href="../pages/statisticians-for-society.html">Statisticians for Society</a></li><li><a href="../pages/donate.html">Donate</a></li></ul></nav>
         <article>
-          <h1>Honours and awards</h1>
-          <p class="lead">Each year the Society recognises outstanding contributions to statistics and data science, from lifetime achievement to early-career research.</p>
+          <h1>Honours, awards and prizes</h1>
+          <p class="lead">Each year the Society recognises outstanding contributions to statistics and data science, from lifetime achievement to early-career research, and celebrates excellent statistical work wherever it is done.</p>
           <div class="wf-note" data-note="1"><span class="wf-note-label">CMS</span>Standard content page in the Get involved section. The list of honours and their criteria is to be supplied by RSS. <span class="wf-req">REQ-029, REQ-011</span></div>
+          <div class="grid grid-2">
+            <article class="card"><h2 class="card-title">Honours for members</h2><p class="card-text">The Guy Medals, other medals and prizes, and Honorary Fellowship.</p><p><a class="card-link" href="#our-honours">Our honours</a></p></article>
+            <article class="card" id="excellence"><h2 class="card-title">Statistical Excellence Awards</h2><p class="card-text">Open awards recognising excellent statistical work in journalism, in business, in official statistics and by early-career statisticians. Anyone can enter or be nominated.</p><p><a class="card-link" href="#excellence-detail">Categories, deadlines and how to enter</a></p></article>
+          </div>
+          <div class="wf-note" data-note="2"><span class="wf-note-label">Behaviour</span>Added after Paul's feedback: there was no reference anywhere to the Statistical Excellence Awards. They are a different thing from the member honours, with their own audiences and entry routes, so the page now separates the two rather than mixing them. <span class="wf-req">REQ-029, REQ-011</span></div>
           <section class="panel surface"><h2 class="h4">Nominations for 2027</h2><p>Nominations are open until 31 January 2027. Anyone may nominate a member; self-nominations are not accepted.</p>
             <p><a class="btn" href="#">Download the nomination form (Word)</a></p></section>
-          <div class="wf-note" data-note="2"><span class="wf-note-label">Proposed</span>Online nomination and entry forms, replacing the Word download, are ClerksWell's suggestion REQ-287 (a Could), so they are not built. <span class="wf-req">REQ-287</span></div>
-          <h2>Our honours</h2>
+          <div class="wf-note" data-note="3"><span class="wf-note-label">Proposed</span>Online nomination and entry forms, replacing the Word download, are ClerksWell's suggestion REQ-287 (a Could), so they are not built. <span class="wf-req">REQ-287</span></div>
+          <h2 id="our-honours">Our honours</h2>
           <div class="accordion">
             <div class="accordion-item"><button class="accordion-title" type="button">The Guy Medals (Gold, Silver and Bronze) <span class="accordion-icon" aria-hidden="true">&#9662;</span></button><div class="accordion-content"><p>The Society's highest honours, for contributions to statistics. Criteria and past winners to be supplied by RSS.</p></div></div>
             <div class="accordion-item"><button class="accordion-title" type="button">Other medals and prizes <span class="accordion-icon" aria-hidden="true">&#9662;</span></button><div class="accordion-content"><p>The full list, with criteria and past winners, to be supplied by RSS.</p></div></div>
             <div class="accordion-item"><button class="accordion-title" type="button">Honorary Fellowship <span class="accordion-icon" aria-hidden="true">&#9662;</span></button><div class="accordion-content"><p>Placeholder text to be supplied by RSS.</p></div></div>
           </div>
+          <h2 id="excellence-detail">Statistical Excellence Awards</h2>
+          <p>Four open awards, judged each year. Entries and nominations come from outside the membership as well as from members.</p>
+          <div class="accordion">
+            <div class="accordion-item"><button class="accordion-title" type="button">Statistical Excellence in Journalism <span class="accordion-icon" aria-hidden="true">&#9662;</span></button><div class="accordion-content"><p>For reporting that uses statistics well. Criteria, judges and deadlines to be supplied by RSS.</p></div></div>
+            <div class="accordion-item"><button class="accordion-title" type="button">Statistical Excellence in Business <span class="accordion-icon" aria-hidden="true">&#9662;</span></button><div class="accordion-content"><p>For statistical work that changed a commercial decision. Criteria to be supplied by RSS.</p></div></div>
+            <div class="accordion-item"><button class="accordion-title" type="button">Statistical Excellence in Official Statistics <span class="accordion-icon" aria-hidden="true">&#9662;</span></button><div class="accordion-content"><p>For work in or with government statistical services. Criteria to be supplied by RSS.</p></div></div>
+            <div class="accordion-item"><button class="accordion-title" type="button">Early Career Statistical Excellence <span class="accordion-icon" aria-hidden="true">&#9662;</span></button><div class="accordion-content"><p>For statisticians in the first years of their career. Criteria to be supplied by RSS.</p></div></div>
+          </div>
+          <p><a class="btn" href="#">Enter or nominate</a> <a href="#">Past winners</a></p>
+          <div class="wf-note" data-note="4"><span class="wf-note-label">CMS</span>Each award is a content item with its own criteria, judges, deadline and entry route, so a category can open and close without a developer. The awards also need a home in the main menu: our recommendation is under Get involved, alongside Honours. <span class="wf-req">REQ-011, REQ-027, REQ-029</span></div>
+          <div class="wf-note query" data-note="5"><span class="wf-note-label">Open question</span>Q: Which Statistical Excellence Award categories are running for 2027, and do entries come through the website or by email? If they come through the website, online entry forms are REQ-287 (a Could). <span class="wf-req">REQ-287, REQ-082</span></div>
           <h2>Past winners</h2>
           <p>An archive of past winners, searchable by year and award, will sit here.</p>
         </article>
@@ -422,7 +438,7 @@
             </div>
             <fieldset class="field">
               <legend>Send me</legend>
-              <label class="check"><input type="checkbox" name="list" value="members" checked> Members</label>
+              <label class="check"><input type="checkbox" name="list" value="members" checked> RSS member newsletter</label>
               <label class="check"><input type="checkbox" name="list" value="events"> Events</label>
               <label class="check"><input type="checkbox" name="list" value="training"> Training</label>
               <label class="check"><input type="checkbox" name="list" value="conference"> Conference</label>

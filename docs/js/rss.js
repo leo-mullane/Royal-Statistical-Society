@@ -1008,30 +1008,36 @@
       return a;
     }
 
+    // Returns the routes to show, best first. Professional awards are applied
+    // for after joining as a Fellow, so a recommendation can name both.
     function recommend(a) {
       if (!a.qual || !a.stage || !a.goal) return null;
-      if (a.stage === 'student') return 'student';
-      if (a.goal === 'analyst') return 'analyst';
+      if (a.stage === 'student') return ['student', 'student-fellow'];
+      if (a.goal === 'analyst') return a.stage === 'experienced' ? ['dsp', 'analyst'] : ['analyst'];
       if (a.goal === 'chartered' && a.qual === 'stats') {
-        return a.stage === 'experienced' ? 'cstat' : 'gradstat';
+        return a.stage === 'experienced' ? ['cstat'] : ['gradstat'];
       }
-      return 'fellow';
+      return ['fellow'];
     }
+
+    // Which fees row each route points at.
+    var ROW = { 'student': 'student', 'student-fellow': 'fellow', 'fellow': 'fellow',
+                'gradstat': 'gradstat', 'cstat': 'cstat', 'analyst': 'analyst', 'dsp': 'dsp' };
 
     function show() {
       var a = answers();
-      var key = recommend(a);
-      if (!key) { out.hidden = true; return; }
+      var keys = recommend(a);
+      var rows = document.querySelectorAll('[data-grade-row]');
+      for (var j = 0; j < rows.length; j++) rows[j].classList.remove('is-highlighted');
+      if (!keys) { out.hidden = true; return; }
       var panels = out.querySelectorAll('[data-grade-rec]');
       for (var i = 0; i < panels.length; i++) {
-        panels[i].hidden = panels[i].getAttribute('data-grade-rec') !== key;
+        panels[i].hidden = keys.indexOf(panels[i].getAttribute('data-grade-rec')) === -1;
       }
       out.hidden = false;
-      var row = document.querySelector('[data-grade-row="' + key + '"]');
-      if (row) {
-        var rows = document.querySelectorAll('[data-grade-row]');
-        for (var j = 0; j < rows.length; j++) rows[j].classList.remove('is-highlighted');
-        row.classList.add('is-highlighted');
+      for (var k = 0; k < keys.length; k++) {
+        var row = document.querySelector('[data-grade-row="' + (ROW[keys[k]] || keys[k]) + '"]');
+        if (row) row.classList.add('is-highlighted');
       }
     }
 
@@ -1145,6 +1151,48 @@
     }).observe(document.body, { childList: true, subtree: true });
   }
 
+  // Unsubscribe from everything has to show that it worked (feedback item 24).
+  function initUnsubscribeAll() {
+    var btn = document.querySelector('[data-unsub-all]');
+    if (!btn) return;
+    var done = document.querySelector('[data-unsub-done]');
+    btn.addEventListener('click', function () {
+      var form = btn.closest('form') || document;
+      var boxes = form.querySelectorAll('input[type=checkbox]');
+      for (var i = 0; i < boxes.length; i++) boxes[i].checked = false;
+      var ok = form.querySelector('.form-success:not([data-unsub-done])');
+      if (ok) ok.hidden = true;
+      if (done) { done.hidden = false; done.setAttribute('tabindex', '-1'); done.focus(); }
+    });
+    var form = btn.closest('form');
+    if (form) {
+      form.addEventListener('change', function () { if (done) done.hidden = true; });
+    }
+  }
+
+  // A pre-filtered finder has to say what it is showing (feedback item 31).
+  function initFinderTitle() {
+    var h = document.querySelector('[data-finder-title]');
+    var lead = document.querySelector('[data-finder-lead]');
+    if (!h) return;
+    var q = params();
+    var VIEWS = [
+      ['type', 'course', 'Training courses', 'Our scheduled training courses, with every date and price on one page.'],
+      ['type', 'event', 'Events', 'Discussion meetings, lectures, and section and local group meetings.'],
+      ['sub', 'discussion-meeting', 'Discussion meetings', 'Read papers presented to the Society, with discussion from the floor.'],
+      ['fmt', 'online', 'Online events and courses', 'Everything you can attend without travelling.'],
+      ['when', 'month', 'This month', 'Events and courses taking place in the next few weeks.']
+    ];
+    for (var i = 0; i < VIEWS.length; i++) {
+      if (q.get(VIEWS[i][0]) === VIEWS[i][1]) {
+        h.textContent = VIEWS[i][2];
+        if (lead) lead.textContent = VIEWS[i][3];
+        document.title = VIEWS[i][2] + ' | Royal Statistical Society (prototype)';
+        return;
+      }
+    }
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     initNotes();
     initPersona();
@@ -1164,5 +1212,7 @@
     initPathfinder();
     initEdaConcession();
     initScrollableTables();
+    initUnsubscribeAll();
+    initFinderTitle();
   });
 })();

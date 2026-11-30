@@ -132,12 +132,12 @@
               <div class="nav-flyout wide mega">
                 <div class="mega-intro">
                   <p class="mega-title">Events and training</p>
+                  <a class="mega-overview" href="../pages/events-training.html">Events and training overview &rarr;</a>
                   <form class="mega-search" action="../pages/search.html" role="search">
                     <label for="mega-events-q">Search events and training</label>
                     <input type="hidden" name="scope" value="events">
                     <div class="inline-field ta-wrap"><input type="search" id="mega-events-q" name="q" data-typeahead data-scope="events" placeholder="e.g. Bayesian, R, discussion meeting"><button class="btn btn-small" type="submit">Go</button></div>
                   </form>
-                  <a class="mega-overview" href="../pages/events-training.html">Events and training overview &rarr;</a>
                 </div>
                 <div class="mega-cols">
                   <ul>
@@ -150,7 +150,6 @@
                     <li><a href="../pages/events.html?sub=discussion-meeting">Discussion meetings</a></li>
                     <li><a href="../pages/events-training.html#recordings">Recordings</a></li>
                     <li><a href="../pages/events-training.html#in-house">In-house training</a></li>
-                    <li><a href="../pages/submit-event.html">Submit a group event</a></li>
                   </ul>
                 </div>
                 <div class="mega-promo">
@@ -171,13 +170,14 @@
                 </div>
                 <div class="mega-cols">
                   <ul>
-                    <li><a href="../pages/groups.html">Sections and groups</a></li>
+                    <li><a href="../pages/groups.html">Sections</a></li>
                     <li><a href="../pages/groups.html?tab=local">Local groups</a></li>
-                    <li><a href="../pages/groups.html?tab=sigs">Special interest groups</a></li>
+                    <li><a href="../pages/groups.html?tab=sigs">Special interests</a></li>
                     <li><a href="../pages/get-involved.html#volunteering">Volunteering</a></li>
                   </ul>
                   <ul>
                     <li><a href="../pages/honours.html">Honours and awards</a></li>
+                    <li><a href="../pages/honours.html#excellence">Statistical Excellence Awards</a></li>
                     <li><a href="../pages/statistical-ambassadors.html">Statistical Ambassadors</a></li>
                     <li><a href="../pages/statisticians-for-society.html">Statisticians for Society</a></li>
                     <li><a href="../pages/donate.html">Donate</a></li>
@@ -252,12 +252,12 @@
               <div class="nav-flyout wide mega">
                 <div class="mega-intro">
                   <p class="mega-title">Resources</p>
+                  <a class="mega-overview" href="../pages/resources.html">Resources overview &rarr;</a>
                   <form class="mega-search" action="../pages/search.html" role="search">
                     <label for="mega-expert-q">Find an expert</label>
                     <input type="hidden" name="scope" value="experts">
                     <div class="inline-field ta-wrap"><input type="search" id="mega-expert-q" name="q" data-typeahead data-scope="experts" placeholder="Name, skill or area"><button class="btn btn-small" type="submit">Go</button></div>
                   </form>
-                  <a class="mega-overview" href="../pages/resources.html">Resources overview &rarr;</a>
                 </div>
                 <div class="mega-cols">
                   <ul>
@@ -388,34 +388,42 @@
               <div class="radio-cards">
                 <label class="radio-card"><input type="radio" name="qual" value="stats"> <strong>A degree in statistics or a related subject</strong></label>
                 <label class="radio-card"><input type="radio" name="qual" value="other"> <strong>Another degree or qualification</strong></label>
-                <label class="radio-card"><input type="radio" name="qual" value="none"> <strong>No degree: I learned on the job</strong></label>
+                <label class="radio-card"><input type="radio" name="qual" value="none"> <strong>None of these</strong><span class="wf-meta">Not studying full time, and not qualified in statistics</span></label>
               </div>
             </fieldset>
             <fieldset>
               <legend>What do you want most from membership?</legend>
               <div class="radio-cards">
-                <label class="radio-card"><input type="radio" name="goal" value="chartered"> <strong>A professional award</strong><span class="wf-meta">Chartered or Graduate status</span></label>
-                <label class="radio-card"><input type="radio" name="goal" value="analyst"> <strong>Recognition for working with data</strong></label>
-                <label class="radio-card"><input type="radio" name="goal" value="community"> <strong>Journals, events and the community</strong></label>
+                <label class="radio-card"><input type="radio" name="goal" value="chartered"> <strong>A professional award</strong><span class="wf-meta">Chartered or Graduate Statistician</span></label>
+                <label class="radio-card"><input type="radio" name="goal" value="analyst"> <strong>Recognition for working with data</strong><span class="wf-meta">Data Analyst or Data Science Professional</span></label>
+                <label class="radio-card"><input type="radio" name="goal" value="community"> <strong>Publications, events and the community</strong></label>
               </div>
             </fieldset>
             <div class="pathfinder-result" data-pathfinder-result hidden aria-live="polite">
-              <div data-grade-rec="fellow" hidden><p><strong>Fellow</strong> looks like the right grade for you.</p><p>The standard grade, for anyone with an interest in statistics or data. No qualifications needed.</p><p><strong>£165 a year</strong>, or £124 with a concession.</p><p><a class="btn" href="../pages/join.html?grade=fellow">Join as Fellow</a> <a href="#fees-table">Compare every grade</a></p></div><div data-grade-rec="gradstat" hidden><p><strong>Graduate Statistician (GradStat)</strong> looks like the right grade for you.</p><p>For graduates with a degree that meets our academic standard.</p><p><strong>£185 a year</strong>, or £139 with a concession.</p><p><a class="btn" href="../pages/join.html?grade=gradstat">Join as Graduate Statistician</a> <a href="#fees-table">Compare every grade</a></p></div><div data-grade-rec="cstat" hidden><p><strong>Chartered Statistician (CStat)</strong> looks like the right grade for you.</p><p>Our highest professional award: qualifications plus at least five years of experience.</p><p><strong>£230 a year</strong>, or £172 with a concession.</p><p><a class="btn" href="../pages/join.html?grade=cstat">Join as Chartered Statistician</a> <a href="#fees-table">Compare every grade</a></p></div><div data-grade-rec="analyst" hidden><p><strong>Data Analyst</strong> looks like the right grade for you.</p><p>For people working with data, from apprentices to experienced analysts.</p><p><strong>£165 a year</strong>, or £124 with a concession.</p><p><a class="btn" href="../pages/join.html?grade=analyst">Join as Data Analyst</a> <a href="#fees-table">Compare every grade</a></p></div><div data-grade-rec="student" hidden><p><strong>e-Student</strong> looks like the right grade for you.</p><p>For full-time students. Digital journals and events at student rates.</p><p><strong>£25 a year</strong>, or £19 with a concession.</p><p><a class="btn" href="../pages/join.html?grade=student">Join as e-Student</a> <a href="#fees-table">Compare every grade</a></p></div>
+              <div data-grade-rec="student" hidden><p><strong>e-Student</strong> looks like the right route for you.</p><p>e-Student membership, at £25 a year, for anyone in full-time study.</p><p><a class="btn" href="../pages/join.html?grade=student">Join as an e-Student</a> <a href="#fees-table">Compare every class</a></p></div><div data-grade-rec="student-fellow" hidden><p><strong>Fellow at the student rate</strong> looks like the right route for you.</p><p>Fellow membership with the student concession, if you want the full range of member benefits while you study.</p><p><a class="btn" href="../pages/join.html?grade=fellow">Join as a Fellow</a> <a href="#fees-table">Compare every class</a></p></div><div data-grade-rec="fellow" hidden><p><strong>Fellow</strong> looks like the right route for you.</p><p>Fellow membership, the standard class, open to anyone with an interest in statistics or data.</p><p><a class="btn" href="../pages/join.html?grade=fellow">Join as a Fellow</a> <a href="#fees-table">Compare every class</a></p></div><div data-grade-rec="gradstat" hidden><p><strong>Fellow, then apply for GradStat</strong> looks like the right route for you.</p><p>Join as a Fellow, then apply for Graduate Statistician from MyRSS. You need a degree that meets our academic standard.</p><p><a class="btn" href="../pages/join.html?grade=fellow">Join as a Fellow</a> <a href="../pages/graduate-statistician.html">About this award</a> <a href="#fees-table">Compare every class</a></p></div><div data-grade-rec="cstat" hidden><p><strong>Fellow, then apply for CStat</strong> looks like the right route for you.</p><p>Join as a Fellow, then apply for Chartered Statistician from MyRSS. You need the qualifications plus at least five years of experience.</p><p><a class="btn" href="../pages/join.html?grade=fellow">Join as a Fellow</a> <a href="../pages/chartered-statistician.html">About this award</a> <a href="#fees-table">Compare every class</a></p></div><div data-grade-rec="analyst" hidden><p><strong>Fellow, then apply for Data Analyst</strong> looks like the right route for you.</p><p>Join as a Fellow, then apply for Data Analyst status from MyRSS, which recognises people working with data at any level.</p><p><a class="btn" href="../pages/join.html?grade=fellow">Join as a Fellow</a> <a href="../pages/data-analyst.html">About this award</a> <a href="#fees-table">Compare every class</a></p></div><div data-grade-rec="dsp" hidden><p><strong>Fellow, then apply for Data Science Professional</strong> looks like the right route for you.</p><p>Join as a Fellow, then apply for Advanced Data Science Professional status from MyRSS.</p><p><a class="btn" href="../pages/join.html?grade=fellow">Join as a Fellow</a> <a href="../pages/data-science-professional.html">About this award</a> <a href="#fees-table">Compare every class</a></p></div>
               <p><button class="btn btn-secondary btn-small" type="button" data-pathfinder-reset>Start again</button></p>
             </div>
           </section>
-          <div class="wf-note" data-note="2"><span class="wf-note-label">Behaviour</span>Three questions recommend a grade and highlight it in the table below, for people who do not know what Fellow, GradStat and CStat mean. The qualification question is what separates Fellow from GradStat. Nothing is hidden: every grade stays visible and the recommendation is advisory. Eligibility is still checked by the membership team after joining. <span class="wf-req">REQ-276, REQ-187, REQ-189</span></div>
-          <div class="wf-note" data-note="3"><span class="wf-note-label">CMS</span>Editors maintain the questions, the answers and the grade each combination recommends, so the rules change without a developer. <span class="wf-req">REQ-276, REQ-104</span></div>
+          <div class="wf-note" data-note="2"><span class="wf-note-label">Behaviour</span>Three questions recommend a route and highlight it in the table below, for people who do not know what Fellow, GradStat and CStat mean. Because professional awards are applied for rather than joined, the recommendation names the class to join and, where relevant, the award to apply for afterwards. Nothing is hidden: every class and award stays visible and the recommendation is advisory. <span class="wf-req">REQ-276, REQ-187, REQ-186</span></div>
+          <div class="wf-note" data-note="3"><span class="wf-note-label">Behaviour</span>Reworked after RSS's feedback: the location question has gone, because location only affects the EDA concession and not the class; a "none of these" answer was added; "journals" became "publications"; a student is offered Fellow at the student rate as well as e-Student; and the professional awards now appear as outcomes of applying rather than as things to join. <span class="wf-req">REQ-276</span></div>
+          <div class="wf-note" data-note="4"><span class="wf-note-label">CMS</span>Editors maintain the questions, the answers and the grade each combination recommends, so the rules change without a developer. <span class="wf-req">REQ-276, REQ-104</span></div>
           <!-- Fees table (REQ-187, REQ-189) -->
           <div class="table-wrap" id="fees-table"><table class="data-table">
-            <thead><tr><th scope="col">Grade</th><th scope="col">Who it is for</th><th scope="col">Annual fee</th><th scope="col">With a concession</th></tr></thead>
-            <tbody><tr data-grade-row="fellow"><th scope="row">Fellow</th><td>The standard grade, for anyone with an interest in statistics or data. No qualifications needed.</td><td>£165</td><td>£124</td></tr><tr data-grade-row="gradstat"><th scope="row">Graduate Statistician (GradStat)</th><td>For graduates with a degree that meets our academic standard.</td><td>£185</td><td>£139</td></tr><tr data-grade-row="cstat"><th scope="row">Chartered Statistician (CStat)</th><td>Our highest professional award: qualifications plus at least five years of experience.</td><td>£230</td><td>£172</td></tr><tr data-grade-row="analyst"><th scope="row">Data Analyst</th><td>For people working with data, from apprentices to experienced analysts.</td><td>£165</td><td>£124</td></tr><tr data-grade-row="student"><th scope="row">e-Student</th><td>For full-time students. Digital journals and events at student rates.</td><td>£25</td><td>£19</td></tr></tbody>
+            <thead><tr><th scope="col">Class or award</th><th scope="col">Who it is for</th><th scope="col">Annual fee</th><th scope="col">How you get it</th></tr></thead>
+            <tbody><tr data-grade-row="student"><th scope="row">e-Student</th><td>For full-time students. Electronic publications, events at student rates and the Young Statisticians Section.</td><td>£25 a year</td><td>Join directly</td></tr><tr data-grade-row="fellow"><th scope="row">Fellow</th><td>The standard class, for anyone with an interest in statistics or data. No qualifications needed.</td><td>£165 a year</td><td>Join directly</td></tr><tr data-grade-row="gradstat"><th scope="row">Graduate Statistician (GradStat)</th><td>For graduates with a degree that meets our academic standard.</td><td>Fellow fee, plus the award fee</td><td>Join as a Fellow, then apply</td></tr><tr data-grade-row="cstat"><th scope="row">Chartered Statistician (CStat)</th><td>Our highest professional award: qualifications plus at least five years of experience.</td><td>Fellow fee, plus the award fee</td><td>Join as a Fellow, then apply</td></tr><tr data-grade-row="analyst"><th scope="row">Data Analyst</th><td>For people working with data, from apprentices to experienced analysts.</td><td>Fellow fee, plus the award fee</td><td>Join as a Fellow, then apply</td></tr><tr data-grade-row="dsp"><th scope="row">Advanced Data Science Professional (AdvDSP)</th><td>For experienced data science practitioners, through the Alliance for Data Science Professionals.</td><td>Fellow fee, plus the award fee</td><td>Join as a Fellow, then apply</td></tr></tbody>
           </table></div>
-          <div class="wf-note" data-note="4"><span class="wf-note-label">Integration</span>Fees come from Dynamics, so they are never typed into a page. Figures shown are placeholders. <span class="wf-req">REQ-087, REQ-189, REQ-154</span></div>
+          <div class="wf-note" data-note="5"><span class="wf-note-label">Integration</span>Fees come from Dynamics, so they are never typed into a page. Figures shown are placeholders. <span class="wf-req">REQ-087, REQ-189, REQ-154</span></div>
           <h2 id="concessions" style="margin-top:2rem">Concessions</h2>
-          <p>We offer 25% off for members who are:</p>
-          <ul class="prose"><li>on a career break or parental leave</li><li>in their first two years after graduating</li><li>retired, or aged 60 or over</li><li>in an eligible developing country (EDA)</li></ul>
-          <p>Honorary and compounder members pay no annual fee. Students should choose e-Student membership.</p>
+          <p>Concessionary fees are available to:</p>
+          <ul class="prose">
+            <li><strong>Students</strong> in full-time higher education, or undertaking a full-time or part-time PhD, before entering paid employment. Not available to holders of CStat or AdvDSP.</li>
+            <li><strong>New graduates</strong> who have graduated within the last two years and are at the start of their professional journey. The concessionary rate applies for five years from the point of joining. Not available to holders of CStat or AdvDSP.</li>
+            <li><strong>Retired</strong> members who are retired from full-time employment and do not have an earned income of over &pound;12,500 a year, not including income from pensions or savings.</li>
+            <li><strong>Economically developing areas (EDAs)</strong>, for those located in EDA countries as defined by the RSS.</li>
+            <li><strong>Career break</strong>, for existing members who are not currently earning a salary.</li>
+          </ul>
+          <p>Honorary and compounder members pay no annual fee.</p>
+          <div class="wf-note" data-note="6"><span class="wf-note-label">Behaviour</span>This wording is RSS's own, taken from the current website at their request. Career break is for existing members, so it appears at renewal in MyRSS rather than in the joining form. <span class="wf-req">REQ-189, REQ-187</span></div>
           <h2 id="students">Students</h2>
           <p>e-Student membership costs £25 a year and includes digital journals, events at student rates and the Young Statisticians Section.</p>
           <p><a class="btn" href="../pages/join.html">Join now</a></p>
@@ -468,7 +476,7 @@
             </div>
             <fieldset class="field">
               <legend>Send me</legend>
-              <label class="check"><input type="checkbox" name="list" value="members" checked> Members</label>
+              <label class="check"><input type="checkbox" name="list" value="members" checked> RSS member newsletter</label>
               <label class="check"><input type="checkbox" name="list" value="events"> Events</label>
               <label class="check"><input type="checkbox" name="list" value="training"> Training</label>
               <label class="check"><input type="checkbox" name="list" value="conference"> Conference</label>

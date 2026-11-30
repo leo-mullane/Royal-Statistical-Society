@@ -132,12 +132,12 @@
               <div class="nav-flyout wide mega">
                 <div class="mega-intro">
                   <p class="mega-title">Events and training</p>
+                  <a class="mega-overview" href="../pages/events-training.html">Events and training overview &rarr;</a>
                   <form class="mega-search" action="../pages/search.html" role="search">
                     <label for="mega-events-q">Search events and training</label>
                     <input type="hidden" name="scope" value="events">
                     <div class="inline-field ta-wrap"><input type="search" id="mega-events-q" name="q" data-typeahead data-scope="events" placeholder="e.g. Bayesian, R, discussion meeting"><button class="btn btn-small" type="submit">Go</button></div>
                   </form>
-                  <a class="mega-overview" href="../pages/events-training.html">Events and training overview &rarr;</a>
                 </div>
                 <div class="mega-cols">
                   <ul>
@@ -150,7 +150,6 @@
                     <li><a href="../pages/events.html?sub=discussion-meeting">Discussion meetings</a></li>
                     <li><a href="../pages/events-training.html#recordings">Recordings</a></li>
                     <li><a href="../pages/events-training.html#in-house">In-house training</a></li>
-                    <li><a href="../pages/submit-event.html">Submit a group event</a></li>
                   </ul>
                 </div>
                 <div class="mega-promo">
@@ -171,13 +170,14 @@
                 </div>
                 <div class="mega-cols">
                   <ul>
-                    <li><a href="../pages/groups.html">Sections and groups</a></li>
+                    <li><a href="../pages/groups.html">Sections</a></li>
                     <li><a href="../pages/groups.html?tab=local">Local groups</a></li>
-                    <li><a href="../pages/groups.html?tab=sigs">Special interest groups</a></li>
+                    <li><a href="../pages/groups.html?tab=sigs">Special interests</a></li>
                     <li><a href="../pages/get-involved.html#volunteering">Volunteering</a></li>
                   </ul>
                   <ul>
                     <li><a href="../pages/honours.html">Honours and awards</a></li>
+                    <li><a href="../pages/honours.html#excellence">Statistical Excellence Awards</a></li>
                     <li><a href="../pages/statistical-ambassadors.html">Statistical Ambassadors</a></li>
                     <li><a href="../pages/statisticians-for-society.html">Statisticians for Society</a></li>
                     <li><a href="../pages/donate.html">Donate</a></li>
@@ -252,12 +252,12 @@
               <div class="nav-flyout wide mega">
                 <div class="mega-intro">
                   <p class="mega-title">Resources</p>
+                  <a class="mega-overview" href="../pages/resources.html">Resources overview &rarr;</a>
                   <form class="mega-search" action="../pages/search.html" role="search">
                     <label for="mega-expert-q">Find an expert</label>
                     <input type="hidden" name="scope" value="experts">
                     <div class="inline-field ta-wrap"><input type="search" id="mega-expert-q" name="q" data-typeahead data-scope="experts" placeholder="Name, skill or area"><button class="btn btn-small" type="submit">Go</button></div>
                   </form>
-                  <a class="mega-overview" href="../pages/resources.html">Resources overview &rarr;</a>
                 </div>
                 <div class="mega-cols">
                   <ul>
@@ -358,6 +358,20 @@
 
       <h1>Find an expert</h1>
       <p class="lead">Check someone's professional status, or find a qualified statistician to work with.</p>
+      <div class="grid grid-3">
+        <article class="card"><h2 class="card-title">Professional Register</h2><p class="card-text">The public record of who holds CStat, GradStat, Data Analyst and AdvDSP. Use it to verify a qualification.</p></article>
+        <article class="card"><h2 class="card-title">Consultants Directory</h2><p class="card-text">Members who offer statistical consultancy, for anyone looking to commission work.</p></article>
+        <article class="card"><h2 class="card-title">Fellows Directory</h2><p class="card-text">A members-only directory for finding and contacting other Fellows.</p></article>
+      </div>
+      <div class="wf-note" data-note="1"><span class="wf-note-label">Behaviour</span>Stella asked for more on what each register and directory is for, since the three serve different purposes. A short card each, above the tabs, does that without a separate page. <span class="wf-req">REQ-192, REQ-194, REQ-193</span></div>
+      <div class="panel surface" data-show-for="member lapsed" hidden>
+        <h2 class="h4">Your own listings</h2>
+        <p>You choose which of these you appear in, and what they show. Nothing is published without your consent.</p>
+        <p><a class="btn btn-secondary" href="../pages/myrss-profile.html#directories">Manage your listings in MyRSS</a></p>
+      </div>
+      <p data-show-for="guest" class="wf-meta">Members choose whether to appear in these directories, and manage their own entry in MyRSS.</p>
+      <div class="wf-note" data-note="2"><span class="wf-note-label">Behaviour</span>Added after Stella's feedback: the page now links members to MyRSS to opt in or out and update their entry. It shows for members and lapsed members, with a line of explanation for everyone else. Use View as to compare. <span class="wf-req">REQ-196, REQ-193, REQ-011</span></div>
+      <div class="wf-note query" data-note="3"><span class="wf-note-label">Open question</span>Q: Is "Find an expert" the right name, given it covers verifying a qualification as well as hiring someone? Stella asked us to propose alternatives, and where else on the site it should be offered. Our suggestion: keep one page, name it "Registers and directories" in the Resources menu, and link to it from Membership, Professional development and For journalists. <span class="wf-req">REQ-192, REQ-253, REQ-027</span></div>
       <div class="tabs" role="tablist">
         <button role="tab" aria-selected="true" id="tab-d-register" aria-controls="d-register" class="tab active" type="button" data-tab="d-register" data-tab-key="register">Professional Register</button>
         <button role="tab" aria-selected="false" id="tab-d-consultants" aria-controls="d-consultants" class="tab" type="button" data-tab="d-consultants" data-tab-key="consultants">Consultants Directory</button>
@@ -403,7 +417,7 @@
             </article></div>
               <p class="empty-state" data-empty hidden>Nobody matches. Try a broader search, or another directory.<span data-site-search-wrap hidden> Or <a data-site-search href="search.html">search the whole site</a>.</span></p>
             </section>
-          <div class="wf-note" data-note="1"><span class="wf-note-label">Behaviour</span>Public register of CStat, GradStat and Data Analyst holders, searchable, showing AdvDSP and DSP. Ready for the AdvDSP to CDSP rename. <span class="wf-req">REQ-192</span></div>
+          <div class="wf-note" data-note="4"><span class="wf-note-label">Behaviour</span>Public register of CStat, GradStat and Data Analyst holders, searchable, showing AdvDSP and DSP. Ready for the AdvDSP to CDSP rename. <span class="wf-req">REQ-192</span></div>
         </div>
         <div class="tab-panel" id="d-consultants" role="tabpanel" aria-labelledby="tab-d-consultants">
           <section data-listing>
@@ -432,7 +446,7 @@
             </article></div>
               <p class="empty-state" data-empty hidden>Nobody matches. Try a broader search, or another directory.<span data-site-search-wrap hidden> Or <a data-site-search href="search.html">search the whole site</a>.</span></p>
             </section>
-          <div class="wf-note" data-note="2"><span class="wf-note-label">Behaviour</span>Members offering statistical consultancy, searchable by area of work, name and place. Members manage their own listing in MyRSS; staff approve it. <span class="wf-req">REQ-194, REQ-196</span></div>
+          <div class="wf-note" data-note="5"><span class="wf-note-label">Behaviour</span>Members offering statistical consultancy, searchable by area of work, name and place. Members manage their own listing in MyRSS; staff approve it. <span class="wf-req">REQ-194, REQ-196</span></div>
         </div>
         <div class="tab-panel" id="d-fellows" role="tabpanel" aria-labelledby="tab-d-fellows">
           <div data-show-for="guest registered lapsed" class="locked"><h2>For members only</h2><p>The Fellows Directory lists members who have chosen to be included. <span data-show-for="guest"><a href="../pages/sign-in.html">Sign in</a> or <a href="../pages/join.html">join</a> to search it.</span><span data-show-for="registered" hidden><a href="../pages/join.html">Become a member</a> to search it.</span><span data-show-for="lapsed" hidden><a href="../pages/myrss.html#renew">Renew your membership</a> to search it.</span></p></div>
@@ -454,11 +468,12 @@
             </article></div>
               <p class="empty-state" data-empty hidden>Nobody matches. Try a broader search, or another directory.<span data-site-search-wrap hidden> Or <a data-site-search href="search.html">search the whole site</a>.</span></p>
             </section></div>
-          <div class="wf-note" data-note="3"><span class="wf-note-label">Behaviour</span>The Fellows Directory is visible only to signed-in members. Switch View as to Member to see it. <span class="wf-req">REQ-193, REQ-178</span></div>
-          <div class="wf-note" data-note="4"><span class="wf-note-label">Behaviour</span>Non-members see what a member-only feature offers and a route to join or renew, rather than being sent back to the home page. <span class="wf-req">REQ-280, REQ-178</span></div>
+          <div class="wf-note" data-note="6"><span class="wf-note-label">Behaviour</span>The Fellows Directory is visible only to signed-in members. Switch View as to Member to see it. <span class="wf-req">REQ-193, REQ-178</span></div>
+          <div class="wf-note" data-note="7"><span class="wf-note-label">Behaviour</span>Non-members see what a member-only feature offers and a route to join or renew, rather than being sent back to the home page. <span class="wf-req">REQ-280, REQ-178</span></div>
         </div>
       </div>
-      <div class="wf-note" data-note="5"><span class="wf-note-label">Proposed</span>Each directory keeps its own search; nothing here searches all three at once. A single 'Find an expert' search across every directory is ClerksWell's suggestion REQ-284 (a Could), so it is not built. The tabs only put the existing directories on one page. <span class="wf-req">REQ-284</span></div>
+      <div class="wf-note" data-note="8"><span class="wf-note-label">Proposed</span>Each directory keeps its own search; nothing here searches all three at once. A single 'Find an expert' search across every directory is ClerksWell's suggestion REQ-284 (a Could), so it is not built. The tabs only put the existing directories on one page. <span class="wf-req">REQ-284</span></div>
+      <div class="wf-note query" data-note="9"><span class="wf-note-label">Open question</span>Q: Stella asked whether the default list should be blank until someone searches. We show it because a register people browse is more useful open than empty, and an empty page gives no sense of what is in it. The order is not a ranking: it is the index order. If you would rather it started blank, we will set it that way. <span class="wf-req">REQ-192, REQ-037</span></div>
 
     </div>
   </main>
@@ -506,7 +521,7 @@
             </div>
             <fieldset class="field">
               <legend>Send me</legend>
-              <label class="check"><input type="checkbox" name="list" value="members" checked> Members</label>
+              <label class="check"><input type="checkbox" name="list" value="members" checked> RSS member newsletter</label>
               <label class="check"><input type="checkbox" name="list" value="events"> Events</label>
               <label class="check"><input type="checkbox" name="list" value="training"> Training</label>
               <label class="check"><input type="checkbox" name="list" value="conference"> Conference</label>

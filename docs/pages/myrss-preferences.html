@@ -132,12 +132,12 @@
               <div class="nav-flyout wide mega">
                 <div class="mega-intro">
                   <p class="mega-title">Events and training</p>
+                  <a class="mega-overview" href="../pages/events-training.html">Events and training overview &rarr;</a>
                   <form class="mega-search" action="../pages/search.html" role="search">
                     <label for="mega-events-q">Search events and training</label>
                     <input type="hidden" name="scope" value="events">
                     <div class="inline-field ta-wrap"><input type="search" id="mega-events-q" name="q" data-typeahead data-scope="events" placeholder="e.g. Bayesian, R, discussion meeting"><button class="btn btn-small" type="submit">Go</button></div>
                   </form>
-                  <a class="mega-overview" href="../pages/events-training.html">Events and training overview &rarr;</a>
                 </div>
                 <div class="mega-cols">
                   <ul>
@@ -150,7 +150,6 @@
                     <li><a href="../pages/events.html?sub=discussion-meeting">Discussion meetings</a></li>
                     <li><a href="../pages/events-training.html#recordings">Recordings</a></li>
                     <li><a href="../pages/events-training.html#in-house">In-house training</a></li>
-                    <li><a href="../pages/submit-event.html">Submit a group event</a></li>
                   </ul>
                 </div>
                 <div class="mega-promo">
@@ -171,13 +170,14 @@
                 </div>
                 <div class="mega-cols">
                   <ul>
-                    <li><a href="../pages/groups.html">Sections and groups</a></li>
+                    <li><a href="../pages/groups.html">Sections</a></li>
                     <li><a href="../pages/groups.html?tab=local">Local groups</a></li>
-                    <li><a href="../pages/groups.html?tab=sigs">Special interest groups</a></li>
+                    <li><a href="../pages/groups.html?tab=sigs">Special interests</a></li>
                     <li><a href="../pages/get-involved.html#volunteering">Volunteering</a></li>
                   </ul>
                   <ul>
                     <li><a href="../pages/honours.html">Honours and awards</a></li>
+                    <li><a href="../pages/honours.html#excellence">Statistical Excellence Awards</a></li>
                     <li><a href="../pages/statistical-ambassadors.html">Statistical Ambassadors</a></li>
                     <li><a href="../pages/statisticians-for-society.html">Statisticians for Society</a></li>
                     <li><a href="../pages/donate.html">Donate</a></li>
@@ -252,12 +252,12 @@
               <div class="nav-flyout wide mega">
                 <div class="mega-intro">
                   <p class="mega-title">Resources</p>
+                  <a class="mega-overview" href="../pages/resources.html">Resources overview &rarr;</a>
                   <form class="mega-search" action="../pages/search.html" role="search">
                     <label for="mega-expert-q">Find an expert</label>
                     <input type="hidden" name="scope" value="experts">
                     <div class="inline-field ta-wrap"><input type="search" id="mega-expert-q" name="q" data-typeahead data-scope="experts" placeholder="Name, skill or area"><button class="btn btn-small" type="submit">Go</button></div>
                   </form>
-                  <a class="mega-overview" href="../pages/resources.html">Resources overview &rarr;</a>
                 </div>
                 <div class="mega-cols">
                   <ul>
@@ -365,14 +365,14 @@
       <div class="myrss-layout" data-show-for="registered member lapsed" hidden>
         <nav class="sidenav" aria-label="MyRSS">
           <h2>MyRSS</h2>
-          <ul><li><a href="../pages/myrss.html">Dashboard</a></li><li><a href="../pages/myrss-profile.html">Profile and directory listings</a></li><li><a href="../pages/myrss-bookings.html">My events and training</a></li><li><a href="../pages/myrss-payments.html">Payments and receipts</a></li><li><a href="../pages/myrss-groups.html">Sections and groups</a></li><li><a href="../pages/myrss-preferences.html" aria-current="page">Newsletters and preferences</a></li><li data-show-for="registered" hidden><a href="../pages/myrss-accreditation.html">Accreditation applications</a></li><li><a href="../pages/home.html" data-sign-out>Sign out</a></li></ul>
+          <ul><li><a href="../pages/myrss.html">Dashboard</a></li><li><a href="../pages/myrss-profile.html">Profile and directory listings</a></li><li><a href="../pages/myrss-bookings.html">My events and training</a></li><li><a href="../pages/myrss-payments.html">Payments and receipts</a></li><li><a href="../pages/myrss-groups.html">Sections and groups</a></li><li><a href="../pages/myrss-preferences.html" aria-current="page">Newsletters and preferences</a></li><li><a href="../pages/myrss-discounts.html">Member discounts</a></li><li><a href="../pages/myrss-updates.html">Member Update</a></li><li data-show-for="member lapsed" hidden><a href="../pages/myrss-apply.html">Professional award applications</a></li><li data-show-for="registered" hidden><a href="../pages/myrss-accreditation.html">Accreditation applications</a></li><li><a href="../pages/home.html" data-sign-out>Sign out</a></li></ul>
         </nav>
         <div>
           <h1>Newsletters and preferences</h1>
 
           <form data-validate novalidate>
             <fieldset class="field"><legend>Newsletters</legend>
-              <label class="check"><input type="checkbox" name="nl" checked> Members</label>
+              <label class="check"><input type="checkbox" name="nl" checked> RSS member newsletter</label>
               <label class="check"><input type="checkbox" name="nl" checked> Events</label>
               <label class="check"><input type="checkbox" name="nl"> Training</label>
               <label class="check"><input type="checkbox" name="nl"> Conference</label>
@@ -382,10 +382,11 @@
               <label class="check"><input type="checkbox" name="other"> Offers from partners</label>
               <label class="check"><input type="checkbox" name="other" checked> Requests to take part in research</label>
             </fieldset>
-            <button class="btn" type="submit">Save preferences</button> <button class="btn-link" type="button">Unsubscribe from everything</button>
+            <button class="btn" type="submit">Save preferences</button> <button class="btn-link" type="button" data-unsub-all>Unsubscribe from everything</button>
+            <p class="form-success" data-unsub-done hidden>You have been unsubscribed from every RSS newsletter. Tick any box above and save to start receiving one again.</p>
             <p class="form-success" hidden>Saved. Changes can take up to an hour to reach our mailing lists.</p>
           </form>
-          <div class="wf-note" data-note="1"><span class="wf-note-label">Integration</span>RSS confirmed MyRSS offers these five newsletters: Members, Events, Training, Conference and Statisticians for Society. The footer sign-up offers the same five. Dynamics is the master for subscriptions, so a change here is written to the member record and the sending platform follows it. Every newsletter carries an unsubscribe link back to this page. <span class="wf-req">REQ-159, REQ-160, REQ-245</span></div>
+          <div class="wf-note" data-note="1"><span class="wf-note-label">Integration</span>RSS confirmed MyRSS offers these five newsletters: the RSS member newsletter, Events, Training, Conference and Statisticians for Society. Renamed from the old monthly news title at RSS's request, since it is not monthly. The footer sign-up offers the same five. Dynamics is the master for subscriptions, so a change here is written to the member record and the sending platform follows it. Every newsletter carries an unsubscribe link back to this page. <span class="wf-req">REQ-159, REQ-160, REQ-245</span></div>
           <div class="wf-note" data-note="2"><span class="wf-note-label">Behaviour</span>Section and local group newsletters are separate: there are 55 of those, subscribed through Sections and groups rather than listed here. <span class="wf-req">REQ-163, REQ-167, REQ-182</span></div>
           <div class="wf-note" data-note="3"><span class="wf-note-label">CMS</span>Newsletters are built in a drag-and-drop editor with templates that pull in upcoming events, training and tagged news, with reporting on every send. <span class="wf-req">REQ-161, REQ-162, REQ-164, REQ-166</span></div>
           <div class="wf-note" data-note="4"><span class="wf-note-label">Integration</span>All website and newsletter email goes through a dedicated delivery service with its own sending IP, replacing Kentico's Office 365 basic-authentication sending before launch. Microsoft is disabling SMTP basic authentication by default from the end of December 2026. RSS's DPO has accepted EU data residency. <span class="wf-req">REQ-293, REQ-066</span></div>
@@ -441,7 +442,7 @@
             </div>
             <fieldset class="field">
               <legend>Send me</legend>
-              <label class="check"><input type="checkbox" name="list" value="members" checked> Members</label>
+              <label class="check"><input type="checkbox" name="list" value="members" checked> RSS member newsletter</label>
               <label class="check"><input type="checkbox" name="list" value="events"> Events</label>
               <label class="check"><input type="checkbox" name="list" value="training"> Training</label>
               <label class="check"><input type="checkbox" name="list" value="conference"> Conference</label>
