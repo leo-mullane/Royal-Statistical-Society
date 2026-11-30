@@ -1009,12 +1009,12 @@
     }
 
     function recommend(a) {
-      if (!a.where || !a.stage || !a.goal) return null;
-      if (a.where === 'overseas') return 'fis';
+      if (!a.qual || !a.stage || !a.goal) return null;
       if (a.stage === 'student') return 'student';
-      if (a.goal === 'chartered' && a.stage === 'experienced') return 'cstat';
-      if (a.goal === 'chartered') return 'gradstat';
       if (a.goal === 'analyst') return 'analyst';
+      if (a.goal === 'chartered' && a.qual === 'stats') {
+        return a.stage === 'experienced' ? 'cstat' : 'gradstat';
+      }
       return 'fellow';
     }
 
@@ -1051,6 +1051,100 @@
     }
   }
 
+  // The EDA concession appears only for an EDA billing country (REQ-189).
+  function initEdaConcession() {
+    var country = document.querySelector('[data-eda-country]');
+    var option = document.querySelector('[data-eda-option]');
+    if (!country || !option) return;
+    var select = option.parentNode;
+    function sync() {
+      var picked = country.options[country.selectedIndex];
+      var eligible = !!(picked && picked.hasAttribute('data-eda'));
+      option.hidden = !eligible;
+      option.disabled = !eligible;
+      if (!eligible && select.value === option.value) {
+        select.value = '';
+        if (window.jQuery) return;
+        var ev = document.createEvent('HTMLEvents');
+        ev.initEvent('change', true, false);
+        select.dispatchEvent(ev);
+      }
+    }
+    country.addEventListener('change', sync);
+    sync();
+  }
+
+  // A table that scrolls sideways on a narrow screen has to be keyboard
+  // reachable, so it gets a tabindex and a name only while it actually scrolls.
+  // A table that scrolls sideways on a narrow screen has to be keyboard
+  // reachable (WCAG 2.2). The wrapper scrolls, so the table keeps its
+  // semantics, and only a wrapper that actually scrolls gets a tabindex.
+  // A table that scrolls sideways on a narrow screen has to be keyboard
+  // reachable (WCAG 2.2). The wrapper scrolls, so the table keeps its
+  // semantics, and only a wrapper that actually scrolls gets a tabindex.
+  // Some pages (search configuration) build their tables from data after
+  // this runs, so the scan repeats whenever tables are added.
+  function initScrollableTables() {
+    var ro = window.ResizeObserver ? new ResizeObserver(function () { sync(); }) : null;
+    var seen = [];
+
+    function wrapAll() {
+      var tables = document.querySelectorAll('.data-table');
+      for (var i = 0; i < tables.length; i++) {
+        var t = tables[i];
+        var wrap = t.parentNode && t.parentNode.classList &&
+                   t.parentNode.classList.contains('table-wrap') ? t.parentNode : null;
+        if (!wrap) {
+          wrap = document.createElement('div');
+          wrap.className = 'table-wrap';
+          t.parentNode.insertBefore(wrap, t);
+          wrap.appendChild(t);
+        }
+        if (seen.indexOf(wrap) === -1) {
+          seen.push(wrap);
+          if (ro) { ro.observe(wrap); ro.observe(t); }
+        }
+      }
+    }
+
+    function name(wrap) {
+      var cap = wrap.querySelector('caption');
+      if (cap && cap.textContent.trim()) return cap.textContent.trim();
+      var box = wrap.closest('section, article, .tab-panel, .panel');
+      var h = box && box.querySelector('h1, h2, h3');
+      return (h ? h.textContent.trim() + ': table' : 'Table') +
+             ', scroll sideways to see every column';
+    }
+
+    function sync() {
+      wrapAll();
+      for (var i = 0; i < seen.length; i++) {
+        var w = seen[i];
+        if (!document.body.contains(w)) continue;
+        if (w.scrollWidth > w.clientWidth + 1) {
+          w.setAttribute('tabindex', '0');
+          w.setAttribute('role', 'region');
+          if (!w.getAttribute('aria-label')) w.setAttribute('aria-label', name(w));
+        } else {
+          w.removeAttribute('tabindex');
+          w.removeAttribute('role');
+          w.removeAttribute('aria-label');
+        }
+      }
+    }
+
+    sync();
+    window.addEventListener('resize', sync);
+    window.addEventListener('load', sync);
+    document.addEventListener('click', function () { setTimeout(sync, 0); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(sync);
+    var pending = null;
+    new MutationObserver(function () {
+      if (pending) return;
+      pending = setTimeout(function () { pending = null; sync(); }, 50);
+    }).observe(document.body, { childList: true, subtree: true });
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     initNotes();
     initPersona();
@@ -1068,5 +1162,7 @@
     initTabKeys();
     initFocusTrap();
     initPathfinder();
+    initEdaConcession();
+    initScrollableTables();
   });
 })();

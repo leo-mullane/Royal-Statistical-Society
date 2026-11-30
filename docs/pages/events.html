@@ -60,7 +60,7 @@
 
     <div class="main-bar">
       <div class="container main-inner">
-        <a class="site-logo" href="../pages/home.html" aria-label="Royal Statistical Society, home"><span class="wf-placeholder logo">RSS logo</span></a>
+        <a class="site-logo" href="../pages/home.html" aria-label="Royal Statistical Society, home"><span class="wf-placeholder logo">Royal Statistical Society</span></a>
 
         <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" data-nav-toggle>Menu</button>
 
@@ -367,6 +367,7 @@
         </form>
         <div class="wf-note" data-note="1"><span class="wf-note-label">Behaviour</span>Event type separates discussion meetings, section and local group meetings, public lectures and courses, so the menu can link straight to <a href='?sub=discussion-meeting'>discussion meetings</a>. It comes from the event record, not the CRM category. <span class="wf-req">REQ-211, REQ-039</span></div>
         <div class="wf-note" data-note="2"><span class="wf-note-label">Behaviour</span>One finder for events and training. Filters are topic, format, audience, type and date, using the shared taxonomy. CRM categories ('Section Group Meeting', 'Other Event (non-RSS)') are kept behind the scenes as an 'organiser' field. <span class="wf-req">REQ-211, REQ-039, REQ-213, REQ-017</span></div>
+        <div class="wf-note query" data-note="3"><span class="wf-note-label">Open question</span>Q: Is the shared taxonomy mastered in Umbraco or in Dynamics? Event tagging, group newsletters and personalisation all depend on the answer. ClerksWell recommends Umbraco, because editors maintain the tags daily and the Head of Content owns them. <span class="wf-req">REQ-017, REQ-155</span></div>
         <div class="finder">
           <aside class="facets" aria-label="Filter events and courses">
             <fieldset class="facet"><legend>Type</legend>
@@ -642,10 +643,10 @@
               <div class="calendar-head"><button class="btn btn-secondary btn-small" type="button" data-cal-step="-1">&lsaquo; Previous</button><h2 data-cal-label>November 2026</h2><button class="btn btn-secondary btn-small" type="button" data-cal-step="1">Next &rsaquo;</button></div>
               <div class="calendar-grid" data-cal-grid></div>
               <p class="cal-legend"><span class="cal-item event">Event</span><span class="cal-item course">Training course</span></p>
-              <div class="wf-note" data-note="3"><span class="wf-note-label">Behaviour</span>Month view with the same filters. Each item shows a quick snapshot on hover or focus and links to the full listing. Events and courses are told apart by a pattern here; in design, by colour. <span class="wf-req">REQ-211, REQ-212</span></div>
+              <div class="wf-note" data-note="4"><span class="wf-note-label">Behaviour</span>Month view with the same filters. Each item shows a quick snapshot on hover or focus and links to the full listing. Events and courses are told apart by a pattern here; in design, by colour. <span class="wf-req">REQ-211, REQ-212</span></div>
             </div>
-            <div class="wf-note" data-note="4"><span class="wf-note-label">Behaviour</span>Each event appears once whatever its format, tagged Hybrid where it is. Multi-day courses appear once, not on every day. Fully booked courses stay listed with a waiting list. <span class="wf-req">REQ-201, REQ-218, REQ-223</span></div>
-            <div class="wf-note" data-note="5"><span class="wf-note-label">Proposed</span>Availability labels on listings ('Few places left', 'Fully booked') are ClerksWell's suggestion REQ-289 (a Could). They are shown on two courses only to illustrate it. <span class="wf-req">REQ-289</span></div>
+            <div class="wf-note" data-note="5"><span class="wf-note-label">Behaviour</span>Each event appears once whatever its format, tagged Hybrid where it is. Multi-day courses appear once, not on every day. Fully booked courses stay listed with a waiting list. <span class="wf-req">REQ-201, REQ-218, REQ-223</span></div>
+            <div class="wf-note" data-note="6"><span class="wf-note-label">Proposed</span>Availability labels on listings ('Few places left', 'Fully booked') are ClerksWell's suggestion REQ-289 (a Could). They are shown on two courses only to illustrate it. <span class="wf-req">REQ-289</span></div>
           </div>
         </div>
       </section>
@@ -696,13 +697,16 @@
             </div>
             <fieldset class="field">
               <legend>Send me</legend>
-              <label class="check"><input type="checkbox" name="list" value="news" checked> RSS news (monthly)</label>
-              <label class="check"><input type="checkbox" name="list" value="training"> Training and events</label>
+              <label class="check"><input type="checkbox" name="list" value="members" checked> Members</label>
+              <label class="check"><input type="checkbox" name="list" value="events"> Events</label>
+              <label class="check"><input type="checkbox" name="list" value="training"> Training</label>
+              <label class="check"><input type="checkbox" name="list" value="conference"> Conference</label>
+              <label class="check"><input type="checkbox" name="list" value="s4s"> Statisticians for Society</label>
             </fieldset>
             <button class="btn btn-small" type="submit">Sign up</button>
             <p class="form-success" hidden>Thank you. Please check your inbox to confirm your subscription.</p>
           </form>
-          <p class="wf-note" data-note="F1"><span class="wf-note-label">Behaviour</span>No sign-in needed. Double opt-in confirmation email; the choice is recorded in Dynamics. Members manage the same lists in MyRSS. <span class="wf-req">REQ-245, REQ-150, REQ-159, REQ-160</span></p>
+          <p class="wf-note" data-note="F1"><span class="wf-note-label">Behaviour</span>No sign-in needed. Double opt-in confirmation email; the choice is recorded in Dynamics. The same five newsletters appear here and in MyRSS, which RSS confirmed. <span class="wf-req">REQ-245, REQ-150, REQ-159, REQ-160</span></p>
         </div>
       </div>
       <div class="footer-family">

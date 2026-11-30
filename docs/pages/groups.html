@@ -60,7 +60,7 @@
 
     <div class="main-bar">
       <div class="container main-inner">
-        <a class="site-logo" href="../pages/home.html" aria-label="Royal Statistical Society, home"><span class="wf-placeholder logo">RSS logo</span></a>
+        <a class="site-logo" href="../pages/home.html" aria-label="Royal Statistical Society, home"><span class="wf-placeholder logo">Royal Statistical Society</span></a>
 
         <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" data-nav-toggle>Menu</button>
 
@@ -462,8 +462,9 @@
           </div>
       </div>
       <div class="wf-placeholder embed">Map of local groups</div>
-      <div class="wf-note" data-note="1"><span class="wf-note-label">Behaviour</span>Groups listed by type. Local groups can be filtered by region, including international groups; sections are UK-wide, so their tab has no region filter. A map view is shown as a placeholder. <span class="wf-req">REQ-102, REQ-039</span></div>
-      <div class="wf-note" data-note="2"><span class="wf-note-label">Proposed</span>A full 'Find a group' finder with map is ClerksWell's suggestion REQ-285 (a Could); this page shows the basic listing. <span class="wf-req">REQ-285</span></div>
+      <div class="wf-note" data-note="1"><span class="wf-note-label">Behaviour</span>Groups listed by type, covering all 43. Local groups can be filtered by region, including international groups; sections are UK-wide, so their tab has no region filter. <span class="wf-req">REQ-102, REQ-039</span></div>
+      <div class="wf-note" data-note="2"><span class="wf-note-label">Proposed</span>A filterable group finder with a map is ClerksWell's suggestion REQ-285 (a Could), which RSS has agreed in principle. The filtering is built; the map is shown as a placeholder (REQ-241). <span class="wf-req">REQ-285, REQ-241</span></div>
+      <div class="wf-note" data-note="3"><span class="wf-note-label">Proposed</span>A full 'Find a group' finder with map is ClerksWell's suggestion REQ-285 (a Could); this page shows the basic listing. <span class="wf-req">REQ-285</span></div>
 
     </div>
   </main>
@@ -511,13 +512,16 @@
             </div>
             <fieldset class="field">
               <legend>Send me</legend>
-              <label class="check"><input type="checkbox" name="list" value="news" checked> RSS news (monthly)</label>
-              <label class="check"><input type="checkbox" name="list" value="training"> Training and events</label>
+              <label class="check"><input type="checkbox" name="list" value="members" checked> Members</label>
+              <label class="check"><input type="checkbox" name="list" value="events"> Events</label>
+              <label class="check"><input type="checkbox" name="list" value="training"> Training</label>
+              <label class="check"><input type="checkbox" name="list" value="conference"> Conference</label>
+              <label class="check"><input type="checkbox" name="list" value="s4s"> Statisticians for Society</label>
             </fieldset>
             <button class="btn btn-small" type="submit">Sign up</button>
             <p class="form-success" hidden>Thank you. Please check your inbox to confirm your subscription.</p>
           </form>
-          <p class="wf-note" data-note="F1"><span class="wf-note-label">Behaviour</span>No sign-in needed. Double opt-in confirmation email; the choice is recorded in Dynamics. Members manage the same lists in MyRSS. <span class="wf-req">REQ-245, REQ-150, REQ-159, REQ-160</span></p>
+          <p class="wf-note" data-note="F1"><span class="wf-note-label">Behaviour</span>No sign-in needed. Double opt-in confirmation email; the choice is recorded in Dynamics. The same five newsletters appear here and in MyRSS, which RSS confirmed. <span class="wf-req">REQ-245, REQ-150, REQ-159, REQ-160</span></p>
         </div>
       </div>
       <div class="footer-family">

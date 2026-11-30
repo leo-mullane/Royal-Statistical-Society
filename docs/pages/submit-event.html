@@ -60,7 +60,7 @@
 
     <div class="main-bar">
       <div class="container main-inner">
-        <a class="site-logo" href="../pages/home.html" aria-label="Royal Statistical Society, home"><span class="wf-placeholder logo">RSS logo</span></a>
+        <a class="site-logo" href="../pages/home.html" aria-label="Royal Statistical Society, home"><span class="wf-placeholder logo">Royal Statistical Society</span></a>
 
         <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" data-nav-toggle>Menu</button>
 
@@ -359,7 +359,7 @@
       <h1>Submit a group event</h1>
       <p class="lead">For sections, special interest groups and local groups. Events appear on the calendar once approved.</p>
       <p data-show-for="guest" class="locked">You need to <a href="../pages/sign-in.html">sign in</a> as a group officer to submit an event. Use <strong>View as</strong> to see the form.</p>
-      <div class="wf-note" data-note="1"><span class="wf-note-label">Behaviour</span>Only group officers can submit. Approved events appear in the events finder and on the group's own page. <span class="wf-req">REQ-203, REQ-102</span></div>
+      <div class="wf-note" data-note="1"><span class="wf-note-label">Behaviour</span>Only group officers can submit. Approved events appear in the events finder and on the group's own page, and bookings are taken by the website like any other event. <span class="wf-req">REQ-203, REQ-102</span></div>
       <form class="form-step" data-validate novalidate data-show-for="registered member lapsed" hidden>
         <div class="field"><label for="se-group">Group</label><select id="se-group" name="group" required><option value="">Choose your group</option><option>Medical Section</option><option>Official Statistics Section</option><option>Data Science and AI Section</option><option>Social Statistics Section</option><option>Environmental Statistics Section</option><option>Education and Statistical Literacy Section</option><option>Young Statisticians Section</option><option>Statistical Computing Section</option><option>Merseyside Local Group</option><option>Manchester Local Group</option><option>Edinburgh Local Group</option><option>Cardiff Local Group</option><option>East Midlands Local Group</option><option>Gulf Local Group</option><option>India Local Group</option><option>Nigeria Local Group</option><option>Singapore Local Group</option><option>Quality Improvement SIG</option><option>Statistics in Sport SIG</option><option>History of Statistics SIG</option><option>Primary Health Care SIG</option></select></div>
         <div class="field"><label for="se-title">Event title</label><input type="text" id="se-title" name="title" required></div>
@@ -378,7 +378,7 @@
         </fieldset>
         <div class="reveal" id="charge-detail" hidden>
           <div class="field"><label for="se-price">Prices (member and non-member)</label><input type="text" id="se-price" name="price"></div>
-          <div class="wf-note query" data-note="2"><span class="wf-note-label">Open question</span>Q: How are charged group events paid for, and where is extra registration information stored? <span class="wf-req">REQ-203, REQ-205</span></div>
+          <div class="wf-note" data-note="2"><span class="wf-note-label">Behaviour</span>RSS was explicit: sections and groups never handle bookings or payments themselves. Every registration, charged or free, goes through the website into Dynamics, so there is no external booking link option. Extra registration questions are added to Dynamics where it can hold them, kept in the CMS for a set period if not, and never emailed to organisers. <span class="wf-req">REQ-203, REQ-205</span></div>
         </div>
         <fieldset class="field"><legend>Topics</legend><label class="check"><input type="checkbox" name="topics" value="official"> Official statistics</label><label class="check"><input type="checkbox" name="topics" value="datasci"> Data science and AI</label><label class="check"><input type="checkbox" name="topics" value="health"> Medical and health statistics</label><label class="check"><input type="checkbox" name="topics" value="methods"> Methodology</label><label class="check"><input type="checkbox" name="topics" value="education"> Statistical education</label><label class="check"><input type="checkbox" name="topics" value="social"> Social statistics</label><label class="check"><input type="checkbox" name="topics" value="environment"> Environmental statistics</label><label class="check"><input type="checkbox" name="topics" value="business"> Business and industry</label><label class="check"><input type="checkbox" name="topics" value="computing"> Statistical computing</label><label class="check"><input type="checkbox" name="topics" value="public"> Public understanding of statistics</label></fieldset>
         <div class="field"><label for="se-desc">Description</label><textarea id="se-desc" name="desc" rows="5" required></textarea></div>
@@ -434,13 +434,16 @@
             </div>
             <fieldset class="field">
               <legend>Send me</legend>
-              <label class="check"><input type="checkbox" name="list" value="news" checked> RSS news (monthly)</label>
-              <label class="check"><input type="checkbox" name="list" value="training"> Training and events</label>
+              <label class="check"><input type="checkbox" name="list" value="members" checked> Members</label>
+              <label class="check"><input type="checkbox" name="list" value="events"> Events</label>
+              <label class="check"><input type="checkbox" name="list" value="training"> Training</label>
+              <label class="check"><input type="checkbox" name="list" value="conference"> Conference</label>
+              <label class="check"><input type="checkbox" name="list" value="s4s"> Statisticians for Society</label>
             </fieldset>
             <button class="btn btn-small" type="submit">Sign up</button>
             <p class="form-success" hidden>Thank you. Please check your inbox to confirm your subscription.</p>
           </form>
-          <p class="wf-note" data-note="F1"><span class="wf-note-label">Behaviour</span>No sign-in needed. Double opt-in confirmation email; the choice is recorded in Dynamics. Members manage the same lists in MyRSS. <span class="wf-req">REQ-245, REQ-150, REQ-159, REQ-160</span></p>
+          <p class="wf-note" data-note="F1"><span class="wf-note-label">Behaviour</span>No sign-in needed. Double opt-in confirmation email; the choice is recorded in Dynamics. The same five newsletters appear here and in MyRSS, which RSS confirmed. <span class="wf-req">REQ-245, REQ-150, REQ-159, REQ-160</span></p>
         </div>
       </div>
       <div class="footer-family">

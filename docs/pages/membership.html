@@ -60,7 +60,7 @@
 
     <div class="main-bar">
       <div class="container main-inner">
-        <a class="site-logo" href="../pages/home.html" aria-label="Royal Statistical Society, home"><span class="wf-placeholder logo">RSS logo</span></a>
+        <a class="site-logo" href="../pages/home.html" aria-label="Royal Statistical Society, home"><span class="wf-placeholder logo">Royal Statistical Society</span></a>
 
         <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" data-nav-toggle>Menu</button>
 
@@ -383,9 +383,9 @@
       <!-- Membership grades (REQ-187) -->
       <section aria-labelledby="grades">
         <h2 class="section-title" id="grades">Membership grades</h2>
-        <div class="grid grid-3"><article class="card"><h3 class="card-title">Fellow</h3><p class="card-text">The standard grade, for anyone with an interest in statistics or data. No qualifications needed.</p><p><strong>From £165 a year</strong></p></article><article class="card"><h3 class="card-title">Graduate Statistician (GradStat)</h3><p class="card-text">For graduates with a degree that meets our academic standard.</p><p><strong>From £185 a year</strong></p></article><article class="card"><h3 class="card-title">Chartered Statistician (CStat)</h3><p class="card-text">Our highest professional award: qualifications plus at least five years of experience.</p><p><strong>From £230 a year</strong></p></article><article class="card"><h3 class="card-title">Data Analyst</h3><p class="card-text">For people working with data, from apprentices to experienced analysts.</p><p><strong>From £165 a year</strong></p></article><article class="card"><h3 class="card-title">Fellow or Member of an International Society (FIS/MIS)</h3><p class="card-text">For members of partner societies outside the UK.</p><p><strong>From £95 a year</strong></p></article><article class="card"><h3 class="card-title">e-Student</h3><p class="card-text">For full-time students. Digital journals and events at student rates.</p><p><strong>From £25 a year</strong></p></article></div>
+        <div class="grid grid-3"><article class="card"><h3 class="card-title">Fellow</h3><p class="card-text">The standard grade, for anyone with an interest in statistics or data. No qualifications needed.</p><p><strong>From £165 a year</strong></p></article><article class="card"><h3 class="card-title">Graduate Statistician (GradStat)</h3><p class="card-text">For graduates with a degree that meets our academic standard.</p><p><strong>From £185 a year</strong></p></article><article class="card"><h3 class="card-title">Chartered Statistician (CStat)</h3><p class="card-text">Our highest professional award: qualifications plus at least five years of experience.</p><p><strong>From £230 a year</strong></p></article><article class="card"><h3 class="card-title">Data Analyst</h3><p class="card-text">For people working with data, from apprentices to experienced analysts.</p><p><strong>From £165 a year</strong></p></article><article class="card"><h3 class="card-title">e-Student</h3><p class="card-text">For full-time students. Digital journals and events at student rates.</p><p><strong>From £25 a year</strong></p></article></div>
         <p><a href="../pages/grades-fees.html">Compare grades, fees and concessions &rarr;</a></p>
-        <div class="wf-note" data-note="1"><span class="wf-note-label">Behaviour</span>Six membership classes, each with its own joining and renewal fees and concessions, held in Dynamics. Fees on this page are placeholders. <span class="wf-req">REQ-187, REQ-189</span></div>
+        <div class="wf-note" data-note="1"><span class="wf-note-label">Behaviour</span>Five joining options, each with its own fees and concessions, held in Dynamics. Fees on this page are placeholders. FIS/MIS is a historic class: RSS confirmed it must keep working in MyRSS for existing members but must not be offered to new joiners, so it is not shown here. <span class="wf-req">REQ-187, REQ-189</span></div>
         <div class="wf-note query" data-note="2"><span class="wf-note-label">Open question</span>Q: Does 'Fellow' stay as the name of the standard grade? Many visitors read it as an honour. <span class="wf-req">REQ-187</span></div>
       </section>
 
@@ -393,7 +393,7 @@
         <blockquote class="wf-quote"><p>"Becoming chartered gave me the credibility to lead our analytics team, and the Society's courses filled the gaps."</p><cite>Member, CStat, NHS analyst</cite></blockquote>
         <div><h2>How professional status works</h2><p>Join as a Fellow, then apply for GradStat, CStat or Data Analyst status from MyRSS when you are ready.</p><a href="../pages/chartered-statistician.html">How to become a Chartered Statistician</a></div>
       </section>
-      <div class="wf-note" data-note="3"><span class="wf-note-label">Proposed</span>Applying for professional status within the joining journey is ClerksWell's suggestion REQ-277 (a Could), so it is not prototyped here. <span class="wf-req">REQ-277</span></div>
+      <div class="wf-note" data-note="3"><span class="wf-note-label">Behaviour</span>Joining and applying for professional status stay separate journeys. RSS confirmed an applicant must already be a Fellow with a Fellow MyRSS account before the application form opens to them, so there is no route into an application from here. Apply from MyRSS after joining. <span class="wf-req">REQ-186, REQ-190</span></div>
 
       <!-- FAQs (REQ-104) -->
       <section aria-labelledby="faqs">
@@ -454,13 +454,16 @@
             </div>
             <fieldset class="field">
               <legend>Send me</legend>
-              <label class="check"><input type="checkbox" name="list" value="news" checked> RSS news (monthly)</label>
-              <label class="check"><input type="checkbox" name="list" value="training"> Training and events</label>
+              <label class="check"><input type="checkbox" name="list" value="members" checked> Members</label>
+              <label class="check"><input type="checkbox" name="list" value="events"> Events</label>
+              <label class="check"><input type="checkbox" name="list" value="training"> Training</label>
+              <label class="check"><input type="checkbox" name="list" value="conference"> Conference</label>
+              <label class="check"><input type="checkbox" name="list" value="s4s"> Statisticians for Society</label>
             </fieldset>
             <button class="btn btn-small" type="submit">Sign up</button>
             <p class="form-success" hidden>Thank you. Please check your inbox to confirm your subscription.</p>
           </form>
-          <p class="wf-note" data-note="F1"><span class="wf-note-label">Behaviour</span>No sign-in needed. Double opt-in confirmation email; the choice is recorded in Dynamics. Members manage the same lists in MyRSS. <span class="wf-req">REQ-245, REQ-150, REQ-159, REQ-160</span></p>
+          <p class="wf-note" data-note="F1"><span class="wf-note-label">Behaviour</span>No sign-in needed. Double opt-in confirmation email; the choice is recorded in Dynamics. The same five newsletters appear here and in MyRSS, which RSS confirmed. <span class="wf-req">REQ-245, REQ-150, REQ-159, REQ-160</span></p>
         </div>
       </div>
       <div class="footer-family">

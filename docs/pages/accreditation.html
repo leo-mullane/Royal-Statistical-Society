@@ -60,7 +60,7 @@
 
     <div class="main-bar">
       <div class="container main-inner">
-        <a class="site-logo" href="../pages/home.html" aria-label="Royal Statistical Society, home"><span class="wf-placeholder logo">RSS logo</span></a>
+        <a class="site-logo" href="../pages/home.html" aria-label="Royal Statistical Society, home"><span class="wf-placeholder logo">Royal Statistical Society</span></a>
 
         <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" data-nav-toggle>Menu</button>
 
@@ -366,13 +366,19 @@
             <article class="card"><h3 class="card-title">Alliance for Data Science Professionals (AfDSP)</h3><p class="card-text">For programmes that lead to Data Science Professional status.</p></article>
           </div>
           <h2>How it works</h2>
-          <p>Tell us about your programme using the form. If it looks eligible, we will invite you to apply online, where you can save your application as you go, track it and see past ones.</p>
-          <p><a class="btn btn-secondary" href="../pages/accreditation-apply.html">Start or continue an application</a> <a href="../pages/myrss-accreditation.html">Your applications</a></p>
-          <div class="wf-note" data-note="1"><span class="wf-note-label">Behaviour</span>Applications are made online by a signed-in contact at the university or provider, with save and return, document upload and a status they can follow. Staff and the Professional Affairs Committee review them in the CMS. <span class="wf-req">REQ-190</span></div>
+          <ol class="prose">
+            <li>Tell us about your programme using the form, if you would like to check it is eligible first.</li>
+            <li>Create a free MyRSS account. You do not need to be a member, and one account covers everyone at your organisation who works on the application.</li>
+            <li>Apply online, saving your application as you go, and follow its progress from MyRSS.</li>
+          </ol>
+          <p><a class="btn" href="../pages/sign-in.html?register=1&amp;for=accreditation">Create an account to apply</a> <a href="../pages/accreditation-apply.html">Start or continue an application</a></p>
+          <div class="wf-note" data-note="1"><span class="wf-note-label">Behaviour</span>RSS confirmed universities and course providers apply through the portal application form, and must register for a MyRSS account as a non-member to reach it. Registration is the gate, so the page leads with it rather than with the form. Staff and the Professional Affairs Committee review applications in the CMS. <span class="wf-req">REQ-190, REQ-177</span></div>
+          <div class="wf-note" data-note="2"><span class="wf-note-label">Behaviour</span>The expression of interest form below is now the optional step before registering, not an alternative route in. It stays because a provider often wants to check eligibility before creating an account. <span class="wf-req">REQ-191, REQ-190</span></div>
         </article>
         <!-- Expression of interest (REQ-191) -->
         <form class="panel" data-validate novalidate>
-          <h2>Register your interest</h2>
+          <h2>Check your eligibility first</h2>
+          <p class="field-hint">Optional. If you already know you want to apply, create an account instead.</p>
           <div class="field"><label for="ac-name">Your name</label><input type="text" id="ac-name" name="name" required></div>
           <div class="field"><label for="ac-email">Work email</label><input type="email" id="ac-email" name="email" required></div>
           <div class="field"><label for="ac-org">University or provider</label><input type="text" id="ac-org" name="org" required></div>
@@ -380,7 +386,7 @@
           <div class="field"><label for="ac-prog">Programme name and level (optional)</label><textarea id="ac-prog" name="programme" rows="3"></textarea></div>
           <button class="btn" type="submit">Send</button>
           <p class="form-success" hidden>Thank you. The accreditation team will reply within 10 working days.</p>
-          <div class="wf-note" data-note="2"><span class="wf-note-label">Behaviour</span>Spam protection and server-side validation on every public form, using a privacy-friendlier check (Cloudflare Turnstile or hidden honeypot fields) rather than reCAPTCHA. <span class="wf-req">REQ-191, REQ-085</span></div>
+          <div class="wf-note" data-note="3"><span class="wf-note-label">Behaviour</span>Spam protection and server-side validation on every public form, using a privacy-friendlier check (Cloudflare Turnstile or hidden honeypot fields) rather than reCAPTCHA. <span class="wf-req">REQ-191, REQ-085</span></div>
         </form>
       </div>
 
@@ -430,13 +436,16 @@
             </div>
             <fieldset class="field">
               <legend>Send me</legend>
-              <label class="check"><input type="checkbox" name="list" value="news" checked> RSS news (monthly)</label>
-              <label class="check"><input type="checkbox" name="list" value="training"> Training and events</label>
+              <label class="check"><input type="checkbox" name="list" value="members" checked> Members</label>
+              <label class="check"><input type="checkbox" name="list" value="events"> Events</label>
+              <label class="check"><input type="checkbox" name="list" value="training"> Training</label>
+              <label class="check"><input type="checkbox" name="list" value="conference"> Conference</label>
+              <label class="check"><input type="checkbox" name="list" value="s4s"> Statisticians for Society</label>
             </fieldset>
             <button class="btn btn-small" type="submit">Sign up</button>
             <p class="form-success" hidden>Thank you. Please check your inbox to confirm your subscription.</p>
           </form>
-          <p class="wf-note" data-note="F1"><span class="wf-note-label">Behaviour</span>No sign-in needed. Double opt-in confirmation email; the choice is recorded in Dynamics. Members manage the same lists in MyRSS. <span class="wf-req">REQ-245, REQ-150, REQ-159, REQ-160</span></p>
+          <p class="wf-note" data-note="F1"><span class="wf-note-label">Behaviour</span>No sign-in needed. Double opt-in confirmation email; the choice is recorded in Dynamics. The same five newsletters appear here and in MyRSS, which RSS confirmed. <span class="wf-req">REQ-245, REQ-150, REQ-159, REQ-160</span></p>
         </div>
       </div>
       <div class="footer-family">
