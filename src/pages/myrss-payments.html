@@ -20,7 +20,7 @@
         <h1>MyRSS</h1>
         <p>Sign in to manage your membership, bookings, payments and preferences.</p>
         <p><a class="btn" href="~/pages/sign-in.html">Sign in</a> <a href="~/pages/sign-in.html">Create an account</a></p>
-        <div class="wf-note" data-note="5"><span class="wf-note-label">Behaviour</span>Signed-out visitors see what MyRSS is and how to get in, rather than being redirected. Use View as in the dark bar to see the signed-in versions. <span class="wf-req">REQ-178, REQ-280</span></div>
+        <div class="wf-note" data-note="6"><span class="wf-note-label">Behaviour</span>Signed-out visitors see what MyRSS is and how to get in, rather than being redirected. Use View as in the dark bar to see the signed-in versions. <span class="wf-req">REQ-178, REQ-280</span></div>
       </div>
       <div class="myrss-layout" data-show-for="registered member lapsed" hidden>
         <nav class="sidenav" aria-label="MyRSS">
@@ -34,10 +34,33 @@
           <section class="panel" data-show-for="member" data-joined="no">
             <h2 class="h4">How you pay for membership</h2>
             <p>Direct Debit, collected on 1 January each year. Account ending 4321.</p>
-            <p><a href="#">Change bank details</a> &middot; <a href="~/pages/pay.html?for=renewal&amp;amount=230.00&amp;desc=RSS+membership+2027&amp;method=card">Pay by card instead</a></p>
-            <div class="wf-note" data-note="1"><span class="wf-note-label">Proposed</span>Changing between card and Direct Debit without contacting the membership team is ClerksWell's suggestion REQ-283 (a Could). It is shown in its simplest form. <span class="wf-req">REQ-283</span></div>
-            <div class="wf-note" data-note="2"><span class="wf-note-label">Integration</span>The mandate is created in Dynamics and collected by Access Paysuite. <span class="wf-req">REQ-086</span></div>
-            <div class="wf-note" data-note="3"><span class="wf-note-label">Proposed</span>An email address changed in MyRSS reaches Dynamics today but not the Access Paysuite mandate record. Propagating it is recorded as a Could (REQ-295), pending the Access Paysuite API and the outstanding decision about who collects bank details. <span class="wf-req">REQ-295, REQ-086</span></div>
+            <p><button class="btn btn-secondary btn-small" type="button" data-modal-open="pay-change">Request a change to how you pay</button></p>
+            <div class="wf-modal" id="pay-change" role="dialog" aria-modal="true" aria-labelledby="pay-change-title">
+              <div class="wf-modal-panel">
+                <button class="wf-modal-close" type="button" aria-label="Close">&times;</button>
+                <h2 id="pay-change-title">Request a change to how you pay</h2>
+                <form data-validate novalidate>
+                  <fieldset class="field"><legend>What would you like to change?</legend>
+                    <label class="check"><input type="radio" name="change" value="method" required data-error="Choose what you want to change"> Switch between card and Direct Debit</label>
+                    <label class="check"><input type="radio" name="change" value="frequency"> Change how often I pay</label>
+                    <label class="check"><input type="radio" name="change" value="bank" data-reveal="dd-details"> Give new Direct Debit details</label>
+                  </fieldset>
+                  <div id="dd-details" hidden>
+                    <div class="field"><label for="dd-name">Name on the account</label><input type="text" id="dd-name" name="dd-name"></div>
+                    <div class="field"><label for="dd-sort">Sort code</label><input type="text" id="dd-sort" name="dd-sort" inputmode="numeric" autocomplete="off"></div>
+                    <div class="field"><label for="dd-acct">Account number</label><input type="text" id="dd-acct" name="dd-acct" inputmode="numeric" autocomplete="off"></div>
+                    <p class="field-hint">We use these to set up your mandate. You will get a confirmation before anything is collected.</p>
+                  </div>
+                  <div class="field"><label for="pc-notes">Anything else we should know (optional)</label><textarea id="pc-notes" name="notes" rows="3"></textarea></div>
+                  <button class="btn" type="submit">Send request</button>
+                  <p class="form-success" hidden>Request sent. The membership team will set this up and email you to confirm, usually within three working days.</p>
+                </form>
+              </div>
+            </div>
+            <div class="wf-note" data-note="1"><span class="wf-note-label">Behaviour</span>RSS asked for a halfway house rather than full self-service: members request the change and supply new mandate details here, and the membership team sets the mandate up in Access Paysuite. Promoted to a Should because RSS asked for it. <span class="wf-req">REQ-283, REQ-188</span></div>
+            <div class="wf-note" data-note="2"><span class="wf-note-label">Integration</span>This form collects bank details, so it needs the same protection as a payment page: it is served over the hosted form or tokenised, never stored in the CMS, and the mandate is created in Dynamics and collected by Access Paysuite. <span class="wf-req">REQ-283, REQ-086, REQ-084</span></div>
+            <div class="wf-note query" data-note="3"><span class="wf-note-label">Open question</span>Q: Does the Access Paysuite integration run from the website today, or from Dynamics? If it runs from Dynamics it stays in place; if from the website it has to be rebuilt. <span class="wf-req">REQ-084, REQ-188</span></div>
+            <div class="wf-note" data-note="4"><span class="wf-note-label">Proposed</span>An email address changed in MyRSS reaches Dynamics today but not the Access Paysuite mandate record. Propagating it is recorded as a Could (REQ-295). <span class="wf-req">REQ-295, REQ-086</span></div>
           </section>
           <section class="panel" data-show-for="lapsed" hidden>
             <p><strong>£165.00 outstanding</strong> for your 2026 to 2027 membership. <a class="btn btn-small" href="~/pages/myrss.html#renew">Renew now</a></p>
@@ -52,7 +75,7 @@
               <tr><td>3 Jun 2025</td><td>Practical survey design</td><td><span data-show-for="member">£295.00</span><span data-show-for="registered lapsed" hidden>£395.00</span></td><td>Card</td><td><span class="status-pill">Paid</span></td><td><a href="#">Receipt (PDF)</a></td></tr>
             </tbody>
           </table></div>
-          <div class="wf-note" data-note="4"><span class="wf-note-label">Behaviour</span>Invoices and receipts for joining, renewals, bookings, conference tickets, donations and job adverts, read from Dynamics. Unpaid invoices can be paid from here. <span class="wf-req">REQ-181, REQ-188, REQ-154</span></div>
+          <div class="wf-note" data-note="5"><span class="wf-note-label">Behaviour</span>Invoices and receipts for joining, renewals, bookings, conference tickets, donations and job adverts, read from Dynamics. Unpaid invoices can be paid from here. <span class="wf-req">REQ-181, REQ-188, REQ-154</span></div>
 
         </div>
       </div>

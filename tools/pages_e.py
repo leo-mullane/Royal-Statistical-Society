@@ -27,15 +27,17 @@ def pay_page():
   <!-- Hosted payment page: belongs to the payment provider, not rss.org.uk (REQ-086, REQ-084) -->
   <div class="provider-bar">
     <div class="container provider-bar-inner">
-      <span class="wf-placeholder logo">RSS logo</span>
+      <span class="wf-placeholder logo">Royal Statistical Society</span>
       <span class="provider-name">Secure payment provided by [payment provider]</span>
     </div>
   </div>
   <main id="main" data-pay-page>
     <div class="container">
       <h1>Pay the Royal Statistical Society</h1>
-      {n("This page is hosted by the payment provider (currently Elavon for cards, Access Paysuite for Direct Debit). RSS's site never handles card or bank details; it hands over the amount and reference, and the provider returns the result. Card payments use tokenisation, AVS, CVV and 3-D Secure.", "REQ-086, REQ-084, REQ-154", "Integration")}
-      {n("Confirm the card provider and product (Elavon bought Opayo) and whether the hosted page can carry RSS branding.", "REQ-086, REQ-153", "Open question")}
+      {n("This page is hosted by the payment provider: Opayo, Elavon's gateway, for cards, and Access Paysuite for Direct Debit. RSS's site never handles card details; it hands over the amount and reference, and the provider returns the result. Card payments use tokenisation, AVS, CVV and 3-D Secure.", "REQ-086, REQ-084, REQ-154", "Integration")}
+      {n("RSS clarified the relationship: Opayo is the gateway product line and Elavon the merchant services and acquiring provider, so there is one relationship rather than two. ClerksWell's technical review assumes Umbraco Commerce with the Opayo and Elavon provider.", "REQ-086, REQ-087", "Integration")}
+      {n("Can the hosted payment page carry RSS branding?", "REQ-086", "Open question")}
+      {n("Prices and concessions come from Dynamics, which RSS agreed. Where promo codes are held is still open: ClerksWell's technical review puts them in Umbraco Commerce, which is simpler to build but means codes are created and reported there rather than in the CRM.", "REQ-087, REQ-086", "Open question")}
       <div class="pay-layout">
         <div>
           <div class="tabs" role="tablist">

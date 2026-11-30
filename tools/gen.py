@@ -128,7 +128,7 @@ def hub():
   <main id="main">
     <div class="container">
       <h1>Royal Statistical Society: website prototype</h1>
-      <p class="lead">A clickable greyscale prototype of the whole new rss.org.uk, for agreeing structure, navigation and journeys before design. It is built against ClerksWell's proposed requirements set: RSS's answers where they have been given, and ClerksWell's recommendation assumed agreed where they have not. It covers the Must and Should requirements. Could requirements are not built as features: where one would change a page, the note is marked Proposed with the requirement number, so the placement can be agreed without committing to the work.</p>
+      <p class="lead">A clickable greyscale prototype of the whole new rss.org.uk, for agreeing structure, navigation and journeys before design. It is built against ClerksWell's proposed requirements set: RSS's answers where they have been given, including those returned on 30 November, and ClerksWell's recommendation assumed agreed where they have not. It covers the Must and Should requirements. Could requirements are not built as features: where one would change a page, the note is marked Proposed with the requirement number, so the placement can be agreed without committing to the work.</p>
       <p><a class="btn" href="~/pages/home.html">Open the home page</a></p>
 
       <div class="contents-grid">
@@ -216,7 +216,8 @@ def library():
       <h1>Module library</h1>
       <p class="lead">Every reusable component, shown once. Pages are composed from these; editors place and configure them in the CMS.</p>
       {n("Components are reusable and editable, placed by drag and drop, each instance with its own content and links.", "REQ-013, REQ-018", "CMS")}
-      {n("Page templates are built from these modules, one per content type (news, events, courses, groups, committees, task forces, awards, campaigns, jobs, policy, press releases and more). RSS can clone and edit templates, including header and footer regions.", "REQ-011, REQ-100", "CMS")}
+      {n("Page templates are built from these modules, one per content type (news, events, courses, groups, committees, task forces, awards, campaigns, jobs, policy, press releases and more). RSS asked to be able to create and manage templates itself: editors compose and save new page layouts from these blocks without a developer, and header and footer content is editable.", "REQ-011, REQ-100, REQ-018", "CMS")}
+      {n("When you asked for access to header and footer content, did you mean editing the one header and footer, or different ones for different parts of the site? The second is microsite behaviour (REQ-025, a Could) rather than a page template, and needs costing separately.", "REQ-100, REQ-025", "Open question")}
       <h2 class="section-title">Card</h2><div class="module-demo"><div class="grid grid-3"><article class="card"><div class="wf-placeholder ratio-16-9">Image 16:9</div><p class="meta-row"><span class="tag">Type</span><span class="tag">Format</span></p><h3 class="card-title"><a href="#">Card title of a realistic length</a></h3><p class="card-text">Date or summary line</p></article></div></div>
       <h2 class="section-title">Task tile</h2><div class="module-demo"><div class="task-grid"><a class="task" href="#">Find an event or course<span>Short description</span></a></div></div>
       <h2 class="section-title">Listing item</h2><div class="module-demo"><article class="list-item"><div class="date-block"><span class="d">4</span><span class="m">Nov 2026</span></div><div><p class="meta-row"><span class="tag">Discussion meeting</span><span class="tag">Hybrid</span></p><h3><a href="#">Listing item title</a></h3><p class="meta-row"><span>Date and time</span><span>Place</span><span>Price</span></p></div><div class="list-actions"><a class="btn btn-small" href="#">Book</a></div></article></div>
@@ -242,7 +243,7 @@ def library():
 def requirements():
     """requirements/requirements.md: every Must and Should, and where it is shown."""
     import openpyxl
-    xlsx = os.environ.get('RSS_REQS', '/mnt/user-data/outputs/RSS requirements - proposed set.xlsx')
+    xlsx = os.environ.get('RSS_REQS', '/mnt/user-data/outputs/RSS requirements - proposed set (30 Nov).xlsx')
     wb = openpyxl.load_workbook(xlsx, read_only=True)
     # Proposed set: ref, F/NF, area, requirement, MoSCoW, was, change, basis, note, open, question, response
     rows = [r for r in list(wb.worksheets[0].iter_rows(values_only=True))[1:] if r and r[0]]
@@ -257,8 +258,8 @@ def requirements():
                 for i in rng:
                     where.setdefault(f'REQ-{i:03d}', set()).add(f)
     lines = ['# RSS website requirements: prototype trace', '',
-             "Generated from ClerksWell's proposed requirements set: RSS's answers where they have been given, "
-             "and ClerksWell's recommendation assumed agreed where they have not.", '',
+             "Generated from ClerksWell's proposed requirements set of 30 November: RSS's answers where they "
+             "have been given, and ClerksWell's recommendation assumed agreed where they have not.", '',
              'Only Must and Should requirements are prototyped. "Shown in" lists the source files whose annotations '
              'reference the requirement; "not shown" usually means a platform, CMS or non-functional requirement with '
              'no front-end expression.', '']

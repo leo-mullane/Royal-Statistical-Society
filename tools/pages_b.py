@@ -135,13 +135,19 @@ def accreditation():
             <article class="card"><h3 class="card-title">Alliance for Data Science Professionals (AfDSP)</h3><p class="card-text">For programmes that lead to Data Science Professional status.</p></article>
           </div>
           <h2>How it works</h2>
-          <p>Tell us about your programme using the form. If it looks eligible, we will invite you to apply online, where you can save your application as you go, track it and see past ones.</p>
-          <p><a class="btn btn-secondary" href="~/pages/accreditation-apply.html">Start or continue an application</a> <a href="~/pages/myrss-accreditation.html">Your applications</a></p>
-          {n("Applications are made online by a signed-in contact at the university or provider, with save and return, document upload and a status they can follow. Staff and the Professional Affairs Committee review them in the CMS.", "REQ-190")}
+          <ol class="prose">
+            <li>Tell us about your programme using the form, if you would like to check it is eligible first.</li>
+            <li>Create a free MyRSS account. You do not need to be a member, and one account covers everyone at your organisation who works on the application.</li>
+            <li>Apply online, saving your application as you go, and follow its progress from MyRSS.</li>
+          </ol>
+          <p><a class="btn" href="~/pages/sign-in.html?register=1&amp;for=accreditation">Create an account to apply</a> <a href="~/pages/accreditation-apply.html">Start or continue an application</a></p>
+          {n("RSS confirmed universities and course providers apply through the portal application form, and must register for a MyRSS account as a non-member to reach it. Registration is the gate, so the page leads with it rather than with the form. Staff and the Professional Affairs Committee review applications in the CMS.", "REQ-190, REQ-177")}
+          {n("The expression of interest form below is now the optional step before registering, not an alternative route in. It stays because a provider often wants to check eligibility before creating an account.", "REQ-191, REQ-190")}
         </article>
         <!-- Expression of interest (REQ-191) -->
         <form class="panel" data-validate novalidate>
-          <h2>Register your interest</h2>
+          <h2>Check your eligibility first</h2>
+          <p class="field-hint">Optional. If you already know you want to apply, create an account instead.</p>
           <div class="field"><label for="ac-name">Your name</label><input type="text" id="ac-name" name="name" required></div>
           <div class="field"><label for="ac-email">Work email</label><input type="email" id="ac-email" name="email" required></div>
           <div class="field"><label for="ac-org">University or provider</label><input type="text" id="ac-org" name="org" required></div>
@@ -247,6 +253,7 @@ def finder():
         </form>
         {n("Event type separates discussion meetings, section and local group meetings, public lectures and courses, so the menu can link straight to <a href=\'?sub=discussion-meeting\'>discussion meetings</a>. It comes from the event record, not the CRM category.", "REQ-211, REQ-039")}
         {n("One finder for events and training. Filters are topic, format, audience, type and date, using the shared taxonomy. CRM categories ('Section Group Meeting', 'Other Event (non-RSS)') are kept behind the scenes as an 'organiser' field.", "REQ-211, REQ-039, REQ-213, REQ-017")}
+        {n("Is the shared taxonomy mastered in Umbraco or in Dynamics? Event tagging, group newsletters and personalisation all depend on the answer. ClerksWell recommends Umbraco, because editors maintain the tags daily and the Head of Content owns them.", "REQ-017, REQ-155", "Open question")}
         <div class="finder">
           <aside class="facets" aria-label="Filter events and courses">
             <fieldset class="facet"><legend>Type</legend>
@@ -396,6 +403,7 @@ def course():
               <p><button class="btn btn-block btn-secondary" type="button" data-modal-open="waitlist-modal">Join the waiting list</button></p>
             </div>
             {n("Every date and price on one page, so nobody has to move between pages to compare. The date chosen and the viewer's price carry through to booking and the basket. A full date (February here) swaps booking for the waiting list, synced with Dynamics.", "REQ-214, REQ-218, REQ-094, REQ-087")}
+            {n("The CRM holds the waiting list but staff move people on and off it by hand. Should the website automate that, offering a freed place to the next person, or only show waiting-list status?", "REQ-218", "Open question")}
           </aside>
         </div>
       </article>
@@ -426,7 +434,8 @@ def book():
       <p class="lead" data-book-date>10 to 11 November 2026, online</p>
       <ol class="steps" aria-label="Booking progress"><li>Who is attending</li><li>Delegate details</li><li>Your organisation</li><li>Check and pay</li></ol>
       {n("A signed-out visitor is asked to sign in or carry on as a guest; booking then creates a basic account, so every booking sits against a contact in Dynamics.", "REQ-076, REQ-154")}
-      {n("Booking for yourself or for others, with the booker and each delegate kept separate. Delegates get their own account so the course appears in their MyRSS.", "REQ-215, REQ-216")}
+      {n("Booking for yourself or for others, with the booker and each delegate kept separate. Shown here with an account for each delegate, so the course appears in their MyRSS.", "REQ-215, REQ-216")}
+      {n("Does every delegate need a MyRSS account, or only the booker? Naming delegates without creating accounts makes the journey shorter and holds less personal data, but then the course does not appear in their MyRSS.", "REQ-215, REQ-216, REQ-173", "Open question")}
       <div class="split">
         <form data-steps data-book-form data-course="Introduction to R" data-default-date="10 to 11 November 2026" data-default-format="online" data-member="345" data-nonmember="460" data-pay-for="course" data-pay-amount="345" data-pay-desc="Introduction to R" novalidate>
           <section class="form-step">
@@ -451,7 +460,7 @@ def book():
             <div class="field"><label for="b-email">Delegate email</label><input type="email" id="b-email" name="demail" required></div>
             <div class="field"><label for="b-needs">Access or dietary requirements (optional)</label><textarea id="b-needs" name="needs" rows="3"></textarea></div>
             <div class="field"><label for="b-heard">How did you hear about this course? (optional)</label><select id="b-heard" name="heard"><option value="">Choose one</option><option>RSS newsletter</option><option>Colleague</option><option>Search engine</option><option>Social media</option><option>Employer</option></select></div>
-            {n("Fields come from a reusable registration template with event-specific extras (catering, accessibility). Extra fields not held in Dynamics are stored for the organiser or emailed to them.", "REQ-204, REQ-205, REQ-216")}
+            {n("Fields come from a reusable registration template with event-specific extras (catering, accessibility). Extra fields are added to Dynamics where it can hold them, kept in the CMS for a set period if not, and never emailed to organisers.", "REQ-204, REQ-205, REQ-216")}
             <div class="form-nav"><button class="btn btn-secondary" type="button" data-back>Back</button><button class="btn" type="button" data-next>Continue</button></div>
           </section>
           <section class="form-step" hidden>
@@ -605,7 +614,7 @@ def submit_event():
       <h1>Submit a group event</h1>
       <p class="lead">For sections, special interest groups and local groups. Events appear on the calendar once approved.</p>
       <p data-show-for="guest" class="locked">You need to <a href="~/pages/sign-in.html">sign in</a> as a group officer to submit an event. Use <strong>View as</strong> to see the form.</p>
-      {n("Only group officers can submit. Approved events appear in the events finder and on the group's own page.", "REQ-203, REQ-102")}
+      {n("Only group officers can submit. Approved events appear in the events finder and on the group's own page, and bookings are taken by the website like any other event.", "REQ-203, REQ-102")}
       <form class="form-step" data-validate novalidate data-show-for="registered member lapsed" hidden>
         <div class="field"><label for="se-group">Group</label><select id="se-group" name="group" required><option value="">Choose your group</option>{groups}</select></div>
         <div class="field"><label for="se-title">Event title</label><input type="text" id="se-title" name="title" required></div>
@@ -624,7 +633,7 @@ def submit_event():
         </fieldset>
         <div class="reveal" id="charge-detail" hidden>
           <div class="field"><label for="se-price">Prices (member and non-member)</label><input type="text" id="se-price" name="price"></div>
-          {n("How are charged group events paid for, and where is extra registration information stored?", "REQ-203, REQ-205", "Open question")}
+          {n("RSS was explicit: sections and groups never handle bookings or payments themselves. Every registration, charged or free, goes through the website into Dynamics, so there is no external booking link option. Extra registration questions are added to Dynamics where it can hold them, kept in the CMS for a set period if not, and never emailed to organisers.", "REQ-203, REQ-205")}
         </div>
         <fieldset class="field"><legend>Topics</legend>{topic_checks}</fieldset>
         <div class="field"><label for="se-desc">Description</label><textarea id="se-desc" name="desc" rows="5" required></textarea></div>
@@ -646,6 +655,7 @@ def accreditation_apply():
       <ol class="steps" aria-label="Application progress"><li>Route</li><li>Your organisation</li><li>The programme</li><li>Evidence</li><li>Check and submit</li></ol>
       {n("RSS asked for the two accreditation routes to be kept separate and each one simplified, so choosing a route here opens only that route's questions rather than a single long form covering both. Each step saves to a draft, so an applicant can leave and return.", "REQ-190, REQ-082")}
       {n("The contact applies from a registered account, not a membership: a limited MyRSS with the accreditation pages and nothing else. Use View as to see it.", "REQ-190, REQ-177, REQ-178", "Behaviour")}
+      {n("Status names such as AdvDSP are editable labels here and on the Professional Register, so the change to CDSP needs no development. RSS has no confirmed date for it.", "REQ-192, REQ-190", "CMS")}
       <div class="split">
         <form data-steps novalidate>
           <section class="form-step">

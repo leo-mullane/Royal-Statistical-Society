@@ -14,15 +14,17 @@
   <!-- Hosted payment page: belongs to the payment provider, not rss.org.uk (REQ-086, REQ-084) -->
   <div class="provider-bar">
     <div class="container provider-bar-inner">
-      <span class="wf-placeholder logo">RSS logo</span>
+      <span class="wf-placeholder logo">Royal Statistical Society</span>
       <span class="provider-name">Secure payment provided by [payment provider]</span>
     </div>
   </div>
   <main id="main" data-pay-page>
     <div class="container">
       <h1>Pay the Royal Statistical Society</h1>
-      <div class="wf-note" data-note="1"><span class="wf-note-label">Integration</span>This page is hosted by the payment provider (currently Elavon for cards, Access Paysuite for Direct Debit). RSS's site never handles card or bank details; it hands over the amount and reference, and the provider returns the result. Card payments use tokenisation, AVS, CVV and 3-D Secure. <span class="wf-req">REQ-086, REQ-084, REQ-154</span></div>
-      <div class="wf-note query" data-note="2"><span class="wf-note-label">Open question</span>Q: Confirm the card provider and product (Elavon bought Opayo) and whether the hosted page can carry RSS branding. <span class="wf-req">REQ-086, REQ-153</span></div>
+      <div class="wf-note" data-note="1"><span class="wf-note-label">Integration</span>This page is hosted by the payment provider: Opayo, Elavon's gateway, for cards, and Access Paysuite for Direct Debit. RSS's site never handles card details; it hands over the amount and reference, and the provider returns the result. Card payments use tokenisation, AVS, CVV and 3-D Secure. <span class="wf-req">REQ-086, REQ-084, REQ-154</span></div>
+      <div class="wf-note" data-note="2"><span class="wf-note-label">Integration</span>RSS clarified the relationship: Opayo is the gateway product line and Elavon the merchant services and acquiring provider, so there is one relationship rather than two. ClerksWell's technical review assumes Umbraco Commerce with the Opayo and Elavon provider. <span class="wf-req">REQ-086, REQ-087</span></div>
+      <div class="wf-note query" data-note="3"><span class="wf-note-label">Open question</span>Q: Can the hosted payment page carry RSS branding? <span class="wf-req">REQ-086</span></div>
+      <div class="wf-note query" data-note="4"><span class="wf-note-label">Open question</span>Q: Prices and concessions come from Dynamics, which RSS agreed. Where promo codes are held is still open: ClerksWell's technical review puts them in Umbraco Commerce, which is simpler to build but means codes are created and reported there rather than in the CRM. <span class="wf-req">REQ-087, REQ-086</span></div>
       <div class="pay-layout">
         <div>
           <div class="tabs" role="tablist">
@@ -45,7 +47,7 @@
                 <div class="field"><label for="cc-post">Billing postcode</label><input type="text" id="cc-post" name="postcode" required autocomplete="postal-code"></div>
                 <p><button class="btn" type="submit">Pay <span data-pay-amount></span></button> <a href="#" data-pay-back>Cancel and go back</a></p>
               </form>
-              <div class="wf-note" data-note="3"><span class="wf-note-label">Behaviour</span>Try any card number to see 3-D Secure and a successful payment, or one ending 0002 to see a decline. A declined or abandoned payment triggers the payment-unsuccessful or abandoned-application email. <span class="wf-req">REQ-089, REQ-152</span></div>
+              <div class="wf-note" data-note="5"><span class="wf-note-label">Behaviour</span>Try any card number to see 3-D Secure and a successful payment, or one ending 0002 to see a decline. A declined or abandoned payment triggers the payment-unsuccessful or abandoned-application email. <span class="wf-req">REQ-089, REQ-152</span></div>
             </div>
             <div class="tab-panel" id="pay-dd" role="tabpanel" aria-labelledby="tab-pay-dd">
               <form data-dd-form novalidate>
@@ -59,7 +61,7 @@
                 <div class="dd-guarantee"><strong>The Direct Debit Guarantee</strong><p>This Guarantee is offered by all banks and building societies that accept instructions to pay Direct Debits. You will be told in advance of any change to the amount, date or frequency. You can cancel at any time by contacting your bank.</p></div>
                 <p style="margin-top:1rem"><button class="btn" type="submit">Set up Direct Debit</button> <a href="#" data-pay-back>Cancel and go back</a></p>
               </form>
-              <div class="wf-note" data-note="4"><span class="wf-note-label">Integration</span>Mandate set up through Access Paysuite, with instalments where offered. Confirmation of the mandate is emailed within three working days, as the scheme requires. Webhooks update Dynamics. <span class="wf-req">REQ-084, REQ-154, REQ-188</span></div>
+              <div class="wf-note" data-note="6"><span class="wf-note-label">Integration</span>Mandate set up through Access Paysuite, with instalments where offered. Confirmation of the mandate is emailed within three working days, as the scheme requires. Webhooks update Dynamics. <span class="wf-req">REQ-084, REQ-154, REQ-188</span></div>
             </div>
           </div>
         </div>

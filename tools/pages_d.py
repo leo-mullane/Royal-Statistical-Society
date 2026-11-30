@@ -350,7 +350,7 @@ def myrss():
             <div><a class="btn" href="~/pages/join.html">Become a member</a></div>
           </div>
           {n("Banner with name, membership type, category and number, quick links and the e-certificate. Content changes by membership status.", "REQ-179, REQ-177, REQ-178")}
-          {n("The dashboard is tailored by account type: member, lapsed member and registered non-member each lead with their own status and next action.", "REQ-281, REQ-177")}
+          {n("The dashboard is tailored by account type: member, lapsed member and registered non-member each lead with their own status and next action. RSS added that it should also vary by membership class, giving the example that e-Students see a different discounts page from Fellows. The three account types are built here; the class-level differences are drafted with the visibility matrix in Define.", "REQ-281, REQ-177")}
 
           <!-- Outstanding balance and renewal (REQ-181, REQ-188) -->
           <section id="renew" class="panel" data-show-for="lapsed" hidden>
@@ -422,7 +422,7 @@ def myrss_profile():
             <div class="accordion-item"><button class="accordion-title" type="button">Specialisations and interests <span class="accordion-icon" aria-hidden="true">&#9662;</span></button>
               <div class="accordion-content"><form data-validate novalidate><fieldset class="field"><legend>Your areas of specialisation and interest</legend>{topic_checks}</fieldset><button class="btn btn-small" type="submit">Save specialisations</button><p class="form-success" hidden>Saved. Your recommendations will update.</p></form>
               {n("Interests drive personalisation.", "REQ-109")}
-              {n("Interests use the site's one shared topic list, replacing today's 29 separate specialisations. Each specialisation is mapped to a topic and the values held in Dynamics are migrated.", "REQ-282, REQ-017")}
+              {n("Interests use the site's one shared topic list, replacing today's 29 separate specialisations. Each specialisation is mapped to a topic and the values held in Dynamics are migrated. RSS confirmed the Head of Content owns the topic list, and the Web and Multimedia Manager can also update it.", "REQ-282, REQ-017")}
               {n("Can the 29 areas of specialisation in Dynamics be replaced by the shared topic list, and what happens to existing data?", "REQ-109", "Open question")}</div></div>
             <div class="accordion-item"><button class="accordion-title" type="button">Directory listings <span class="accordion-icon" aria-hidden="true">&#9662;</span></button>
               <div class="accordion-content"><div data-show-for="member"><form data-validate novalidate>
@@ -513,10 +513,11 @@ def myrss_prefs():
     inner = f'''
           <form data-validate novalidate>
             <fieldset class="field"><legend>Newsletters</legend>
-              <label class="check"><input type="checkbox" name="nl" checked> RSS monthly news</label>
-              <label class="check"><input type="checkbox" name="nl" checked> Training and events</label>
-              <label class="check"><input type="checkbox" name="nl"> Policy updates</label>
-              <label class="check"><input type="checkbox" name="nl"> Careers and jobs</label>
+              <label class="check"><input type="checkbox" name="nl" checked> Members</label>
+              <label class="check"><input type="checkbox" name="nl" checked> Events</label>
+              <label class="check"><input type="checkbox" name="nl"> Training</label>
+              <label class="check"><input type="checkbox" name="nl"> Conference</label>
+              <label class="check"><input type="checkbox" name="nl"> Statisticians for Society</label>
             </fieldset>
             <fieldset class="field"><legend>Other communications</legend>
               <label class="check"><input type="checkbox" name="other"> Offers from partners</label>
@@ -525,7 +526,8 @@ def myrss_prefs():
             <button class="btn" type="submit">Save preferences</button> <button class="btn-link" type="button">Unsubscribe from everything</button>
             <p class="form-success" hidden>Saved. Changes can take up to an hour to reach our mailing lists.</p>
           </form>
-          {n("Opt-in and opt-out for every newsletter. RSS runs 55 of them, so they are grouped rather than listed flat. Dynamics is the master for subscriptions: a change here is written to the member record and the sending platform follows it. Every newsletter carries an unsubscribe link back to this page.", "REQ-159, REQ-160, REQ-110", "Integration")}
+          {n("RSS confirmed MyRSS offers these five newsletters: Members, Events, Training, Conference and Statisticians for Society. The footer sign-up offers the same five. Dynamics is the master for subscriptions, so a change here is written to the member record and the sending platform follows it. Every newsletter carries an unsubscribe link back to this page.", "REQ-159, REQ-160, REQ-245", "Integration")}
+          {n("Section and local group newsletters are separate: there are 55 of those, subscribed through Sections and groups rather than listed here.", "REQ-163, REQ-167, REQ-182")}
           {n("Newsletters are built in a drag-and-drop editor with templates that pull in upcoming events, training and tagged news, with reporting on every send.", "REQ-161, REQ-162, REQ-164, REQ-166", "CMS")}
           {n("All website and newsletter email goes through a dedicated delivery service with its own sending IP, replacing Kentico's Office 365 basic-authentication sending before launch. Microsoft is disabling SMTP basic authentication by default from the end of December 2026. RSS's DPO has accepted EU data residency.", "REQ-293, REQ-066", "Integration")}
           {n("Which platform sends the staff and group newsletters? RSS has confirmed it is not assuming a Dynamics Customer Insights licence, so a dedicated tool is the working assumption.", "REQ-110, REQ-158", "Open question")}
@@ -542,10 +544,33 @@ def myrss_payments():
           <section class="panel" data-show-for="member" data-joined="no">
             <h2 class="h4">How you pay for membership</h2>
             <p>Direct Debit, collected on 1 January each year. Account ending 4321.</p>
-            <p><a href="#">Change bank details</a> &middot; <a href="~/pages/pay.html?for=renewal&amp;amount=230.00&amp;desc=RSS+membership+2027&amp;method=card">Pay by card instead</a></p>
-            {n("Changing between card and Direct Debit without contacting the membership team is ClerksWell's suggestion REQ-283 (a Could). It is shown in its simplest form.", "REQ-283", "Proposed")}
-            {n("The mandate is created in Dynamics and collected by Access Paysuite.", "REQ-086", "Integration")}
-            {n("An email address changed in MyRSS reaches Dynamics today but not the Access Paysuite mandate record. Propagating it is recorded as a Could (REQ-295), pending the Access Paysuite API and the outstanding decision about who collects bank details.", "REQ-295, REQ-086", "Proposed")}
+            <p><button class="btn btn-secondary btn-small" type="button" data-modal-open="pay-change">Request a change to how you pay</button></p>
+            <div class="wf-modal" id="pay-change" role="dialog" aria-modal="true" aria-labelledby="pay-change-title">
+              <div class="wf-modal-panel">
+                <button class="wf-modal-close" type="button" aria-label="Close">&times;</button>
+                <h2 id="pay-change-title">Request a change to how you pay</h2>
+                <form data-validate novalidate>
+                  <fieldset class="field"><legend>What would you like to change?</legend>
+                    <label class="check"><input type="radio" name="change" value="method" required data-error="Choose what you want to change"> Switch between card and Direct Debit</label>
+                    <label class="check"><input type="radio" name="change" value="frequency"> Change how often I pay</label>
+                    <label class="check"><input type="radio" name="change" value="bank" data-reveal="dd-details"> Give new Direct Debit details</label>
+                  </fieldset>
+                  <div id="dd-details" hidden>
+                    <div class="field"><label for="dd-name">Name on the account</label><input type="text" id="dd-name" name="dd-name"></div>
+                    <div class="field"><label for="dd-sort">Sort code</label><input type="text" id="dd-sort" name="dd-sort" inputmode="numeric" autocomplete="off"></div>
+                    <div class="field"><label for="dd-acct">Account number</label><input type="text" id="dd-acct" name="dd-acct" inputmode="numeric" autocomplete="off"></div>
+                    <p class="field-hint">We use these to set up your mandate. You will get a confirmation before anything is collected.</p>
+                  </div>
+                  <div class="field"><label for="pc-notes">Anything else we should know (optional)</label><textarea id="pc-notes" name="notes" rows="3"></textarea></div>
+                  <button class="btn" type="submit">Send request</button>
+                  <p class="form-success" hidden>Request sent. The membership team will set this up and email you to confirm, usually within three working days.</p>
+                </form>
+              </div>
+            </div>
+            {n("RSS asked for a halfway house rather than full self-service: members request the change and supply new mandate details here, and the membership team sets the mandate up in Access Paysuite. Promoted to a Should because RSS asked for it.", "REQ-283, REQ-188")}
+            {n("This form collects bank details, so it needs the same protection as a payment page: it is served over the hosted form or tokenised, never stored in the CMS, and the mandate is created in Dynamics and collected by Access Paysuite.", "REQ-283, REQ-086, REQ-084", "Integration")}
+            {n("Does the Access Paysuite integration run from the website today, or from Dynamics? If it runs from Dynamics it stays in place; if from the website it has to be rebuilt.", "REQ-084, REQ-188", "Open question")}
+            {n("An email address changed in MyRSS reaches Dynamics today but not the Access Paysuite mandate record. Propagating it is recorded as a Could (REQ-295).", "REQ-295, REQ-086", "Proposed")}
           </section>
           <section class="panel" data-show-for="lapsed" hidden>
             <p><strong>£165.00 outstanding</strong> for your 2026 to 2027 membership. <a class="btn btn-small" href="~/pages/myrss.html#renew">Renew now</a></p>
@@ -586,7 +611,7 @@ def accreditation_apps():
             <p><a href="~/pages/accreditation.html">About accreditation</a></p>
           </div>
           {n("Applicants see their current and past applications and where each has reached: draft, submitted, under review (by the Professional Affairs Committee), further information requested, accredited. Staff manage them in the CMS.", "REQ-190")}
-          {n("This page appears in the MyRSS menu only for people Dynamics records as an accreditation contact for their university or provider. They need a registered account, not membership. In the prototype the registered user (Sam Green, University of Eastwick) is that contact; use View as to compare.", "REQ-190, REQ-177", "Behaviour")}
+          {n("This page appears in the MyRSS menu only for people Dynamics records as an accreditation contact for their university or provider. RSS confirmed they register a MyRSS account as a non-member to reach the application form. In the prototype the registered user (Sam Green, University of Eastwick) is that contact; use View as to compare.", "REQ-190, REQ-177", "Behaviour")}
           {n("Who applies, and is there an application fee to pay online?", "REQ-190", "Open question")}
 '''
     page('myrss-accreditation.html', 'Accreditation applications', myrss_shell('myrss-accreditation.html', inner, n, 'Accreditation applications'), '', [('MyRSS', '~/pages/myrss.html'), ('Accreditation applications', None)])

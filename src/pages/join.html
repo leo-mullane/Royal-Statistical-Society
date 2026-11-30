@@ -39,17 +39,31 @@
         <form data-steps data-pay-for="join" data-pay-desc="RSS membership 2027" novalidate>
           <section class="form-step">
             <h2>Choose your membership</h2>
-            <fieldset class="field"><legend>Membership grade</legend><div class="radio-cards"><label class="radio-card"><input type="radio" name="grade" value="fellow" data-price="165" required data-error="Choose a membership grade"> <strong>Fellow</strong>The standard grade, for anyone with an interest in statistics or data. No qualifications needed. <span class="wf-meta">£165 a year</span></label><label class="radio-card"><input type="radio" name="grade" value="gradstat" data-price="185" required data-error="Choose a membership grade"> <strong>Graduate Statistician (GradStat)</strong>For graduates with a degree that meets our academic standard. <span class="wf-meta">£185 a year</span></label><label class="radio-card"><input type="radio" name="grade" value="cstat" data-price="230" required data-error="Choose a membership grade"> <strong>Chartered Statistician (CStat)</strong>Our highest professional award: qualifications plus at least five years of experience. <span class="wf-meta">£230 a year</span></label><label class="radio-card"><input type="radio" name="grade" value="analyst" data-price="165" required data-error="Choose a membership grade"> <strong>Data Analyst</strong>For people working with data, from apprentices to experienced analysts. <span class="wf-meta">£165 a year</span></label><label class="radio-card"><input type="radio" name="grade" value="fis" data-price="95" required data-error="Choose a membership grade"> <strong>Fellow or Member of an International Society (FIS/MIS)</strong>For members of partner societies outside the UK. <span class="wf-meta">£95 a year</span></label><label class="radio-card"><input type="radio" name="grade" value="student" data-price="25" required data-error="Choose a membership grade"> <strong>e-Student</strong>For full-time students. Digital journals and events at student rates. <span class="wf-meta">£25 a year</span></label></div></fieldset>
+            <fieldset class="field"><legend>Membership grade</legend><div class="radio-cards"><label class="radio-card"><input type="radio" name="grade" value="fellow" data-price="165" required data-error="Choose a membership grade"> <strong>Fellow</strong>The standard grade, for anyone with an interest in statistics or data. No qualifications needed. <span class="wf-meta">£165 a year</span></label><label class="radio-card"><input type="radio" name="grade" value="gradstat" data-price="185" required data-error="Choose a membership grade"> <strong>Graduate Statistician (GradStat)</strong>For graduates with a degree that meets our academic standard. <span class="wf-meta">£185 a year</span></label><label class="radio-card"><input type="radio" name="grade" value="cstat" data-price="230" required data-error="Choose a membership grade"> <strong>Chartered Statistician (CStat)</strong>Our highest professional award: qualifications plus at least five years of experience. <span class="wf-meta">£230 a year</span></label><label class="radio-card"><input type="radio" name="grade" value="analyst" data-price="165" required data-error="Choose a membership grade"> <strong>Data Analyst</strong>For people working with data, from apprentices to experienced analysts. <span class="wf-meta">£165 a year</span></label><label class="radio-card"><input type="radio" name="grade" value="student" data-price="25" required data-error="Choose a membership grade"> <strong>e-Student</strong>For full-time students. Digital journals and events at student rates. <span class="wf-meta">£25 a year</span></label></div></fieldset>
+            <div class="field"><label for="j-country">Billing country</label>
+              <select id="j-country" name="country" required data-eda-country>
+                <option value="">Choose a country</option>
+                <option value="gb" selected>United Kingdom</option>
+                <option value="ie">Ireland</option>
+                <option value="us">United States</option>
+                <option value="ng" data-eda>Nigeria</option>
+                <option value="in" data-eda>India</option>
+                <option value="ke" data-eda>Kenya</option>
+                <option value="other">Another country</option>
+              </select>
+              <p class="field-hint">This sets your billing address country and which concessions you can claim.</p></div>
             <div class="field"><label for="concession">Concession (optional)</label>
               <select id="concession" name="concession">
                 <option value="">None</option>
                 <option value="career-break" data-price="-40">Career break or parental leave</option>
                 <option value="new-grad" data-price="-40">New graduate (first two years)</option>
                 <option value="retired" data-price="-40">Retired, or aged 60 or over</option>
-                <option value="eda" data-price="-40">Eligible developing country</option>
+                <option value="eda" data-price="-40" data-eda-option hidden>Eligible developing country (EDA)</option>
               </select>
-              <p class="field-hint">We may ask for evidence later.</p></div>
-            <div class="wf-note query" data-note="3"><span class="wf-note-label">Open question</span>Q: Please confirm the joining and renewal fee for each grade, which concessions apply to which grades, and at what rate. In this prototype every concession takes £40 off, so e-Student with a concession comes to £0. Can a concession be combined with e-Student, and is there a minimum fee? <span class="wf-req">REQ-187, REQ-189, REQ-087</span></div>
+              <p class="field-hint">Concessions are self-declared. We may ask for evidence later.</p></div>
+            <div class="wf-note" data-note="3"><span class="wf-note-label">Behaviour</span>Concessions are self-declared and checked by the membership team after joining completes, so nobody is held up. The one exception RSS named is the EDA concession: it appears only when the billing country is on the EDA list. Choose Nigeria, India or Kenya to see it appear. <span class="wf-req">REQ-189, REQ-187</span></div>
+            <div class="wf-note query" data-note="4"><span class="wf-note-label">Open question</span>Q: The EDA country list is held in the CMS so it can be changed without a release. Please send the current list. <span class="wf-req">REQ-189</span></div>
+            <div class="wf-note query" data-note="5"><span class="wf-note-label">Open question</span>Q: Please confirm the joining and renewal fee for each grade, and which concessions apply to which grades and at what rate. In this prototype every concession takes £40 off, so e-Student with a concession comes to £0. Can a concession be combined with e-Student, and is there a minimum fee? <span class="wf-req">REQ-187, REQ-189, REQ-087</span></div>
             <div class="form-nav"><span></span><button class="btn" type="button" data-next>Continue</button></div>
           </section>
 
@@ -64,10 +78,10 @@
               <div class="inline-field"><input type="text" id="j-postcode" name="postcode" required autocomplete="postal-code"><button class="btn btn-secondary btn-small" type="button" data-dismiss="address-pick-hint">Find address</button></div>
               <p class="field-hint" id="address-pick-hint">Or <a href="#">enter your address manually</a></p>
             </div>
-            <div class="wf-note" data-note="4"><span class="wf-note-label">Integration</span>Address look-up as you type the postcode (Loqate), with a manual option for addresses outside the UK. <span class="wf-req">REQ-092</span></div>
+            <div class="wf-note" data-note="6"><span class="wf-note-label">Integration</span>Address look-up as you type the postcode (Loqate), with a manual option for addresses outside the UK. <span class="wf-req">REQ-092</span></div>
             <div class="field"><label for="j-employer">Employer or university (optional)</label><input type="text" id="j-employer" name="employer"></div>
             <div class="field"><label for="j-pass">Create a password</label><input type="password" id="j-pass" name="password" required autocomplete="new-password"><p class="field-hint">At least 12 characters. You will use this to sign in to MyRSS.</p></div>
-            <div class="wf-note" data-note="5"><span class="wf-note-label">Behaviour</span>This creates the MyRSS account at the same time. Someone who already has a registered account signs in first and their details are filled in. <span class="wf-req">REQ-076, REQ-075</span></div>
+            <div class="wf-note" data-note="7"><span class="wf-note-label">Behaviour</span>This creates the MyRSS account at the same time. Someone who already has a registered account signs in first and their details are filled in. <span class="wf-req">REQ-076, REQ-075</span></div>
             <div class="form-nav"><button class="btn btn-secondary" type="button" data-back>Back</button><button class="btn" type="button" data-next>Continue</button></div>
           </section>
 
@@ -80,10 +94,13 @@
               <label class="check"><input type="checkbox" name="journals" value="c" data-price="45"> Series C: Applied Statistics, print (£45)</label>
             </fieldset>
             <fieldset class="field"><legend>Newsletters (optional)</legend>
-              <label class="check"><input type="checkbox" name="news" value="monthly" checked> RSS monthly news</label>
-              <label class="check"><input type="checkbox" name="news" value="training"> Training and events</label>
-              <label class="check"><input type="checkbox" name="news" value="policy"> Policy updates</label>
+              <label class="check"><input type="checkbox" name="news" value="members" checked> Members</label>
+              <label class="check"><input type="checkbox" name="news" value="events"> Events</label>
+              <label class="check"><input type="checkbox" name="news" value="training"> Training</label>
+              <label class="check"><input type="checkbox" name="news" value="conference"> Conference</label>
+              <label class="check"><input type="checkbox" name="news" value="s4s"> Statisticians for Society</label>
             </fieldset>
+            <div class="wf-note" data-note="8"><span class="wf-note-label">Behaviour</span>The same five newsletters appear here, in MyRSS and in the footer sign-up, with Dynamics as the master record. RSS confirmed these are the five. <span class="wf-req">REQ-159, REQ-160, REQ-245</span></div>
             <div class="form-nav"><button class="btn btn-secondary" type="button" data-back>Back</button><button class="btn" type="button" data-next>Continue</button></div>
           </section>
 
@@ -103,8 +120,8 @@
             <div class="reveal" id="invoice-options" hidden>
               <div class="field"><label for="po">Purchase order number (optional)</label><input type="text" id="po" name="po"></div>
             </div>
-            <div class="wf-note" data-note="6"><span class="wf-note-label">Integration</span>Card payments redirect to the PCI DSS gateway (Elavon) and back. Direct Debit mandates and instalments are set up through Access Paysuite. Both write back to Dynamics. <span class="wf-req">REQ-084, REQ-086, REQ-154</span></div>
-            <div class="wf-note query" data-note="7"><span class="wf-note-label">Open question</span>Q: Is joining by organisation invoice offered today? It is included here as an option to confirm. <span class="wf-req">REQ-186</span></div>
+            <div class="wf-note" data-note="9"><span class="wf-note-label">Integration</span>Card payments redirect to the PCI DSS gateway (Opayo, Elavon's gateway product) and back. Direct Debit mandates and instalments are set up through Access Paysuite. Both write back to Dynamics. <span class="wf-req">REQ-084, REQ-086, REQ-154</span></div>
+            <div class="wf-note query" data-note="10"><span class="wf-note-label">Open question</span>Q: Is joining by organisation invoice offered today? It is included here as an option to confirm. <span class="wf-req">REQ-186</span></div>
             <div class="form-nav"><button class="btn btn-secondary" type="button" data-back>Back</button><button class="btn" type="button" data-next>Continue</button></div>
           </section>
 
@@ -112,17 +129,17 @@
             <h2>Check your answers</h2>
             <div data-summary></div>
             <p class="panel surface">Total to pay today: <strong data-total>£0</strong></p>
-            <div class="wf-note" data-note="8"><span class="wf-note-label">Behaviour</span>Everything entered so far, grouped by step, each with a Change link that returns to that step. <span class="wf-req">REQ-186, REQ-049</span></div>
+            <div class="wf-note" data-note="11"><span class="wf-note-label">Behaviour</span>Everything entered so far, grouped by step, each with a Change link that returns to that step. <span class="wf-req">REQ-186, REQ-049</span></div>
             <div class="field"><label class="check"><input type="checkbox" name="declare" required data-error="Confirm that you agree to the Society's charter and code of conduct"> I agree to abide by the Society's charter, bylaws and code of conduct</label></div>
             <div class="form-nav"><button class="btn btn-secondary" type="button" data-back>Back</button><button class="btn" type="submit">Continue to payment</button></div>
-            <div class="wf-note" data-note="9"><span class="wf-note-label">Behaviour</span>Card and Direct Debit go to the payment provider's secure page and back to a confirmation page. Invoice skips payment and confirms the application. <span class="wf-req">REQ-186, REQ-086, REQ-084</span></div>
+            <div class="wf-note" data-note="12"><span class="wf-note-label">Behaviour</span>Card and Direct Debit go to the payment provider's secure page and back to a confirmation page. Invoice skips payment and confirms the application. <span class="wf-req">REQ-186, REQ-086, REQ-084</span></div>
           </section>
 
           <section class="form-success" data-complete hidden>
             <h2>Welcome to the Royal Statistical Society</h2>
             <p>Your membership number is <strong>01234567</strong>. We have emailed your receipt and a welcome pack.</p>
             <p><a class="btn" href="~/pages/myrss.html">Go to MyRSS</a></p>
-            <div class="wf-note" data-note="10"><span class="wf-note-label">Behaviour</span>Payment confirmation page and email with an HMRC-compliant receipt. The onboarding email sequence starts, varying by member type. If someone leaves mid-application, an abandoned-application email follows. <span class="wf-req">REQ-089, REQ-149, REQ-152, REQ-087</span></div>
+            <div class="wf-note" data-note="13"><span class="wf-note-label">Behaviour</span>Payment confirmation page and email with an HMRC-compliant receipt. The onboarding email sequence starts, varying by member type. If someone leaves mid-application, an abandoned-application email follows. <span class="wf-req">REQ-089, REQ-149, REQ-152, REQ-087</span></div>
           </section>
         </form>
 
@@ -131,8 +148,8 @@
           <p>Total to pay today: <strong data-total>£0</strong></p>
           <p class="wf-meta">Prices update as you choose. Annual fee for 2027.</p>
           <p><button class="btn-link" type="button">Save and finish later</button></p>
-          <div class="wf-note" data-note="11"><span class="wf-note-label">Behaviour</span>Save and resume emails a link to the saved application. <span class="wf-req">REQ-082</span></div>
-          <div class="wf-note" data-note="12"><span class="wf-note-label">CMS</span>RSS staff edit headings, hints and help text in the form builder without a developer, and can save forms as templates. <span class="wf-req">REQ-083, REQ-098</span></div>
+          <div class="wf-note" data-note="14"><span class="wf-note-label">Behaviour</span>Save and resume emails a link to the saved application. <span class="wf-req">REQ-082</span></div>
+          <div class="wf-note" data-note="15"><span class="wf-note-label">CMS</span>RSS staff edit headings, hints and help text in the form builder without a developer, and can save forms as templates. <span class="wf-req">REQ-083, REQ-098</span></div>
         </aside>
       </div>
       </div>

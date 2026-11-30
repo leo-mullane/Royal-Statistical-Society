@@ -20,7 +20,7 @@ def get_involved():
           <article class="card"><h3 class="card-title"><a href="~/pages/groups.html?tab=local">22 local groups</a></h3><p class="card-text">Across the UK, and in the Gulf, India, Nigeria and Singapore.</p></article>
           <article class="card"><h3 class="card-title"><a href="~/pages/groups.html?tab=sigs">Special interest groups</a></h3><p class="card-text">Smaller groups around a shared interest.</p></article>
         </div>
-        {n("How many sections and local groups are there? The RFP gives 16 and 15; the site lists 20 and 22.", "REQ-102", "Open question")}
+        {n("RSS confirmed the groups listed on the current website are the correct set: 43 in all, of which one is a special interest group that will become a section. The RFP figures of 16 and 15 are out of date. The listing pages in this prototype carry fewer sample entries than the real counts.", "REQ-102")}
       </section>
       <section id="volunteering" aria-labelledby="gi-vol">
         <h2 class="section-title" id="gi-vol">Volunteering opportunities</h2>
@@ -84,7 +84,8 @@ def groups():
         {panel('sig', 'g-sigs')}
       </div>
       <div class="wf-placeholder embed">Map of local groups</div>
-      {n("Groups listed by type. Local groups can be filtered by region, including international groups; sections are UK-wide, so their tab has no region filter. A map view is shown as a placeholder.", "REQ-102, REQ-039")}
+      {n("Groups listed by type, covering all 43. Local groups can be filtered by region, including international groups; sections are UK-wide, so their tab has no region filter.", "REQ-102, REQ-039")}
+      {n("A filterable group finder with a map is ClerksWell's suggestion REQ-285 (a Could), which RSS has agreed in principle. The filtering is built; the map is shown as a placeholder (REQ-241).", "REQ-285, REQ-241", "Proposed")}
       {n("A full 'Find a group' finder with map is ClerksWell's suggestion REQ-285 (a Could); this page shows the basic listing.", "REQ-285", "Proposed")}
 '''
     page('groups.html', 'Sections and groups', body, 'get-involved', [('Get involved', '~/pages/get-involved.html'), ('Sections and groups', None)])
@@ -162,7 +163,7 @@ def donate():
             <button class="btn" type="submit">Continue to payment</button>
             <p class="form-success" hidden>Thank you. We have emailed your receipt and Gift Aid declaration.</p>
           </form>
-          {n("Gift Aid declaration recorded against the donor in Dynamics; card or Direct Debit through the same payment gateway as membership. There is no online donation function today, so this is new build.", "REQ-090, REQ-084, REQ-086, REQ-114")}
+          {n("RSS confirmed Gift Aid is entirely manual today: a declaration is emailed out after a donation arrives. Capturing it here, at the point of donating, is the improvement. The declaration is recorded against the donor in Dynamics, and payment goes through the same gateway as membership. Claiming Gift Aid stays with RSS finance.", "REQ-090, REQ-084, REQ-086, REQ-114")}
         </div>
         <div class="wf-placeholder ratio-4-3">Image 4:3</div>
       </div>

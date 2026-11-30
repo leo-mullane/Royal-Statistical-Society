@@ -20,7 +20,8 @@
       <p class="lead" data-book-date>10 to 11 November 2026, online</p>
       <ol class="steps" aria-label="Booking progress"><li>Who is attending</li><li>Delegate details</li><li>Your organisation</li><li>Check and pay</li></ol>
       <div class="wf-note" data-note="1"><span class="wf-note-label">Behaviour</span>A signed-out visitor is asked to sign in or carry on as a guest; booking then creates a basic account, so every booking sits against a contact in Dynamics. <span class="wf-req">REQ-076, REQ-154</span></div>
-      <div class="wf-note" data-note="2"><span class="wf-note-label">Behaviour</span>Booking for yourself or for others, with the booker and each delegate kept separate. Delegates get their own account so the course appears in their MyRSS. <span class="wf-req">REQ-215, REQ-216</span></div>
+      <div class="wf-note" data-note="2"><span class="wf-note-label">Behaviour</span>Booking for yourself or for others, with the booker and each delegate kept separate. Shown here with an account for each delegate, so the course appears in their MyRSS. <span class="wf-req">REQ-215, REQ-216</span></div>
+      <div class="wf-note query" data-note="3"><span class="wf-note-label">Open question</span>Q: Does every delegate need a MyRSS account, or only the booker? Naming delegates without creating accounts makes the journey shorter and holds less personal data, but then the course does not appear in their MyRSS. <span class="wf-req">REQ-215, REQ-216, REQ-173</span></div>
       <div class="split">
         <form data-steps data-book-form data-course="Introduction to R" data-default-date="10 to 11 November 2026" data-default-format="online" data-member="345" data-nonmember="460" data-pay-for="course" data-pay-amount="345" data-pay-desc="Introduction to R" novalidate>
           <section class="form-step">
@@ -45,21 +46,21 @@
             <div class="field"><label for="b-email">Delegate email</label><input type="email" id="b-email" name="demail" required></div>
             <div class="field"><label for="b-needs">Access or dietary requirements (optional)</label><textarea id="b-needs" name="needs" rows="3"></textarea></div>
             <div class="field"><label for="b-heard">How did you hear about this course? (optional)</label><select id="b-heard" name="heard"><option value="">Choose one</option><option>RSS newsletter</option><option>Colleague</option><option>Search engine</option><option>Social media</option><option>Employer</option></select></div>
-            <div class="wf-note" data-note="3"><span class="wf-note-label">Behaviour</span>Fields come from a reusable registration template with event-specific extras (catering, accessibility). Extra fields not held in Dynamics are stored for the organiser or emailed to them. <span class="wf-req">REQ-204, REQ-205, REQ-216</span></div>
+            <div class="wf-note" data-note="4"><span class="wf-note-label">Behaviour</span>Fields come from a reusable registration template with event-specific extras (catering, accessibility). Extra fields are added to Dynamics where it can hold them, kept in the CMS for a set period if not, and never emailed to organisers. <span class="wf-req">REQ-204, REQ-205, REQ-216</span></div>
             <div class="form-nav"><button class="btn btn-secondary" type="button" data-back>Back</button><button class="btn" type="button" data-next>Continue</button></div>
           </section>
           <section class="form-step" hidden>
             <h2>Your organisation</h2>
             <div class="field"><label for="b-org">Organisation (optional)</label><input type="text" id="b-org" name="org"></div>
             <p>Payment is by card on the next step.</p>
-            <div class="wf-note query" data-note="4"><span class="wf-note-label">Open question</span>Q: Paying by invoice or purchase order is ClerksWell's suggestion REQ-290 (a Could), so it is not built. Is it offered today? <span class="wf-req">REQ-290</span></div>
+            <div class="wf-note query" data-note="5"><span class="wf-note-label">Open question</span>Q: Paying by invoice or purchase order is ClerksWell's suggestion REQ-290 (a Could), so it is not built. Is it offered today? <span class="wf-req">REQ-290</span></div>
             <div class="form-nav"><button class="btn btn-secondary" type="button" data-back>Back</button><button class="btn" type="button" data-next>Continue</button></div>
           </section>
           <section class="form-step" hidden data-review>
             <h2>Check and pay</h2>
             <div data-summary></div>
             <div class="field"><label for="b-code">Discount code (optional)</label><div class="inline-field"><input type="text" id="b-code" name="code"><button class="btn btn-secondary btn-small" type="button">Apply</button></div></div>
-            <div class="wf-note" data-note="5"><span class="wf-note-label">Behaviour</span>Discount codes are entered here and validated with the payment provider. Member and early-bird prices are applied automatically. <span class="wf-req">REQ-087</span></div>
+            <div class="wf-note" data-note="6"><span class="wf-note-label">Behaviour</span>Discount codes are entered here and validated with the payment provider. Member and early-bird prices are applied automatically. <span class="wf-req">REQ-087</span></div>
             <div class="field"><label class="check"><input type="checkbox" name="terms" required data-error="Accept the booking terms"> I accept the <a href="#">booking terms and cancellation policy</a></label></div>
             <div class="form-nav"><button class="btn btn-secondary" type="button" data-back>Back</button><button class="btn" type="submit">Continue to payment: <span data-book-total>£345</span></button></div>
           </section>
@@ -67,11 +68,11 @@
             <h2>Booking confirmed</h2>
             <p>We have emailed a receipt to you and joining instructions to the delegate. The course now appears in My events and training.</p>
             <p><a class="btn" href="~/pages/myrss-bookings.html">View in MyRSS</a></p>
-            <div class="wf-note" data-note="6"><span class="wf-note-label">Behaviour</span>If the booker leaves before paying, an abandoned-booking reminder is sent. <span class="wf-req">REQ-221, REQ-089</span></div>
+            <div class="wf-note" data-note="7"><span class="wf-note-label">Behaviour</span>If the booker leaves before paying, an abandoned-booking reminder is sent. <span class="wf-req">REQ-221, REQ-089</span></div>
           </section>
         </form>
         <aside class="panel surface"><h2 class="h4">Your booking</h2><p><strong>Introduction to R</strong><br><span data-book-date>10 to 11 November 2026, online</span></p><p data-book-rate>Member price: £345 per delegate</p><p><span data-book-count>1 delegate</span>: <strong data-book-total>£345</strong></p>
-          <div class="wf-note" data-note="7"><span class="wf-note-label">Behaviour</span>The date, the viewer's price (member or non-member) and the number of delegates all come through from the course page and set the amount paid. <span class="wf-req">REQ-087, REQ-215</span></div></aside>
+          <div class="wf-note" data-note="8"><span class="wf-note-label">Behaviour</span>The date, the viewer's price (member or non-member) and the number of delegates all come through from the course page and set the amount paid. <span class="wf-req">REQ-087, REQ-215</span></div></aside>
       </div>
 
     </div>
