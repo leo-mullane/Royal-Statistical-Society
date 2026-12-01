@@ -37,13 +37,22 @@
           </div>
           <div class="wf-note" data-note="1"><span class="wf-note-label">Behaviour</span>The welcome panel changes with the viewer. Use <strong>View as</strong> in the dark bar to see the signed-out, member and lapsed versions. <span class="wf-req">REQ-101, REQ-109, REQ-178</span></div>
         </div>
-        <div class="wf-placeholder ratio-4-3">Image or short muted video 4:3</div>
+        <article class="card" data-hero-slot>
+          <div class="wf-placeholder ratio-16-9">Image, or short muted video</div>
+          <p class="meta-row"><span class="tag">In focus</span><span class="tag">Statistics and AI</span></p>
+          <h2 class="card-title"><a href="~/pages/campaign.html">What the public should expect when AI produces official figures</a></h2>
+          <p class="card-text">Our current campaign sets out the standards, and what we are asking of government.</p>
+          <p><a class="card-link" href="~/pages/campaign.html">Read the campaign</a></p>
+        </article>
       </section>
       <div class="wf-note" data-note="2"><span class="wf-note-label">CMS</span>The section you are in is marked in the main menu, and menu labels, order and promo slots are edited in the CMS. <span class="wf-req">REQ-032, REQ-028</span></div>
       <div class="wf-note" data-note="3"><span class="wf-note-label">CMS</span>Editors can add tracking to any block, button or banner without a developer. <span class="wf-req">REQ-115</span></div>
       <div class="wf-note" data-note="4"><span class="wf-note-label">Proposed</span>A/B testing the blocks and calls to action is a later phase (REQ-023, a Could). RSS agreed to defer it, provided the move incurs no additional cost, until there is GA4 data to show what is worth testing. <span class="wf-req">REQ-023, REQ-115</span></div>
       <div class="wf-note" data-note="5"><span class="wf-note-label">Proposed</span>English only at launch (REQ-125, REQ-127, now Coulds), with the content tree, URLs and templates built so a further language can be added without rework. RSS expects Chinese to be the most likely second language, with automated translation reviewed by the content team and an accuracy note. A language switch would sit in the utility bar. <span class="wf-req">REQ-125, REQ-127</span></div>
-      <div class="wf-note" data-note="6"><span class="wf-note-label">Behaviour</span>The hero can carry a short looping video. It must have a pause control, captions where there is speech, and a still-image fallback on slow connections. Components like this are configured through governed style options, not free HTML and CSS. <span class="wf-req">REQ-013, REQ-049</span></div>
+      <div class="wf-note" data-note="6"><span class="wf-note-label">Behaviour</span>Changed after Annie's feedback. The slot beside the search box was a decorative image; it now carries one piece of real content, chosen by an editor, with its image, category, headline and a route in. Fresh content is visible before anyone scrolls, which was her point, and the image is doing work rather than filling space. <span class="wf-req">REQ-101, REQ-235, REQ-238</span></div>
+      <div class="wf-note" data-note="7"><span class="wf-note-label">CMS</span>It is the same block as the Spotlight on the policy page, so there is one component to build and configure rather than two. An editor points it at any content: a news story, a feature, a campaign, a report or an article from Significance or Real World Data Science. <span class="wf-req">REQ-011, REQ-101, REQ-013</span></div>
+      <div class="wf-note" data-note="8"><span class="wf-note-label">Proposed</span>Annie asked whether this could be a news and features carousel. We recommend against it, and have taken the carousel off the home page entirely: people rarely see past the first slide, so a carousel reduces the prominence of the very content you want seen, and it adds an accessibility cost. One chosen item here, plus four stories in Latest news and features below, puts more in front of people than a rotating four ever would. Say if you would rather have the carousel and we will put it back, since it is a component either way. <span class="wf-req">REQ-237, REQ-235, REQ-049</span></div>
+      <div class="wf-note" data-note="9"><span class="wf-note-label">Behaviour</span>The slot can carry a short looping video instead of an image, for a campaign moment. It must have a pause control, captions where there is speech, and a still-image fallback on slow connections. Components like this are configured through governed style options, not free HTML and CSS. <span class="wf-req">REQ-013, REQ-049</span></div>
 
       <!-- Task-led entry points (REQ-238, REQ-027) -->
       <section aria-labelledby="tasks-title">
@@ -58,7 +67,7 @@
           <a class="task" href="~/pages/policy.html">Read our policy work<span>Responses, evidence and reports</span></a>
           <a class="task" href="~/pages/jobs.html">Find a job<span>Statistics and data science vacancies</span></a>
         </div>
-        <div class="wf-note" data-note="7"><span class="wf-note-label">CMS</span>Editors choose the eight tasks and their order. Tiles are a reusable component, so a hub page can use the same block. <span class="wf-req">REQ-238, REQ-018</span></div>
+        <div class="wf-note" data-note="10"><span class="wf-note-label">CMS</span>Editors choose the eight tasks and their order. Tiles are a reusable component, so a hub page can use the same block. <span class="wf-req">REQ-238, REQ-018</span></div>
       </section>
 
       <!-- Audience shortcuts (REQ-027, REQ-253) -->
@@ -70,7 +79,7 @@
         <a href="~/pages/resources.html#educators">Educator</a>
         <a href="~/pages/policy.html">Policymaker</a>
       </section>
-      <div class="wf-note" data-note="8"><span class="wf-note-label">Behaviour</span>Audience shortcuts link to the audience resource hubs. The same shortcuts appear in the footer. <span class="wf-req">REQ-027, REQ-253</span></div>
+      <div class="wf-note" data-note="11"><span class="wf-note-label">Behaviour</span>Audience shortcuts link to the audience resource hubs. The same shortcuts appear in the footer. <span class="wf-req">REQ-027, REQ-253</span></div>
 
       <!-- Personalised block (REQ-109, REQ-111, REQ-177) -->
       <section data-show-for="member" hidden aria-labelledby="foryou-title">
@@ -89,7 +98,7 @@
         </article>
           <article class="card"><p class="meta-row"><span class="tag">Policy document</span></p><h3 class="card-title"><a href="~/pages/policy.html">Briefing: understanding excess deaths</a></h3><p class="card-text">What excess death figures measure and how to report them.</p></article>
         </div>
-        <div class="wf-note" data-note="9"><span class="wf-note-label">Behaviour</span>Recommendations use the interests in the member's MyRSS profile, drawn from the same topic list that content is tagged with, plus member grade and country. <span class="wf-req">REQ-109, REQ-111, REQ-177</span></div>
+        <div class="wf-note" data-note="12"><span class="wf-note-label">Behaviour</span>Recommendations use the interests in the member's MyRSS profile, drawn from the same topic list that content is tagged with, plus member grade and country. <span class="wf-req">REQ-109, REQ-111, REQ-177</span></div>
       </section>
       <section data-show-for="guest registered" aria-labelledby="whyjoin-title">
         <div class="content-highlight">
@@ -100,6 +109,47 @@
             <a class="btn" href="~/pages/membership.html">Why join</a> <a href="~/pages/grades-fees.html">See grades and fees</a>
           </div>
         </div>
+      </section>
+
+      <!-- Latest news: a lead story and three others (REQ-235, REQ-237) -->
+      <section aria-labelledby="news-title">
+        <h2 class="section-title" id="news-title">Latest news and features</h2>
+        <article class="list-item two-col" data-featured-story>
+            <div class="wf-placeholder ratio-16-9">Image 16:9</div>
+            <div><p class="meta-row"><span class="tag">Featured</span><span>28 October 2026</span><a href="~/pages/news.html">Official statistics</a></p>
+            <h3><a href="~/pages/article.html">RSS responds to the Statistics Commission report</a></h3><p>The Society welcomes the report&#x27;s focus on user needs and sets out three priorities for implementation.</p></div>
+          </article>
+        <div class="grid grid-3" style="margin-top:1.5rem"><article class="card">
+            <div class="wf-placeholder ratio-16-9">Image 16:9</div>
+            <p class="meta-row"><span>22 October 2026</span><a href="~/pages/news.html">Methodology</a></p>
+            <h3 class="card-title"><a href="~/pages/article.html">Nominations open for the 2027 Guy Medals</a></h3>
+            <p class="card-text">Nominate a colleague for the Society&#x27;s highest honours. Nominations close on 31 January 2027.</p>
+          </article><article class="card">
+            <div class="wf-placeholder ratio-16-9">Image 16:9</div>
+            <p class="meta-row"><span>20 October 2026</span><a href="~/pages/news.html">Environmental statistics</a></p>
+            <h3 class="card-title"><a href="~/pages/article.html">From Significance: the statistics of extreme heat</a></h3>
+            <p class="card-text">How attribution studies estimate the role of climate change in a single heatwave.</p>
+          </article><article class="card">
+            <div class="wf-placeholder ratio-16-9">Image 16:9</div>
+            <p class="meta-row"><span>15 October 2026</span><a href="~/pages/news.html">Public understanding of statistics</a></p>
+            <h3 class="card-title"><a href="~/pages/article.html">Call for volunteers: Statistical Ambassadors 2027</a></h3>
+            <p class="card-text">Help journalists and the public understand the numbers. Applications close on 30 November.</p>
+          </article></div>
+        <p><a class="btn btn-secondary" href="~/pages/news.html">All news</a></p>
+        <div class="wf-note" data-note="13"><span class="wf-note-label">Behaviour</span>Rebuilt after Annie's feedback. It was a carousel, which showed one story at a time and buried the other three. A lead story and three alongside it puts four in front of everyone at once, which is what she was asking for. Editors choose the lead; the rest fall in by date. <span class="wf-req">REQ-235, REQ-101</span></div>
+        <div class="wf-note" data-note="14"><span class="wf-note-label">Proposed</span>The carousel is still available as a component an editor can place (REQ-237, a Could), but we recommend against it here: people rarely see past the first slide, so it reduces the prominence of exactly the content you want seen. <span class="wf-req">REQ-237, REQ-049</span></div>
+      </section>
+
+      <!-- From the RSS family of sites (REQ-020, REQ-033) -->
+      <section aria-labelledby="family-title">
+        <h2 class="section-title" id="family-title">From the RSS family</h2>
+        <div class="grid grid-3">
+          <article class="card"><div class="wf-placeholder ratio-16-9">Image 16:9</div><p class="meta-row"><span class="tag">Significance</span></p><h3 class="card-title"><a href="#">The statistics of extreme heat</a></h3><p class="card-text">How attribution studies estimate the role of climate change in a single heatwave.</p></article>
+          <article class="card"><div class="wf-placeholder ratio-16-9">Image 16:9</div><p class="meta-row"><span class="tag">Real World Data Science</span></p><h3 class="card-title"><a href="#">Validating clinical prediction models</a></h3><p class="card-text">A practical checklist for anyone building or buying a clinical risk model.</p></article>
+          <article class="card"><div class="wf-placeholder ratio-16-9">Image 16:9</div><p class="meta-row"><span class="tag">Series A</span></p><h3 class="card-title"><a href="~/pages/publications.html">Latest issue: Statistics in Society</a></h3><p class="card-text">Read the latest papers. Members sign in once for full access.</p></article>
+        </div>
+        <div class="wf-note" data-note="15"><span class="wf-note-label">Behaviour</span>Latest articles pulled from the Significance and Real World Data Science feeds and restyled to sit natively on rss.org.uk. Links go to the source site. <span class="wf-req">REQ-020, REQ-033</span></div>
+        <div class="wf-note query" data-note="16"><span class="wf-note-label">Open question</span>Q: What do Significance (WordPress) and Real World Data Science publish as feeds or APIs, and who owns Real World Data Science's content? <span class="wf-req">REQ-020</span></div>
       </section>
 
       <!-- Latest events and training (REQ-239, REQ-240) -->
@@ -168,52 +218,8 @@
             <p><a href="~/pages/events.html?type=course">All training courses &rarr;</a></p>
           </div>
         </div>
-        <div class="wf-note" data-note="10"><span class="wf-note-label">Behaviour</span>Pulled automatically from the events and training data (Dynamics), soonest first. Editors can pin featured items. Events: 2 featured plus 4 standard. Training: 6 public courses. <span class="wf-req">REQ-213, REQ-101</span></div>
-        <div class="wf-note" data-note="11"><span class="wf-note-label">Proposed</span>Fixed Latest Events and Latest Training sections (REQ-239, REQ-240) are now Coulds: they are delivered as components editors can place, so the feature survives without fixing the home-page layout promised in REQ-101. <span class="wf-req">REQ-239, REQ-240, REQ-101</span></div>
-      </section>
-
-      <!-- News carousel (REQ-237) -->
-      <section aria-labelledby="news-title">
-        <h2 class="section-title" id="news-title">Latest news</h2>
-        <div class="carousel" aria-roledescription="carousel">
-          <div class="carousel-track"><div class="carousel-item">
-            <div class="wf-placeholder ratio-16-9">Image 16:9</div>
-            <div><p class="meta-row"><span>28 October 2026</span><a href="~/pages/news.html">Official statistics</a></p>
-            <h3><a href="~/pages/article.html">RSS responds to the Statistics Commission report</a></h3><p>The Society welcomes the report&#x27;s focus on user needs and sets out three priorities for implementation.</p></div>
-          </div><div class="carousel-item">
-            <div class="wf-placeholder ratio-16-9">Image 16:9</div>
-            <div><p class="meta-row"><span>22 October 2026</span><a href="~/pages/news.html">Methodology</a></p>
-            <h3><a href="~/pages/article.html">Nominations open for the 2027 Guy Medals</a></h3><p>Nominate a colleague for the Society&#x27;s highest honours. Nominations close on 31 January 2027.</p></div>
-          </div><div class="carousel-item">
-            <div class="wf-placeholder ratio-16-9">Image 16:9</div>
-            <div><p class="meta-row"><span>20 October 2026</span><a href="~/pages/news.html">Environmental statistics</a></p>
-            <h3><a href="~/pages/article.html">From Significance: the statistics of extreme heat</a></h3><p>How attribution studies estimate the role of climate change in a single heatwave.</p></div>
-          </div><div class="carousel-item">
-            <div class="wf-placeholder ratio-16-9">Image 16:9</div>
-            <div><p class="meta-row"><span>15 October 2026</span><a href="~/pages/news.html">Public understanding of statistics</a></p>
-            <h3><a href="~/pages/article.html">Call for volunteers: Statistical Ambassadors 2027</a></h3><p>Help journalists and the public understand the numbers. Applications close on 30 November.</p></div>
-          </div></div>
-          <div class="carousel-controls">
-            <button class="carousel-arrow" type="button" data-dir="prev" aria-label="Previous story">&lsaquo;</button>
-            <button class="carousel-arrow" type="button" data-dir="next" aria-label="Next story">&rsaquo;</button>
-          </div>
-          <div class="carousel-indicators"></div>
-        </div>
-        <p><a href="~/pages/news.html">All news &rarr;</a></p>
-        <div class="wf-note" data-note="12"><span class="wf-note-label">Behaviour</span>Four stories, featured first, each with its date and a linked category. Does not auto-advance, so nobody has to chase it. <span class="wf-req">REQ-235</span></div>
-        <div class="wf-note" data-note="13"><span class="wf-note-label">Proposed</span>A fixed news carousel (REQ-237) is now a Could, delivered as a component editors can place. Carousels are used sparingly for accessibility. <span class="wf-req">REQ-237, REQ-101</span></div>
-      </section>
-
-      <!-- From the RSS family of sites (REQ-020, REQ-033) -->
-      <section aria-labelledby="family-title">
-        <h2 class="section-title" id="family-title">From the RSS family</h2>
-        <div class="grid grid-3">
-          <article class="card"><div class="wf-placeholder ratio-16-9">Image 16:9</div><p class="meta-row"><span class="tag">Significance</span></p><h3 class="card-title"><a href="#">The statistics of extreme heat</a></h3><p class="card-text">How attribution studies estimate the role of climate change in a single heatwave.</p></article>
-          <article class="card"><div class="wf-placeholder ratio-16-9">Image 16:9</div><p class="meta-row"><span class="tag">Real World Data Science</span></p><h3 class="card-title"><a href="#">Validating clinical prediction models</a></h3><p class="card-text">A practical checklist for anyone building or buying a clinical risk model.</p></article>
-          <article class="card"><div class="wf-placeholder ratio-16-9">Image 16:9</div><p class="meta-row"><span class="tag">Series A</span></p><h3 class="card-title"><a href="~/pages/publications.html">Latest issue: Statistics in Society</a></h3><p class="card-text">Read the latest papers. Members sign in once for full access.</p></article>
-        </div>
-        <div class="wf-note" data-note="14"><span class="wf-note-label">Behaviour</span>Latest articles pulled from the Significance and Real World Data Science feeds and restyled to sit natively on rss.org.uk. Links go to the source site. <span class="wf-req">REQ-020, REQ-033</span></div>
-        <div class="wf-note query" data-note="15"><span class="wf-note-label">Open question</span>Q: What do Significance (WordPress) and Real World Data Science publish as feeds or APIs, and who owns Real World Data Science's content? <span class="wf-req">REQ-020</span></div>
+        <div class="wf-note" data-note="17"><span class="wf-note-label">Behaviour</span>Pulled automatically from the events and training data (Dynamics), soonest first. Editors can pin featured items. Events: 2 featured plus 4 standard. Training: 6 public courses. <span class="wf-req">REQ-213, REQ-101</span></div>
+        <div class="wf-note" data-note="18"><span class="wf-note-label">Proposed</span>Fixed Latest Events and Latest Training sections (REQ-239, REQ-240) are now Coulds: they are delivered as components editors can place, so the feature survives without fixing the home-page layout promised in REQ-101. <span class="wf-req">REQ-239, REQ-240, REQ-101</span></div>
       </section>
 
       <!-- Featured tiles: get involved, experts, jobs (REQ-238) -->
@@ -244,7 +250,7 @@
         <div class="stat-item"><div class="stat-value">42</div><div class="stat-title">Sections and local groups</div><div class="stat-description">UK and international</div></div>
         <div class="stat-item"><div class="stat-value">4</div><div class="stat-title">Journals</div><div class="stat-description">Series A, B, C and Significance</div></div>
       </section>
-      <div class="wf-note" data-note="16"><span class="wf-note-label">CMS</span>Figures are placeholders to check with RSS. Every block on this page is optional and reorderable in the CMS. <span class="wf-req">REQ-101, REQ-018</span></div>
+      <div class="wf-note" data-note="19"><span class="wf-note-label">CMS</span>Figures are placeholders to check with RSS. Every block on this page is optional and reorderable in the CMS. <span class="wf-req">REQ-101, REQ-018</span></div>
 
     </div>
   </main>

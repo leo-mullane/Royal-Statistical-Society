@@ -15,7 +15,7 @@ import pages_a, pages_b, pages_c, pages_d, pages_e, pages_f  # noqa
 # Contents hub: grouped by the proposed top-level navigation, so the hub doubles as the sitemap
 SITEMAP = [
     ('Global', [
-        ('home.html', 'Home', 'Task-led home page, personalised for members, with events, training, news carousel and the RSS family', 'REQ-101, REQ-238, REQ-237, REQ-239, REQ-240'),
+        ('home.html', 'Home', 'Task-led home page, personalised for members, leading with a featured story, latest news and the RSS family', 'REQ-101, REQ-238, REQ-237, REQ-239, REQ-240'),
         ('search.html', 'Search: browse everything', 'With nothing typed, everything on the site by type, with counts', 'REQ-037, REQ-038'),
         ('search.html?q=chartered+statistician', 'Search results', 'Ranked by page type, tabs with counts, filters with live counts, synonyms, spelling correction, text inside documents, AI summary', 'REQ-037 to REQ-044, REQ-046'),
         ('search.html?scope=experts&q=clinical', 'Section search (Find an expert)', 'The same search with a scope applied, which can be widened to the whole site', 'REQ-037, REQ-038'),

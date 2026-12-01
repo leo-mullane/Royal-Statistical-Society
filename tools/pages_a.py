@@ -20,11 +20,19 @@ def home():
     courses = [x for x in EVENTS if x['kind'] == 'course' and x['date'] >= TODAY][:6]
     news = sorted(NEWS, key=lambda x: (not x.get('featured'), x['date']), reverse=False)[:4]
     news = [x for x in NEWS if x.get('featured')] + [x for x in NEWS if not x.get('featured')][:3]
-    slides = ''.join(f'''<div class="carousel-item">
+    lead_story = news[0]
+    other_news = news[1:4]
+    news_lead = f'''<article class="list-item two-col" data-featured-story>
             <div class="wf-placeholder ratio-16-9">Image 16:9</div>
-            <div><p class="meta-row"><span>{d(x["date"])}</span><a href="~/pages/news.html">{e(TOPICS[x["topics"][0]])}</a></p>
-            <h3><a href="~/pages/article.html">{e(x["title"])}</a></h3><p>{e(x["summary"])}</p></div>
-          </div>''' for x in news)
+            <div><p class="meta-row"><span class="tag">Featured</span><span>{d(lead_story["date"])}</span><a href="~/pages/news.html">{e(TOPICS[lead_story["topics"][0]])}</a></p>
+            <h3><a href="~/pages/article.html">{e(lead_story["title"])}</a></h3><p>{e(lead_story["summary"])}</p></div>
+          </article>'''
+    news_rest = ''.join(f'''<article class="card">
+            <div class="wf-placeholder ratio-16-9">Image 16:9</div>
+            <p class="meta-row"><span>{d(x["date"])}</span><a href="~/pages/news.html">{e(TOPICS[x["topics"][0]])}</a></p>
+            <h3 class="card-title"><a href="~/pages/article.html">{e(x["title"])}</a></h3>
+            <p class="card-text">{e(x["summary"])}</p>
+          </article>''' for x in other_news)
     body = f'''
       <!-- Home page hero with site search (REQ-101, REQ-238, REQ-037) -->
       <section class="hub-hero">
@@ -47,13 +55,22 @@ def home():
           </div>
           {n("The welcome panel changes with the viewer. Use <strong>View as</strong> in the dark bar to see the signed-out, member and lapsed versions.", "REQ-101, REQ-109, REQ-178")}
         </div>
-        <div class="wf-placeholder ratio-4-3">Image or short muted video 4:3</div>
+        <article class="card" data-hero-slot>
+          <div class="wf-placeholder ratio-16-9">Image, or short muted video</div>
+          <p class="meta-row"><span class="tag">In focus</span><span class="tag">Statistics and AI</span></p>
+          <h2 class="card-title"><a href="~/pages/campaign.html">What the public should expect when AI produces official figures</a></h2>
+          <p class="card-text">Our current campaign sets out the standards, and what we are asking of government.</p>
+          <p><a class="card-link" href="~/pages/campaign.html">Read the campaign</a></p>
+        </article>
       </section>
       {n("The section you are in is marked in the main menu, and menu labels, order and promo slots are edited in the CMS.", "REQ-032, REQ-028", "CMS")}
       {n("Editors can add tracking to any block, button or banner without a developer.", "REQ-115", "CMS")}
       {n("A/B testing the blocks and calls to action is a later phase (REQ-023, a Could). RSS agreed to defer it, provided the move incurs no additional cost, until there is GA4 data to show what is worth testing.", "REQ-023, REQ-115", "Proposed")}
       {n("English only at launch (REQ-125, REQ-127, now Coulds), with the content tree, URLs and templates built so a further language can be added without rework. RSS expects Chinese to be the most likely second language, with automated translation reviewed by the content team and an accuracy note. A language switch would sit in the utility bar.", "REQ-125, REQ-127", "Proposed")}
-      {n("The hero can carry a short looping video. It must have a pause control, captions where there is speech, and a still-image fallback on slow connections. Components like this are configured through governed style options, not free HTML and CSS.", "REQ-013, REQ-049")}
+      {n("Changed after Annie\'s feedback. The slot beside the search box was a decorative image; it now carries one piece of real content, chosen by an editor, with its image, category, headline and a route in. Fresh content is visible before anyone scrolls, which was her point, and the image is doing work rather than filling space.", "REQ-101, REQ-235, REQ-238")}
+      {n("It is the same block as the Spotlight on the policy page, so there is one component to build and configure rather than two. An editor points it at any content: a news story, a feature, a campaign, a report or an article from Significance or Real World Data Science.", "REQ-011, REQ-101, REQ-013", "CMS")}
+      {n("Annie asked whether this could be a news and features carousel. We recommend against it, and have taken the carousel off the home page entirely: people rarely see past the first slide, so a carousel reduces the prominence of the very content you want seen, and it adds an accessibility cost. One chosen item here, plus four stories in Latest news and features below, puts more in front of people than a rotating four ever would. Say if you would rather have the carousel and we will put it back, since it is a component either way.", "REQ-237, REQ-235, REQ-049", "Proposed")}
+      {n("The slot can carry a short looping video instead of an image, for a campaign moment. It must have a pause control, captions where there is speech, and a still-image fallback on slow connections. Components like this are configured through governed style options, not free HTML and CSS.", "REQ-013, REQ-049")}
 
       <!-- Task-led entry points (REQ-238, REQ-027) -->
       <section aria-labelledby="tasks-title">
@@ -104,6 +121,28 @@ def home():
         </div>
       </section>
 
+      <!-- Latest news: a lead story and three others (REQ-235, REQ-237) -->
+      <section aria-labelledby="news-title">
+        <h2 class="section-title" id="news-title">Latest news and features</h2>
+        {news_lead}
+        <div class="grid grid-3" style="margin-top:1.5rem">{news_rest}</div>
+        <p><a class="btn btn-secondary" href="~/pages/news.html">All news</a></p>
+        {n("Rebuilt after Annie\'s feedback. It was a carousel, which showed one story at a time and buried the other three. A lead story and three alongside it puts four in front of everyone at once, which is what she was asking for. Editors choose the lead; the rest fall in by date.", "REQ-235, REQ-101")}
+        {n("The carousel is still available as a component an editor can place (REQ-237, a Could), but we recommend against it here: people rarely see past the first slide, so it reduces the prominence of exactly the content you want seen.", "REQ-237, REQ-049", "Proposed")}
+      </section>
+
+      <!-- From the RSS family of sites (REQ-020, REQ-033) -->
+      <section aria-labelledby="family-title">
+        <h2 class="section-title" id="family-title">From the RSS family</h2>
+        <div class="grid grid-3">
+          <article class="card"><div class="wf-placeholder ratio-16-9">Image 16:9</div><p class="meta-row"><span class="tag">Significance</span></p><h3 class="card-title"><a href="#">The statistics of extreme heat</a></h3><p class="card-text">How attribution studies estimate the role of climate change in a single heatwave.</p></article>
+          <article class="card"><div class="wf-placeholder ratio-16-9">Image 16:9</div><p class="meta-row"><span class="tag">Real World Data Science</span></p><h3 class="card-title"><a href="#">Validating clinical prediction models</a></h3><p class="card-text">A practical checklist for anyone building or buying a clinical risk model.</p></article>
+          <article class="card"><div class="wf-placeholder ratio-16-9">Image 16:9</div><p class="meta-row"><span class="tag">Series A</span></p><h3 class="card-title"><a href="~/pages/publications.html">Latest issue: Statistics in Society</a></h3><p class="card-text">Read the latest papers. Members sign in once for full access.</p></article>
+        </div>
+        {n("Latest articles pulled from the Significance and Real World Data Science feeds and restyled to sit natively on rss.org.uk. Links go to the source site.", "REQ-020, REQ-033")}
+        {n("What do Significance (WordPress) and Real World Data Science publish as feeds or APIs, and who owns Real World Data Science's content?", "REQ-020", "Open question")}
+      </section>
+
       <!-- Latest events and training (REQ-239, REQ-240) -->
       <section aria-labelledby="events-title">
         <h2 class="section-title" id="events-title">Events and training</h2>
@@ -124,34 +163,6 @@ def home():
         </div>
         {n("Pulled automatically from the events and training data (Dynamics), soonest first. Editors can pin featured items. Events: 2 featured plus 4 standard. Training: 6 public courses.", "REQ-213, REQ-101")}
         {n("Fixed Latest Events and Latest Training sections (REQ-239, REQ-240) are now Coulds: they are delivered as components editors can place, so the feature survives without fixing the home-page layout promised in REQ-101.", "REQ-239, REQ-240, REQ-101", "Proposed")}
-      </section>
-
-      <!-- News carousel (REQ-237) -->
-      <section aria-labelledby="news-title">
-        <h2 class="section-title" id="news-title">Latest news</h2>
-        <div class="carousel" aria-roledescription="carousel">
-          <div class="carousel-track">{slides}</div>
-          <div class="carousel-controls">
-            <button class="carousel-arrow" type="button" data-dir="prev" aria-label="Previous story">&lsaquo;</button>
-            <button class="carousel-arrow" type="button" data-dir="next" aria-label="Next story">&rsaquo;</button>
-          </div>
-          <div class="carousel-indicators"></div>
-        </div>
-        <p><a href="~/pages/news.html">All news &rarr;</a></p>
-        {n("Four stories, featured first, each with its date and a linked category. Does not auto-advance, so nobody has to chase it.", "REQ-235")}
-        {n("A fixed news carousel (REQ-237) is now a Could, delivered as a component editors can place. Carousels are used sparingly for accessibility.", "REQ-237, REQ-101", "Proposed")}
-      </section>
-
-      <!-- From the RSS family of sites (REQ-020, REQ-033) -->
-      <section aria-labelledby="family-title">
-        <h2 class="section-title" id="family-title">From the RSS family</h2>
-        <div class="grid grid-3">
-          <article class="card"><div class="wf-placeholder ratio-16-9">Image 16:9</div><p class="meta-row"><span class="tag">Significance</span></p><h3 class="card-title"><a href="#">The statistics of extreme heat</a></h3><p class="card-text">How attribution studies estimate the role of climate change in a single heatwave.</p></article>
-          <article class="card"><div class="wf-placeholder ratio-16-9">Image 16:9</div><p class="meta-row"><span class="tag">Real World Data Science</span></p><h3 class="card-title"><a href="#">Validating clinical prediction models</a></h3><p class="card-text">A practical checklist for anyone building or buying a clinical risk model.</p></article>
-          <article class="card"><div class="wf-placeholder ratio-16-9">Image 16:9</div><p class="meta-row"><span class="tag">Series A</span></p><h3 class="card-title"><a href="~/pages/publications.html">Latest issue: Statistics in Society</a></h3><p class="card-text">Read the latest papers. Members sign in once for full access.</p></article>
-        </div>
-        {n("Latest articles pulled from the Significance and Real World Data Science feeds and restyled to sit natively on rss.org.uk. Links go to the source site.", "REQ-020, REQ-033")}
-        {n("What do Significance (WordPress) and Real World Data Science publish as feeds or APIs, and who owns Real World Data Science's content?", "REQ-020", "Open question")}
       </section>
 
       <!-- Featured tiles: get involved, experts, jobs (REQ-238) -->
