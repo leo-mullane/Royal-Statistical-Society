@@ -98,18 +98,18 @@ def qual_page(q):
             </dl>
           </section>
           <h2>How to apply</h2>
-          <ol class="steps" aria-label="Steps to {e(q['short'])}"><li>Join as a Fellow</li><li>Apply in MyRSS</li><li>Assessment</li><li>Award</li></ol>
+          <ol class="steps" aria-label="Steps to {e(q['short'])}"><li>Join as a fellow</li><li>Apply in MyRSS</li><li>Assessment</li><li>Award</li></ol>
           <div class="prose">
             <p>You apply from MyRSS once you are a member. Your application is assessed by the Professional Affairs Committee, which may ask for more evidence.</p>
             <p>Once awarded, you will appear on the public Professional Register unless you choose not to.</p>
           </div>
           <div class="grid grid-2">
-            <article class="card"><h3 class="card-title">If you are already a Fellow</h3><p class="card-text">Apply from MyRSS. Your membership details are already filled in.</p><p><a class="card-link" href="~/pages/myrss-apply.html">Start your application</a></p></article>
-            <article class="card"><h3 class="card-title">If you are not a member yet</h3><p class="card-text">Join as a Fellow first, then apply. You can do both in one sitting.</p><p><a class="card-link" href="~/pages/join.html">Join as a Fellow</a></p></article>
+            <article class="card"><h3 class="card-title">If you are already a fellow</h3><p class="card-text">Apply from MyRSS. Your membership details are already filled in.</p><p><a class="card-link" href="~/pages/myrss-apply.html">Start your application</a></p></article>
+            <article class="card"><h3 class="card-title">If you are not a member yet</h3><p class="card-text">Join as a fellow first, then apply. You can do both in one sitting.</p><p><a class="card-link" href="~/pages/join.html">Join as a fellow</a></p></article>
           </div>
-          <p data-show-for="guest registered"><a class="btn" href="~/pages/join.html">Join as a Fellow</a></p>
+          <p data-show-for="guest registered"><a class="btn" href="~/pages/join.html">Join as a fellow</a></p>
           {member_cta}
-          {n("Stella asked for the two routes to be shown rather than implied. Both are now on the page for every reader, and the button below still changes with the viewer: non-members are sent to join, Fellows go straight to the application in MyRSS, and someone who already holds the award is told so. Use View as to compare.", "REQ-109, REQ-177, REQ-186", "Behaviour")}
+          {n("Stella asked for the two routes to be shown rather than implied. Both are now on the page for every reader, and the button below still changes with the viewer: non-members are sent to join, fellows go straight to the application in MyRSS, and someone who already holds the award is told so. Use View as to compare.", "REQ-109, REQ-177, REQ-186", "Behaviour")}
           <h2>Frequently asked questions</h2>
           <div class="accordion">{faqs}</div>
           <div class="share-row" style="margin-top:2rem"><span class="wf-meta">Last reviewed 12 September 2026 by Professional Affairs</span></div>
@@ -362,6 +362,7 @@ def event():
             <p class="wf-meta">Online joining details are emailed the day before.</p>
             <p><a href="#">Add to calendar</a></p>
             {n("One event page whatever the format, with a booking button per option. Each button links to its own booking endpoint in Dynamics. For free events the confirmation email leaves out payment wording.", "REQ-201, REQ-202, REQ-206, REQ-207")}
+            {n("RSS has confirmed that a hybrid event is two separate events in the CRM today, one in person and one online, forced by the current website rather than chosen. The new site shows one event page with a booking option for each format. Whether that stays two CRM records with one page over them, or becomes one record with two capacities, is an integration decision for Define: the page works either way, and RSS's reporting may not.", "REQ-201, REQ-202, REQ-154", "Integration")}
           </aside>
         </div>
       </article>
@@ -392,15 +393,59 @@ def course():
         <div class="split">
           <div class="prose">
             <p class="lead">Import, tidy, summarise and plot data in R, with practical exercises throughout. No previous programming needed.</p>
-            <h2>What you will learn</h2>
-            <ul><li>Read data from spreadsheets and databases</li><li>Reshape and summarise data with the tidyverse</li><li>Make clear, reproducible charts</li><li>Write simple functions and scripts</li></ul>
+            <p>The course builds the confidence to work with data in code rather than by hand: reading data in from the places it actually lives, getting it into shape, summarising it honestly and producing charts that can be rebuilt from the script a year later. Worked examples run through the two days, using datasets of the kind delegates meet at work.</p>
+            <p><em>Delegates are sent a small amount of pre-course material and should bring a laptop.</em></p>
+            <p><strong>Bookings close four working days before the course starts, or when the course is full.</strong></p>
+            <p class="panel surface">This course carries the Society&rsquo;s Quality Mark and can count towards a professional membership application, including Data Analyst.</p>
+            <h2>Learning outcomes</h2>
+            <p>By the end of the course, delegates will be able to:</p>
+            <ul>
+              <li>Read data into R from spreadsheets, CSV files and databases</li>
+              <li>Recognise the common data types and know how R stores them</li>
+              <li>Reshape untidy data into a form that can be analysed</li>
+              <li>Summarise categorical and numerical data with suitable tables and summary statistics</li>
+              <li>Choose a chart that suits the data, and build it in ggplot2</li>
+              <li>Produce charts that can be reproduced exactly from a script</li>
+              <li>Write a short script that runs from beginning to end without manual steps</li>
+              <li>Write simple functions, and know when a function is worth writing</li>
+              <li>Read and act on the error messages R gives</li>
+              <li>Use R projects and a sensible folder structure so work can be picked up again</li>
+              <li>Install and use packages, and understand what a package is</li>
+              <li>Explain an analysis to a colleague by sharing the script rather than the output</li>
+              <li>Know the limits of what the course has covered, and where to go next</li>
+            </ul>
+            <h2>Topics covered</h2>
+            <ul>
+              <li>Getting started: the R and RStudio interface, projects, scripts and the console</li>
+              <li>Data in: spreadsheets, CSV files, database connections and the problems each brings</li>
+              <li>Data types and structures: vectors, data frames and factors</li>
+              <li>Tidying and reshaping with the tidyverse: filtering, selecting, grouping and joining</li>
+              <li>Summarising: counts, means, medians, spread and missing values</li>
+              <li>Charts with ggplot2: the grammar, chart choice and good practice</li>
+              <li>Reproducibility: scripts, projects, relative paths and why they matter</li>
+              <li>Writing functions and avoiding repetition</li>
+              <li>Where to go next: reporting with Quarto, version control and further courses</li>
+            </ul>
             <h2>Who it is for</h2>
-            <p>Analysts and researchers who use spreadsheets or point-and-click software and want to move to code.</p>
+            <p>Analysts and researchers who use spreadsheets or point-and-click software and want to move to code. No previous programming experience is needed. Experience of working with data in Excel is useful but not essential, and everything demonstrated uses free software.</p>
             <h2>Your tutor</h2>
-            <div class="content-highlight"><div class="wf-placeholder avatar">Photo</div><p><strong>Dr Ruth Kamara</strong> has taught R to more than 2,000 analysts in government and the NHS.</p></div>
+            <div class="content-highlight"><div class="wf-placeholder avatar">Photo</div><p><strong>Dr Ruth Kamara</strong> has taught R to more than 2,000 analysts in government and the NHS. She has around ten years&rsquo; experience teaching statistics and statistical computing to people who are not statisticians, alongside research and consultancy work, and has won two teaching awards. She is joined by a second presenter who helps delegates through the worked examples and computing practicals.</p></div>
             <h2>What past delegates said</h2>
             <blockquote class="wf-quote"><p>"Practical and well paced. I used it at work the following Monday."</p><cite>Delegate, March 2026</cite></blockquote>
+            <h2 id="fees">Fees</h2>
+            <div class="table-wrap"><table class="data-table">
+              <caption class="visually-hidden">Course fees by registration date and membership</caption>
+              <thead><tr><th scope="col">Who you are</th><th scope="col">Booking before 10 August 2026</th><th scope="col">Booking on or after 10 August 2026</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Non-member</th><td>&pound;460 plus VAT</td><td>&pound;495 plus VAT</td></tr>
+                <tr><th scope="row">Fellow</th><td>&pound;345 plus VAT</td><td>&pound;380 plus VAT</td></tr>
+                <tr><th scope="row">CStat, GradStat or Data Analyst</th><td>&pound;310 plus VAT</td><td>&pound;345 plus VAT</td></tr>
+              </tbody>
+            </table></div>
+            <p>Group discounts on the non-member rate: 10 per cent for three to five people, 15 per cent for six to eight, 20 per cent for nine or more.</p>
             {n("Course content comes from Dynamics: description, outcomes, tutor, price and every date. Unpublishing a course in the CMS keeps its history for delegates' records.", "REQ-213, REQ-214, REQ-222", "Integration")}
+            {n("Expanded after Paul's feedback, using the Basic Statistics course he sent as the yardstick. The template now carries the same sections at the same sort of length: a long list of learning outcomes, topics covered, who it is for, the pre-course and booking-close notes, the Quality Mark statement, a tutor biography and the full fee structure. The words are still sample content; the shape and the length are real.", "REQ-213, REQ-214")}
+            {n("Two things the prototype did not handle before and now does: fees change on a registration date, so there is an early rate and a standard rate, and there are three member rates rather than one, with CStat, GradStat and Data Analyst paying less than a fellow. Group discounts apply to the non-member rate only. The date panel still shows one price per viewer for readability; please confirm that is the right simplification, or whether the full grid should always be visible.", "REQ-214, REQ-094, REQ-087", "Open question")}
           </div>
           <!-- All dates and prices on one page (REQ-214) -->
           <aside class="panel surface" aria-label="Choose a date">
@@ -416,7 +461,7 @@ def course():
               <p><button class="btn btn-block btn-secondary" type="button" data-modal-open="waitlist-modal">Join the waiting list</button></p>
             </div>
             {n("Every date and price on one page, so nobody has to move between pages to compare. The date chosen and the viewer's price carry through to booking and the basket. A full date (February here) swaps booking for the waiting list, synced with Dynamics.", "REQ-214, REQ-218, REQ-094, REQ-087")}
-            {n("The CRM holds the waiting list but staff move people on and off it by hand. Should the website automate that, offering a freed place to the next person, or only show waiting-list status?", "REQ-218", "Open question")}
+            {n("RSS has since told us the waiting list is a manual CRM process, still to be confirmed with the training team, and that a register-interest form would do for launch. That is what this is: the form records the interest against the course in Dynamics, and staff contact people when a place comes up. No automatic offer of a freed place at launch.", "REQ-218", "Integration")}
           </aside>
         </div>
       </article>
@@ -604,12 +649,13 @@ def conference():
       <section id="submissions" aria-labelledby="sub-title">
         <h2 class="section-title" id="sub-title">Submit a session, talk or poster</h2>
         <div class="grid grid-3">
-          <article class="card"><h3 class="card-title">Invited sessions</h3><p class="card-text">Propose a themed session with several speakers. Closes 31 January 2027.</p><p><a class="card-link" href="#">Submission guidance and form</a></p></article>
-          <article class="card"><h3 class="card-title">Contributed talks</h3><p class="card-text">Offer a 20-minute talk on your own work. Closes 28 February 2027.</p><p><a class="card-link" href="#">Submission guidance and form</a></p></article>
-          <article class="card"><h3 class="card-title">Posters</h3><p class="card-text">Present a poster in the exhibition hall. Closes 31 March 2027.</p><p><a class="card-link" href="#">Submission guidance and form</a></p></article>
+          <article class="card"><h3 class="card-title">Invited sessions</h3><p class="card-text">Propose a themed session with several speakers. Closes 31 January 2027.</p><p class="wf-meta">Submitted through Microsoft Forms</p><p><a class="card-link" href="#">Guidance, then submit <span class="wf-meta">(opens Microsoft Forms)</span></a></p></article>
+          <article class="card"><h3 class="card-title">Contributed talks</h3><p class="card-text">Offer a 20-minute talk on your own work. Closes 28 February 2027.</p><p class="wf-meta">Submitted through Oxford Abstracts</p><p><a class="card-link" href="#">Guidance, then submit <span class="wf-meta">(opens Oxford Abstracts)</span></a></p></article>
+          <article class="card"><h3 class="card-title">Posters</h3><p class="card-text">Present a poster in the exhibition hall. Closes 31 March 2027.</p><p class="wf-meta">Submitted through Oxford Abstracts</p><p><a class="card-link" href="#">Guidance, then submit <span class="wf-meta">(opens Oxford Abstracts)</span></a></p></article>
         </div>
         {n("Added after Paul\'s feedback: there was nowhere for submission information or links. Each call for submissions is a content block with its own deadline, so the section can open and close through the year without a developer.", "REQ-226, REQ-011", "CMS")}
-        {n("Do submissions run through Umbraco Forms on the website, or through a separate abstract management system? If the latter, this section links out to it.", "REQ-226, REQ-082", "Open question")}
+        {n("Answered by RSS: abstracts for talks and posters are collected in Oxford Abstracts, and session proposals in Microsoft Forms. The website holds the guidance, the deadlines and the route in, and each card says where it is going before the reader leaves the site. Nothing is rebuilt here.", "REQ-226, REQ-082", "Integration")}
+        {n("Two submission systems means two sets of deadlines and two sets of exports to reconcile. Worth asking whether Oxford Abstracts could take session proposals too, which would leave one system to manage. Not a website decision, but it is the website that has to explain it.", "REQ-226", "Open question")}
       </section>
 
       <section id="organisers" aria-labelledby="org-title">

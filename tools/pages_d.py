@@ -90,7 +90,7 @@ def experts():
       <div class="grid grid-3">
         <article class="card"><h2 class="card-title">Professional Register</h2><p class="card-text">The public record of who holds CStat, GradStat, Data Analyst and AdvDSP. Use it to verify a qualification.</p></article>
         <article class="card"><h2 class="card-title">Consultants Directory</h2><p class="card-text">Members who offer statistical consultancy, for anyone looking to commission work.</p></article>
-        <article class="card"><h2 class="card-title">Fellows Directory</h2><p class="card-text">A members-only directory for finding and contacting other Fellows.</p></article>
+        <article class="card"><h2 class="card-title">Fellows Directory</h2><p class="card-text">A members-only directory for finding and contacting other fellows.</p></article>
       </div>
       {n("Stella asked for more on what each register and directory is for, since the three serve different purposes. A short card each, above the tabs, does that without a separate page.", "REQ-192, REQ-194, REQ-193")}
       <div class="panel surface" data-show-for="member lapsed" hidden>
@@ -99,7 +99,7 @@ def experts():
         <p><a class="btn btn-secondary" href="~/pages/myrss-profile.html#directories">Manage your listings in MyRSS</a></p>
       </div>
       <p data-show-for="guest" class="wf-meta">Members choose whether to appear in these directories, and manage their own entry in MyRSS.</p>
-      {n("Added after Stella\'s feedback: the page now links members to MyRSS to opt in or out and update their entry. It shows for members and lapsed members, with a line of explanation for everyone else. Use View as to compare.", "REQ-196, REQ-193, REQ-011", "Behaviour")}
+      {n("Added after Stella\'s feedback: the page now links members to MyRSS to opt in or out and update their entry. It shows for members and suspended members, with a line of explanation for everyone else. Use View as to compare.", "REQ-196, REQ-193, REQ-011", "Behaviour")}
       {n("Is \"Find an expert\" the right name, given it covers verifying a qualification as well as hiring someone? Stella asked us to propose alternatives, and where else on the site it should be offered. Our suggestion: keep one page, name it \"Registers and directories\" in the Resources menu, and link to it from Membership, Professional development and For journalists.", "REQ-192, REQ-253, REQ-027", "Open question")}
       <div class="tabs" role="tablist">
         <button class="tab active" type="button" data-tab="d-register" data-tab-key="register">Professional Register</button>
@@ -379,7 +379,7 @@ def myrss():
           </div>
           <div class="member-banner" data-show-for="lapsed" hidden>
             <div class="wf-placeholder avatar">Photo</div>
-            <div><p><strong>Chris Patel</strong> <span class="status-pill warn">Lapsed</span></p><p class="meta-row"><span>Fellow</span><span>Membership no. 07654321</span></p><p class="wf-meta">Lapsed on 30 September 2026</p></div>
+            <div><p><strong>Chris Patel</strong> <span class="status-pill warn">Suspended</span></p><p class="meta-row"><span>Fellow</span><span>Membership no. 07654321</span></p><p class="wf-meta">Suspended on 30 September 2026, after three months unpaid</p></div>
             <div class="stack"><a href="~/pages/myrss-profile.html">Edit profile</a></div>
           </div>
           <div class="member-banner" data-show-for="registered" hidden>
@@ -388,7 +388,9 @@ def myrss():
             <div><a class="btn" href="~/pages/join.html">Become a member</a></div>
           </div>
           {n("Banner with name, membership type, category and number, quick links and the e-certificate. Content changes by membership status.", "REQ-179, REQ-177, REQ-178")}
-          {n("The dashboard is tailored by account type: member, lapsed member and registered non-member each lead with their own status and next action. RSS added that it should also vary by membership class, giving the example that e-Students see a different discounts page from Fellows. The three account types are built here; the class-level differences are drafted with the visibility matrix in Define.", "REQ-281, REQ-177")}
+          {n("The dashboard is tailored by account type: member, suspended member and registered non-member each lead with their own status and next action. RSS added that it should also vary by membership class, giving the example that e-Students see a different discounts page from fellows. The three account types are built here; the class-level differences are drafted with the visibility matrix in Define.", "REQ-281, REQ-177")}
+          {n("Corrected after RSS's feedback on terminology. A member who has not paid is suspended after three months, keeps the ability to pay and to update personal details, and loses the rest of MyRSS. After six months the membership ends and the member is lapsed: they cannot renew online and have to rejoin. The prototype models the suspended state, because that is the one with a route back in.", "REQ-177, REQ-188, REQ-178", "Behaviour")}
+          {n("Please confirm exactly which MyRSS functions stay open to a suspended member beyond paying and updating personal details, and what a lapsed member should see if they sign in.", "REQ-178, REQ-188", "Open question")}
 
           <!-- Outstanding balance and renewal (REQ-181, REQ-188) -->
           <section id="renew" class="panel" data-show-for="lapsed" hidden>
@@ -405,7 +407,7 @@ def myrss():
             <article class="card" data-show-for="member lapsed"><h2 class="card-title">My publications</h2><p class="card-text" data-show-for="member">Series A, B and C online <span class="status-pill">Active</span></p><p class="card-text" data-show-for="lapsed" hidden>Access paused until you renew</p><a class="card-link" href="~/pages/publications.html">Read journals</a></article>
             <article class="card" data-show-for="member lapsed"><h2 class="card-title">My sections and groups</h2><p class="card-text">Medical Section, Merseyside Local Group</p><a class="card-link" href="~/pages/myrss-groups.html">Manage</a></article>
             <article class="card"><h2 class="card-title">Newsletters</h2><p class="card-text">2 newsletters</p><a class="card-link" href="~/pages/myrss-preferences.html">Preferences</a></article>
-            <article class="card" data-show-for="member" hidden id="applications"><h2 class="card-title">Professional awards</h2><div data-grade="cstat"><p class="card-text">You hold CStat. One application in progress.</p><a class="card-link" href="~/pages/myrss-apply.html">Manage your applications</a></div><div data-grade="other" hidden><p class="card-text">No applications in progress.</p><a class="card-link" href="~/pages/myrss-apply.html">Apply for a professional award</a></div></article>
+            <article class="card" data-show-for="member" hidden id="applications"><h2 class="card-title">Professional awards</h2><div data-grade="cstat"><p class="card-text">You hold CStat. One application in progress.</p><a class="card-link" href="~/pages/myrss-apply.html">Manage your applications</a></div><div data-grade="other" hidden><p class="card-text">No applications in progress.</p><a class="card-link" href="~/pages/myrss-apply.html#apply-form">Apply for a professional award</a></div></article>
           </div>
           {n("Existing MyRSS self-service functions, regrouped as a dashboard: profile, newsletter preferences, bookings, directory inclusion and payments. All read and write Dynamics in near real time.", "REQ-173, REQ-154, REQ-180")}
 
@@ -439,7 +441,7 @@ def myrss_profile():
     topic_checks = ''.join(f'<label class="check"><input type="checkbox" name="interests" value="{k}"{" checked" if k in ("health", "methods") else ""}> {e(v)}</label>' for k, v in TOPICS.items())
     inner = f'''
           <p class="lead">Keep your details up to date. Each section saves on its own.</p>
-          {n("All the existing profile functions are here. The details shown follow the viewer: switch View as to see the registered and lapsed versions.", "REQ-173")}
+          {n("All the existing profile functions are here. The details shown follow the viewer: switch View as to see the registered and suspended versions.", "REQ-173")}
           {n("Today's single page of 102 fields and five Submit buttons becomes short sections, each saving on its own.", "REQ-282, REQ-173")}
           <div class="accordion">
             <div class="accordion-item open"><button class="accordion-title" type="button">Personal details <span class="accordion-icon" aria-hidden="true">&#9662;</span></button>
@@ -461,7 +463,8 @@ def myrss_profile():
               <div class="accordion-content"><form data-validate novalidate><fieldset class="field"><legend>Your areas of specialisation and interest</legend>{topic_checks}</fieldset><button class="btn btn-small" type="submit">Save specialisations</button><p class="form-success" hidden>Saved. Your recommendations will update.</p></form>
               {n("Interests drive personalisation.", "REQ-109")}
               {n("Interests use the site's one shared topic list, replacing today's 29 separate specialisations. Each specialisation is mapped to a topic and the values held in Dynamics are migrated. RSS confirmed the Head of Content owns the topic list, and the Web and Multimedia Manager can also update it.", "REQ-282, REQ-017")}
-              {n("Can the 29 areas of specialisation in Dynamics be replaced by the shared topic list, and what happens to existing data?", "REQ-109", "Open question")}</div></div>
+              {n("RSS has told us the approach is sensible in principle, but the specialisation list may have been set by Council, in which case changing it is a governance decision with its own timetable. Confirmation is waiting on Stella. Until then this page shows the shared topic list, and if the answer is no we keep specialisations as expertise for the directories and map interests to topics instead, which is the same page with two lists behind it.", "REQ-282, REQ-109", "Open question")}
+              {n("Worth separating in the answer: expertise is an attribute other people search on, in the Fellows and Consultants directories, and interests are what the member wants shown to them. One list can serve both only if it is detailed enough for the directories.", "REQ-282, REQ-193", "Open question")}</div></div>
             <div class="accordion-item" id="directories"><button class="accordion-title" type="button">Directory listings <span class="accordion-icon" aria-hidden="true">&#9662;</span></button>
               <div class="accordion-content"><div data-show-for="member"><form data-validate novalidate>
                 <label class="check"><input type="checkbox" name="dir" value="fellows" checked> Include me in the Fellows Directory (members only)</label>
@@ -471,7 +474,7 @@ def myrss_profile():
                 <button class="btn btn-small" type="submit">Save listings</button><p class="form-success" hidden>Saved.</p></form></div>
                 <div data-show-for="registered" hidden class="locked"><p>Directory listings are for members. The Professional Register lists holders of professional status, and members can choose to appear in the Fellows Directory and the Consultants Directory. <a href="~/pages/join.html">Become a member</a>.</p></div>
                 <div data-show-for="lapsed" hidden class="locked"><p>Your directory listings are hidden while your membership is lapsed. <a href="~/pages/myrss.html#renew">Renew your membership</a> to show them again.</p></div>
-              {n("Members manage their own directory listings. Registered non-members and lapsed members see why the listings are not available to them. Use View as to compare.", "REQ-196, REQ-194, REQ-178")}</div></div>
+              {n("Members manage their own directory listings. Registered non-members and suspended members see why the listings are not available to them. Use View as to compare.", "REQ-196, REQ-194, REQ-178")}</div></div>
             <div class="accordion-item"><button class="accordion-title" type="button">Sign-in and security <span class="accordion-icon" aria-hidden="true">&#9662;</span></button>
               <div class="accordion-content">
                 <form data-validate novalidate>
@@ -566,7 +569,7 @@ def myrss_prefs():
               <label class="check"><input type="checkbox" name="other" checked> Requests to take part in research</label>
             </fieldset>
             <button class="btn" type="submit">Save preferences</button> <button class="btn-link" type="button" data-unsub-all>Unsubscribe from everything</button>
-            <p class="form-success" data-unsub-done hidden>You have been unsubscribed from every RSS newsletter. Tick any box above and save to start receiving one again.</p>
+            <p class="form-success" data-unsub-done data-alt-message hidden>You have been unsubscribed from every RSS newsletter. Tick any box above and save to start receiving one again.</p>
             <p class="form-success" hidden>Saved. Changes can take up to an hour to reach our mailing lists.</p>
           </form>
           {n("RSS confirmed MyRSS offers these five newsletters: the RSS member newsletter, Events, Training, Conference and Statisticians for Society. Renamed from the old monthly news title at RSS's request, since it is not monthly. The footer sign-up offers the same five. Dynamics is the master for subscriptions, so a change here is written to the member record and the sending platform follows it. Every newsletter carries an unsubscribe link back to this page.", "REQ-159, REQ-160, REQ-245", "Integration")}
@@ -624,7 +627,7 @@ def myrss_payments():
               <tr data-show-for="member" data-joined="yes" hidden><td>30 Oct 2026</td><td>Membership 2027, <span data-member-grade>Fellow</span></td><td data-joined-amount></td><td data-joined-method></td><td><span class="status-pill">Paid</span></td><td><a href="#">Invoice (PDF)</a> &middot; <a href="#">Receipt (PDF)</a></td></tr>
               <tr><td>28 Oct 2026</td><td>RSS Conference 2027, full ticket</td><td><span data-show-for="member">£595.00</span><span data-show-for="registered lapsed" hidden>£795.00</span></td><td>Invoice</td><td><span class="status-pill warn">Unpaid</span></td><td><a href="#">Invoice (PDF)</a> &middot; <a data-show-for="member" href="~/pages/pay.html?for=invoice&amp;amount=595.00&amp;desc=Invoice+RSS-INV-204517%3A+RSS+Conference+2027%2C+full+ticket&amp;method=card">Pay now</a><a data-show-for="registered lapsed" hidden href="~/pages/pay.html?for=invoice&amp;amount=795.00&amp;desc=Invoice+RSS-INV-204517%3A+RSS+Conference+2027%2C+full+ticket&amp;method=card">Pay now</a></td></tr>
               <tr><td>14 Oct 2026</td><td>Introduction to R, 10 to 11 Nov 2026</td><td><span data-show-for="member">£345.00</span><span data-show-for="registered lapsed" hidden>£460.00</span></td><td>Card</td><td><span class="status-pill">Paid</span></td><td><a href="#">Receipt (PDF)</a></td></tr>
-              <tr data-show-for="member" data-joined="no"><td>2 Jan 2026</td><td>Membership 2026, Fellow with CStat</td><td>£230.00</td><td>Direct Debit</td><td><span class="status-pill">Paid</span></td><td><a href="#">Invoice (PDF)</a> &middot; <a href="#">Receipt (PDF)</a></td></tr>
+              <tr data-show-for="member" data-joined="no"><td>2 Jan 2026</td><td>Membership 2026, fellow with CStat</td><td>£230.00</td><td>Direct Debit</td><td><span class="status-pill">Paid</span></td><td><a href="#">Invoice (PDF)</a> &middot; <a href="#">Receipt (PDF)</a></td></tr>
               <tr><td>3 Jun 2025</td><td>Practical survey design</td><td><span data-show-for="member">£295.00</span><span data-show-for="registered lapsed" hidden>£395.00</span></td><td>Card</td><td><span class="status-pill">Paid</span></td><td><a href="#">Receipt (PDF)</a></td></tr>
             </tbody>
           </table></div>
@@ -665,7 +668,7 @@ def myrss_apply():
     n = Notes()
     inner = f'''
           <p class="lead">Apply for a professional award, and follow an application you have already started.</p>
-          {n("RSS confirmed professional awards are applied for from MyRSS once you are a Fellow, not chosen at joining. This page is the Fellow route Stella asked for: non-members are sent to join first, Fellows come straight here. It appears in the MyRSS menu for members and lapsed members only.", "REQ-190, REQ-186, REQ-177", "Behaviour")}
+          {n("RSS confirmed professional awards are applied for from MyRSS once you are a fellow, not chosen at joining. This page is the fellow route Stella asked for: non-members are sent to join first, fellows come straight here. It appears in the MyRSS menu for members and suspended members only.", "REQ-190, REQ-186, REQ-177", "Behaviour")}
           <section class="panel">
             <h2 class="h4">In progress</h2>
             <table class="data-table">
@@ -733,10 +736,16 @@ def myrss_apply():
                 <h3>Check and submit</h3>
                 <p>Check your answers before you submit. You can change any section.</p>
                 <button class="btn" type="submit">Submit application</button>
-                <p class="form-success" hidden>Application submitted. You will get an email confirming it, and you can follow its progress here.</p>
                 <div class="form-nav"><button class="btn btn-secondary" type="button" data-back>Back</button><span></span></div>
               </section>
+              <section class="form-success" data-complete hidden>
+                <h3>Application submitted</h3>
+                <p>Your reference is <strong>PA-2027-0418</strong>. We have emailed confirmation, and the Professional Services team will acknowledge it within 10 working days.</p>
+                <p>You can follow its progress under In progress at the top of this page.</p>
+                <p><a class="btn" href="~/pages/myrss.html">Back to MyRSS</a></p>
+              </section>
             </form>
+            {n("Added after RSS\'s feedback: submitting now ends on a confirmation with a reference, rather than returning silently.", "REQ-190, REQ-082", "Behaviour")}
             {n("One application template serves all four awards, with only the relevant questions shown for each. That is the simplification RSS asked for.", "REQ-190, REQ-082")}
             {n("Which questions differ between the four awards? We need the application forms and assessment criteria to finish this step.", "REQ-190", "Open question")}
           </section>
@@ -751,15 +760,16 @@ def myrss_discounts():
     n = Notes()
     inner = f'''
           <p class="lead">Discounts and offers included with your membership.</p>
-          {n("Added after RSS\'s feedback: Member Discounts was missing from MyRSS. RSS confirmed the page differs by membership class, so an e-Student sees a different set from a Fellow.", "REQ-281, REQ-173, REQ-178", "Behaviour")}
+          {n("Added after RSS\'s feedback: Member Discounts was missing from MyRSS. The page differs by membership class, so an e-Student sees a different set from a fellow.", "REQ-281, REQ-173, REQ-178", "Behaviour")}
+          <p class="wf-meta">Showing the offers available to your membership class: <strong data-discount-class>Fellow</strong>.</p>
           <div class="grid grid-2">
-            <article class="card"><h2 class="card-title">Publisher discounts</h2><p class="card-text">Reduced prices on statistics titles from selected publishers.</p><p><a class="card-link" href="#">See the offer</a></p></article>
-            <article class="card"><h2 class="card-title">Software</h2><p class="card-text">Member rates on statistical software licences.</p><p><a class="card-link" href="#">See the offer</a></p></article>
-            <article class="card" data-show-for="member"><h2 class="card-title">Conference rate</h2><p class="card-text">Member pricing on RSS Conference and training courses.</p><p><a class="card-link" href="~/pages/conference.html">Book at the member rate</a></p></article>
-            <article class="card"><h2 class="card-title">Partner offers</h2><p class="card-text">Offers from organisations we work with.</p><p><a class="card-link" href="#">See the offers</a></p></article>
+            <article class="card"><h2 class="card-title">IT</h2><p class="card-text">Member pricing on Dell hardware.</p><p class="wf-meta">Open to every member, including e-Students.</p><p><a class="card-link" href="#">See the offer</a></p></article>
+            <article class="card" data-discount-for="fellow"><h2 class="card-title">Library access and discounted borrowing</h2><p class="card-text">Access to partner libraries, with reduced borrowing charges.</p><p class="wf-meta">Fellows, including CStat, GradStat and Data Analyst.</p><p><a class="card-link" href="#">See the offer</a></p></article>
+            <article class="card" data-discount-for="fellow"><h2 class="card-title">Publisher discounts</h2><p class="card-text">Reduced prices on statistics titles from selected publishers.</p><p class="wf-meta">Fellows, including CStat, GradStat and Data Analyst.</p><p><a class="card-link" href="#">See the offer</a></p></article>
+            <article class="card" data-discount-for="fellow"><h2 class="card-title">Accident management services</h2><p class="card-text">Member rates from our accident management partner.</p><p class="wf-meta">Fellows, including CStat, GradStat and Data Analyst.</p><p><a class="card-link" href="#">See the offer</a></p></article>
           </div>
-          {n("Each offer is a content item with an audience tag, so editors control which classes see which offer without a developer.", "REQ-011, REQ-178, REQ-017", "CMS")}
-          {n("Which discounts apply to which membership classes? We need the list to finish this page.", "REQ-281", "Open question")}
+          {n("The four categories and the entitlements are RSS's own, confirmed in feedback: fellows of every type get all four, and e-Students get the IT offer only. Each offer is a content item with an audience tag, so editors change who sees what without a developer.", "REQ-281, REQ-178, REQ-017", "CMS")}
+          {n("Conference and training discounts are not listed here, because they are member rates applied at booking rather than offers to claim. Tell us if you would rather they appeared on this page too.", "REQ-281", "Open question")}
 '''
     page('myrss-discounts.html', 'Member discounts',
          myrss_shell('myrss-discounts.html', inner, n, 'Member discounts'), '',
@@ -770,7 +780,7 @@ def myrss_updates():
     """Member Update newsletter archive (item 49)."""
     n = Notes()
     inner = f'''
-          <p class="lead">Every issue of Member Update, the newsletter for Fellows.</p>
+          <p class="lead">Every issue of Member Update, the newsletter for fellows.</p>
           {n("Added after RSS\'s feedback: Member Update was missing from MyRSS. It is the archive of the member newsletter, so members can read back issues without searching their email.", "REQ-159, REQ-173")}
           <table class="data-table">
             <thead><tr><th scope="col">Issue</th><th scope="col">Sent</th><th scope="col"></th></tr></thead>

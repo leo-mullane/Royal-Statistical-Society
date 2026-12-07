@@ -20,7 +20,7 @@
         <div>
           <h1>Advertise a job</h1>
           <p class="lead">Reach 10,000 statisticians and data scientists. Adverts run for 30 days.</p>
-          <form class="form-step" data-validate data-pay-for="job" data-pay-desc="Job advert" novalidate>
+          <form class="form-step" data-validate novalidate>
             <fieldset class="field"><legend>Advert type</legend>
               <label class="radio-card"><input type="radio" name="tier" value="standard" data-price="250" required data-error="Choose an advert type"> <strong>Standard</strong>Listed for 30 days. £250</label>
               <label class="radio-card"><input type="radio" name="tier" value="featured" data-price="450"> <strong>Featured</strong>Top of the list, with your logo, and in the monthly newsletter. £450</label>
@@ -37,12 +37,15 @@
             <div class="field"><label for="pj-desc">Description</label><textarea id="pj-desc" name="desc" rows="6" required></textarea></div>
             <div class="field"><label for="pj-url">Link to apply</label><input type="url" id="pj-url" name="url" required></div>
             <div class="field"><label for="pj-logo">Logo (optional, featured adverts)</label><input type="file" id="pj-logo" name="logo" accept=".jpg,.png"></div>
-            <p>Total: <strong data-total>£0</strong> (plus VAT)</p>
-            <button class="btn" type="submit">Continue to payment</button>
+            <p>Total: <strong data-total>£0</strong> (plus VAT). We will invoice you once the advert is live.</p>
+            <button class="btn" type="submit">Send your advert</button>
+            <p class="form-success" hidden>Thank you. The advertising team will be in touch to confirm the wording and the price, publish the advert and raise your invoice.</p>
           </form>
-          <div class="wf-note" data-note="1"><span class="wf-note-label">Behaviour</span>Employers submit and pay online; staff review before the advert is published. It unpublishes itself on the closing date. Prices are placeholders. <span class="wf-req">REQ-088, REQ-095</span></div>
+          <div class="wf-note" data-note="1"><span class="wf-note-label">Behaviour</span>Corrected after RSS's answer: employers do not pay online today. They email the advertising team with the type of advert they want, RSS posts it, and the employer pays on invoice. The form replaces the email, so the details arrive in a usable shape, but it ends in a submission rather than a payment and the invoice is raised in Dynamics afterwards. <span class="wf-req">REQ-088, REQ-095, REQ-152</span></div>
+          <div class="wf-note" data-note="2"><span class="wf-note-label">Proposed</span>Our recommendation was self-service with payment at the point of submission, which RSS has not taken. It is still the thing that would remove most of the handling, so it is worth revisiting once the new site is live. The prototype follows RSS's current process. <span class="wf-req">REQ-095</span></div>
+          <div class="wf-note query" data-note="3"><span class="wf-note-label">Open question</span>Q: Who approves an advert before it is published, and what is the agreed turnaround? The advert unpublishes itself on the closing date either way. <span class="wf-req">REQ-088, REQ-016</span></div>
         </div>
-        <aside class="panel surface"><h2 class="h4">Need an invoice?</h2><p>Recruitment agencies and employers with an account can pay by invoice. <a href="~/pages/about.html#contact">Contact us</a>.</p></aside>
+        <aside class="panel surface"><h2 class="h4">How it works</h2><p>Send us your advert using this form, or email <a href="mailto:advertising@rss.org.uk">advertising@rss.org.uk</a>. We check it, publish it and invoice you. Adverts run for 30 days and come down on the closing date.</p></aside>
       </div>
 
     </div>

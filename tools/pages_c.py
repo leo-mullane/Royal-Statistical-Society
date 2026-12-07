@@ -28,8 +28,10 @@ def get_involved():
         <div class="list-item no-thumb"><div><h3><a href="~/pages/article.html">Medical Section committee</a></h3><p>Two places on the committee for 2027.</p><p class="meta-row"><span>Closes 15 December 2026</span><span>Four meetings a year</span></p></div><div class="list-actions"><a class="btn btn-small" href="~/pages/article.html">Find out more</a></div></div>
         <div class="list-item no-thumb" id="s4s"><div><h3><a href="~/pages/statisticians-for-society.html">Statisticians for Society</a></h3><p>Pro bono statistical help for charities and community groups.</p><p class="meta-row"><span>Ongoing</span><span>Project by project</span></p></div><div class="list-actions"><a class="btn btn-small" href="~/pages/statisticians-for-society.html">Volunteer</a></div></div>
         {n("Volunteering opportunities are their own content type, with a closing date that removes them from listings automatically.", "REQ-011, REQ-016")}
+        {n("Added after RSS's feedback: task forces and advisory groups are reachable from here as well as from Policy and research, because RSS recruits to them. The link opens the listing filtered to the groups that are recruiting.", "REQ-034, REQ-252", "Behaviour")}
       </section>
       <section class="grid grid-2">
+        <article class="card" id="taskforces"><h2 class="card-title">Task forces and advisory groups</h2><p class="card-text">Time-limited task forces and standing advisory groups. We recruit members to them from time to time.</p><a class="card-link" href="~/pages/task-forces.html?recruiting=yes">Groups recruiting now</a></article>
         <article class="card" id="honours"><h2 class="card-title">Honours and awards</h2><p class="card-text">The Guy Medals and the Society's other honours and prizes. Nominations for 2027 are open.</p><a class="card-link" href="~/pages/honours.html">Honours and awards</a></article>
         <article class="card" id="ambassadors"><h2 class="card-title">Statistical Ambassadors</h2><p class="card-text">Members who explain statistics in the media and in schools.</p><a class="card-link" href="~/pages/statistical-ambassadors.html">About the programme</a></article>
       </section>
@@ -208,11 +210,18 @@ def policy():
       </section>
       {n("Annie asked for a way to spotlight a chosen piece of work, such as the latest campaign or something in the news. This is one block an editor places and points at any piece of content: a campaign, a report, a consultation response or an article. It is the same block the home page uses, so it is configured, not rebuilt.", "REQ-101, REQ-011, REQ-013", "CMS")}
       {n("Should the spotlight be a single item, or a rotating set an editor orders? One item is clearer and we recommend it; a set needs a rule for what shows first.", "REQ-101", "Open question")}
-      <section class="grid grid-3" id="areas" aria-label="Policy areas">
-        <article class="card"><h2 class="card-title">Official statistics</h2><p class="card-text">The quality and independence of national statistics.</p></article>
-        <article class="card"><h2 class="card-title">Statistics and AI</h2><p class="card-text"><a href="~/pages/campaign.html">Our campaign</a> on AI in the production of statistics.</p></article>
-        <article class="card"><h2 class="card-title">Data skills and education</h2><p class="card-text">Statistics in schools, universities and the workforce.</p></article>
+      <section id="areas" aria-labelledby="areas-title">
+        <h2 class="section-title" id="areas-title">Campaigns and policy areas</h2>
+        <p>The subjects we are working on, and the campaigns running under each.</p>
+        <div class="grid grid-2">
+          <article class="card"><h3 class="card-title"><a href="~/pages/campaign.html">Statistics and AI</a></h3><p class="card-text">Our current campaign, on the standards people should expect when AI is used to produce official figures.</p><p><a class="card-link" href="~/pages/campaign.html">Read the campaign</a></p></article>
+          <article class="card"><h3 class="card-title">Official statistics</h3><p class="card-text">The quality, independence and funding of national statistics, and the Code of Practice that governs them.</p><p><a class="card-link" href="~/pages/policy.html#library">Our work in this area</a></p></article>
+          <article class="card"><h3 class="card-title">Data skills and education</h3><p class="card-text">Statistical literacy in schools, universities and the workforce, and the skills the country needs.</p><p><a class="card-link" href="~/pages/policy.html#library">Our work in this area</a></p></article>
+          <article class="card"><h3 class="card-title">Statistics and the law</h3><p class="card-text">How statistical evidence is used, and misused, in the courts and in regulation.</p><p><a class="card-link" href="~/pages/policy.html#library">Our work in this area</a></p></article>
+        </div>
       </section>
+      {n("Changed after RSS\'s feedback: the campaigns and policy areas were three small blocks with no heading, sitting under the spotlight where they read as decoration. They now have a section heading of their own, like the policy library, and larger cards with a route into each.", "REQ-252, REQ-034", "Behaviour")}
+      {n("Should a campaign be a content type in its own right, with its own listing, rather than a card inside a policy area? It would give campaigns their own page template, their own tag and a place in search. We think yes, and it is a small change now and a larger one later.", "REQ-011, REQ-252", "Open question")}
 
       <!-- Policy library (REQ-252) -->
       <section id="library" data-listing data-page-size="6" aria-labelledby="lib-title">
@@ -234,7 +243,7 @@ def policy():
       </section>
 
       <section id="taskforces" class="grid grid-2">
-        <article class="card"><h2 class="card-title">Task forces</h2><p class="card-text">Time-limited groups on a single issue, such as the Covid-19 Task Force and the AI Task Force.</p><a class="card-link" href="~/pages/task-forces.html">Current task forces</a></article>
+        <article class="card"><h2 class="card-title">Task forces and advisory groups</h2><p class="card-text">Time-limited groups on a single issue, such as the Covid-19 Task Force and the AI Task Force, and the standing advisory groups that support our policy work. Some recruit members.</p><a class="card-link" href="~/pages/task-forces.html">Task forces and advisory groups</a></article>
         <article class="card" id="contact"><h2 class="card-title">Contact the policy team</h2><p class="card-text">For evidence requests, briefings and consultations.</p><a class="card-link" href="mailto:policy@rss.org.uk">policy@rss.org.uk</a></article>
       </section>
 '''
@@ -246,18 +255,25 @@ def task_forces():
     """Task forces listing (feedback item 2)."""
     n = Notes()
     TF = [
-        ('AI Task Force', 'Open', '2025', 'How statistical thinking should shape the regulation and evaluation of AI systems.'),
-        ('Covid-19 Task Force', 'Closed', '2020 to 2023', 'Rapid statistical advice during the pandemic, and a review of what was learned.'),
-        ('Data Science Task Force', 'Open', '2024', 'The skills, standards and career paths of data science in the UK.'),
-        ('Statistics and the Law Task Force', 'Closed', '2021 to 2024', 'The use and misuse of statistical evidence in the courts.'),
+        ('AI Task Force', 'Task force', 'Open', 'recruiting', '2025', 'How statistical thinking should shape the regulation and evaluation of AI systems.'),
+        ('Covid-19 Task Force', 'Task force', 'Closed', '', '2020 to 2023', 'Rapid statistical advice during the pandemic, and a review of what was learned.'),
+        ('Data Science Task Force', 'Task force', 'Open', '', '2024', 'The skills, standards and career paths of data science in the UK.'),
+        ('Statistics and the Law Task Force', 'Task force', 'Closed', '', '2021 to 2024', 'The use and misuse of statistical evidence in the courts.'),
+        ('Official Statistics Advisory Group', 'Advisory group', 'Open', 'recruiting', 'Standing', 'Advises the Society on the quality and independence of official statistics.'),
+        ('Education and Skills Advisory Group', 'Advisory group', 'Open', '', 'Standing', 'Advises on statistical education in schools, universities and the workplace.'),
     ]
     rows = ''.join(
-        f'<article class="list-item no-thumb" data-item data-status="{status.lower()}" '
-        f'data-title="{e(title)}" data-text="{e(title + " " + summary)}">'
-        f'<div><p class="meta-row"><span class="tag">{e(status)}</span><span>{e(years)}</span></p>'
+        f'<article class="list-item no-thumb" data-item data-status="{status.lower()}" data-kind="{kind.lower().replace(" ", "-")}" '
+        f'data-recruiting="{"yes" if rec else "no"}" '
+        f'data-title="{e(title)}" data-text="{e(title + " " + kind + " " + summary)}">'
+        f'<div><p class="meta-row"><span class="tag">{e(kind)}</span><span class="tag">{e(status)}</span>'
+        + (f'<span class="tag tag-strong">Recruiting</span>' if rec else '')
+        + f'<span>{e(years)}</span></p>'
         f'<h3><a href="~/pages/campaign.html">{e(title)}</a></h3><p>{e(summary)}</p>'
-        f'<p><a href="~/pages/campaign.html">Its work and outputs</a></p></div></article>'
-        for title, status, years, summary in TF)
+        + (f'<p><a href="~/pages/get-involved.html">How to put yourself forward</a></p>' if rec
+           else f'<p><a href="~/pages/campaign.html">Its work and outputs</a></p>')
+        + '</div></article>'
+        for title, kind, status, rec, years, summary in TF)
     body = f'''
       <div class="with-sidenav">
         <nav class="sidenav" aria-label="Policy and research">
@@ -265,18 +281,22 @@ def task_forces():
           <ul>
             <li><a href="~/pages/policy.html">Policy and research</a></li>
             <li><a href="~/pages/policy.html#library">Policy library</a></li>
-            <li><a href="~/pages/task-forces.html" aria-current="page">Task forces</a></li>
+            <li><a href="~/pages/task-forces.html" aria-current="page">Task forces and advisory groups</a></li>
             <li><a href="~/pages/policy.html#contact">Contact the policy team</a></li>
           </ul>
         </nav>
         <div>
-          <h1>Task forces</h1>
-          <p class="lead">Time-limited groups brought together to work on a single issue, each with its own remit, membership and outputs.</p>
-          {n("Added after RSS's feedback: the Task forces card on the policy page linked to nothing. This is the page it needed. It reuses the listing template, so a task force is a content item with a status, a remit and its outputs rather than a hand-built page.", "REQ-252, REQ-011, REQ-039")}
+          <h1>Task forces and advisory groups</h1>
+          <p class="lead">Task forces are time-limited groups brought together to work on a single issue. Advisory groups are standing groups that advise the Society in an area. Both have their own remit, membership and outputs, and we sometimes recruit to them.</p>
+          {n("Added after RSS's feedback: the Task forces card on the policy page linked to nothing. This is the page it needed. It reuses the listing template, so each group is a content item with a type, a status, a remit and its outputs rather than a hand-built page.", "REQ-252, REQ-011, REQ-039")}
+          {n("Extended again after RSS's feedback: advisory groups sit alongside task forces here rather than on a page of their own, because they are the same shape of thing, and a Type filter separates them. A group that is recruiting is tagged and filterable, and the page is linked from Get involved as well as from Policy and research.", "REQ-252, REQ-034, REQ-011", "Behaviour")}
+          {n("Please send the list of advisory groups, with the remit of each and who to contact. The two here are placeholders so the page can be judged.", "REQ-252", "Open question")}
           <section data-listing>
             <form class="filter-bar" role="search">
               <div class="field"><label for="tf-q">Search task forces</label><input type="search" id="tf-q" data-filter="q"></div>
+              <div class="field"><label for="tf-kind">Type</label><select id="tf-kind" data-filter="kind"><option value="">Both types</option><option value="task-force">Task forces</option><option value="advisory-group">Advisory groups</option></select></div>
               <div class="field"><label for="tf-s">Status</label><select id="tf-s" data-filter="status"><option value="">Any status</option><option value="open">Open</option><option value="closed">Closed</option></select></div>
+              <div class="field"><label for="tf-r">Recruiting</label><select id="tf-r" data-filter="recruiting"><option value="">All groups</option><option value="yes">Recruiting now</option></select></div>
             </form>
             <p class="result-count" data-count aria-live="polite"></p>
             <div>{rows}</div>
@@ -292,8 +312,8 @@ def task_forces():
         </div>
       </div>
 '''
-    page('task-forces.html', 'Task forces', body, 'policy',
-         [('Policy and research', '~/pages/policy.html'), ('Task forces', None)])
+    page('task-forces.html', 'Task forces and advisory groups', body, 'policy',
+         [('Policy and research', '~/pages/policy.html'), ('Task forces and advisory groups', None)])
 
 def campaign():
     n = Notes()
@@ -356,11 +376,12 @@ def news():
             </article>'''
     topic_opts = ''.join(f'<option value="{k}">{e(v)}</option>' for k, v in TOPICS.items())
     body = f'''
-      <h1>News</h1>
+      <h1 data-finder-title>News</h1>
+      <p class="lead" data-finder-lead>News from the Society, from our sections and groups, and callouts to members.</p>
       <!-- News landing with featured story and filters (REQ-235) -->
       <section class="content-highlight" aria-label="Featured story">
         <div class="wf-placeholder ratio-16-9">Image 16:9</div>
-        <div><p class="meta-row"><span class="tag tag-strong">Featured</span><span class="tag">Press release</span></p><h2><a href="~/pages/article.html">{e(feat['title'])}</a></h2><p>{e(feat['summary'])}</p><p class="wf-meta">{d(feat['date'])}</p></div>
+        <div><p class="meta-row"><span class="tag tag-strong">Featured</span><span class="tag">News</span></p><h2><a href="~/pages/article.html">{e(feat['title'])}</a></h2><p>{e(feat['summary'])}</p><p class="wf-meta">{d(feat['date'])}</p></div>
       </section>
       <section data-listing data-page-size="6">
         <form class="filter-bar" role="search">
@@ -374,7 +395,8 @@ def news():
         <div>{items}</div>
         <p class="empty-state" data-empty hidden>No stories match these filters.<span data-site-search-wrap hidden> Or <a data-site-search href="search.html">search the whole site</a>.</span></p>
         <p style="text-align:center"><button class="btn btn-secondary" type="button" data-more>Show more</button></p>
-        {n("One news page with filters for type and topic, covering featured stories, group news, press releases and member callouts. Stories from Significance and Real World Data Science are pulled in and labelled with their source.", "REQ-235, REQ-020, REQ-106")}
+        {n("One news page with filters for type and topic, covering featured stories, section and group news, and member callouts. Stories from Significance and Real World Data Science are pulled in and labelled with their source.", "REQ-235, REQ-020, REQ-106")}
+        {n("Arriving from a menu link now changes the heading, the standfirst and the page title, as it does on the events and training finder, so Section and group news says so rather than reading as plain News. The press release category has gone, because RSS publishes press releases as news stories.", "REQ-235, REQ-106", "Behaviour")}
       </section>
 '''
     page('news.html', 'News', body, 'news', [('News', None)])

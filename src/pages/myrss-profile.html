@@ -20,7 +20,7 @@
         <h1>MyRSS</h1>
         <p>Sign in to manage your membership, bookings, payments and preferences.</p>
         <p><a class="btn" href="~/pages/sign-in.html">Sign in</a> <a href="~/pages/sign-in.html">Create an account</a></p>
-        <div class="wf-note" data-note="9"><span class="wf-note-label">Behaviour</span>Signed-out visitors see what MyRSS is and how to get in, rather than being redirected. Use View as in the dark bar to see the signed-in versions. <span class="wf-req">REQ-178, REQ-280</span></div>
+        <div class="wf-note" data-note="10"><span class="wf-note-label">Behaviour</span>Signed-out visitors see what MyRSS is and how to get in, rather than being redirected. Use View as in the dark bar to see the signed-in versions. <span class="wf-req">REQ-178, REQ-280</span></div>
       </div>
       <div class="myrss-layout" data-show-for="registered member lapsed" hidden>
         <nav class="sidenav" aria-label="MyRSS">
@@ -31,7 +31,7 @@
           <h1>Profile and directory listings</h1>
 
           <p class="lead">Keep your details up to date. Each section saves on its own.</p>
-          <div class="wf-note" data-note="1"><span class="wf-note-label">Behaviour</span>All the existing profile functions are here. The details shown follow the viewer: switch View as to see the registered and lapsed versions. <span class="wf-req">REQ-173</span></div>
+          <div class="wf-note" data-note="1"><span class="wf-note-label">Behaviour</span>All the existing profile functions are here. The details shown follow the viewer: switch View as to see the registered and suspended versions. <span class="wf-req">REQ-173</span></div>
           <div class="wf-note" data-note="2"><span class="wf-note-label">Behaviour</span>Today's single page of 102 fields and five Submit buttons becomes short sections, each saving on its own. <span class="wf-req">REQ-282, REQ-173</span></div>
           <div class="accordion">
             <div class="accordion-item open"><button class="accordion-title" type="button">Personal details <span class="accordion-icon" aria-hidden="true">&#9662;</span></button>
@@ -53,7 +53,8 @@
               <div class="accordion-content"><form data-validate novalidate><fieldset class="field"><legend>Your areas of specialisation and interest</legend><label class="check"><input type="checkbox" name="interests" value="official"> Official statistics</label><label class="check"><input type="checkbox" name="interests" value="datasci"> Data science and AI</label><label class="check"><input type="checkbox" name="interests" value="health" checked> Medical and health statistics</label><label class="check"><input type="checkbox" name="interests" value="methods" checked> Methodology</label><label class="check"><input type="checkbox" name="interests" value="education"> Statistical education</label><label class="check"><input type="checkbox" name="interests" value="social"> Social statistics</label><label class="check"><input type="checkbox" name="interests" value="environment"> Environmental statistics</label><label class="check"><input type="checkbox" name="interests" value="business"> Business and industry</label><label class="check"><input type="checkbox" name="interests" value="computing"> Statistical computing</label><label class="check"><input type="checkbox" name="interests" value="public"> Public understanding of statistics</label></fieldset><button class="btn btn-small" type="submit">Save specialisations</button><p class="form-success" hidden>Saved. Your recommendations will update.</p></form>
               <div class="wf-note" data-note="4"><span class="wf-note-label">Behaviour</span>Interests drive personalisation. <span class="wf-req">REQ-109</span></div>
               <div class="wf-note" data-note="5"><span class="wf-note-label">Behaviour</span>Interests use the site's one shared topic list, replacing today's 29 separate specialisations. Each specialisation is mapped to a topic and the values held in Dynamics are migrated. RSS confirmed the Head of Content owns the topic list, and the Web and Multimedia Manager can also update it. <span class="wf-req">REQ-282, REQ-017</span></div>
-              <div class="wf-note query" data-note="6"><span class="wf-note-label">Open question</span>Q: Can the 29 areas of specialisation in Dynamics be replaced by the shared topic list, and what happens to existing data? <span class="wf-req">REQ-109</span></div></div></div>
+              <div class="wf-note query" data-note="6"><span class="wf-note-label">Open question</span>Q: RSS has told us the approach is sensible in principle, but the specialisation list may have been set by Council, in which case changing it is a governance decision with its own timetable. Confirmation is waiting on Stella. Until then this page shows the shared topic list, and if the answer is no we keep specialisations as expertise for the directories and map interests to topics instead, which is the same page with two lists behind it. <span class="wf-req">REQ-282, REQ-109</span></div>
+              <div class="wf-note query" data-note="7"><span class="wf-note-label">Open question</span>Q: Worth separating in the answer: expertise is an attribute other people search on, in the Fellows and Consultants directories, and interests are what the member wants shown to them. One list can serve both only if it is detailed enough for the directories. <span class="wf-req">REQ-282, REQ-193</span></div></div></div>
             <div class="accordion-item" id="directories"><button class="accordion-title" type="button">Directory listings <span class="accordion-icon" aria-hidden="true">&#9662;</span></button>
               <div class="accordion-content"><div data-show-for="member"><form data-validate novalidate>
                 <label class="check"><input type="checkbox" name="dir" value="fellows" checked> Include me in the Fellows Directory (members only)</label>
@@ -63,7 +64,7 @@
                 <button class="btn btn-small" type="submit">Save listings</button><p class="form-success" hidden>Saved.</p></form></div>
                 <div data-show-for="registered" hidden class="locked"><p>Directory listings are for members. The Professional Register lists holders of professional status, and members can choose to appear in the Fellows Directory and the Consultants Directory. <a href="~/pages/join.html">Become a member</a>.</p></div>
                 <div data-show-for="lapsed" hidden class="locked"><p>Your directory listings are hidden while your membership is lapsed. <a href="~/pages/myrss.html#renew">Renew your membership</a> to show them again.</p></div>
-              <div class="wf-note" data-note="7"><span class="wf-note-label">Behaviour</span>Members manage their own directory listings. Registered non-members and lapsed members see why the listings are not available to them. Use View as to compare. <span class="wf-req">REQ-196, REQ-194, REQ-178</span></div></div></div>
+              <div class="wf-note" data-note="8"><span class="wf-note-label">Behaviour</span>Members manage their own directory listings. Registered non-members and suspended members see why the listings are not available to them. Use View as to compare. <span class="wf-req">REQ-196, REQ-194, REQ-178</span></div></div></div>
             <div class="accordion-item"><button class="accordion-title" type="button">Sign-in and security <span class="accordion-icon" aria-hidden="true">&#9662;</span></button>
               <div class="accordion-content">
                 <form data-validate novalidate>
@@ -75,7 +76,7 @@
                 <p><span class="status-pill">On</span> Authenticator app, added 12 March 2026. <a href="#">Replace app</a> &middot; <a href="#">Get new recovery codes</a></p>
                 <h3 class="h4">Connected sign-in accounts</h3>
                 <p>Microsoft (<span data-profile-text="email">alex.morgan@example.org</span>) <a href="#">Disconnect</a> &middot; <a href="#">Connect Google, LinkedIn or ORCID</a></p>
-                <div class="wf-note" data-note="8"><span class="wf-note-label">Behaviour</span>Members manage their own password and app-based two-step verification. Connected third-party sign-in accounts are shown for a later phase (REQ-081, a Could). <span class="wf-req">REQ-075, REQ-150</span></div>
+                <div class="wf-note" data-note="9"><span class="wf-note-label">Behaviour</span>Members manage their own password and app-based two-step verification. Connected third-party sign-in accounts are shown for a later phase (REQ-081, a Could). <span class="wf-req">REQ-075, REQ-150</span></div>
               </div></div>
           </div>
 

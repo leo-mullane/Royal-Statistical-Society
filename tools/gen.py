@@ -136,7 +136,7 @@ def hub():
           <h2 class="section-title">How to review</h2>
           <ul class="wf-hub-list">
             <li><p><strong>Annotations are off.</strong> Switch them on in the dark bar at the top of every page. Yellow notes explain behaviour and CMS capability; red notes are questions for RSS. Each note names the requirement it answers, e.g. <span class="wf-req">REQ-201</span>.</p></li>
-            <li><p><strong>View as</strong> (dark bar) switches between signed out, a registered non-member, a member and a lapsed member, so you can see what changes for each.</p></li>
+            <li><p><strong>View as</strong> (dark bar) switches between signed out, a registered non-member, a member and a suspended member, so you can see what changes for each.</p></li>
             <li><p>Navigation, search, filters, the calendar, tabs, accordions, forms (with validation), the basket and the cookie banner all work. Individual article and profile links go nowhere by design.</p></li>
             <li><p>Search is fully working; see "How search works" below. Try "Adaeze Okafor", "chartered statistician", "bayseian" (a typo) or "response rates" (found inside a PDF).</p></li>
             <li><p>All people, employers, fees and figures are placeholders. Prices follow the viewer (member or non-member) and the date and number of delegates chosen, but the figures themselves are illustrative.</p></li>

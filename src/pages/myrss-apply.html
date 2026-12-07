@@ -20,7 +20,7 @@
         <h1>MyRSS</h1>
         <p>Sign in to manage your membership, bookings, payments and preferences.</p>
         <p><a class="btn" href="~/pages/sign-in.html">Sign in</a> <a href="~/pages/sign-in.html">Create an account</a></p>
-        <div class="wf-note" data-note="10"><span class="wf-note-label">Behaviour</span>Signed-out visitors see what MyRSS is and how to get in, rather than being redirected. Use View as in the dark bar to see the signed-in versions. <span class="wf-req">REQ-178, REQ-280</span></div>
+        <div class="wf-note" data-note="11"><span class="wf-note-label">Behaviour</span>Signed-out visitors see what MyRSS is and how to get in, rather than being redirected. Use View as in the dark bar to see the signed-in versions. <span class="wf-req">REQ-178, REQ-280</span></div>
       </div>
       <div class="myrss-layout" data-show-for="registered member lapsed" hidden>
         <nav class="sidenav" aria-label="MyRSS">
@@ -31,7 +31,7 @@
           <h1>Professional award applications</h1>
 
           <p class="lead">Apply for a professional award, and follow an application you have already started.</p>
-          <div class="wf-note" data-note="1"><span class="wf-note-label">Behaviour</span>RSS confirmed professional awards are applied for from MyRSS once you are a Fellow, not chosen at joining. This page is the Fellow route Stella asked for: non-members are sent to join first, Fellows come straight here. It appears in the MyRSS menu for members and lapsed members only. <span class="wf-req">REQ-190, REQ-186, REQ-177</span></div>
+          <div class="wf-note" data-note="1"><span class="wf-note-label">Behaviour</span>RSS confirmed professional awards are applied for from MyRSS once you are a fellow, not chosen at joining. This page is the fellow route Stella asked for: non-members are sent to join first, fellows come straight here. It appears in the MyRSS menu for members and suspended members only. <span class="wf-req">REQ-190, REQ-186, REQ-177</span></div>
           <section class="panel">
             <h2 class="h4">In progress</h2>
             <table class="data-table">
@@ -99,12 +99,18 @@
                 <h3>Check and submit</h3>
                 <p>Check your answers before you submit. You can change any section.</p>
                 <button class="btn" type="submit">Submit application</button>
-                <p class="form-success" hidden>Application submitted. You will get an email confirming it, and you can follow its progress here.</p>
                 <div class="form-nav"><button class="btn btn-secondary" type="button" data-back>Back</button><span></span></div>
               </section>
+              <section class="form-success" data-complete hidden>
+                <h3>Application submitted</h3>
+                <p>Your reference is <strong>PA-2027-0418</strong>. We have emailed confirmation, and the Professional Services team will acknowledge it within 10 working days.</p>
+                <p>You can follow its progress under In progress at the top of this page.</p>
+                <p><a class="btn" href="~/pages/myrss.html">Back to MyRSS</a></p>
+              </section>
             </form>
-            <div class="wf-note" data-note="8"><span class="wf-note-label">Behaviour</span>One application template serves all four awards, with only the relevant questions shown for each. That is the simplification RSS asked for. <span class="wf-req">REQ-190, REQ-082</span></div>
-            <div class="wf-note query" data-note="9"><span class="wf-note-label">Open question</span>Q: Which questions differ between the four awards? We need the application forms and assessment criteria to finish this step. <span class="wf-req">REQ-190</span></div>
+            <div class="wf-note" data-note="8"><span class="wf-note-label">Behaviour</span>Added after RSS's feedback: submitting now ends on a confirmation with a reference, rather than returning silently. <span class="wf-req">REQ-190, REQ-082</span></div>
+            <div class="wf-note" data-note="9"><span class="wf-note-label">Behaviour</span>One application template serves all four awards, with only the relevant questions shown for each. That is the simplification RSS asked for. <span class="wf-req">REQ-190, REQ-082</span></div>
+            <div class="wf-note query" data-note="10"><span class="wf-note-label">Open question</span>Q: Which questions differ between the four awards? We need the application forms and assessment criteria to finish this step. <span class="wf-req">REQ-190</span></div>
           </section>
 
         </div>

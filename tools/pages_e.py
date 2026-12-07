@@ -77,12 +77,14 @@ def pay_page():
                   <div class="field"><label for="dd-sort">Sort code</label><input type="text" id="dd-sort" name="sort" required inputmode="numeric" placeholder="00-00-00"></div>
                   <div class="field"><label for="dd-acc">Account number</label><input type="text" id="dd-acc" name="account" required inputmode="numeric"></div>
                 </div>
-                <div class="field"><label for="dd-sched">Collection</label><select id="dd-sched" name="schedule"><option>Annually, on 1 January</option><option>Quarterly instalments</option><option>Monthly</option></select></div>
+                <div class="field"><label for="dd-sched">Collection</label><select id="dd-sched" name="schedule"><option value="annual">Annually</option><option value="quarterly">Quarterly instalments</option></select>
+                  <p class="field-hint">Your first collection would be <strong data-dd-first-date>1 January</strong>.</p></div>
                 <div class="field"><label class="check"><input type="checkbox" name="sole" required data-error="Confirm you can authorise Direct Debits on this account"> I am the account holder and the only person needed to authorise Direct Debits from this account</label></div>
                 <div class="dd-guarantee"><strong>The Direct Debit Guarantee</strong><p>This Guarantee is offered by all banks and building societies that accept instructions to pay Direct Debits. You will be told in advance of any change to the amount, date or frequency. You can cancel at any time by contacting your bank.</p></div>
                 <p style="margin-top:1rem"><button class="btn" type="submit">Set up Direct Debit</button></p>
                 <p><a class="btn btn-secondary btn-small" href="#" data-pay-back>Cancel and return to your basket</a></p>
               </form>
+              {n("Corrected after RSS's feedback: monthly is not offered, the schedule chosen on the previous step is carried through and pre-selected here, and the first collection date follows RSS's rule, the first of next month when joining before the 15th and the month after when joining on or after it.", "REQ-084, REQ-188", "Behaviour")}
               {n("Mandate set up through Access Paysuite, with instalments where offered. Confirmation of the mandate is emailed within three working days, as the scheme requires. Webhooks update Dynamics.", "REQ-084, REQ-154, REQ-188", "Integration")}
             </div>
           </div>
@@ -129,7 +131,7 @@ def complete_page():
           </div>
           <div data-pay-method-block="dd" hidden>
             <h1>Direct Debit set up</h1>
-            <p class="lead">Thank you. We have emailed confirmation of your Direct Debit and your invoice. The first payment is collected in about 10 working days, and you are covered by the Direct Debit Guarantee.</p>
+            <p class="lead">Thank you. We have emailed confirmation of your Direct Debit and your invoice. You are paying <span data-dd-sched>annually</span>, your first collection is on <strong data-dd-first-date>1 January</strong>, and you are covered by the Direct Debit Guarantee.</p>
           </div>
           <div data-pay-method-block="invoice" hidden>
             <h1>Application received</h1>
@@ -138,7 +140,7 @@ def complete_page():
 
           <div data-pay-for-block="join" hidden class="stack">
             <h2>Welcome to the Royal Statistical Society</h2>
-            <p>Your membership number is <strong>01234567</strong>. Your welcome pack is on its way, and you can sign in to MyRSS now.</p>
+            <p>Your membership number is <strong>01234567</strong>. Your welcome email is on its way, and you can sign in to MyRSS now.</p>
             <p><a class="btn" href="~/pages/myrss.html">Go to MyRSS</a> <a href="~/pages/groups.html">Join a section or local group</a></p>
             {n("The onboarding email sequence starts, varying by member type.", "REQ-149")}
           </div>
@@ -185,7 +187,8 @@ def complete_page():
             <dt>Date</dt><dd>30 October 2026</dd>
           </dl>
           <p data-pay-method-block="card"><a href="#">Download receipt (PDF)</a></p>
-          <p data-pay-method-block="dd invoice" hidden><a href="#">Download invoice (PDF)</a></p>
+          <p data-pay-method-block="dd invoice" hidden><a href="#" data-print-invoice>Download invoice</a></p>
+          {n("The invoice link now works: in the prototype it prints this receipt on its own, without the page furniture. On the live site it serves the PDF invoice raised in Dynamics.", "REQ-087, REQ-154")}
           <p class="wf-meta">Every invoice and receipt is also kept in MyRSS under <a href="~/pages/myrss-payments.html">Payments and receipts</a>.</p>
           {n("Downloadable receipt that meets HMRC requirements, with VAT shown where it applies. The transaction is written to Dynamics and the purchase is tracked in analytics and ecommerce reporting.", "REQ-087, REQ-154, REQ-114, REQ-116")}
         </aside>
@@ -201,7 +204,7 @@ def post_job():
         <div>
           <h1>Advertise a job</h1>
           <p class="lead">Reach 10,000 statisticians and data scientists. Adverts run for 30 days.</p>
-          <form class="form-step" data-validate data-pay-for="job" data-pay-desc="Job advert" novalidate>
+          <form class="form-step" data-validate novalidate>
             <fieldset class="field"><legend>Advert type</legend>
               <label class="radio-card"><input type="radio" name="tier" value="standard" data-price="250" required data-error="Choose an advert type"> <strong>Standard</strong>Listed for 30 days. £250</label>
               <label class="radio-card"><input type="radio" name="tier" value="featured" data-price="450"> <strong>Featured</strong>Top of the list, with your logo, and in the monthly newsletter. £450</label>
@@ -218,12 +221,15 @@ def post_job():
             <div class="field"><label for="pj-desc">Description</label><textarea id="pj-desc" name="desc" rows="6" required></textarea></div>
             <div class="field"><label for="pj-url">Link to apply</label><input type="url" id="pj-url" name="url" required></div>
             <div class="field"><label for="pj-logo">Logo (optional, featured adverts)</label><input type="file" id="pj-logo" name="logo" accept=".jpg,.png"></div>
-            <p>Total: <strong data-total>£0</strong> (plus VAT)</p>
-            <button class="btn" type="submit">Continue to payment</button>
+            <p>Total: <strong data-total>£0</strong> (plus VAT). We will invoice you once the advert is live.</p>
+            <button class="btn" type="submit">Send your advert</button>
+            <p class="form-success" hidden>Thank you. The advertising team will be in touch to confirm the wording and the price, publish the advert and raise your invoice.</p>
           </form>
-          {n("Employers submit and pay online; staff review before the advert is published. It unpublishes itself on the closing date. Prices are placeholders.", "REQ-088, REQ-095")}
+          {n("Corrected after RSS's answer: employers do not pay online today. They email the advertising team with the type of advert they want, RSS posts it, and the employer pays on invoice. The form replaces the email, so the details arrive in a usable shape, but it ends in a submission rather than a payment and the invoice is raised in Dynamics afterwards.", "REQ-088, REQ-095, REQ-152", "Behaviour")}
+          {n("Our recommendation was self-service with payment at the point of submission, which RSS has not taken. It is still the thing that would remove most of the handling, so it is worth revisiting once the new site is live. The prototype follows RSS's current process.", "REQ-095", "Proposed")}
+          {n("Who approves an advert before it is published, and what is the agreed turnaround? The advert unpublishes itself on the closing date either way.", "REQ-088, REQ-016", "Open question")}
         </div>
-        <aside class="panel surface"><h2 class="h4">Need an invoice?</h2><p>Recruitment agencies and employers with an account can pay by invoice. <a href="~/pages/about.html#contact">Contact us</a>.</p></aside>
+        <aside class="panel surface"><h2 class="h4">How it works</h2><p>Send us your advert using this form, or email <a href="mailto:advertising@rss.org.uk">advertising@rss.org.uk</a>. We check it, publish it and invoice you. Adverts run for 30 days and come down on the closing date.</p></aside>
       </div>
 '''
     page('post-job.html', 'Advertise a job', body, 'resources', [('Resources', '~/pages/resources.html'), ('Jobs', '~/pages/jobs.html'), ('Advertise a job', None)])

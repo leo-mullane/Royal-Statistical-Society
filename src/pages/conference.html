@@ -84,19 +84,20 @@
       <section id="submissions" aria-labelledby="sub-title">
         <h2 class="section-title" id="sub-title">Submit a session, talk or poster</h2>
         <div class="grid grid-3">
-          <article class="card"><h3 class="card-title">Invited sessions</h3><p class="card-text">Propose a themed session with several speakers. Closes 31 January 2027.</p><p><a class="card-link" href="#">Submission guidance and form</a></p></article>
-          <article class="card"><h3 class="card-title">Contributed talks</h3><p class="card-text">Offer a 20-minute talk on your own work. Closes 28 February 2027.</p><p><a class="card-link" href="#">Submission guidance and form</a></p></article>
-          <article class="card"><h3 class="card-title">Posters</h3><p class="card-text">Present a poster in the exhibition hall. Closes 31 March 2027.</p><p><a class="card-link" href="#">Submission guidance and form</a></p></article>
+          <article class="card"><h3 class="card-title">Invited sessions</h3><p class="card-text">Propose a themed session with several speakers. Closes 31 January 2027.</p><p class="wf-meta">Submitted through Microsoft Forms</p><p><a class="card-link" href="#">Guidance, then submit <span class="wf-meta">(opens Microsoft Forms)</span></a></p></article>
+          <article class="card"><h3 class="card-title">Contributed talks</h3><p class="card-text">Offer a 20-minute talk on your own work. Closes 28 February 2027.</p><p class="wf-meta">Submitted through Oxford Abstracts</p><p><a class="card-link" href="#">Guidance, then submit <span class="wf-meta">(opens Oxford Abstracts)</span></a></p></article>
+          <article class="card"><h3 class="card-title">Posters</h3><p class="card-text">Present a poster in the exhibition hall. Closes 31 March 2027.</p><p class="wf-meta">Submitted through Oxford Abstracts</p><p><a class="card-link" href="#">Guidance, then submit <span class="wf-meta">(opens Oxford Abstracts)</span></a></p></article>
         </div>
         <div class="wf-note" data-note="7"><span class="wf-note-label">CMS</span>Added after Paul's feedback: there was nowhere for submission information or links. Each call for submissions is a content block with its own deadline, so the section can open and close through the year without a developer. <span class="wf-req">REQ-226, REQ-011</span></div>
-        <div class="wf-note query" data-note="8"><span class="wf-note-label">Open question</span>Q: Do submissions run through Umbraco Forms on the website, or through a separate abstract management system? If the latter, this section links out to it. <span class="wf-req">REQ-226, REQ-082</span></div>
+        <div class="wf-note" data-note="8"><span class="wf-note-label">Integration</span>Answered by RSS: abstracts for talks and posters are collected in Oxford Abstracts, and session proposals in Microsoft Forms. The website holds the guidance, the deadlines and the route in, and each card says where it is going before the reader leaves the site. Nothing is rebuilt here. <span class="wf-req">REQ-226, REQ-082</span></div>
+        <div class="wf-note query" data-note="9"><span class="wf-note-label">Open question</span>Q: Two submission systems means two sets of deadlines and two sets of exports to reconcile. Worth asking whether Oxford Abstracts could take session proposals too, which would leave one system to manage. Not a website decision, but it is the website that has to explain it. <span class="wf-req">REQ-226</span></div>
       </section>
 
       <section id="organisers" aria-labelledby="org-title">
         <h2 class="section-title" id="org-title">Committee and organisers</h2>
         <p>The Conference Board, the programme committee and the staff team behind the conference.</p>
         <p><a class="btn btn-secondary" href="#">Who organises the conference</a></p>
-        <div class="wf-note" data-note="9"><span class="wf-note-label">Behaviour</span>Moved out of the sponsors section after Paul's feedback, where it sat oddly, into a section of its own with a visible link. <span class="wf-req">REQ-231, REQ-233</span></div>
+        <div class="wf-note" data-note="10"><span class="wf-note-label">Behaviour</span>Moved out of the sponsors section after Paul's feedback, where it sat oddly, into a section of its own with a visible link. <span class="wf-req">REQ-231, REQ-233</span></div>
       </section>
 
       <section id="sponsors" aria-labelledby="spn-title">
@@ -138,8 +139,8 @@
             <p class="wf-meta">The promotional video for sponsors sits here, with a transcript below it.</p>
           </div>
         </div>
-        <div class="wf-note" data-note="10"><span class="wf-note-label">Behaviour</span>Rebuilt after Paul's feedback: sponsors and exhibitors are now listed separately, there is a brochure download, an enquiry form like the in-house training one, and a slot for the sponsorship video. The media slot takes an image or a video, so the same block serves both. <span class="wf-req">REQ-231, REQ-232, REQ-082, REQ-013</span></div>
-        <div class="wf-note" data-note="11"><span class="wf-note-label">CMS</span>Named non-developer owners upload sponsor and exhibitor logos, with size guidance and automatic optimisation. <span class="wf-req">REQ-231, REQ-232</span></div>
+        <div class="wf-note" data-note="11"><span class="wf-note-label">Behaviour</span>Rebuilt after Paul's feedback: sponsors and exhibitors are now listed separately, there is a brochure download, an enquiry form like the in-house training one, and a slot for the sponsorship video. The media slot takes an image or a video, so the same block serves both. <span class="wf-req">REQ-231, REQ-232, REQ-082, REQ-013</span></div>
+        <div class="wf-note" data-note="12"><span class="wf-note-label">CMS</span>Named non-developer owners upload sponsor and exhibitor logos, with size guidance and automatic optimisation. <span class="wf-req">REQ-231, REQ-232</span></div>
       </section>
 
       <section id="future" aria-labelledby="fut-title">
@@ -147,7 +148,7 @@
         <table class="data-table"><thead><tr><th scope="col">Year</th><th scope="col">Where</th><th scope="col">When</th></tr></thead>
           <tbody><tr><td>2027</td><td>Edinburgh</td><td>6 to 9 September</td></tr><tr><td>2028</td><td>Venue to be announced</td><td>September</td></tr><tr><td>2029</td><td>Venue to be announced</td><td>September</td></tr><tr><td>2030</td><td>Venue to be announced</td><td>September</td></tr></tbody></table>
         <p><a href="#">Past conferences archive</a></p>
-        <div class="wf-note" data-note="12"><span class="wf-note-label">Behaviour</span>The next four years, plus an archive of past conferences. <span class="wf-req">REQ-233</span></div>
+        <div class="wf-note" data-note="13"><span class="wf-note-label">Behaviour</span>The next four years, plus an archive of past conferences. <span class="wf-req">REQ-233</span></div>
       </section>
 
     </div>

@@ -16,11 +16,12 @@
     <div class="container">
       <nav class="breadcrumb" aria-label="Breadcrumb"><ul class="breadcrumb-list"><li class="breadcrumb-item"><a href="~/pages/home.html">Home</a></li><li class="breadcrumb-item" aria-current="page">News</li></ul></nav>
 
-      <h1>News</h1>
+      <h1 data-finder-title>News</h1>
+      <p class="lead" data-finder-lead>News from the Society, from our sections and groups, and callouts to members.</p>
       <!-- News landing with featured story and filters (REQ-235) -->
       <section class="content-highlight" aria-label="Featured story">
         <div class="wf-placeholder ratio-16-9">Image 16:9</div>
-        <div><p class="meta-row"><span class="tag tag-strong">Featured</span><span class="tag">Press release</span></p><h2><a href="~/pages/article.html">RSS responds to the Statistics Commission report</a></h2><p>The Society welcomes the report&#x27;s focus on user needs and sets out three priorities for implementation.</p><p class="wf-meta">28 October 2026</p></div>
+        <div><p class="meta-row"><span class="tag tag-strong">Featured</span><span class="tag">News</span></p><h2><a href="~/pages/article.html">RSS responds to the Statistics Commission report</a></h2><p>The Society welcomes the report&#x27;s focus on user needs and sets out three priorities for implementation.</p><p class="wf-meta">28 October 2026</p></div>
       </section>
       <section data-listing data-page-size="6">
         <form class="filter-bar" role="search">
@@ -90,7 +91,8 @@
             </article></div>
         <p class="empty-state" data-empty hidden>No stories match these filters.<span data-site-search-wrap hidden> Or <a data-site-search href="search.html">search the whole site</a>.</span></p>
         <p style="text-align:center"><button class="btn btn-secondary" type="button" data-more>Show more</button></p>
-        <div class="wf-note" data-note="1"><span class="wf-note-label">Behaviour</span>One news page with filters for type and topic, covering featured stories, group news, press releases and member callouts. Stories from Significance and Real World Data Science are pulled in and labelled with their source. <span class="wf-req">REQ-235, REQ-020, REQ-106</span></div>
+        <div class="wf-note" data-note="1"><span class="wf-note-label">Behaviour</span>One news page with filters for type and topic, covering featured stories, section and group news, and member callouts. Stories from Significance and Real World Data Science are pulled in and labelled with their source. <span class="wf-req">REQ-235, REQ-020, REQ-106</span></div>
+        <div class="wf-note" data-note="2"><span class="wf-note-label">Behaviour</span>Arriving from a menu link now changes the heading, the standfirst and the page title, as it does on the events and training finder, so Section and group news says so rather than reading as plain News. The press release category has gone, because RSS publishes press releases as news stories. <span class="wf-req">REQ-235, REQ-106</span></div>
       </section>
 
     </div>

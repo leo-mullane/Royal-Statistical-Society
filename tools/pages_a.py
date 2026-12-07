@@ -50,10 +50,10 @@ def home():
             <a href="~/pages/myrss.html">Go to MyRSS</a>
           </div>
           <div class="panel surface" data-show-for="lapsed" hidden>
-            <p><strong>Your membership lapsed on 30 September 2026.</strong> Renew to keep your Fellowship, professional status and journal access.</p>
+            <p><strong>Your membership was suspended on 30 September 2026.</strong> Renew to keep your fellowship, professional status and journal access.</p>
             <a class="btn" href="~/pages/myrss.html#renew">Renew now</a>
           </div>
-          {n("The welcome panel changes with the viewer. Use <strong>View as</strong> in the dark bar to see the signed-out, member and lapsed versions.", "REQ-101, REQ-109, REQ-178")}
+          {n("The welcome panel changes with the viewer. Use <strong>View as</strong> in the dark bar to see the signed-out, member and suspended versions.", "REQ-101, REQ-109, REQ-178")}
         </div>
         <article class="card" data-hero-slot>
           <div class="wf-placeholder ratio-16-9">Image, or short muted video</div>
@@ -97,7 +97,7 @@ def home():
         <a href="~/pages/resources.html#educators">Educator</a>
         <a href="~/pages/policy.html">Policymaker</a>
       </section>
-      {n("Audience shortcuts link to the audience resource hubs. The same shortcuts appear in the footer.", "REQ-027, REQ-253")}
+      {n("Audience shortcuts link to the audience resource hubs. The same shortcuts appear in the footer. RSS confirmed the home page and the footer are the right places for these, not the header, and that the audiences themselves should be checked in user testing.", "REQ-027, REQ-253, REQ-288")}
 
       <!-- Personalised block (REQ-109, REQ-111, REQ-177) -->
       <section data-show-for="member" hidden aria-labelledby="foryou-title">
@@ -248,7 +248,8 @@ def search_page():
               <p class="wf-meta">AI-generated from pages on this site. Check the sources.</p>
             </div>
             {n("AI-assisted answer drawn only from rss.org.uk content, with numbered sources. Shown for questions and high-confidence searches; never for experts. Model and provider (Copilot or other) to agree with the tech lead. It sits on top of the keyword search, which still decides the results.", "REQ-041, REQ-153")}
-            {n("Should the AI summary appear by default, or behind an \'Ask a question\' control?", "REQ-041", "Open question")}
+            {n("Answered by RSS: show the summary automatically. It appears for question-style searches without anyone having to ask for it.", "REQ-041")}
+            {n("We keep it off for searches that look like a person's name, and RSS has asked why. Two reasons. A name search has one right answer, the person's own profile, and a generated paragraph above it invites someone to read a summary of a colleague rather than their entry. And a summary about a named individual, assembled from pages across the site, is the case where a wrong sentence does the most harm. We would rather send a name search straight to the profile. Happy to discuss, and it is a setting either way.", "REQ-041, REQ-193", "Open question")}
             <div id="sr-results"></div>
             <nav id="sr-pages" aria-label="Results pages"></nav>
           </div>
@@ -312,7 +313,7 @@ GRADES = [
     ('gradstat', 'Graduate Statistician (GradStat)', 'For graduates with a degree that meets our academic standard.', 185),
     ('cstat', 'Chartered Statistician (CStat)', 'Our highest professional award: qualifications plus at least five years of experience.', 230),
     ('analyst', 'Data Analyst', 'For people working with data, from apprentices to experienced analysts.', 165),
-    ('student', 'e-Student', 'For full-time students. Digital journals and events at student rates.', 25),
+    ('student', 'e-Student', 'For full-time students. Digital journals and events at student rates.', 0),
 ]
 
 
@@ -321,7 +322,7 @@ def membership():
     JOIN_TWO = [g for g in GRADES if g[0] in ('fellow', 'student')]
     cards = ''.join(f'<article class="card"><h3 class="card-title">{e(t)}</h3><p class="card-text">{e(s)}</p><p><strong>£{p} a year</strong></p><p><a class="card-link" href="~/pages/join.html?grade={k}">Join as {e(t)}</a></p></article>' for k, t, s, p in JOIN_TWO)
     cards += ('<article class="card"><h3 class="card-title">Professional awards</h3>'
-              '<p class="card-text">GradStat, CStat, Data Analyst and Advanced Data Science Professional are awards you apply for once you are a Fellow, not ways of joining.</p>'
+              '<p class="card-text">GradStat, CStat, Data Analyst and Advanced Data Science Professional are awards you apply for once you are a fellow, not ways of joining.</p>'
               '<p><a class="card-link" href="~/pages/professional-development.html">How awards work</a></p></article>')
     body = f'''
       <section class="hub-hero">
@@ -353,15 +354,15 @@ def membership():
         <h2 class="section-title" id="grades">Membership grades</h2>
         <div class="grid grid-3">{cards}</div>
         <p><a href="~/pages/grades-fees.html">Compare grades, fees and concessions &rarr;</a></p>
-        {n("Two ways to join, Fellow and e-Student, with fees and concessions held in Dynamics. Fees on this page are placeholders. The professional awards are shown as a third card, because RSS confirmed they are applied for from MyRSS once you are a Fellow rather than chosen at joining. FIS/MIS is a legacy class, kept working in MyRSS for existing members but never offered to new joiners.", "REQ-187, REQ-189, REQ-186")}
+        {n("Two ways to join, Fellow and e-Student, with fees and concessions held in Dynamics. Fees on this page are placeholders. The professional awards are shown as a third card, because RSS confirmed they are applied for from MyRSS once you are a fellow rather than chosen at joining. FIS/MIS is a legacy class, kept working in MyRSS for existing members but never offered to new joiners.", "REQ-187, REQ-189, REQ-186")}
         {n("Does 'Fellow' stay as the name of the standard grade? Many visitors read it as an honour.", "REQ-187", "Open question")}
       </section>
 
       <section class="content-highlight">
         <blockquote class="wf-quote"><p>"Becoming chartered gave me the credibility to lead our analytics team, and the Society's courses filled the gaps."</p><cite>Member, CStat, NHS analyst</cite></blockquote>
-        <div><h2>How professional status works</h2><p>Join as a Fellow, then apply for GradStat, CStat or Data Analyst status from MyRSS when you are ready.</p><a href="~/pages/chartered-statistician.html">How to become a Chartered Statistician</a></div>
+        <div><h2>How professional status works</h2><p>Join as a fellow, then apply for GradStat, CStat or Data Analyst status from MyRSS when you are ready.</p><a href="~/pages/chartered-statistician.html">How to become a Chartered Statistician</a></div>
       </section>
-      {n("Joining and applying for professional status stay separate journeys. RSS confirmed an applicant must already be a Fellow with a Fellow MyRSS account before the application form opens to them, so there is no route into an application from here. Apply from MyRSS after joining.", "REQ-186, REQ-190")}
+      {n("Joining and applying for professional status stay separate journeys. RSS confirmed an applicant must already be a fellow with a MyRSS account before the application form opens to them, so there is no route into an application from here. Apply from MyRSS after joining.", "REQ-186, REQ-190")}
 
       <!-- FAQs (REQ-104) -->
       <section aria-labelledby="faqs">
@@ -383,12 +384,12 @@ def grades_fees():
     n = Notes()
     # The table covers the two joining classes and the awards you apply for.
     TABLE = [
-        ('student', 'e-Student', 'For full-time students. Electronic publications, events at student rates and the Young Statisticians Section.', '£25 a year', 'Join directly'),
+        ('student', 'e-Student', 'For full-time students. Electronic publications, events at student rates and the Young Statisticians Section.', 'Free', 'Join directly'),
         ('fellow', 'Fellow', 'The standard class, for anyone with an interest in statistics or data. No qualifications needed.', '£165 a year', 'Join directly'),
-        ('gradstat', 'Graduate Statistician (GradStat)', 'For graduates with a degree that meets our academic standard.', 'Fellow fee, plus the award fee', 'Join as a Fellow, then apply'),
-        ('cstat', 'Chartered Statistician (CStat)', 'Our highest professional award: qualifications plus at least five years of experience.', 'Fellow fee, plus the award fee', 'Join as a Fellow, then apply'),
-        ('analyst', 'Data Analyst', 'For people working with data, from apprentices to experienced analysts.', 'Fellow fee, plus the award fee', 'Join as a Fellow, then apply'),
-        ('dsp', 'Advanced Data Science Professional (AdvDSP)', 'For experienced data science practitioners, through the Alliance for Data Science Professionals.', 'Fellow fee, plus the award fee', 'Join as a Fellow, then apply'),
+        ('gradstat', 'Graduate Statistician (GradStat)', 'For graduates with a degree that meets our academic standard.', 'Fellow fee, plus the award fee', 'Join as a fellow, then apply'),
+        ('cstat', 'Chartered Statistician (CStat)', 'Our highest professional award: qualifications plus at least five years of experience.', 'Fellow fee, plus the award fee', 'Join as a fellow, then apply'),
+        ('analyst', 'Data Analyst', 'For people working with data, from apprentices to experienced analysts.', 'Fellow fee, plus the award fee', 'Join as a fellow, then apply'),
+        ('dsp', 'Advanced Data Science Professional (AdvDSP)', 'For experienced data science practitioners, through the Alliance for Data Science Professionals.', 'Fellow fee, plus the award fee', 'Join as a fellow, then apply'),
     ]
     rows = ''.join(
         f'<tr data-grade-row="{k}"><th scope="row">{e(t)}</th><td>{e(d)}</td><td>{fee}</td><td>{route}</td></tr>'
@@ -396,7 +397,7 @@ def grades_fees():
     # What the finder recommends: a class to join, and where relevant an award to
     # apply for afterwards. RSS confirmed professional awards are not joining routes.
     RECS = [
-        ('student', 'e-Student', 'e-Student membership, at £25 a year, for anyone in full-time study.',
+        ('student', 'e-Student', 'e-Student membership, free of charge, for anyone in full-time study.',
          'student', None),
         ('student-fellow', 'Fellow at the student rate',
          'Fellow membership with the student concession, if you want the full range of member benefits while you study.',
@@ -404,22 +405,22 @@ def grades_fees():
         ('fellow', 'Fellow', 'Fellow membership, the standard class, open to anyone with an interest in statistics or data.',
          'fellow', None),
         ('gradstat', 'Fellow, then apply for GradStat',
-         'Join as a Fellow, then apply for Graduate Statistician from MyRSS. You need a degree that meets our academic standard.',
+         'Join as a fellow, then apply for Graduate Statistician from MyRSS. You need a degree that meets our academic standard.',
          'fellow', 'graduate-statistician.html'),
         ('cstat', 'Fellow, then apply for CStat',
-         'Join as a Fellow, then apply for Chartered Statistician from MyRSS. You need the qualifications plus at least five years of experience.',
+         'Join as a fellow, then apply for Chartered Statistician from MyRSS. You need the qualifications plus at least five years of experience.',
          'fellow', 'chartered-statistician.html'),
         ('analyst', 'Fellow, then apply for Data Analyst',
-         'Join as a Fellow, then apply for Data Analyst status from MyRSS, which recognises people working with data at any level.',
+         'Join as a fellow, then apply for Data Analyst status from MyRSS, which recognises people working with data at any level.',
          'fellow', 'data-analyst.html'),
         ('dsp', 'Fellow, then apply for Data Science Professional',
-         'Join as a Fellow, then apply for Advanced Data Science Professional status from MyRSS.',
+         'Join as a fellow, then apply for Advanced Data Science Professional status from MyRSS.',
          'fellow', 'data-science-professional.html'),
     ]
     recs = ''.join(
         f'<div data-grade-rec="{k}" hidden><p><strong>{e(label)}</strong> looks like the right route for you.</p>'
         f'<p>{e(text)}</p>'
-        f'<p><a class="btn" href="~/pages/join.html?grade={join}">Join as {"an e-Student" if join == "student" else "a Fellow"}</a>'
+        f'<p><a class="btn" href="~/pages/join.html?grade={join}">Join as {"an e-Student" if join == "student" else "a fellow"}</a>'
         + (f' <a href="~/pages/{more}">About this award</a>' if more else '')
         + ' <a href="#fees-table">Compare every class</a></p></div>'
         for k, label, text, join, more in RECS)
@@ -447,8 +448,9 @@ def grades_fees():
               <legend>Where are you in your career?</legend>
               <div class="radio-cards">
                 <label class="radio-card"><input type="radio" name="stage" value="student"> <strong>Studying full time</strong></label>
-                <label class="radio-card"><input type="radio" name="stage" value="early"> <strong>Graduated, under five years' experience</strong></label>
-                <label class="radio-card"><input type="radio" name="stage" value="experienced"> <strong>Five years' experience or more</strong></label>
+                <label class="radio-card"><input type="radio" name="stage" value="early"> <strong>In the first five years of my working life</strong></label>
+                <label class="radio-card"><input type="radio" name="stage" value="experienced"> <strong>Five years' working experience or more</strong></label>
+                <label class="radio-card"><input type="radio" name="stage" value="none"> <strong>None of these</strong><span class="wf-meta">Not studying, and not working in a statistics or data role</span></label>
               </div>
             </fieldset>
             <fieldset>
@@ -473,7 +475,7 @@ def grades_fees():
             </div>
           </section>
           {n("Three questions recommend a route and highlight it in the table below, for people who do not know what Fellow, GradStat and CStat mean. Because professional awards are applied for rather than joined, the recommendation names the class to join and, where relevant, the award to apply for afterwards. Nothing is hidden: every class and award stays visible and the recommendation is advisory.", "REQ-276, REQ-187, REQ-186")}
-          {n("Reworked after RSS\'s feedback: the location question has gone, because location only affects the EDA concession and not the class; a \"none of these\" answer was added; \"journals\" became \"publications\"; a student is offered Fellow at the student rate as well as e-Student; and the professional awards now appear as outcomes of applying rather than as things to join.", "REQ-276", "Behaviour")}
+          {n("Reworked after RSS\'s feedback: the location question has gone, because location only affects the EDA concession and not the class; a \"none of these\" answer was added to the first and second questions, so nobody has to claim a career stage or a qualification that does not describe them; \"journals\" became \"publications\"; a student is offered Fellow at the student rate as well as e-Student; and the professional awards now appear as outcomes of applying rather than as things to join.", "REQ-276", "Behaviour")}
           {n("Editors maintain the questions, the answers and the grade each combination recommends, so the rules change without a developer.", "REQ-276, REQ-104", "CMS")}
           <!-- Fees table (REQ-187, REQ-189) -->
           <div class="table-wrap" id="fees-table"><table class="data-table">
@@ -493,7 +495,7 @@ def grades_fees():
           <p>Honorary and compounder members pay no annual fee.</p>
           {n("This wording is RSS\'s own, taken from the current website at their request. Career break is for existing members, so it appears at renewal in MyRSS rather than in the joining form.", "REQ-189, REQ-187")}
           <h2 id="students">Students</h2>
-          <p>e-Student membership costs £25 a year and includes digital journals, events at student rates and the Young Statisticians Section.</p>
+          <p>e-Student membership is free and includes digital journals, events at student rates and the Young Statisticians Section.</p>
           <p><a class="btn" href="~/pages/join.html">Join now</a></p>
         </div>
       </div>
@@ -504,7 +506,7 @@ def grades_fees():
 def join():
     n = Notes()
     JOIN_OPTIONS = [g for g in GRADES if g[0] in ('fellow', 'student')]
-    grade_radios = ''.join(f'<label class="radio-card"><input type="radio" name="grade" value="{k}" data-price="{p}" required data-error="Choose a membership class"> <strong>{e(t)}</strong>{e(s)} <span class="wf-meta">£{p} a year</span></label>' for k, t, s, p in JOIN_OPTIONS)
+    grade_radios = ''.join(f'<label class="radio-card"><input type="radio" name="grade" value="{k}" data-price="{p}" required data-error="Choose a membership class"{' data-reveal="fee-details"' if p else ''}> <strong>{e(t)}</strong>{e(s)} <span class="wf-meta">{"Free" if not p else f"£{p} a year"}</span></label>' for k, t, s, p in JOIN_OPTIONS)
     body = f'''
       <h1>Join the RSS</h1>
       <div data-show-for="member" hidden class="locked">
@@ -514,10 +516,10 @@ def join():
       </div>
       <div data-show-for="lapsed" hidden class="locked">
         <h2>Welcome back</h2>
-        <p>Your membership has lapsed. You don't need to join again: renewing restores your grade, membership number and journal access.</p>
+        <p>Your membership is suspended for non-payment. You don't need to join again: renewing restores your grade, membership number and journal access.</p>
         <p><a class="btn" href="~/pages/myrss.html#renew">Renew your membership</a></p>
       </div>
-      {n("A signed-in member or lapsed member who reaches the join page is told so and sent to MyRSS or renewal, rather than being offered the form. Use View as to compare.", "REQ-178, REQ-188")}
+      {n("A signed-in member or suspended member who reaches the join page is told so and sent to MyRSS or renewal, rather than being offered the form. Use View as to compare.", "REQ-178, REQ-188")}
       <div data-show-for="guest registered">
       <p class="lead">It takes about 10 minutes. You can save your application and come back to it.</p>
       <ol class="steps" aria-label="Application progress">
@@ -532,12 +534,13 @@ def join():
             <fieldset class="field"><legend>Membership class</legend><div class="radio-cards">{grade_radios}</div></fieldset>
             <div class="panel surface">
               <h3 class="h4">Looking for CStat, GradStat or Data Analyst?</h3>
-              <p>Those are professional awards, not ways of joining. Join as a Fellow first, then apply for the award from MyRSS. Your application is assessed by the Professional Services team, assessors and the Professional Affairs Committee.</p>
+              <p>Those are professional awards, not ways of joining. Join as a fellow first, then apply for the award from MyRSS. Your application is assessed by the Professional Services team, assessors and the Professional Affairs Committee.</p>
               <p><a href="~/pages/professional-development.html">How professional awards work</a></p>
             </div>
-            {n("RSS confirmed it must not be possible to join directly as GradStat, CStat or Data Analyst: an applicant joins as a Fellow and then applies from MyRSS. The class list is now Fellow and e-Student only, and the professional awards are explained rather than offered. FIS/MIS is a legacy class and is not offered at all.", "REQ-186, REQ-187, REQ-190")}
+            {n("RSS confirmed it must not be possible to join directly as GradStat, CStat or Data Analyst: an applicant joins as a fellow and then applies from MyRSS. The class list is now Fellow and e-Student only, and the professional awards are explained rather than offered. FIS/MIS is a legacy class and is not offered at all.", "REQ-186, REQ-187, REQ-190")}
+            <div class="reveal" id="fee-details" hidden>
             <div class="field"><label for="j-country">Billing country</label>
-              <select id="j-country" name="country" required data-eda-country>
+              <select id="j-country" name="country" data-eda-country>
                 <option value="">Choose a country</option>
                 <option value="gb" selected>United Kingdom</option>
                 <option value="ie">Ireland</option>
@@ -565,6 +568,8 @@ def join():
             <div class="reveal" id="conc-retired" hidden>
               <label class="check"><input type="checkbox" name="retired-confirm"> I am retired from full-time employment and my earned income is under &pound;12,500 a year, not counting pensions or savings.</label>
             </div>
+            </div>
+            {n("Billing country and concession appear only when there is something to pay, so an e-Student is not asked for either. e-Student membership is free, as RSS confirmed.", "REQ-186, REQ-189", "Behaviour")}
             {n("Concessions follow RSS\'s own list and wording: student, new graduate, retired and EDA. Career break is for existing members, so it is offered in MyRSS at renewal rather than here. The EDA concession appears only when the billing country is on the EDA list: choose Nigeria, India or Kenya to see it appear.", "REQ-189, REQ-187")}
             {n("Eligibility is checked as RSS asked: the retired rate needs a declaration, the student and new graduate rates need evidence, and the membership team still checks after joining so nobody is held up at the form.", "REQ-189, REQ-082")}
             {n("The EDA country list is held in the CMS so it can be changed without a release. Please send the current list, and confirm whether the billing country list should be restricted to EDA countries when that concession is chosen, or simply validated.", "REQ-189", "Open question")}
@@ -599,14 +604,14 @@ def join():
               <label class="radio-card"><input type="radio" name="series" value="c"> <strong>Series C: Applied Statistics</strong>Included</label>
             </fieldset>
             <fieldset class="field"><legend>Additional series (optional)</legend>
-              <p class="field-hint">Add any other series for &pound;48 a year each, from 2027.</p>
+              <p class="field-hint">Add any other series for &pound;48 a year each.</p>
               <label class="check"><input type="checkbox" name="journals" value="a" data-price="48"> Series A: Statistics in Society</label>
               <label class="check"><input type="checkbox" name="journals" value="b" data-price="48"> Series B: Statistical Methodology</label>
               <label class="check"><input type="checkbox" name="journals" value="c" data-price="48"> Series C: Applied Statistics</label>
             </fieldset>
-            {n("Corrected by RSS: print journals are not sold here. Membership includes free electronic access to one series, and only additional series are charged, at \u00a348 a year from 2027. The prototype no longer charges for the first series.", "REQ-187, REQ-189, REQ-198")}
+            {n("Corrected by RSS: print journals are not sold here. Membership includes free electronic access to one series, and only additional series are charged, at \u00a348 a year. The series included with membership is locked out of the paid list, so the same one cannot be bought twice.", "REQ-187, REQ-189, REQ-198")}
             <fieldset class="field"><legend>Significance magazine</legend>
-              <p class="field-hint">Included with your membership. Fellows can have print copies free of charge.</p>
+              <p class="field-hint">Included with your membership. Fellows can receive print copies free of charge.</p>
               <label class="radio-card"><input type="radio" name="significance" value="both" checked> <strong>Print and electronic</strong>Free</label>
               <label class="radio-card"><input type="radio" name="significance" value="electronic"> <strong>Electronic only</strong></label>
             </fieldset>
@@ -655,7 +660,7 @@ def join():
 
           <section class="form-success" data-complete hidden>
             <h2>Welcome to the Royal Statistical Society</h2>
-            <p>Your membership number is <strong>01234567</strong>. We have emailed your receipt and a welcome pack.</p>
+            <p>Your membership number is <strong>01234567</strong>. We have emailed your receipt and your welcome email.</p>
             <p><a class="btn" href="~/pages/myrss.html">Go to MyRSS</a></p>
             {n("Payment confirmation page and email with an HMRC-compliant receipt. The onboarding email sequence starts, varying by member type. If someone leaves mid-application, an abandoned-application email follows.", "REQ-089, REQ-149, REQ-152, REQ-087")}
           </section>
