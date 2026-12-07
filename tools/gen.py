@@ -9,7 +9,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import *  # noqa
-import pages_a, pages_b, pages_c, pages_d, pages_e, pages_f  # noqa
+import pages_a, pages_b, pages_c, pages_d, pages_e, pages_f, pages_g  # noqa
 
 
 # Contents hub: grouped by the proposed top-level navigation, so the hub doubles as the sitemap
@@ -39,6 +39,7 @@ SITEMAP = [
         ('data-science-professional.html', 'Data Science Professional', 'Same template', 'REQ-029'),
         ('accreditation.html', 'Accreditation', 'Expression of interest form, and the way into an application', 'REQ-190, REQ-191'),
         ('accreditation-apply.html', 'Apply for accreditation', 'Multi-step application with save and return and document upload', 'REQ-190, REQ-082'),
+        ('accredited-courses.html', 'Accredited degree courses', 'Listing template: accredited degrees, filterable by level', 'REQ-191, REQ-039'),
     ]),
     ('Events and training', [
         ('events-training.html', 'Events and training hub', 'Hub with pre-filtered views, conference, recordings', 'REQ-034, REQ-211, REQ-107'),
@@ -49,6 +50,8 @@ SITEMAP = [
         ('book-event.html', 'Book a free event', 'Short booking with no payment step', 'REQ-206, REQ-207'),
         ('conference.html', 'RSS Conference 2027', 'Conference landing page', 'REQ-224 to REQ-233'),
         ('submit-event.html', 'Submit a group event', 'For group officers', 'REQ-203'),
+        ('in-house-training.html', 'In-house and group training', 'Content page with an enquiry form', 'REQ-215, REQ-082'),
+        ('sponsorship.html', 'Sponsorship, exhibition and partnerships', 'Content page with a brochure, packages and an enquiry form', 'REQ-229, REQ-232'),
     ]),
     ('Get involved', [
         ('get-involved.html', 'Get involved hub', 'Groups, volunteering, honours, ambassadors', 'REQ-034'),
@@ -58,6 +61,7 @@ SITEMAP = [
         ('statistical-ambassadors.html', 'Statistical Ambassadors', 'Programme page', 'REQ-013'),
         ('statisticians-for-society.html', 'Statisticians for Society', 'Programme page with a request form', 'REQ-082'),
         ('donate.html', 'Donate', 'Gift Aid', 'REQ-090'),
+        ('officers.html', 'For section and group officers', 'Content page, with member-only parts locked', 'REQ-203, REQ-182'),
     ]),
     ('Policy and research', [
         ('policy.html', 'Policy and research, with the policy library', 'One filterable library of documents', 'REQ-252'),
@@ -71,6 +75,9 @@ SITEMAP = [
     ('Resources', [
         ('resources.html', 'Resources hub', 'Audience resource hubs', 'REQ-253'),
         ('for-journalists.html', 'For journalists', 'Audience hub example', 'REQ-253'),
+        ('for-educators.html', 'For educators', 'Audience hub', 'REQ-253, REQ-288'),
+        ('for-employers.html', 'For employers', 'Audience hub', 'REQ-253, REQ-288'),
+        ('for-policymakers.html', 'For policymakers', 'Audience hub', 'REQ-253, REQ-288'),
         ('find-an-expert.html', 'Find an expert', 'Professional Register, Consultants and Fellows directories', 'REQ-192, REQ-193, REQ-194'),
         ('jobs.html', 'Jobs', 'Listing, featured posts, advertise', 'REQ-249, REQ-088, REQ-251'),
         ('job.html', 'Job page', 'Description and Apply now', 'REQ-250'),
@@ -87,6 +94,7 @@ SITEMAP = [
         ('myrss-accreditation.html', 'Accreditation applications', 'Current and past applications for accreditation contacts', 'REQ-190'),
         ('myrss-groups.html', 'Sections and groups', 'Subscriptions and mailing lists', 'REQ-182'),
         ('myrss-preferences.html', 'Newsletters and preferences', 'Opt in and out', 'REQ-159, REQ-160'),
+        ('myrss-certificates.html', 'Certificates and proof of membership', 'Document list: certificates and a confirmation letter', 'REQ-179'),
     ]),
 ]
 
@@ -116,7 +124,7 @@ def hub():
           <option value="guest">Signed out</option>
           <option value="registered">Registered, not a member</option>
           <option value="member">Member</option>
-          <option value="lapsed">Lapsed member</option>
+          <option value="lapsed">Suspended member</option>
         </select>
       </label>
       <button type="button" class="notes-toggle" role="switch" aria-checked="false" data-notes-toggle>
@@ -301,6 +309,7 @@ if __name__ == '__main__':
     pages_d.build()
     pages_e.build()
     pages_f.build()
+    pages_g.build()
     hub()
     library()
     c = requirements()

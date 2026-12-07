@@ -364,6 +364,15 @@ def membership():
       </section>
       {n("Joining and applying for professional status stay separate journeys. RSS confirmed an applicant must already be a fellow with a MyRSS account before the application form opens to them, so there is no route into an application from here. Apply from MyRSS after joining.", "REQ-186, REQ-190")}
 
+      <!-- Rejoining, for people whose membership has ended (persona: lapsed member returning) -->
+      <section id="rejoin" class="panel surface" aria-labelledby="rejoin-title">
+        <h2 class="h4" id="rejoin-title">Rejoining the RSS</h2>
+        <p>If your membership is suspended for non-payment, you have not lost it: sign in and pay the outstanding subscription, and everything continues, including your membership number and your professional award.</p>
+        <p>If your membership ended, usually six months after it was last paid, you rejoin rather than renew. Sign in with your old account if you still have it, so we can link you back to your previous record. If you have lost access to the email address you used, tell the membership team and they will reconnect it rather than start you again.</p>
+        <p><a class="btn" href="~/pages/sign-in.html">Sign in to rejoin</a> <a href="mailto:membership@rss.org.uk">membership@rss.org.uk</a></p>
+        {n("Added for the returning member persona, whose worry is starting the wrong process, paying twice or losing the link to an old record. Renewing, paying a suspended subscription and rejoining are three different things and the site now says which is which.", "REQ-188, REQ-178, REQ-186")}
+      </section>
+
       <!-- FAQs (REQ-104) -->
       <section aria-labelledby="faqs">
         <h2 class="section-title" id="faqs">Membership FAQs</h2>

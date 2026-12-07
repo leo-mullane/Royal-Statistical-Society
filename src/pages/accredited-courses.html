@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accredited degree courses | Royal Statistical Society (prototype)</title>
+  <link rel="stylesheet" href="~/css/base.css">
+  <link rel="stylesheet" href="~/css/components.css">
+  <link rel="stylesheet" href="~/css/rss.css">
+  <link rel="stylesheet" href="~/css/theme.css">
+</head>
+<body data-section="professional-development">
+  <!-- @@include header.html -->
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><ul class="breadcrumb-list"><li class="breadcrumb-item"><a href="~/pages/home.html">Home</a></li><li class="breadcrumb-item"><a href="~/pages/professional-development.html">Professional development</a></li><li class="breadcrumb-item" aria-current="page">Accredited degree courses</li></ul></nav>
+
+      <div class="with-sidenav">
+        <nav class="sidenav" aria-label="Professional development">
+          <h2>Professional development</h2>
+          <ul>
+            <li><a href="~/pages/professional-development.html">Professional development</a></li>
+            <li><a href="~/pages/graduate-statistician.html">Graduate Statistician</a></li>
+            <li><a href="~/pages/accredited-courses.html" aria-current="page">Accredited degree courses</a></li>
+            <li><a href="~/pages/accreditation.html">Accredit a course</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h1>Accredited degree courses</h1>
+          <p class="lead">Degrees we have accredited against our academic standard. Graduating from one is the simplest route to Graduate Statistician.</p>
+          <div class="wf-note" data-note="1"><span class="wf-note-label">Behaviour</span>Added for the student personas: the undergraduate checking whether their course counts, and the university course leader looking at who else is accredited. It reuses the listing template, so each accredited course is a content item rather than a row in a document. <span class="wf-req">REQ-191, REQ-011, REQ-039</span></div>
+          <section class="panel surface">
+            <h2 class="h4">What accreditation means</h2>
+            <p>If you graduate from an accredited course, your degree meets our academic standard, so an application for Graduate Statistician does not need a module-by-module assessment. Accreditation applies to the intake years shown, so check the year you started rather than the year you graduate.</p>
+            <p><a href="~/pages/graduate-statistician.html">About Graduate Statistician</a></p>
+          </section>
+          <section data-listing data-page-size="10">
+            <form class="filter-bar" role="search">
+              <div class="field"><label for="ac-q">Search courses</label><input type="search" id="ac-q" data-filter="q" placeholder="University or course"></div>
+              <div class="field"><label for="ac-level">Level</label><select id="ac-level" data-filter="level"><option value="">Any level</option><option value="undergraduate">Undergraduate</option><option value="postgraduate">Postgraduate</option></select></div>
+              <div class="field"><label for="ac-status">Accreditation</label><select id="ac-status" data-filter="status"><option value="">Any</option><option value="full">Full</option><option value="conditional">Conditional</option></select></div>
+            </form>
+            <div class="active-filters" data-chips></div>
+            <p class="result-count" data-count aria-live="polite"></p>
+            <div><article class="list-item no-thumb" data-item data-level="undergraduate" data-status="full" data-title="BSc Statistics" data-text="University of Eastwick BSc Statistics Norwich"><div><p class="meta-row"><span class="tag">Undergraduate</span><span class="tag">Full accreditation</span><span>Norwich</span></p><h3>BSc Statistics</h3><p>University of Eastwick</p><p class="wf-meta">Accredited 2024 to 2029</p></div></article><article class="list-item no-thumb" data-item data-level="postgraduate" data-status="full" data-title="MSc Applied Statistics" data-text="University of Eastwick MSc Applied Statistics Norwich"><div><p class="meta-row"><span class="tag">Postgraduate</span><span class="tag">Full accreditation</span><span>Norwich</span></p><h3>MSc Applied Statistics</h3><p>University of Eastwick</p><p class="wf-meta">Accredited 2024 to 2029</p></div></article><article class="list-item no-thumb" data-item data-level="undergraduate" data-status="full" data-title="BSc Mathematics and Statistics" data-text="Fenwick University BSc Mathematics and Statistics Glasgow"><div><p class="meta-row"><span class="tag">Undergraduate</span><span class="tag">Full accreditation</span><span>Glasgow</span></p><h3>BSc Mathematics and Statistics</h3><p>Fenwick University</p><p class="wf-meta">Accredited 2023 to 2028</p></div></article><article class="list-item no-thumb" data-item data-level="postgraduate" data-status="conditional" data-title="MSc Data Science" data-text="Fenwick University MSc Data Science Glasgow"><div><p class="meta-row"><span class="tag">Postgraduate</span><span class="tag">Conditional accreditation</span><span>Glasgow</span></p><h3>MSc Data Science</h3><p>Fenwick University</p><p class="wf-meta">Accredited 2026 to 2031</p></div></article><article class="list-item no-thumb" data-item data-level="undergraduate" data-status="full" data-title="BSc Data Science" data-text="Northgate University BSc Data Science Leeds"><div><p class="meta-row"><span class="tag">Undergraduate</span><span class="tag">Full accreditation</span><span>Leeds</span></p><h3>BSc Data Science</h3><p>Northgate University</p><p class="wf-meta">Accredited 2025 to 2030</p></div></article><article class="list-item no-thumb" data-item data-level="postgraduate" data-status="full" data-title="MSc Medical Statistics" data-text="Northgate University MSc Medical Statistics Leeds"><div><p class="meta-row"><span class="tag">Postgraduate</span><span class="tag">Full accreditation</span><span>Leeds</span></p><h3>MSc Medical Statistics</h3><p>Northgate University</p><p class="wf-meta">Accredited 2022 to 2027</p></div></article><article class="list-item no-thumb" data-item data-level="undergraduate" data-status="full" data-title="BSc Economics and Statistics" data-text="Riverside University BSc Economics and Statistics Bristol"><div><p class="meta-row"><span class="tag">Undergraduate</span><span class="tag">Full accreditation</span><span>Bristol</span></p><h3>BSc Economics and Statistics</h3><p>Riverside University</p><p class="wf-meta">Accredited 2025 to 2030</p></div></article><article class="list-item no-thumb" data-item data-level="postgraduate" data-status="full" data-title="MSc Social Research Methods" data-text="Riverside University MSc Social Research Methods Bristol"><div><p class="meta-row"><span class="tag">Postgraduate</span><span class="tag">Full accreditation</span><span>Bristol</span></p><h3>MSc Social Research Methods</h3><p>Riverside University</p><p class="wf-meta">Accredited 2024 to 2029</p></div></article><article class="list-item no-thumb" data-item data-level="undergraduate" data-status="full" data-title="BSc Mathematics with Statistics" data-text="Harbour College BSc Mathematics with Statistics Southampton"><div><p class="meta-row"><span class="tag">Undergraduate</span><span class="tag">Full accreditation</span><span>Southampton</span></p><h3>BSc Mathematics with Statistics</h3><p>Harbour College</p><p class="wf-meta">Accredited 2023 to 2028</p></div></article><article class="list-item no-thumb" data-item data-level="postgraduate" data-status="full" data-title="MSc Statistics and Machine Learning" data-text="Kingsmoor University MSc Statistics and Machine Learning Manchester"><div><p class="meta-row"><span class="tag">Postgraduate</span><span class="tag">Full accreditation</span><span>Manchester</span></p><h3>MSc Statistics and Machine Learning</h3><p>Kingsmoor University</p><p class="wf-meta">Accredited 2026 to 2031</p></div></article><article class="list-item no-thumb" data-item data-level="undergraduate" data-status="conditional" data-title="BSc Actuarial Science" data-text="Kingsmoor University BSc Actuarial Science Manchester"><div><p class="meta-row"><span class="tag">Undergraduate</span><span class="tag">Conditional accreditation</span><span>Manchester</span></p><h3>BSc Actuarial Science</h3><p>Kingsmoor University</p><p class="wf-meta">Accredited 2026 to 2031</p></div></article><article class="list-item no-thumb" data-item data-level="postgraduate" data-status="full" data-title="MSc Biostatistics" data-text="St Aldwyn University MSc Biostatistics Cardiff"><div><p class="meta-row"><span class="tag">Postgraduate</span><span class="tag">Full accreditation</span><span>Cardiff</span></p><h3>MSc Biostatistics</h3><p>St Aldwyn University</p><p class="wf-meta">Accredited 2024 to 2029</p></div></article><article class="list-item no-thumb" data-item data-level="undergraduate" data-status="full" data-title="BSc Psychology with Statistics" data-text="St Aldwyn University BSc Psychology with Statistics Cardiff"><div><p class="meta-row"><span class="tag">Undergraduate</span><span class="tag">Full accreditation</span><span>Cardiff</span></p><h3>BSc Psychology with Statistics</h3><p>St Aldwyn University</p><p class="wf-meta">Accredited 2025 to 2030</p></div></article><article class="list-item no-thumb" data-item data-level="postgraduate" data-status="full" data-title="MSc Official Statistics" data-text="Beacon Institute MSc Official Statistics Belfast"><div><p class="meta-row"><span class="tag">Postgraduate</span><span class="tag">Full accreditation</span><span>Belfast</span></p><h3>MSc Official Statistics</h3><p>Beacon Institute</p><p class="wf-meta">Accredited 2023 to 2028</p></div></article><article class="list-item no-thumb" data-item data-level="undergraduate" data-status="full" data-title="BSc Data Analytics" data-text="Beacon Institute BSc Data Analytics Belfast"><div><p class="meta-row"><span class="tag">Undergraduate</span><span class="tag">Full accreditation</span><span>Belfast</span></p><h3>BSc Data Analytics</h3><p>Beacon Institute</p><p class="wf-meta">Accredited 2025 to 2030</p></div></article><article class="list-item no-thumb" data-item data-level="postgraduate" data-status="full" data-title="MSc Environmental Statistics" data-text="Thornbury University MSc Environmental Statistics Edinburgh"><div><p class="meta-row"><span class="tag">Postgraduate</span><span class="tag">Full accreditation</span><span>Edinburgh</span></p><h3>MSc Environmental Statistics</h3><p>Thornbury University</p><p class="wf-meta">Accredited 2022 to 2027</p></div></article></div>
+            <p class="empty-state" data-empty hidden>No accredited courses match. Try another word or level.</p>
+            <p style="text-align:center"><button class="btn btn-secondary" type="button" data-more>Show more</button></p>
+          </section>
+          <div class="wf-note query" data-note="2"><span class="wf-note-label">Open question</span>Q: Every university, course and intake year here is invented. Please send the real list, in whatever form you hold it, and confirm whether it should be editable in the CMS or fed from Dynamics. <span class="wf-req">REQ-191</span></div>
+          <section class="panel">
+            <h2 class="h4">Not on the list?</h2>
+            <p>A degree that is not accredited can still support an application; it is assessed module by module instead. Universities and course providers can apply for accreditation at any time.</p>
+            <p><a class="btn btn-secondary" href="~/pages/accreditation.html">Accredit a course</a></p>
+          </section>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- @@include footer.html -->
+  <script src="~/js/data.js"></script>
+  <script src="~/js/search-engine.js"></script>
+  <script src="~/js/wireframe.js"></script>
+  <script src="~/js/rss.js"></script>
+  <script src="~/js/search-ui.js"></script>
+</body>
+</html>

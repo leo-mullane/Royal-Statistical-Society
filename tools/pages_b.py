@@ -59,15 +59,28 @@ def pd_hub():
 
       {n("RSS's CPD tool closes to new entries on 31 December 2026 and goes offline in March 2027, so the hub has no CPD section and MyRSS has no CPD record. CPD hours still appear on course descriptions. What do holders of professional status need to do to keep it once the tool closes?", "REQ-187, REQ-213", "Open question")}
 
-      <section class="grid grid-2" aria-label="Accreditation and the register">
+      <section id="renew-registration" class="panel surface" aria-labelledby="rr-title">
+        <h2 class="h4" id="rr-title">Renewing your professional registration</h2>
+        <p>Professional status is renewed separately from your membership subscription. Paying your membership does not renew CStat, GradStat, Data Analyst or AdvDSP, and the two can fall due at different times.</p>
+        <p>You will be reminded by email before the date. Renewing confirms that you are still practising and still bound by the code of conduct, and there is a separate fee.</p>
+        <p data-show-for="member" hidden><a class="btn" href="~/pages/myrss-apply.html">Your professional status in MyRSS</a></p>
+        <p data-show-for="guest"><a href="~/pages/sign-in.html">Sign in</a> to see your registration and when it is next due.</p>
+        <p data-show-for="registered" hidden>Professional status is for members. <a href="~/pages/join.html">Become a member</a>.</p>
+        <p data-show-for="lapsed" hidden>Pay your outstanding subscription first, then renew your registration. <a href="~/pages/myrss.html#renew">Pay now</a></p>
+        {n("Added for the renew professional registration persona, whose stated fear is assuming registration is renewed when only the membership subscription has been paid. The two are separated in wording here and in MyRSS.", "REQ-190, REQ-188", "Behaviour")}
+        {n("Please confirm how professional registration renewal works: is there a fee, is it annual, is it a declaration, and what happens if someone misses it?", "REQ-190", "Open question")}
+      </section>
+
+      <section class="grid grid-3" aria-label="Accreditation and the register">
         <article class="card"><h2 class="card-title">Accreditation</h2><p class="card-text">How universities and training providers get their programmes accredited.</p><a class="card-link" href="~/pages/accreditation.html">About accreditation</a></article>
+        <article class="card"><h2 class="card-title">Accredited degree courses</h2><p class="card-text">Degrees that meet our academic standard, and what that means for GradStat.</p><a class="card-link" href="~/pages/accredited-courses.html">Browse accredited courses</a></article>
         <article class="card"><h2 class="card-title">Professional Register</h2><p class="card-text">Check whether someone holds CStat, GradStat or Data Analyst status.</p><a class="card-link" href="~/pages/find-an-expert.html">Search the register</a></article>
       </section>
 
       <!-- Training cross-promotion (REQ-220) -->
       <section aria-labelledby="pd-courses">
         <h2 class="section-title" id="pd-courses">Training courses</h2>
-        <ul class="stack">{"".join(f'<li><a href="~/pages/course.html">{e(x["title"])}</a> <span class="wf-meta">{drange(x["date"], x["end"])}, {fmt_label(x["fmt"])}, {e(x.get("level", ""))}</span></li>' for x in EVENTS if x["kind"] == "course" and x["date"] >= TODAY)}</ul>
+        <ul class="stack">{"".join(f'<li><a href="~/pages/course.html">{e(x["title"])}</a> <span class="wf-meta">{drange(x["date"], x["end"])}, {fmt_label(x["fmt"])}, {e(x.get("level", ""))}</span></li>' for x in [y for y in EVENTS if y["kind"] == "course" and y["date"] >= TODAY][:8])}</ul>
         <p><a href="~/pages/events.html?type=course">All training courses &rarr;</a></p>
         {n("Pulled from the shared tags, so the hub stays current without editing.", "REQ-220, REQ-017")}
       </section>

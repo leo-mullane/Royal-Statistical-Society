@@ -17,10 +17,10 @@ def get_involved():
         <h2 class="section-title" id="gi-groups">Sections and groups</h2>
         <div class="grid grid-3">
           <article class="card"><h3 class="card-title"><a href="~/pages/groups.html">20 sections</a></h3><p class="card-text">Organised by subject, from medical statistics to statistical computing.</p></article>
-          <article class="card"><h3 class="card-title"><a href="~/pages/groups.html?tab=local">22 local groups</a></h3><p class="card-text">Across the UK, and in the Gulf, India, Nigeria and Singapore.</p></article>
+          <article class="card"><h3 class="card-title"><a href="~/pages/groups.html?tab=local">22 local groups</a></h3><p class="card-text">Across the UK, and in the Gulf, India, Kenya, Nigeria and Singapore.</p></article>
           <article class="card"><h3 class="card-title"><a href="~/pages/groups.html?tab=sigs">Special interest groups</a></h3><p class="card-text">Smaller groups around a shared interest.</p></article>
         </div>
-        {n("RSS confirmed the groups listed on the current website are the correct set: 43 in all, of which one is a special interest group that will become a section. The RFP figures of 16 and 15 are out of date. The listing pages in this prototype carry fewer sample entries than the real counts.", "REQ-102")}
+        {n("RSS confirmed the groups listed on the current website are the correct set: 43 in all, of which one is a special interest group that will become a section. The RFP figures of 16 and 15 are out of date. The listing now carries all 43 as sample entries, 20 sections, 22 local groups and one special interest group, so the page can be judged at its real length.", "REQ-102")}
       </section>
       <section id="volunteering" aria-labelledby="gi-vol">
         <h2 class="section-title" id="gi-vol">Volunteering opportunities</h2>

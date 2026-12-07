@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>For section and group officers | Royal Statistical Society (prototype)</title>
+  <link rel="stylesheet" href="~/css/base.css">
+  <link rel="stylesheet" href="~/css/components.css">
+  <link rel="stylesheet" href="~/css/rss.css">
+  <link rel="stylesheet" href="~/css/theme.css">
+</head>
+<body data-section="get-involved">
+  <!-- @@include header.html -->
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><ul class="breadcrumb-list"><li class="breadcrumb-item"><a href="~/pages/home.html">Home</a></li><li class="breadcrumb-item"><a href="~/pages/get-involved.html">Get involved</a></li><li class="breadcrumb-item" aria-current="page">For officers</li></ul></nav>
+
+      <div class="with-sidenav">
+        <nav class="sidenav" aria-label="Get involved">
+          <h2>Get involved</h2>
+          <ul>
+            <li><a href="~/pages/get-involved.html">Get involved</a></li>
+            <li><a href="~/pages/groups.html">Sections and groups</a></li>
+            <li><a href="~/pages/officers.html" aria-current="page">For officers</a>
+              <ul><li><a href="#events">Running an event</a></li><li><a href="#money">Money</a></li><li><a href="#comms">Telling people</a></li></ul></li>
+          </ul>
+        </nav>
+        <div>
+          <h1>For section and group officers</h1>
+          <p class="lead">Everything you need to run a section, local group or special interest group, in one place.</p>
+          <div class="wf-note" data-note="1"><span class="wf-note-label">Behaviour</span>Added for the officer persona. Officers currently work out each of these by emailing staff, because the tasks are scattered across the site or not published at all. <span class="wf-req">REQ-203, REQ-182, REQ-034</span></div>
+          <section id="events" aria-labelledby="of-ev"><h2 class="section-title" id="of-ev">Running an event</h2>
+            <div class="grid grid-2">
+              <article class="card"><h3 class="card-title">Submit an event</h3><p class="card-text">Free events go on the calendar once approved. Charged events are set up by the events team.</p>
+                <p data-show-for="member" hidden><a class="card-link" href="~/pages/submit-event.html">Submit an event</a></p>
+                <p data-show-for="guest"><a href="~/pages/sign-in.html">Sign in</a> to submit an event.</p>
+                <p data-show-for="registered" hidden>Event submission is for group officers. <a href="~/pages/join.html">Become a member</a>.</p>
+                <p data-show-for="lapsed" hidden><a href="~/pages/myrss.html#renew">Renew your membership</a> to submit an event.</p></article>
+              <article class="card"><h3 class="card-title">Booking and attendance</h3><p class="card-text">Registrations for your event come through the website and into the CRM. You can see who has booked.</p><p><a class="card-link" href="~/pages/myrss-groups.html">Your groups in MyRSS</a></p></article>
+              <article class="card"><h3 class="card-title">Speakers and rooms</h3><p class="card-text">Guidance on inviting speakers, accessibility and booking a room at Errol Street.</p><p><a class="card-link" href="#">Guidance for officers (PDF)</a></p></article>
+              <article class="card"><h3 class="card-title">Recording an event</h3><p class="card-text">How to record a talk, what consent you need and where the recording is published.</p><p><a class="card-link" href="#">Recording guidance (PDF)</a></p></article>
+            </div>
+            <div class="wf-note" data-note="2"><span class="wf-note-label">Behaviour</span>The submission form is the one already in the prototype. RSS confirmed only free events can be submitted this way, because of a CRM limitation on adding prices afterwards. <span class="wf-req">REQ-203</span></div>
+          </section>
+          <section id="money" aria-labelledby="of-money"><h2 class="section-title" id="of-money">Money</h2>
+            <ul class="stack">
+              <li><a href="#">Claiming expenses</a>, including speaker travel</li>
+              <li><a href="#">Activity grants</a> for events, outreach and student prizes</li>
+              <li><a href="#">Your group budget</a> and how to see what is left</li>
+            </ul>
+          </section>
+          <section id="comms" aria-labelledby="of-comms"><h2 class="section-title" id="of-comms">Telling people</h2>
+            <div class="grid grid-2">
+              <article class="card"><h3 class="card-title">Your group newsletter</h3><p class="card-text">Officers in the newsletter group can write and send to their own subscribers.</p><p><a class="card-link" href="~/pages/myrss-groups.html">Manage your group</a></p></article>
+              <article class="card"><h3 class="card-title">Group news</h3><p class="card-text">Publish news from your group. It appears on your group page and can be featured on the home page.</p><p><a class="card-link" href="~/pages/news.html?type=group">Section and group news</a></p></article>
+            </div>
+            <div class="wf-note" data-note="3"><span class="wf-note-label">Integration</span>Newsletter sending by volunteers is a restricted role: officers can send to their own subscribers and cannot see or download member contact data. Where that sits depends on the newsletter platform decision. <span class="wf-req">REQ-158, REQ-161, REQ-110</span></div>
+          </section>
+          <section class="panel surface">
+            <h2 class="h4">Committee papers and handbooks</h2>
+            <p data-show-for="member" hidden>Officer handbooks, templates and past papers are in the information centre.</p>
+            <p data-show-for="member" hidden><a class="btn" href="~/pages/myrss-documents.html">Open the information centre</a></p>
+            <p data-show-for="guest">These documents are for signed-in members. <a href="~/pages/sign-in.html">Sign in</a>.</p>
+            <p data-show-for="registered" hidden>These documents are for members. <a href="~/pages/join.html">Become a member</a>.</p>
+            <p data-show-for="lapsed" hidden>These documents are for members in good standing. <a href="~/pages/myrss.html#renew">Renew your membership</a>.</p>
+          </section>
+          <div class="wf-note query" data-note="4"><span class="wf-note-label">Open question</span>Q: Who should see this page? It is published openly at the moment so officers can find it, with the member-only parts locked. Tell us if the whole page should be behind sign-in. <span class="wf-req">REQ-178, REQ-185</span></div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- @@include footer.html -->
+  <script src="~/js/data.js"></script>
+  <script src="~/js/search-engine.js"></script>
+  <script src="~/js/wireframe.js"></script>
+  <script src="~/js/rss.js"></script>
+  <script src="~/js/search-ui.js"></script>
+</body>
+</html>

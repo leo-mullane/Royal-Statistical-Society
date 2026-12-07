@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>In-house and group training | Royal Statistical Society (prototype)</title>
+  <link rel="stylesheet" href="~/css/base.css">
+  <link rel="stylesheet" href="~/css/components.css">
+  <link rel="stylesheet" href="~/css/rss.css">
+  <link rel="stylesheet" href="~/css/theme.css">
+</head>
+<body data-section="events-training">
+  <!-- @@include header.html -->
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><ul class="breadcrumb-list"><li class="breadcrumb-item"><a href="~/pages/home.html">Home</a></li><li class="breadcrumb-item"><a href="~/pages/events-training.html">Events and training</a></li><li class="breadcrumb-item" aria-current="page">In-house and group training</li></ul></nav>
+
+      <div class="with-sidenav">
+        <nav class="sidenav" aria-label="Events and training">
+          <h2>Events and training</h2>
+          <ul>
+            <li><a href="~/pages/events-training.html">Events and training</a></li>
+            <li><a href="~/pages/events.html?type=course">Training courses</a></li>
+            <li><a href="~/pages/in-house-training.html" aria-current="page">In-house and group training</a>
+              <ul><li><a href="#group">Group booking</a></li><li><a href="#enquiry">Enquire</a></li></ul></li>
+            <li><a href="~/pages/conference.html">RSS Conference 2027</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h1>In-house and group training</h1>
+          <p class="lead">Train several people at once, either on one of our public courses or with a course delivered to your team.</p>
+          <div class="wf-note" data-note="1"><span class="wf-note-label">Behaviour</span>Added for the training personas: a team manager booking three people onto a public course, and a learning and development manager buying a course for a department. Both currently email the training team because the website does not explain how either works. <span class="wf-req">REQ-213, REQ-215</span></div>
+          <section id="group" aria-labelledby="g-title">
+            <h2 class="section-title" id="g-title">Booking several places on a public course</h2>
+            <p>You can book more than one delegate in a single booking. Add the names and any dietary or access requirements for each person as you go, and pay once.</p>
+            <p>Group discounts apply to the non-member rate: 10 per cent for three to five people, 15 per cent for six to eight, and 20 per cent for nine or more. The discount is applied at the basket.</p>
+            <p>If you are booking on behalf of colleagues, you do not need an account for each of them, only your own.</p>
+            <p><a class="btn" href="~/pages/events.html?type=course">Find a course</a></p>
+            <div class="wf-note" data-note="2"><span class="wf-note-label">Behaviour</span>This is the existing booking journey, which already supports booking for other people. The page exists because nothing on the site said so, which is why these bookings arrive by email. <span class="wf-req">REQ-215, REQ-216</span></div>
+            <div class="wf-note query" data-note="3"><span class="wf-note-label">Open question</span>Q: Please confirm the group discount rates and the point at which they apply, and whether a group booker needs a MyRSS account for each delegate or only for themselves. <span class="wf-req">REQ-215, REQ-216</span></div>
+          </section>
+          <section aria-labelledby="ih-title">
+            <h2 class="section-title" id="ih-title">A course delivered to your team</h2>
+            <p>Any of our public courses can be run for your organisation, at your offices or online. We can also adapt the material to your own data and your own examples.</p>
+            <div class="grid grid-3">
+              <article class="card"><h3 class="card-title">As it stands</h3><p class="card-text">One of our scheduled courses, delivered privately to your team.</p></article>
+              <article class="card"><h3 class="card-title">Adapted</h3><p class="card-text">The same course, using your data and the questions your team actually faces.</p></article>
+              <article class="card"><h3 class="card-title">Built for you</h3><p class="card-text">A new course designed around a specific need, scoped with you first.</p></article>
+            </div>
+            <p>Pricing depends on the course, the number of delegates and how much adaptation is involved. We will send a quotation.</p>
+          </section>
+          <section id="enquiry" class="panel surface" aria-labelledby="enq-title">
+            <h2 class="h4" id="enq-title">Enquire about in-house training</h2>
+            <form data-validate novalidate>
+              <div class="field-row">
+                <div class="field"><label for="ih-name">Your name</label><input type="text" id="ih-name" name="name" required></div>
+                <div class="field"><label for="ih-org">Organisation</label><input type="text" id="ih-org" name="org" required></div>
+              </div>
+              <div class="field"><label for="ih-email">Email address</label><input type="email" id="ih-email" name="email" required data-error="Enter an email address in the correct format, like name@example.com"></div>
+              <div class="field"><label for="ih-course">Which course are you interested in?</label>
+                <select id="ih-course" name="course">
+                  <option value="">Not sure yet</option>
+                  <option>Basic statistics</option>
+                  <option>Introduction to R</option>
+                  <option>Statistics with Python</option>
+                  <option>Survey design and analysis</option>
+                  <option>Regression modelling</option>
+                  <option>Communicating statistics to non-specialists</option>
+                  <option>Something else</option>
+                </select></div>
+              <div class="field-row">
+                <div class="field"><label for="ih-people">Roughly how many people?</label><input type="number" id="ih-people" name="people" min="1" max="500"></div>
+                <div class="field"><label for="ih-when">When would you like it?</label><input type="text" id="ih-when" name="when" placeholder="For example, spring 2027"></div>
+              </div>
+              <div class="field"><label for="ih-detail">What do you want the team to be able to do afterwards?</label><textarea id="ih-detail" name="detail" rows="4"></textarea></div>
+              <button class="btn" type="submit">Send enquiry</button>
+              <p class="form-success" hidden>Thank you. The training team will reply within three working days with options and a quotation.</p>
+            </form>
+            <div class="wf-note" data-note="4"><span class="wf-note-label">CMS</span>The same enquiry form pattern used for conference sponsorship, built in the form builder rather than coded. <span class="wf-req">REQ-082, REQ-083</span></div>
+          </section>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- @@include footer.html -->
+  <script src="~/js/data.js"></script>
+  <script src="~/js/search-engine.js"></script>
+  <script src="~/js/wireframe.js"></script>
+  <script src="~/js/rss.js"></script>
+  <script src="~/js/search-ui.js"></script>
+</body>
+</html>

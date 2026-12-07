@@ -15,12 +15,17 @@ def resources():
       </section>
       {n("Resources hub with audience hubs for journalists, educators and the public, and Find an expert.", "REQ-034, REQ-253")}
       <section class="grid grid-3" aria-label="Audience resources">
-        <article class="card" id="students"><h2 class="card-title">Students and early career</h2><p class="card-text">e-Student membership, the Young Statisticians Section, careers advice and accredited degrees.</p><a class="card-link" href="#">Resources for students</a></article>
-        <article class="card" id="educators"><h2 class="card-title">Educators</h2><p class="card-text">Teaching resources, the schools lecture and accreditation for universities.</p><a class="card-link" href="#">Resources for educators</a></article>
+        <article class="card" id="students"><h2 class="card-title">Students and early career</h2><p class="card-text">e-Student membership, the Young Statisticians Section, careers advice and accredited degrees.</p><a class="card-link" href="~/pages/accredited-courses.html">Accredited degrees and student resources</a></article>
+        <article class="card" id="educators"><h2 class="card-title">Educators</h2><p class="card-text">Teaching resources, the schools lecture and accreditation for universities.</p><a class="card-link" href="~/pages/for-educators.html">Resources for educators</a></article>
         <article class="card"><h2 class="card-title">Journalists</h2><p class="card-text">Press office, experts for comment and guides to reporting numbers.</p><a class="card-link" href="~/pages/for-journalists.html">Resources for journalists</a></article>
-        <article class="card" id="public"><h2 class="card-title">The public</h2><p class="card-text">Explainers on the statistics in the news, and how to spot a misleading claim.</p><a class="card-link" href="#">Understanding statistics</a></article>
-        <article class="card"><h2 class="card-title">Employers</h2><p class="card-text">Verify a professional qualification, hire a consultant or advertise a job.</p><a class="card-link" href="~/pages/find-an-expert.html">Find an expert</a></article>
+        <article class="card" id="public"><h2 class="card-title">The public</h2><p class="card-text">Explainers on the statistics in the news, and how to spot a misleading claim.</p><a class="card-link" href="~/pages/campaign.html">Understanding statistics</a></article>
+        <article class="card"><h2 class="card-title">Employers</h2><p class="card-text">Train a team, verify a professional qualification, hire a consultant or advertise a job.</p><a class="card-link" href="~/pages/for-employers.html">Resources for employers</a></article>
         <article class="card"><h2 class="card-title">Jobs and careers</h2><p class="card-text">Vacancies in statistics and data science, and career profiles.</p><a class="card-link" href="~/pages/jobs.html">Browse jobs</a></article>
+      </section>
+      <section class="grid grid-3" aria-label="More resources">
+        <article class="card"><h2 class="card-title">Policymakers</h2><p class="card-text">Briefings, evidence and how to ask the Society for statistical advice.</p><a class="card-link" href="~/pages/for-policymakers.html">Resources for policymakers</a></article>
+        <article class="card" id="allstat"><h2 class="card-title">Allstat mailing list</h2><p class="card-text">The UK-based mailing list for the statistical community, run by the Society. Open to anyone working with statistics.</p><a class="card-link" href="#">Join Allstat</a></article>
+        <article class="card"><h2 class="card-title">Section and group officers</h2><p class="card-text">Running an event, claiming expenses, newsletters and grants.</p><a class="card-link" href="~/pages/officers.html">For officers</a></article>
       </section>
       <section class="panel surface">
         <h2>Information centre</h2>
@@ -43,7 +48,7 @@ def journalists():
           {n("An audience resource hub, built from the same components as other hubs.", "REQ-253, REQ-034")}
           <section aria-labelledby="pr"><h2 class="section-title" id="pr">Latest press releases</h2>
             {"".join(f'<div class="list-item no-thumb"><div><h3><a href="~/pages/article.html">{e(x["title"])}</a></h3><p class="meta-row"><span>{d(x["date"])}</span></p></div></div>' for x in press)}
-            <p><a href="~/pages/news.html?type=press">All press releases &rarr;</a></p></section>
+            <p><a href="~/pages/news.html?type=news">All news &rarr;</a></p></section>
           <section aria-labelledby="guides"><h2 class="section-title" id="guides">Guides to reporting statistics</h2>
             <ul class="stack"><li><a href="~/pages/policy.html">Briefing: understanding excess deaths</a></li><li><a href="#">A journalist's guide to risk</a></li><li><a href="#">Ten questions to ask of any statistic</a></li></ul></section>
         </div>
@@ -341,7 +346,8 @@ def sign_in():
 def myrss_shell(current, inner, n, title):
     links = [('myrss.html', 'Dashboard'), ('myrss-profile.html', 'Profile and directory listings'), ('myrss-bookings.html', 'My events and training'),
              ('myrss-payments.html', 'Payments and receipts'), ('myrss-groups.html', 'Sections and groups'), ('myrss-preferences.html', 'Newsletters and preferences'),
-             ('myrss-discounts.html', 'Member discounts'), ('myrss-updates.html', 'Member Update')]
+             ('myrss-discounts.html', 'Member discounts'), ('myrss-updates.html', 'Member Update'),
+             ('myrss-certificates.html', 'Certificates and proof of membership')]
     cur = ' aria-current="page"'
     lis = ''.join(f'<li><a href="~/pages/{f}"{cur if f == current else ""}>{e(t)}</a></li>' for f, t in links)
     scur = cur if current == 'myrss-apply.html' else ''

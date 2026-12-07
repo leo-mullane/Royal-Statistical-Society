@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sponsorship, exhibition and partnerships | Royal Statistical Society (prototype)</title>
+  <link rel="stylesheet" href="~/css/base.css">
+  <link rel="stylesheet" href="~/css/components.css">
+  <link rel="stylesheet" href="~/css/rss.css">
+  <link rel="stylesheet" href="~/css/theme.css">
+</head>
+<body data-section="events-training">
+  <!-- @@include header.html -->
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><ul class="breadcrumb-list"><li class="breadcrumb-item"><a href="~/pages/home.html">Home</a></li><li class="breadcrumb-item"><a href="~/pages/events-training.html">Events and training</a></li><li class="breadcrumb-item" aria-current="page">Sponsorship and exhibition</li></ul></nav>
+
+      <div class="with-sidenav">
+        <nav class="sidenav" aria-label="Events and training">
+          <h2>Events and training</h2>
+          <ul>
+            <li><a href="~/pages/events-training.html">Events and training</a></li>
+            <li><a href="~/pages/conference.html">RSS Conference 2027</a></li>
+            <li><a href="~/pages/sponsorship.html" aria-current="page">Sponsorship and exhibition</a>
+              <ul><li><a href="#packages">Packages</a></li><li><a href="#media">Media partnerships</a></li><li><a href="#enquiry">Enquire</a></li></ul></li>
+          </ul>
+        </nav>
+        <div>
+          <h1>Sponsorship, exhibition and partnerships</h1>
+          <p class="lead">Reach 1,200 statisticians and data professionals at RSS Conference, and work with us through the year.</p>
+          <div class="wf-note" data-note="1"><span class="wf-note-label">Behaviour</span>Added for the commercial personas: the sponsor or exhibitor and the media partner, both of whom arrive cold and need the brochure, the packages and a way to ask. The conference page keeps its sponsors and exhibitors section and links here. <span class="wf-req">REQ-229, REQ-232</span></div>
+          <section class="content-highlight">
+            <div class="wf-placeholder ratio-16-9">Image or video 16:9</div>
+            <div>
+              <h2>Conference 2027, Edinburgh</h2>
+              <p>Four days, around 1,200 delegates, and an exhibition hall at the centre of the programme.</p>
+              <p><a class="btn" href="#">Download the sponsorship and exhibition brochure (PDF)</a></p>
+            </div>
+          </section>
+          <div class="wf-note" data-note="2"><span class="wf-note-label">CMS</span>The media slot takes an image or a video, so the sponsorship film RSS mentioned sits in the same block with a transcript. <span class="wf-req">REQ-013, REQ-049</span></div>
+          <section id="packages" aria-labelledby="pk-title">
+            <h2 class="section-title" id="pk-title">What is available</h2>
+            <div class="table-wrap"><table class="data-table">
+              <caption class="visually-hidden">Sponsorship and exhibition packages</caption>
+              <thead><tr><th scope="col">Package</th><th scope="col">What it includes</th><th scope="col">Indicative cost</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Principal sponsor</th><td>Named association with the conference, plenary branding, a large stand and six delegate places.</td><td>On application</td></tr>
+                <tr><th scope="row">Session sponsor</th><td>Branding on one stream, a stand and two delegate places.</td><td>On application</td></tr>
+                <tr><th scope="row">Exhibition stand</th><td>A stand in the exhibition hall, with two exhibitor passes and a listing in the programme.</td><td>On application</td></tr>
+                <tr><th scope="row">Recruitment stand</th><td>A smaller stand for employers recruiting, with a listing on the jobs board.</td><td>On application</td></tr>
+              </tbody>
+            </table></div>
+            <p class="wf-meta">Prices are confirmed in the brochure. Packages can be combined.</p>
+            <div class="wf-note query" data-note="3"><span class="wf-note-label">Open question</span>Q: Please send the real packages and prices for 2027. The rows here are placeholders so the table can be judged. <span class="wf-req">REQ-229</span></div>
+          </section>
+          <section id="media" aria-labelledby="md-title">
+            <h2 class="section-title" id="md-title">Media partnerships</h2>
+            <p>We work with publishers, event organisers and professional bodies on cross-promotion: a listing in each other's newsletters, a discount for each other's audiences, or a shared session at the conference.</p>
+            <p>Media partnerships are agreed case by case. Tell us what you have in mind using the form below.</p>
+          </section>
+          <section aria-labelledby="ad-title">
+            <h2 class="section-title" id="ad-title">Advertising</h2>
+            <div class="grid grid-2">
+              <article class="card"><h3 class="card-title">Jobs board</h3><p class="card-text">Standard and featured job adverts, with a listing in the monthly newsletter.</p><p><a class="card-link" href="~/pages/post-job.html">Advertise a job</a></p></article>
+              <article class="card"><h3 class="card-title">Newsletters and Significance</h3><p class="card-text">Advertising in our newsletters and in the magazine.</p><p><a class="card-link" href="~/pages/about.html#advertise">Advertise with us</a></p></article>
+            </div>
+          </section>
+          <section id="enquiry" class="panel surface" aria-labelledby="se-title">
+            <h2 class="h4" id="se-title">Sponsorship and partnership enquiry</h2>
+            <form data-validate novalidate>
+              <div class="field-row">
+                <div class="field"><label for="sp-name">Your name</label><input type="text" id="sp-name" name="name" required></div>
+                <div class="field"><label for="sp-org">Organisation</label><input type="text" id="sp-org" name="org" required></div>
+              </div>
+              <div class="field"><label for="sp-email">Email address</label><input type="email" id="sp-email" name="email" required data-error="Enter an email address in the correct format, like name@example.com"></div>
+              <div class="field"><label for="sp-type">What are you interested in?</label>
+                <select id="sp-type" name="type" required data-error="Choose what you are interested in">
+                  <option value="">Choose one</option>
+                  <option>Conference sponsorship</option>
+                  <option>Exhibition stand</option>
+                  <option>Recruitment stand</option>
+                  <option>Media partnership</option>
+                  <option>Advertising</option>
+                  <option>Something else</option>
+                </select></div>
+              <div class="field"><label for="sp-detail">Tell us a little about what you have in mind</label><textarea id="sp-detail" name="detail" rows="4"></textarea></div>
+              <button class="btn" type="submit">Send enquiry</button>
+              <p class="form-success" hidden>Thank you. The commercial team will reply within three working days.</p>
+            </form>
+            <div class="wf-note" data-note="4"><span class="wf-note-label">CMS</span>The same enquiry form pattern as in-house training. Submissions go to the commercial team, with spam protection. <span class="wf-req">REQ-082, REQ-085</span></div>
+          </section>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- @@include footer.html -->
+  <script src="~/js/data.js"></script>
+  <script src="~/js/search-engine.js"></script>
+  <script src="~/js/wireframe.js"></script>
+  <script src="~/js/rss.js"></script>
+  <script src="~/js/search-ui.js"></script>
+</body>
+</html>

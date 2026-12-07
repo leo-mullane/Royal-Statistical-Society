@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Certificates and proof of membership | Royal Statistical Society (prototype)</title>
+  <link rel="stylesheet" href="~/css/base.css">
+  <link rel="stylesheet" href="~/css/components.css">
+  <link rel="stylesheet" href="~/css/rss.css">
+  <link rel="stylesheet" href="~/css/theme.css">
+</head>
+<body data-section="">
+  <!-- @@include header.html -->
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><ul class="breadcrumb-list"><li class="breadcrumb-item"><a href="~/pages/home.html">Home</a></li><li class="breadcrumb-item"><a href="~/pages/myrss.html">MyRSS</a></li><li class="breadcrumb-item" aria-current="page">Certificates and proof of membership</li></ul></nav>
+
+      <div data-show-for="guest" class="locked">
+        <h1>MyRSS</h1>
+        <p>Sign in to manage your membership, bookings, payments and preferences.</p>
+        <p><a class="btn" href="~/pages/sign-in.html">Sign in</a> <a href="~/pages/sign-in.html">Create an account</a></p>
+        <div class="wf-note" data-note="4"><span class="wf-note-label">Behaviour</span>Signed-out visitors see what MyRSS is and how to get in, rather than being redirected. Use View as in the dark bar to see the signed-in versions. <span class="wf-req">REQ-178, REQ-280</span></div>
+      </div>
+      <div class="myrss-layout" data-show-for="registered member lapsed" hidden>
+        <nav class="sidenav" aria-label="MyRSS">
+          <h2>MyRSS</h2>
+          <ul><li><a href="~/pages/myrss.html">Dashboard</a></li><li><a href="~/pages/myrss-profile.html">Profile and directory listings</a></li><li><a href="~/pages/myrss-bookings.html">My events and training</a></li><li><a href="~/pages/myrss-payments.html">Payments and receipts</a></li><li><a href="~/pages/myrss-groups.html">Sections and groups</a></li><li><a href="~/pages/myrss-preferences.html">Newsletters and preferences</a></li><li><a href="~/pages/myrss-discounts.html">Member discounts</a></li><li><a href="~/pages/myrss-updates.html">Member Update</a></li><li><a href="~/pages/myrss-certificates.html" aria-current="page">Certificates and proof of membership</a></li><li data-show-for="member lapsed" hidden><a href="~/pages/myrss-apply.html">Professional award applications</a></li><li data-show-for="registered" hidden><a href="~/pages/myrss-accreditation.html">Accreditation applications</a></li><li><a href="~/pages/home.html" data-sign-out>Sign out</a></li></ul>
+        </nav>
+        <div>
+          <h1>Certificates and proof of membership</h1>
+
+          <p class="lead">Download proof of your membership and your professional award certificates.</p>
+          <div class="wf-note" data-note="1"><span class="wf-note-label">Behaviour</span>Added for the certificates and proof of membership persona, who needs evidence for an HR portal and currently emails the membership team for it. It reuses the document listing already used by the information centre. <span class="wf-req">REQ-179, REQ-173</span></div>
+          <section class="panel">
+            <h2 class="h4">Your membership</h2>
+            <dl class="summary-list">
+              <dt>Grade</dt><dd data-show-for="member">Fellow</dd><dd data-show-for="lapsed" hidden>Fellow, suspended</dd>
+              <dt>Membership number</dt><dd>01234567</dd>
+              <dt>Member since</dt><dd>14 March 2019</dd>
+              <dt>Paid until</dt><dd data-show-for="member">31 December 2027</dd><dd data-show-for="lapsed" hidden>30 June 2026</dd>
+            </dl>
+          </section>
+          <section aria-labelledby="cert-list">
+            <h2 class="section-title" id="cert-list">Documents</h2>
+            <div data-show-for="member">
+              <article class="list-item no-thumb"><div><p class="meta-row"><span class="tag">PDF</span><span>180 KB</span></p>
+                <h3>Membership certificate 2027</h3><p>Your certificate for the current membership year.</p></div>
+                <div class="list-actions"><a class="btn btn-small" href="#">Download</a></div></article>
+              <article class="list-item no-thumb"><div><p class="meta-row"><span class="tag">PDF</span><span>120 KB</span></p>
+                <h3>Letter confirming membership</h3><p>A dated letter confirming your grade and membership number, for an employer or a visa application.</p></div>
+                <div class="list-actions"><a class="btn btn-small" href="#">Download</a></div></article>
+              <article class="list-item no-thumb"><div><p class="meta-row"><span class="tag">PDF</span><span>210 KB</span></p>
+                <h3>Chartered Statistician certificate</h3><p>Awarded 3 March 2024.</p></div>
+                <div class="list-actions"><a class="btn btn-small" href="#">Download</a></div></article>
+              <article class="list-item no-thumb"><div><p class="meta-row"><span class="tag">PDF</span><span>95 KB</span></p>
+                <h3>Training certificate: Introduction to R</h3><p>Completed 30 September 2026, 12 CPD hours.</p></div>
+                <div class="list-actions"><a class="btn btn-small" href="#">Download</a></div></article>
+            </div>
+            <div data-show-for="lapsed" hidden class="locked">
+              <h3>Your documents are not available while your membership is suspended</h3>
+              <p>Pay your outstanding subscription and your certificates and confirmation letter become available again.</p>
+              <p><a class="btn" href="~/pages/myrss.html#renew">Pay now</a></p>
+            </div>
+            <div data-show-for="registered" hidden class="locked">
+              <h3>For members</h3>
+              <p>Certificates and proof of membership are available to members. <a href="~/pages/join.html">Become a member</a>.</p>
+            </div>
+          </section>
+          <div class="wf-note" data-note="2"><span class="wf-note-label">Integration</span>Documents are generated with the member\u2019s current details at the point of download, so a letter is always dated and accurate rather than a file stored from last year. <span class="wf-req">REQ-179, REQ-154</span></div>
+          <div class="wf-note query" data-note="3"><span class="wf-note-label">Open question</span>Q: Where are membership certificates and confirmation letters produced today, and does the template change year to year? We also need to know whether a suspended member should still be able to download a letter. <span class="wf-req">REQ-179, REQ-188</span></div>
+
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- @@include footer.html -->
+  <script src="~/js/data.js"></script>
+  <script src="~/js/search-engine.js"></script>
+  <script src="~/js/wireframe.js"></script>
+  <script src="~/js/rss.js"></script>
+  <script src="~/js/search-ui.js"></script>
+</body>
+</html>

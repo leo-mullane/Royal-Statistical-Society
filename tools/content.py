@@ -283,3 +283,27 @@ PAGES = [
     dict(title='Renew your membership', url='myrss.html#renew', path='MyRSS', topics=[], aud=['professionals'],
          summary='Renew online by card or Direct Debit. Sign in to MyRSS to see your renewal fee.', kw='renew renewal subscription myrss'),
 ]
+
+# ---------------------------------------------------------------------------
+# Additional sample content for user testing. Kept in its own module so the
+# original hand-written set stays readable. See content_more.py.
+from content_more import (MORE_EVENTS, MORE_NEWS, MORE_POLICY, MORE_JOBS,
+                          MORE_GROUPS, MORE_EXPERTS, MORE_PAGES)
+
+EVENTS += MORE_EVENTS
+NEWS += MORE_NEWS
+POLICY += MORE_POLICY
+JOBS += MORE_JOBS
+GROUPS += MORE_GROUPS
+EXPERTS += MORE_EXPERTS
+PAGES += MORE_PAGES
+
+EVENTS.sort(key=lambda x: x['date'])
+NEWS.sort(key=lambda x: x['date'], reverse=True)
+POLICY.sort(key=lambda x: x['date'], reverse=True)
+JOBS.sort(key=lambda x: x['closes'])
+
+_ids = [x['id'] for x in EVENTS] + [x['id'] for x in NEWS] + [x['id'] for x in POLICY] \
+     + [x['id'] for x in JOBS] + [x['id'] for x in GROUPS] + [x['id'] for x in EXPERTS]
+assert len(_ids) == len(set(_ids)), 'duplicate content id: ' + \
+    ', '.join(sorted({i for i in _ids if _ids.count(i) > 1}))
