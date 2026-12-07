@@ -21,7 +21,7 @@
           <option value="guest">Signed out</option>
           <option value="registered">Registered, not a member</option>
           <option value="member">Member</option>
-          <option value="lapsed">Lapsed member</option>
+          <option value="lapsed">Suspended member</option>
         </select>
       </label>
       <button type="button" class="notes-toggle" role="switch" aria-checked="false" data-notes-toggle>
@@ -230,7 +230,7 @@
                 <div class="mega-cols">
                   <ul>
                     <li><a href="../pages/news.html">News</a></li>
-                    <li><a href="../pages/news.html?type=press">Press releases</a></li>
+                    <li><a href="../pages/news.html?type=group">Section and group news</a></li>
                     <li><a href="../pages/news.html?type=callout">Member callouts</a></li>
                   </ul>
                   <ul>
@@ -277,6 +277,10 @@
                   <p class="wf-meta">Editor-chosen promo slot</p>
                 </div>
               </div>
+            </li>
+
+            <li class="nav-item" data-section="jobs">
+              <a class="nav-link" href="../pages/jobs.html">Jobs</a>
             </li>
 
             <li class="nav-item" data-section="about">
@@ -348,6 +352,7 @@
       <div class="wf-note" data-note="S1"><span class="wf-note-label">Behaviour</span>Suggestions start at two characters, in a set order: topics, sections and groups first, then experts, then pages, events and documents. They match the start of a word, understand synonyms (try "ml" or "gradstat") and always end with "Search everything". Arrow keys, Enter and Escape work. <span class="wf-req">REQ-037, REQ-043, REQ-041</span></div>
       <div class="wf-note" data-note="S2"><span class="wf-note-label">CMS</span>Suggested searches are curated by editors, informed by search analytics (click-through, not raw query counts), with a review and override screen. Never automatic, and never the names of people. <span class="wf-req">REQ-117</span></div>
       <div class="wf-note" data-note="S3"><span class="wf-note-label">Behaviour</span>The search boxes in the Events and training and Resources menus are section searches: the same search, with a scope applied that shows as a chip and can be removed to search the whole site. <span class="wf-req">REQ-037, REQ-038</span></div>
+      <div class="wf-note" data-note="S4"><span class="wf-note-label">Behaviour</span>Jobs and careers is now a top-level entry, which RSS agreed: it draws search traffic and paying advertisers, and it was hard to find under Resources. Resources keeps a link to it. It is a plain link rather than a menu, because there is one page behind it. <span class="wf-req">REQ-088, REQ-029, REQ-036</span></div>
     </div>
   </div>
 
@@ -360,7 +365,7 @@
         <div>
           <h1>Advertise a job</h1>
           <p class="lead">Reach 10,000 statisticians and data scientists. Adverts run for 30 days.</p>
-          <form class="form-step" data-validate data-pay-for="job" data-pay-desc="Job advert" novalidate>
+          <form class="form-step" data-validate novalidate>
             <fieldset class="field"><legend>Advert type</legend>
               <label class="radio-card"><input type="radio" name="tier" value="standard" data-price="250" required data-error="Choose an advert type"> <strong>Standard</strong>Listed for 30 days. £250</label>
               <label class="radio-card"><input type="radio" name="tier" value="featured" data-price="450"> <strong>Featured</strong>Top of the list, with your logo, and in the monthly newsletter. £450</label>
@@ -377,12 +382,15 @@
             <div class="field"><label for="pj-desc">Description</label><textarea id="pj-desc" name="desc" rows="6" required></textarea></div>
             <div class="field"><label for="pj-url">Link to apply</label><input type="url" id="pj-url" name="url" required></div>
             <div class="field"><label for="pj-logo">Logo (optional, featured adverts)</label><input type="file" id="pj-logo" name="logo" accept=".jpg,.png"></div>
-            <p>Total: <strong data-total>£0</strong> (plus VAT)</p>
-            <button class="btn" type="submit">Continue to payment</button>
+            <p>Total: <strong data-total>£0</strong> (plus VAT). We will invoice you once the advert is live.</p>
+            <button class="btn" type="submit">Send your advert</button>
+            <p class="form-success" hidden>Thank you. The advertising team will be in touch to confirm the wording and the price, publish the advert and raise your invoice.</p>
           </form>
-          <div class="wf-note" data-note="1"><span class="wf-note-label">Behaviour</span>Employers submit and pay online; staff review before the advert is published. It unpublishes itself on the closing date. Prices are placeholders. <span class="wf-req">REQ-088, REQ-095</span></div>
+          <div class="wf-note" data-note="1"><span class="wf-note-label">Behaviour</span>Corrected after RSS's answer: employers do not pay online today. They email the advertising team with the type of advert they want, RSS posts it, and the employer pays on invoice. The form replaces the email, so the details arrive in a usable shape, but it ends in a submission rather than a payment and the invoice is raised in Dynamics afterwards. <span class="wf-req">REQ-088, REQ-095, REQ-152</span></div>
+          <div class="wf-note" data-note="2"><span class="wf-note-label">Proposed</span>Our recommendation was self-service with payment at the point of submission, which RSS has not taken. It is still the thing that would remove most of the handling, so it is worth revisiting once the new site is live. The prototype follows RSS's current process. <span class="wf-req">REQ-095</span></div>
+          <div class="wf-note query" data-note="3"><span class="wf-note-label">Open question</span>Q: Who approves an advert before it is published, and what is the agreed turnaround? The advert unpublishes itself on the closing date either way. <span class="wf-req">REQ-088, REQ-016</span></div>
         </div>
-        <aside class="panel surface"><h2 class="h4">Need an invoice?</h2><p>Recruitment agencies and employers with an account can pay by invoice. <a href="../pages/about.html#contact">Contact us</a>.</p></aside>
+        <aside class="panel surface"><h2 class="h4">How it works</h2><p>Send us your advert using this form, or email <a href="mailto:advertising@rss.org.uk">advertising@rss.org.uk</a>. We check it, publish it and invoice you. Adverts run for 30 days and come down on the closing date.</p></aside>
       </div>
 
     </div>

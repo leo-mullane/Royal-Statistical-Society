@@ -21,7 +21,7 @@
           <option value="guest">Signed out</option>
           <option value="registered">Registered, not a member</option>
           <option value="member">Member</option>
-          <option value="lapsed">Lapsed member</option>
+          <option value="lapsed">Suspended member</option>
         </select>
       </label>
       <button type="button" class="notes-toggle" role="switch" aria-checked="false" data-notes-toggle>
@@ -230,7 +230,7 @@
                 <div class="mega-cols">
                   <ul>
                     <li><a href="../pages/news.html">News</a></li>
-                    <li><a href="../pages/news.html?type=press">Press releases</a></li>
+                    <li><a href="../pages/news.html?type=group">Section and group news</a></li>
                     <li><a href="../pages/news.html?type=callout">Member callouts</a></li>
                   </ul>
                   <ul>
@@ -277,6 +277,10 @@
                   <p class="wf-meta">Editor-chosen promo slot</p>
                 </div>
               </div>
+            </li>
+
+            <li class="nav-item" data-section="jobs">
+              <a class="nav-link" href="../pages/jobs.html">Jobs</a>
             </li>
 
             <li class="nav-item" data-section="about">
@@ -348,6 +352,7 @@
       <div class="wf-note" data-note="S1"><span class="wf-note-label">Behaviour</span>Suggestions start at two characters, in a set order: topics, sections and groups first, then experts, then pages, events and documents. They match the start of a word, understand synonyms (try "ml" or "gradstat") and always end with "Search everything". Arrow keys, Enter and Escape work. <span class="wf-req">REQ-037, REQ-043, REQ-041</span></div>
       <div class="wf-note" data-note="S2"><span class="wf-note-label">CMS</span>Suggested searches are curated by editors, informed by search analytics (click-through, not raw query counts), with a review and override screen. Never automatic, and never the names of people. <span class="wf-req">REQ-117</span></div>
       <div class="wf-note" data-note="S3"><span class="wf-note-label">Behaviour</span>The search boxes in the Events and training and Resources menus are section searches: the same search, with a scope applied that shows as a chip and can be removed to search the whole site. <span class="wf-req">REQ-037, REQ-038</span></div>
+      <div class="wf-note" data-note="S4"><span class="wf-note-label">Behaviour</span>Jobs and careers is now a top-level entry, which RSS agreed: it draws search traffic and paying advertisers, and it was hard to find under Resources. Resources keeps a link to it. It is a plain link rather than a menu, because there is one page behind it. <span class="wf-req">REQ-088, REQ-029, REQ-036</span></div>
     </div>
   </div>
 
@@ -403,16 +408,17 @@
               <p class="wf-meta">AI-generated from pages on this site. Check the sources.</p>
             </div>
             <div class="wf-note" data-note="4"><span class="wf-note-label">Behaviour</span>AI-assisted answer drawn only from rss.org.uk content, with numbered sources. Shown for questions and high-confidence searches; never for experts. Model and provider (Copilot or other) to agree with the tech lead. It sits on top of the keyword search, which still decides the results. <span class="wf-req">REQ-041, REQ-153</span></div>
-            <div class="wf-note query" data-note="5"><span class="wf-note-label">Open question</span>Q: Should the AI summary appear by default, or behind an 'Ask a question' control? <span class="wf-req">REQ-041</span></div>
+            <div class="wf-note" data-note="5"><span class="wf-note-label">Behaviour</span>Answered by RSS: show the summary automatically. It appears for question-style searches without anyone having to ask for it. <span class="wf-req">REQ-041</span></div>
+            <div class="wf-note query" data-note="6"><span class="wf-note-label">Open question</span>Q: We keep it off for searches that look like a person's name, and RSS has asked why. Two reasons. A name search has one right answer, the person's own profile, and a generated paragraph above it invites someone to read a summary of a colleague rather than their entry. And a summary about a named individual, assembled from pages across the site, is the case where a wrong sentence does the most harm. We would rather send a name search straight to the profile. Happy to discuss, and it is a setting either way. <span class="wf-req">REQ-041, REQ-193</span></div>
             <div id="sr-results"></div>
             <nav id="sr-pages" aria-label="Results pages"></nav>
           </div>
         </div>
         <div id="sr-browse" hidden></div>
-        <div class="wf-note" data-note="6"><span class="wf-note-label">Behaviour</span>Filters show live counts, worked out with every other filter applied except their own. Values that would return nothing are hidden, as is a filter left with one option. Long filters show five values, with Show all and a box to filter within them. Every filter applied shows as a chip you can remove. <span class="wf-req">REQ-039</span></div>
-        <div class="wf-note" data-note="7"><span class="wf-note-label">Behaviour</span>Matched words are highlighted, synonyms included. A spelling correction is tried only when a search finds nothing, with a notice and a link back to the exact search. Synonyms (for example CStat and Chartered Statistician) are used automatically and the page says so. A search with no results offers a correction, a broader search, routes into the site and a contact. <span class="wf-req">REQ-042, REQ-043, REQ-041, REQ-046</span></div>
-        <div class="wf-note" data-note="8"><span class="wf-note-label">Proposed</span>The synonym list here is fixed in configuration. A dictionary that editors maintain in the CMS is REQ-047, a Could. <span class="wf-req">REQ-047</span></div>
-        <div class="wf-note" data-note="9"><span class="wf-note-label">CMS</span>Search queries, zero-result searches and click-through feed the editorial dashboards, and inform the curated suggested searches. <span class="wf-req">REQ-117</span></div>
+        <div class="wf-note" data-note="7"><span class="wf-note-label">Behaviour</span>Filters show live counts, worked out with every other filter applied except their own. Values that would return nothing are hidden, as is a filter left with one option. Long filters show five values, with Show all and a box to filter within them. Every filter applied shows as a chip you can remove. <span class="wf-req">REQ-039</span></div>
+        <div class="wf-note" data-note="8"><span class="wf-note-label">Behaviour</span>Matched words are highlighted, synonyms included. A spelling correction is tried only when a search finds nothing, with a notice and a link back to the exact search. Synonyms (for example CStat and Chartered Statistician) are used automatically and the page says so. A search with no results offers a correction, a broader search, routes into the site and a contact. <span class="wf-req">REQ-042, REQ-043, REQ-041, REQ-046</span></div>
+        <div class="wf-note" data-note="9"><span class="wf-note-label">Proposed</span>The synonym list here is fixed in configuration. A dictionary that editors maintain in the CMS is REQ-047, a Could. <span class="wf-req">REQ-047</span></div>
+        <div class="wf-note" data-note="10"><span class="wf-note-label">CMS</span>Search queries, zero-result searches and click-through feed the editorial dashboards, and inform the curated suggested searches. <span class="wf-req">REQ-117</span></div>
         <p class="wf-meta"><a href="../pages/search-configuration.html">How search is configured</a></p>
       </section>
 

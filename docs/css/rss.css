@@ -420,3 +420,13 @@ main nav a:hover, main .breadcrumb a:hover { text-decoration: underline; }
 .carousel-dot { min-width: 24px; min-height: 24px; }
 /* Stacked links in table cells need their own target area (WCAG 2.2 target size) */
 .data-table td br + a, .data-table td a + br + a { display: inline-block; margin-top: 0.375rem; }
+
+/* A journal series already included with membership cannot be bought again */
+.check.is-disabled { opacity: .6; }
+.check.is-disabled [data-included-tag] { display: block; margin-left: 1.75rem; }
+
+/* Print: the receipt panel on payment-complete stands alone as an invoice */
+@media print {
+  .wf-protobar, .site-header, .site-footer, .wf-note, .wf-notes-toggle { display: none !important; }
+  .order-summary, .panel { break-inside: avoid; }
+}

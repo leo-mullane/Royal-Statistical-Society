@@ -21,7 +21,7 @@
           <option value="guest">Signed out</option>
           <option value="registered">Registered, not a member</option>
           <option value="member">Member</option>
-          <option value="lapsed">Lapsed member</option>
+          <option value="lapsed">Suspended member</option>
         </select>
       </label>
       <button type="button" class="notes-toggle" role="switch" aria-checked="false" data-notes-toggle>
@@ -230,7 +230,7 @@
                 <div class="mega-cols">
                   <ul>
                     <li><a href="../pages/news.html">News</a></li>
-                    <li><a href="../pages/news.html?type=press">Press releases</a></li>
+                    <li><a href="../pages/news.html?type=group">Section and group news</a></li>
                     <li><a href="../pages/news.html?type=callout">Member callouts</a></li>
                   </ul>
                   <ul>
@@ -277,6 +277,10 @@
                   <p class="wf-meta">Editor-chosen promo slot</p>
                 </div>
               </div>
+            </li>
+
+            <li class="nav-item" data-section="jobs">
+              <a class="nav-link" href="../pages/jobs.html">Jobs</a>
             </li>
 
             <li class="nav-item" data-section="about">
@@ -348,6 +352,7 @@
       <div class="wf-note" data-note="S1"><span class="wf-note-label">Behaviour</span>Suggestions start at two characters, in a set order: topics, sections and groups first, then experts, then pages, events and documents. They match the start of a word, understand synonyms (try "ml" or "gradstat") and always end with "Search everything". Arrow keys, Enter and Escape work. <span class="wf-req">REQ-037, REQ-043, REQ-041</span></div>
       <div class="wf-note" data-note="S2"><span class="wf-note-label">CMS</span>Suggested searches are curated by editors, informed by search analytics (click-through, not raw query counts), with a review and override screen. Never automatic, and never the names of people. <span class="wf-req">REQ-117</span></div>
       <div class="wf-note" data-note="S3"><span class="wf-note-label">Behaviour</span>The search boxes in the Events and training and Resources menus are section searches: the same search, with a scope applied that shows as a chip and can be removed to search the whole site. <span class="wf-req">REQ-037, REQ-038</span></div>
+      <div class="wf-note" data-note="S4"><span class="wf-note-label">Behaviour</span>Jobs and careers is now a top-level entry, which RSS agreed: it draws search traffic and paying advertisers, and it was hard to find under Resources. Resources keeps a link to it. It is a plain link rather than a menu, because there is one page behind it. <span class="wf-req">REQ-088, REQ-029, REQ-036</span></div>
     </div>
   </div>
 

@@ -21,7 +21,7 @@
           <option value="guest">Signed out</option>
           <option value="registered">Registered, not a member</option>
           <option value="member">Member</option>
-          <option value="lapsed">Lapsed member</option>
+          <option value="lapsed">Suspended member</option>
         </select>
       </label>
       <button type="button" class="notes-toggle" role="switch" aria-checked="false" data-notes-toggle>
@@ -230,7 +230,7 @@
                 <div class="mega-cols">
                   <ul>
                     <li><a href="../pages/news.html">News</a></li>
-                    <li><a href="../pages/news.html?type=press">Press releases</a></li>
+                    <li><a href="../pages/news.html?type=group">Section and group news</a></li>
                     <li><a href="../pages/news.html?type=callout">Member callouts</a></li>
                   </ul>
                   <ul>
@@ -277,6 +277,10 @@
                   <p class="wf-meta">Editor-chosen promo slot</p>
                 </div>
               </div>
+            </li>
+
+            <li class="nav-item" data-section="jobs">
+              <a class="nav-link" href="../pages/jobs.html">Jobs</a>
             </li>
 
             <li class="nav-item" data-section="about">
@@ -348,6 +352,7 @@
       <div class="wf-note" data-note="S1"><span class="wf-note-label">Behaviour</span>Suggestions start at two characters, in a set order: topics, sections and groups first, then experts, then pages, events and documents. They match the start of a word, understand synonyms (try "ml" or "gradstat") and always end with "Search everything". Arrow keys, Enter and Escape work. <span class="wf-req">REQ-037, REQ-043, REQ-041</span></div>
       <div class="wf-note" data-note="S2"><span class="wf-note-label">CMS</span>Suggested searches are curated by editors, informed by search analytics (click-through, not raw query counts), with a review and override screen. Never automatic, and never the names of people. <span class="wf-req">REQ-117</span></div>
       <div class="wf-note" data-note="S3"><span class="wf-note-label">Behaviour</span>The search boxes in the Events and training and Resources menus are section searches: the same search, with a scope applied that shows as a chip and can be removed to search the whole site. <span class="wf-req">REQ-037, REQ-038</span></div>
+      <div class="wf-note" data-note="S4"><span class="wf-note-label">Behaviour</span>Jobs and careers is now a top-level entry, which RSS agreed: it draws search traffic and paying advertisers, and it was hard to find under Resources. Resources keeps a link to it. It is a plain link rather than a menu, because there is one page behind it. <span class="wf-req">REQ-088, REQ-029, REQ-036</span></div>
     </div>
   </div>
 
@@ -365,7 +370,7 @@
           </div>
           <div data-pay-method-block="dd" hidden>
             <h1>Direct Debit set up</h1>
-            <p class="lead">Thank you. We have emailed confirmation of your Direct Debit and your invoice. The first payment is collected in about 10 working days, and you are covered by the Direct Debit Guarantee.</p>
+            <p class="lead">Thank you. We have emailed confirmation of your Direct Debit and your invoice. You are paying <span data-dd-sched>annually</span>, your first collection is on <strong data-dd-first-date>1 January</strong>, and you are covered by the Direct Debit Guarantee.</p>
           </div>
           <div data-pay-method-block="invoice" hidden>
             <h1>Application received</h1>
@@ -374,7 +379,7 @@
 
           <div data-pay-for-block="join" hidden class="stack">
             <h2>Welcome to the Royal Statistical Society</h2>
-            <p>Your membership number is <strong>01234567</strong>. Your welcome pack is on its way, and you can sign in to MyRSS now.</p>
+            <p>Your membership number is <strong>01234567</strong>. Your welcome email is on its way, and you can sign in to MyRSS now.</p>
             <p><a class="btn" href="../pages/myrss.html">Go to MyRSS</a> <a href="../pages/groups.html">Join a section or local group</a></p>
             <div class="wf-note" data-note="1"><span class="wf-note-label">Behaviour</span>The onboarding email sequence starts, varying by member type. <span class="wf-req">REQ-149</span></div>
           </div>
@@ -421,9 +426,10 @@
             <dt>Date</dt><dd>30 October 2026</dd>
           </dl>
           <p data-pay-method-block="card"><a href="#">Download receipt (PDF)</a></p>
-          <p data-pay-method-block="dd invoice" hidden><a href="#">Download invoice (PDF)</a></p>
+          <p data-pay-method-block="dd invoice" hidden><a href="#" data-print-invoice>Download invoice</a></p>
+          <div class="wf-note" data-note="4"><span class="wf-note-label">Behaviour</span>The invoice link now works: in the prototype it prints this receipt on its own, without the page furniture. On the live site it serves the PDF invoice raised in Dynamics. <span class="wf-req">REQ-087, REQ-154</span></div>
           <p class="wf-meta">Every invoice and receipt is also kept in MyRSS under <a href="../pages/myrss-payments.html">Payments and receipts</a>.</p>
-          <div class="wf-note" data-note="4"><span class="wf-note-label">Behaviour</span>Downloadable receipt that meets HMRC requirements, with VAT shown where it applies. The transaction is written to Dynamics and the purchase is tracked in analytics and ecommerce reporting. <span class="wf-req">REQ-087, REQ-154, REQ-114, REQ-116</span></div>
+          <div class="wf-note" data-note="5"><span class="wf-note-label">Behaviour</span>Downloadable receipt that meets HMRC requirements, with VAT shown where it applies. The transaction is written to Dynamics and the purchase is tracked in analytics and ecommerce reporting. <span class="wf-req">REQ-087, REQ-154, REQ-114, REQ-116</span></div>
         </aside>
       </section>
 

@@ -474,6 +474,15 @@
       var want = ctrl.getAttribute('data-reveal-value');
       var show;
       if (ctrl.tagName === 'SELECT') show = want ? ctrl.value === want : !!ctrl.value;
+      else if (ctrl.tagName === 'OPTION') {
+        /* data-reveal on an <option>: show while that option is the chosen one.
+           Several options may point at the same block (feedback item 44). */
+        var sel = ctrl.parentNode;
+        while (sel && sel.tagName !== 'SELECT') sel = sel.parentNode;
+        show = !!sel && Array.prototype.some.call(sel.options, function (o) {
+          return o.selected && o.getAttribute('data-reveal') === ctrl.getAttribute('data-reveal');
+        });
+      }
       else show = ctrl.checked;
       if (ctrl.type === 'radio') {
         var anyOpener = $$('input[name="' + ctrl.name + '"][data-reveal="' + ctrl.getAttribute('data-reveal') + '"]', form).some(function (r) { return r.checked; });
@@ -499,6 +508,16 @@
     return total;
   }
   function money(n) { return '£' + Number(n).toFixed(2).replace(/\.00$/, ''); }
+  /* First Direct Debit collection, to RSS's rule (feedback item 45): the first
+     of next month if today is before the 15th, otherwise the month after. */
+  function firstCollectionDate(from) {
+    var d = from || new Date();
+    var m = d.getMonth() + (d.getDate() < 15 ? 1 : 2);
+    var out = new Date(d.getFullYear(), m, 1);
+    var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July',
+      'August', 'September', 'October', 'November', 'December'];
+    return '1 ' + MONTHS[out.getMonth()] + ' ' + out.getFullYear();
+  }
   function money2(n) { return '£' + Number(n).toFixed(2); }
 
   /* --- Payment (REQ-084, REQ-086, REQ-089) ------------------------------
@@ -525,6 +544,10 @@
         amount: money2(amount), method: { card: 'Card', dd: 'Direct Debit', invoice: 'Invoice' }[method] || method }));
     }
     var p = new URLSearchParams({ for: form.getAttribute('data-pay-for'), amount: amount.toFixed(2), desc: desc, method: method });
+    /* Carry the Direct Debit schedule chosen on the form, so the payment page
+       opens on the option already picked (feedback item 45). */
+    var sched = $('input[name="dd"]:checked', form);
+    if (method === 'dd' && sched) p.set('sched', sched.value);
     window.location.href = (method === 'invoice' ? 'payment-complete.html?' : 'pay.html?') + p.toString();
   }
 
@@ -583,7 +606,10 @@
         e.preventDefault();
         if (!validate(form)) return;
         if (form.hasAttribute('data-pay-for')) { goToPayment(form); return; }
-        var ok = $('.form-success', form);
+        /* Only the form's own success message, never a message belonging to
+           another button on the same form (feedback item 24). */
+        $$('.form-success[data-alt-message]', form).forEach(function (m) { m.hidden = true; });
+        var ok = $('.form-success:not([data-alt-message])', form);
         if (ok) { ok.hidden = false; ok.setAttribute('tabindex', '-1'); ok.focus(); }
         $$('button[type="submit"]', form).forEach(function (b) { b.disabled = true; });
       });
@@ -740,6 +766,17 @@
 
     var tab = $('.tab[data-tab-key="' + (method === 'dd' ? 'dd' : 'card') + '"]', root);
     if (tab) tab.click();
+    /* Open on the schedule already chosen, and name the real collection date. */
+    var schedSel = $('#dd-sched', root);
+    if (schedSel) {
+      var want = p.get('sched');
+      if (want) {
+        Array.prototype.forEach.call(schedSel.options, function (o) {
+          if (o.value === want) schedSel.value = want;
+        });
+      }
+      $$('[data-dd-first-date]', root).forEach(function (el) { el.textContent = firstCollectionDate(); });
+    }
     /* Direct Debit only where the item allows it */
     if (!/^(join|renewal|donation)$/.test(p.get('for') || '')) {
       var ddTab = $('.tab[data-tab-key="dd"]', root);
@@ -792,6 +829,15 @@
     $$('[data-pay-amount]').forEach(function (el) { el.textContent = money(parseFloat(p.get('amount') || '0')); });
     $$('[data-pay-ref]').forEach(function (el) { el.textContent = p.get('ref') || 'RSS-INV-204517'; });
     $$('[data-pay-method]').forEach(function (el) { el.textContent = labels[method] || method; });
+    $$('[data-dd-first-date]').forEach(function (el) { el.textContent = firstCollectionDate(); });
+    $$('[data-dd-sched]').forEach(function (el) {
+      el.textContent = p.get('sched') === 'quarterly' ? 'quarterly instalments' : 'annually';
+    });
+    /* "Download invoice" has to do something (feedback item 45). The real site
+       serves a PDF from Dynamics; here the receipt panel prints on its own. */
+    $$('[data-print-invoice]').forEach(function (a) {
+      a.addEventListener('click', function (e) { e.preventDefault(); window.print(); });
+    });
     $$('[data-pay-for-block]').forEach(function (el) {
       el.hidden = el.getAttribute('data-pay-for-block').split(/\s+/).indexOf(what) === -1;
     });
@@ -1013,6 +1059,7 @@
     function recommend(a) {
       if (!a.qual || !a.stage || !a.goal) return null;
       if (a.stage === 'student') return ['student', 'student-fellow'];
+      if (a.stage === 'none') return ['fellow'];
       if (a.goal === 'analyst') return a.stage === 'experienced' ? ['dsp', 'analyst'] : ['analyst'];
       if (a.goal === 'chartered' && a.qual === 'stats') {
         return a.stage === 'experienced' ? ['cstat'] : ['gradstat'];
@@ -1160,7 +1207,7 @@
       var form = btn.closest('form') || document;
       var boxes = form.querySelectorAll('input[type=checkbox]');
       for (var i = 0; i < boxes.length; i++) boxes[i].checked = false;
-      var ok = form.querySelector('.form-success:not([data-unsub-done])');
+      var ok = form.querySelector(".form-success:not([data-alt-message])");
       if (ok) ok.hidden = true;
       if (done) { done.hidden = false; done.setAttribute('tabindex', '-1'); done.focus(); }
     });
@@ -1168,6 +1215,38 @@
     if (form) {
       form.addEventListener('change', function () { if (done) done.hidden = true; });
     }
+  }
+
+  /* The series included with membership cannot also be bought as an extra
+     (feedback item 44). Lock the matching checkbox to whichever is chosen. */
+  function initSeriesLock() {
+    var radios = document.querySelectorAll('input[name="series"]');
+    if (!radios.length) return;
+    function sync() {
+      var chosen = document.querySelector('input[name="series"]:checked');
+      var val = chosen ? chosen.value : '';
+      Array.prototype.forEach.call(document.querySelectorAll('input[name="journals"]'), function (box) {
+        var same = box.value === val;
+        if (same) box.checked = false;
+        box.disabled = same;
+        var label = box.closest('label');
+        if (label) {
+          label.classList.toggle('is-disabled', same);
+          var tag = label.querySelector('[data-included-tag]');
+          if (!tag && same) {
+            tag = document.createElement('span');
+            tag.className = 'wf-meta';
+            tag.setAttribute('data-included-tag', '');
+            tag.textContent = ' Already included with your membership';
+            label.appendChild(tag);
+          } else if (tag && !same) {
+            tag.parentNode.removeChild(tag);
+          }
+        }
+      });
+    }
+    Array.prototype.forEach.call(radios, function (r) { r.addEventListener('change', sync); });
+    sync();
   }
 
   // A pre-filtered finder has to say what it is showing (feedback item 31).
@@ -1181,7 +1260,10 @@
       ['type', 'event', 'Events', 'Discussion meetings, lectures, and section and local group meetings.'],
       ['sub', 'discussion-meeting', 'Discussion meetings', 'Read papers presented to the Society, with discussion from the floor.'],
       ['fmt', 'online', 'Online events and courses', 'Everything you can attend without travelling.'],
-      ['when', 'month', 'This month', 'Events and courses taking place in the next few weeks.']
+      ['when', 'month', 'This month', 'Events and courses taking place in the next few weeks.'],
+      ['type', 'group', 'Section and group news', 'News from our sections, local groups and special interests.'],
+      ['type', 'callout', 'Member callouts', 'Calls for members to take part, contribute or put themselves forward.'],
+      ['type', 'news', 'News', 'News from the Society.']
     ];
     for (var i = 0; i < VIEWS.length; i++) {
       if (q.get(VIEWS[i][0]) === VIEWS[i][1]) {
@@ -1214,5 +1296,6 @@
     initScrollableTables();
     initUnsubscribeAll();
     initFinderTitle();
+    initSeriesLock();
   });
 })();

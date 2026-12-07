@@ -21,7 +21,7 @@
           <option value="guest">Signed out</option>
           <option value="registered">Registered, not a member</option>
           <option value="member">Member</option>
-          <option value="lapsed">Lapsed member</option>
+          <option value="lapsed">Suspended member</option>
         </select>
       </label>
       <button type="button" class="notes-toggle" role="switch" aria-checked="false" data-notes-toggle>
@@ -230,7 +230,7 @@
                 <div class="mega-cols">
                   <ul>
                     <li><a href="../pages/news.html">News</a></li>
-                    <li><a href="../pages/news.html?type=press">Press releases</a></li>
+                    <li><a href="../pages/news.html?type=group">Section and group news</a></li>
                     <li><a href="../pages/news.html?type=callout">Member callouts</a></li>
                   </ul>
                   <ul>
@@ -277,6 +277,10 @@
                   <p class="wf-meta">Editor-chosen promo slot</p>
                 </div>
               </div>
+            </li>
+
+            <li class="nav-item" data-section="jobs">
+              <a class="nav-link" href="../pages/jobs.html">Jobs</a>
             </li>
 
             <li class="nav-item" data-section="about">
@@ -348,6 +352,7 @@
       <div class="wf-note" data-note="S1"><span class="wf-note-label">Behaviour</span>Suggestions start at two characters, in a set order: topics, sections and groups first, then experts, then pages, events and documents. They match the start of a word, understand synonyms (try "ml" or "gradstat") and always end with "Search everything". Arrow keys, Enter and Escape work. <span class="wf-req">REQ-037, REQ-043, REQ-041</span></div>
       <div class="wf-note" data-note="S2"><span class="wf-note-label">CMS</span>Suggested searches are curated by editors, informed by search analytics (click-through, not raw query counts), with a review and override screen. Never automatic, and never the names of people. <span class="wf-req">REQ-117</span></div>
       <div class="wf-note" data-note="S3"><span class="wf-note-label">Behaviour</span>The search boxes in the Events and training and Resources menus are section searches: the same search, with a scope applied that shows as a chip and can be removed to search the whole site. <span class="wf-req">REQ-037, REQ-038</span></div>
+      <div class="wf-note" data-note="S4"><span class="wf-note-label">Behaviour</span>Jobs and careers is now a top-level entry, which RSS agreed: it draws search traffic and paying advertisers, and it was hard to find under Resources. Resources keeps a link to it. It is a plain link rather than a menu, because there is one page behind it. <span class="wf-req">REQ-088, REQ-029, REQ-036</span></div>
     </div>
   </div>
 
@@ -377,11 +382,18 @@
       </section>
       <div class="wf-note" data-note="2"><span class="wf-note-label">CMS</span>Annie asked for a way to spotlight a chosen piece of work, such as the latest campaign or something in the news. This is one block an editor places and points at any piece of content: a campaign, a report, a consultation response or an article. It is the same block the home page uses, so it is configured, not rebuilt. <span class="wf-req">REQ-101, REQ-011, REQ-013</span></div>
       <div class="wf-note query" data-note="3"><span class="wf-note-label">Open question</span>Q: Should the spotlight be a single item, or a rotating set an editor orders? One item is clearer and we recommend it; a set needs a rule for what shows first. <span class="wf-req">REQ-101</span></div>
-      <section class="grid grid-3" id="areas" aria-label="Policy areas">
-        <article class="card"><h2 class="card-title">Official statistics</h2><p class="card-text">The quality and independence of national statistics.</p></article>
-        <article class="card"><h2 class="card-title">Statistics and AI</h2><p class="card-text"><a href="../pages/campaign.html">Our campaign</a> on AI in the production of statistics.</p></article>
-        <article class="card"><h2 class="card-title">Data skills and education</h2><p class="card-text">Statistics in schools, universities and the workforce.</p></article>
+      <section id="areas" aria-labelledby="areas-title">
+        <h2 class="section-title" id="areas-title">Campaigns and policy areas</h2>
+        <p>The subjects we are working on, and the campaigns running under each.</p>
+        <div class="grid grid-2">
+          <article class="card"><h3 class="card-title"><a href="../pages/campaign.html">Statistics and AI</a></h3><p class="card-text">Our current campaign, on the standards people should expect when AI is used to produce official figures.</p><p><a class="card-link" href="../pages/campaign.html">Read the campaign</a></p></article>
+          <article class="card"><h3 class="card-title">Official statistics</h3><p class="card-text">The quality, independence and funding of national statistics, and the Code of Practice that governs them.</p><p><a class="card-link" href="../pages/policy.html#library">Our work in this area</a></p></article>
+          <article class="card"><h3 class="card-title">Data skills and education</h3><p class="card-text">Statistical literacy in schools, universities and the workforce, and the skills the country needs.</p><p><a class="card-link" href="../pages/policy.html#library">Our work in this area</a></p></article>
+          <article class="card"><h3 class="card-title">Statistics and the law</h3><p class="card-text">How statistical evidence is used, and misused, in the courts and in regulation.</p><p><a class="card-link" href="../pages/policy.html#library">Our work in this area</a></p></article>
+        </div>
       </section>
+      <div class="wf-note" data-note="4"><span class="wf-note-label">Behaviour</span>Changed after RSS's feedback: the campaigns and policy areas were three small blocks with no heading, sitting under the spotlight where they read as decoration. They now have a section heading of their own, like the policy library, and larger cards with a route into each. <span class="wf-req">REQ-252, REQ-034</span></div>
+      <div class="wf-note query" data-note="5"><span class="wf-note-label">Open question</span>Q: Should a campaign be a content type in its own right, with its own listing, rather than a card inside a policy area? It would give campaigns their own page template, their own tag and a place in search. We think yes, and it is a small change now and a larger one later. <span class="wf-req">REQ-011, REQ-252</span></div>
 
       <!-- Policy library (REQ-252) -->
       <section id="library" data-listing data-page-size="6" aria-labelledby="lib-title">
@@ -462,12 +474,12 @@
             </article></div>
         <p class="empty-state" data-empty hidden>No documents match. Try another topic or year.<span data-site-search-wrap hidden> Or <a data-site-search href="search.html">search the whole site</a>.</span></p>
         <p style="text-align:center"><button class="btn btn-secondary" type="button" data-more>Show more</button></p>
-        <div class="wf-note" data-note="4"><span class="wf-note-label">Behaviour</span>One library replaces the six category pages. Each item shows title, description, date, type, file type and size, with a download button. Text inside the PDFs is searchable from site search. <span class="wf-req">REQ-252, REQ-044, REQ-140</span></div>
-        <div class="wf-note" data-note="5"><span class="wf-note-label">Behaviour</span>Each output also gets a short HTML summary page with the document attached, so people and AI tools can answer a question without opening the PDF. <span class="wf-req">REQ-286, REQ-252</span></div>
+        <div class="wf-note" data-note="6"><span class="wf-note-label">Behaviour</span>One library replaces the six category pages. Each item shows title, description, date, type, file type and size, with a download button. Text inside the PDFs is searchable from site search. <span class="wf-req">REQ-252, REQ-044, REQ-140</span></div>
+        <div class="wf-note" data-note="7"><span class="wf-note-label">Behaviour</span>Each output also gets a short HTML summary page with the document attached, so people and AI tools can answer a question without opening the PDF. <span class="wf-req">REQ-286, REQ-252</span></div>
       </section>
 
       <section id="taskforces" class="grid grid-2">
-        <article class="card"><h2 class="card-title">Task forces</h2><p class="card-text">Time-limited groups on a single issue, such as the Covid-19 Task Force and the AI Task Force.</p><a class="card-link" href="../pages/task-forces.html">Current task forces</a></article>
+        <article class="card"><h2 class="card-title">Task forces and advisory groups</h2><p class="card-text">Time-limited groups on a single issue, such as the Covid-19 Task Force and the AI Task Force, and the standing advisory groups that support our policy work. Some recruit members.</p><a class="card-link" href="../pages/task-forces.html">Task forces and advisory groups</a></article>
         <article class="card" id="contact"><h2 class="card-title">Contact the policy team</h2><p class="card-text">For evidence requests, briefings and consultations.</p><a class="card-link" href="mailto:policy@rss.org.uk">policy@rss.org.uk</a></article>
       </section>
 

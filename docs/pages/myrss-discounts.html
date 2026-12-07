@@ -21,7 +21,7 @@
           <option value="guest">Signed out</option>
           <option value="registered">Registered, not a member</option>
           <option value="member">Member</option>
-          <option value="lapsed">Lapsed member</option>
+          <option value="lapsed">Suspended member</option>
         </select>
       </label>
       <button type="button" class="notes-toggle" role="switch" aria-checked="false" data-notes-toggle>
@@ -230,7 +230,7 @@
                 <div class="mega-cols">
                   <ul>
                     <li><a href="../pages/news.html">News</a></li>
-                    <li><a href="../pages/news.html?type=press">Press releases</a></li>
+                    <li><a href="../pages/news.html?type=group">Section and group news</a></li>
                     <li><a href="../pages/news.html?type=callout">Member callouts</a></li>
                   </ul>
                   <ul>
@@ -277,6 +277,10 @@
                   <p class="wf-meta">Editor-chosen promo slot</p>
                 </div>
               </div>
+            </li>
+
+            <li class="nav-item" data-section="jobs">
+              <a class="nav-link" href="../pages/jobs.html">Jobs</a>
             </li>
 
             <li class="nav-item" data-section="about">
@@ -348,6 +352,7 @@
       <div class="wf-note" data-note="S1"><span class="wf-note-label">Behaviour</span>Suggestions start at two characters, in a set order: topics, sections and groups first, then experts, then pages, events and documents. They match the start of a word, understand synonyms (try "ml" or "gradstat") and always end with "Search everything". Arrow keys, Enter and Escape work. <span class="wf-req">REQ-037, REQ-043, REQ-041</span></div>
       <div class="wf-note" data-note="S2"><span class="wf-note-label">CMS</span>Suggested searches are curated by editors, informed by search analytics (click-through, not raw query counts), with a review and override screen. Never automatic, and never the names of people. <span class="wf-req">REQ-117</span></div>
       <div class="wf-note" data-note="S3"><span class="wf-note-label">Behaviour</span>The search boxes in the Events and training and Resources menus are section searches: the same search, with a scope applied that shows as a chip and can be removed to search the whole site. <span class="wf-req">REQ-037, REQ-038</span></div>
+      <div class="wf-note" data-note="S4"><span class="wf-note-label">Behaviour</span>Jobs and careers is now a top-level entry, which RSS agreed: it draws search traffic and paying advertisers, and it was hard to find under Resources. Resources keeps a link to it. It is a plain link rather than a menu, because there is one page behind it. <span class="wf-req">REQ-088, REQ-029, REQ-036</span></div>
     </div>
   </div>
 
@@ -371,15 +376,16 @@
           <h1>Member discounts</h1>
 
           <p class="lead">Discounts and offers included with your membership.</p>
-          <div class="wf-note" data-note="1"><span class="wf-note-label">Behaviour</span>Added after RSS's feedback: Member Discounts was missing from MyRSS. RSS confirmed the page differs by membership class, so an e-Student sees a different set from a Fellow. <span class="wf-req">REQ-281, REQ-173, REQ-178</span></div>
+          <div class="wf-note" data-note="1"><span class="wf-note-label">Behaviour</span>Added after RSS's feedback: Member Discounts was missing from MyRSS. The page differs by membership class, so an e-Student sees a different set from a fellow. <span class="wf-req">REQ-281, REQ-173, REQ-178</span></div>
+          <p class="wf-meta">Showing the offers available to your membership class: <strong data-discount-class>Fellow</strong>.</p>
           <div class="grid grid-2">
-            <article class="card"><h2 class="card-title">Publisher discounts</h2><p class="card-text">Reduced prices on statistics titles from selected publishers.</p><p><a class="card-link" href="#">See the offer</a></p></article>
-            <article class="card"><h2 class="card-title">Software</h2><p class="card-text">Member rates on statistical software licences.</p><p><a class="card-link" href="#">See the offer</a></p></article>
-            <article class="card" data-show-for="member"><h2 class="card-title">Conference rate</h2><p class="card-text">Member pricing on RSS Conference and training courses.</p><p><a class="card-link" href="../pages/conference.html">Book at the member rate</a></p></article>
-            <article class="card"><h2 class="card-title">Partner offers</h2><p class="card-text">Offers from organisations we work with.</p><p><a class="card-link" href="#">See the offers</a></p></article>
+            <article class="card"><h2 class="card-title">IT</h2><p class="card-text">Member pricing on Dell hardware.</p><p class="wf-meta">Open to every member, including e-Students.</p><p><a class="card-link" href="#">See the offer</a></p></article>
+            <article class="card" data-discount-for="fellow"><h2 class="card-title">Library access and discounted borrowing</h2><p class="card-text">Access to partner libraries, with reduced borrowing charges.</p><p class="wf-meta">Fellows, including CStat, GradStat and Data Analyst.</p><p><a class="card-link" href="#">See the offer</a></p></article>
+            <article class="card" data-discount-for="fellow"><h2 class="card-title">Publisher discounts</h2><p class="card-text">Reduced prices on statistics titles from selected publishers.</p><p class="wf-meta">Fellows, including CStat, GradStat and Data Analyst.</p><p><a class="card-link" href="#">See the offer</a></p></article>
+            <article class="card" data-discount-for="fellow"><h2 class="card-title">Accident management services</h2><p class="card-text">Member rates from our accident management partner.</p><p class="wf-meta">Fellows, including CStat, GradStat and Data Analyst.</p><p><a class="card-link" href="#">See the offer</a></p></article>
           </div>
-          <div class="wf-note" data-note="2"><span class="wf-note-label">CMS</span>Each offer is a content item with an audience tag, so editors control which classes see which offer without a developer. <span class="wf-req">REQ-011, REQ-178, REQ-017</span></div>
-          <div class="wf-note query" data-note="3"><span class="wf-note-label">Open question</span>Q: Which discounts apply to which membership classes? We need the list to finish this page. <span class="wf-req">REQ-281</span></div>
+          <div class="wf-note" data-note="2"><span class="wf-note-label">CMS</span>The four categories and the entitlements are RSS's own, confirmed in feedback: fellows of every type get all four, and e-Students get the IT offer only. Each offer is a content item with an audience tag, so editors change who sees what without a developer. <span class="wf-req">REQ-281, REQ-178, REQ-017</span></div>
+          <div class="wf-note query" data-note="3"><span class="wf-note-label">Open question</span>Q: Conference and training discounts are not listed here, because they are member rates applied at booking rather than offers to claim. Tell us if you would rather they appeared on this page too. <span class="wf-req">REQ-281</span></div>
 
         </div>
       </div>

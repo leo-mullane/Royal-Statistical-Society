@@ -19,7 +19,7 @@
           <option value="guest">Signed out</option>
           <option value="registered">Registered, not a member</option>
           <option value="member">Member</option>
-          <option value="lapsed">Lapsed member</option>
+          <option value="lapsed">Suspended member</option>
         </select>
       </label>
       <button type="button" class="notes-toggle" role="switch" aria-checked="false" data-notes-toggle>
@@ -83,13 +83,15 @@
                   <div class="field"><label for="dd-sort">Sort code</label><input type="text" id="dd-sort" name="sort" required inputmode="numeric" placeholder="00-00-00"></div>
                   <div class="field"><label for="dd-acc">Account number</label><input type="text" id="dd-acc" name="account" required inputmode="numeric"></div>
                 </div>
-                <div class="field"><label for="dd-sched">Collection</label><select id="dd-sched" name="schedule"><option>Annually, on 1 January</option><option>Quarterly instalments</option><option>Monthly</option></select></div>
+                <div class="field"><label for="dd-sched">Collection</label><select id="dd-sched" name="schedule"><option value="annual">Annually</option><option value="quarterly">Quarterly instalments</option></select>
+                  <p class="field-hint">Your first collection would be <strong data-dd-first-date>1 January</strong>.</p></div>
                 <div class="field"><label class="check"><input type="checkbox" name="sole" required data-error="Confirm you can authorise Direct Debits on this account"> I am the account holder and the only person needed to authorise Direct Debits from this account</label></div>
                 <div class="dd-guarantee"><strong>The Direct Debit Guarantee</strong><p>This Guarantee is offered by all banks and building societies that accept instructions to pay Direct Debits. You will be told in advance of any change to the amount, date or frequency. You can cancel at any time by contacting your bank.</p></div>
                 <p style="margin-top:1rem"><button class="btn" type="submit">Set up Direct Debit</button></p>
                 <p><a class="btn btn-secondary btn-small" href="#" data-pay-back>Cancel and return to your basket</a></p>
               </form>
-              <div class="wf-note" data-note="7"><span class="wf-note-label">Integration</span>Mandate set up through Access Paysuite, with instalments where offered. Confirmation of the mandate is emailed within three working days, as the scheme requires. Webhooks update Dynamics. <span class="wf-req">REQ-084, REQ-154, REQ-188</span></div>
+              <div class="wf-note" data-note="7"><span class="wf-note-label">Behaviour</span>Corrected after RSS's feedback: monthly is not offered, the schedule chosen on the previous step is carried through and pre-selected here, and the first collection date follows RSS's rule, the first of next month when joining before the 15th and the month after when joining on or after it. <span class="wf-req">REQ-084, REQ-188</span></div>
+              <div class="wf-note" data-note="8"><span class="wf-note-label">Integration</span>Mandate set up through Access Paysuite, with instalments where offered. Confirmation of the mandate is emailed within three working days, as the scheme requires. Webhooks update Dynamics. <span class="wf-req">REQ-084, REQ-154, REQ-188</span></div>
             </div>
           </div>
         </div>

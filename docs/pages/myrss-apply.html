@@ -21,7 +21,7 @@
           <option value="guest">Signed out</option>
           <option value="registered">Registered, not a member</option>
           <option value="member">Member</option>
-          <option value="lapsed">Lapsed member</option>
+          <option value="lapsed">Suspended member</option>
         </select>
       </label>
       <button type="button" class="notes-toggle" role="switch" aria-checked="false" data-notes-toggle>
@@ -230,7 +230,7 @@
                 <div class="mega-cols">
                   <ul>
                     <li><a href="../pages/news.html">News</a></li>
-                    <li><a href="../pages/news.html?type=press">Press releases</a></li>
+                    <li><a href="../pages/news.html?type=group">Section and group news</a></li>
                     <li><a href="../pages/news.html?type=callout">Member callouts</a></li>
                   </ul>
                   <ul>
@@ -277,6 +277,10 @@
                   <p class="wf-meta">Editor-chosen promo slot</p>
                 </div>
               </div>
+            </li>
+
+            <li class="nav-item" data-section="jobs">
+              <a class="nav-link" href="../pages/jobs.html">Jobs</a>
             </li>
 
             <li class="nav-item" data-section="about">
@@ -348,6 +352,7 @@
       <div class="wf-note" data-note="S1"><span class="wf-note-label">Behaviour</span>Suggestions start at two characters, in a set order: topics, sections and groups first, then experts, then pages, events and documents. They match the start of a word, understand synonyms (try "ml" or "gradstat") and always end with "Search everything". Arrow keys, Enter and Escape work. <span class="wf-req">REQ-037, REQ-043, REQ-041</span></div>
       <div class="wf-note" data-note="S2"><span class="wf-note-label">CMS</span>Suggested searches are curated by editors, informed by search analytics (click-through, not raw query counts), with a review and override screen. Never automatic, and never the names of people. <span class="wf-req">REQ-117</span></div>
       <div class="wf-note" data-note="S3"><span class="wf-note-label">Behaviour</span>The search boxes in the Events and training and Resources menus are section searches: the same search, with a scope applied that shows as a chip and can be removed to search the whole site. <span class="wf-req">REQ-037, REQ-038</span></div>
+      <div class="wf-note" data-note="S4"><span class="wf-note-label">Behaviour</span>Jobs and careers is now a top-level entry, which RSS agreed: it draws search traffic and paying advertisers, and it was hard to find under Resources. Resources keeps a link to it. It is a plain link rather than a menu, because there is one page behind it. <span class="wf-req">REQ-088, REQ-029, REQ-036</span></div>
     </div>
   </div>
 
@@ -360,7 +365,7 @@
         <h1>MyRSS</h1>
         <p>Sign in to manage your membership, bookings, payments and preferences.</p>
         <p><a class="btn" href="../pages/sign-in.html">Sign in</a> <a href="../pages/sign-in.html">Create an account</a></p>
-        <div class="wf-note" data-note="10"><span class="wf-note-label">Behaviour</span>Signed-out visitors see what MyRSS is and how to get in, rather than being redirected. Use View as in the dark bar to see the signed-in versions. <span class="wf-req">REQ-178, REQ-280</span></div>
+        <div class="wf-note" data-note="11"><span class="wf-note-label">Behaviour</span>Signed-out visitors see what MyRSS is and how to get in, rather than being redirected. Use View as in the dark bar to see the signed-in versions. <span class="wf-req">REQ-178, REQ-280</span></div>
       </div>
       <div class="myrss-layout" data-show-for="registered member lapsed" hidden>
         <nav class="sidenav" aria-label="MyRSS">
@@ -371,7 +376,7 @@
           <h1>Professional award applications</h1>
 
           <p class="lead">Apply for a professional award, and follow an application you have already started.</p>
-          <div class="wf-note" data-note="1"><span class="wf-note-label">Behaviour</span>RSS confirmed professional awards are applied for from MyRSS once you are a Fellow, not chosen at joining. This page is the Fellow route Stella asked for: non-members are sent to join first, Fellows come straight here. It appears in the MyRSS menu for members and lapsed members only. <span class="wf-req">REQ-190, REQ-186, REQ-177</span></div>
+          <div class="wf-note" data-note="1"><span class="wf-note-label">Behaviour</span>RSS confirmed professional awards are applied for from MyRSS once you are a fellow, not chosen at joining. This page is the fellow route Stella asked for: non-members are sent to join first, fellows come straight here. It appears in the MyRSS menu for members and suspended members only. <span class="wf-req">REQ-190, REQ-186, REQ-177</span></div>
           <section class="panel">
             <h2 class="h4">In progress</h2>
             <table class="data-table">
@@ -439,12 +444,18 @@
                 <h3>Check and submit</h3>
                 <p>Check your answers before you submit. You can change any section.</p>
                 <button class="btn" type="submit">Submit application</button>
-                <p class="form-success" hidden>Application submitted. You will get an email confirming it, and you can follow its progress here.</p>
                 <div class="form-nav"><button class="btn btn-secondary" type="button" data-back>Back</button><span></span></div>
               </section>
+              <section class="form-success" data-complete hidden>
+                <h3>Application submitted</h3>
+                <p>Your reference is <strong>PA-2027-0418</strong>. We have emailed confirmation, and the Professional Services team will acknowledge it within 10 working days.</p>
+                <p>You can follow its progress under In progress at the top of this page.</p>
+                <p><a class="btn" href="../pages/myrss.html">Back to MyRSS</a></p>
+              </section>
             </form>
-            <div class="wf-note" data-note="8"><span class="wf-note-label">Behaviour</span>One application template serves all four awards, with only the relevant questions shown for each. That is the simplification RSS asked for. <span class="wf-req">REQ-190, REQ-082</span></div>
-            <div class="wf-note query" data-note="9"><span class="wf-note-label">Open question</span>Q: Which questions differ between the four awards? We need the application forms and assessment criteria to finish this step. <span class="wf-req">REQ-190</span></div>
+            <div class="wf-note" data-note="8"><span class="wf-note-label">Behaviour</span>Added after RSS's feedback: submitting now ends on a confirmation with a reference, rather than returning silently. <span class="wf-req">REQ-190, REQ-082</span></div>
+            <div class="wf-note" data-note="9"><span class="wf-note-label">Behaviour</span>One application template serves all four awards, with only the relevant questions shown for each. That is the simplification RSS asked for. <span class="wf-req">REQ-190, REQ-082</span></div>
+            <div class="wf-note query" data-note="10"><span class="wf-note-label">Open question</span>Q: Which questions differ between the four awards? We need the application forms and assessment criteria to finish this step. <span class="wf-req">REQ-190</span></div>
           </section>
 
         </div>
