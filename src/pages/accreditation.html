@@ -19,35 +19,71 @@
       <div class="split">
         <article>
           <h1>Accreditation</h1>
-          <p class="lead">We accredit university degrees and data science programmes that meet our standards, so that graduates can apply for GradStat or DSP status more easily.</p>
-          <h2>Routes to accreditation</h2>
+          <p class="lead">We accredit university degrees and data science programmes that meet our standards, so that graduates can go on to GradStat or Data Science Professional status more easily.</p>
+          <h2>What you can apply for</h2>
           <div class="grid grid-2">
-            <article class="card"><h3 class="card-title">University accreditation</h3><p class="card-text">For undergraduate and master's degrees with substantial statistical content.</p></article>
-            <article class="card"><h3 class="card-title">Alliance for Data Science Professionals (AfDSP)</h3><p class="card-text">For programmes that lead to Data Science Professional status.</p></article>
+            <article class="card"><h3 class="card-title">RSS accreditation</h3><p class="card-text">The RSS Quality Mark for individual modules, Full RSS GradStat accreditation for a whole programme, or a mixture of the two. A programme usually needs at least 180 credits in Quality Marked modules.</p></article>
+            <article class="card"><h3 class="card-title">Alliance for Data Science Professionals (AfDSP)</h3><p class="card-text">For programmes that lead to Data Science Professional status. This is a separate framework with its own application form.</p></article>
           </div>
-          <h2>How it works</h2>
+          <p><a href="#">Full guidelines and standards</a></p>
+          {n("RSS’s 2025 application pack confirms the two frameworks are separate, each with its own form, and that a provider applying under both applies twice. The page now says so rather than presenting them as two routes through one form.", "REQ-190, REQ-191", "Behaviour")}
+
+          <h2>How to apply</h2>
           <ol class="prose">
-            <li>Tell us about your programme using the form, if you would like to check it is eligible first.</li>
-            <li>Create a free MyRSS account. You do not need to be a member, and one account covers everyone at your organisation who works on the application.</li>
-            <li>Apply online, saving your application as you go, and follow its progress from MyRSS.</li>
+            <li><strong>Create a free MyRSS account.</strong> You do not need to be a member. Choose Create an account, enter your work email address and a password, then confirm the link we email you. One account covers everyone at your institution who works on the application.</li>
+            <li><strong>Sign in and complete the expression of interest</strong> below. It takes a few minutes and tells us which framework you want and roughly how much we are assessing.</li>
+            <li><strong>We send you access to the full application form</strong> in your MyRSS account, usually within 10 working days.</li>
+            <li><strong>Complete and submit it</strong>, saving as you go, and follow its progress from MyRSS.</li>
           </ol>
-          <p><a class="btn" href="~/pages/sign-in.html?register=1&amp;for=accreditation">Create an account to apply</a> <a href="~/pages/accreditation-apply.html">Start or continue an application</a></p>
-          <div class="wf-note" data-note="1"><span class="wf-note-label">Behaviour</span>RSS confirmed universities and course providers apply through the portal application form, and must register for a MyRSS account as a non-member to reach it. Registration is the gate, so the page leads with it rather than with the form. Staff and the Professional Affairs Committee review applications in the CMS. <span class="wf-req">REQ-190, REQ-177</span></div>
-          <div class="wf-note" data-note="2"><span class="wf-note-label">Behaviour</span>The expression of interest form below is now the optional step before registering, not an alternative route in. It stays because a provider often wants to check eligibility before creating an account. <span class="wf-req">REQ-191, REQ-190</span></div>
+          <p><a class="btn" href="~/pages/sign-in.html?register=1&amp;for=accreditation">Create an account</a> <a href="~/pages/myrss-accreditation.html">Already applying? Go to MyRSS</a></p>
+          {n("Corrected after Stella’s feedback. There is no eligibility checker: the expression of interest is the only way in, and it is completed by a signed-in user, not by an anonymous visitor. The page spells out how to create an account, because an institutional contact has no reason to know that an RSS account exists.", "REQ-191, REQ-190, REQ-177", "Behaviour")}
+          {n("The application is reached from a limited account rather than a membership: MyRSS shows the accreditation pages and nothing else. Use View as, set to Registered, to see it.", "REQ-190, REQ-177, REQ-178", "Behaviour")}
         </article>
-        <!-- Expression of interest (REQ-191) -->
-        <form class="panel" data-validate novalidate>
-          <h2>Check your eligibility first</h2>
-          <p class="field-hint">Optional. If you already know you want to apply, create an account instead.</p>
-          <div class="field"><label for="ac-name">Your name</label><input type="text" id="ac-name" name="name" required></div>
-          <div class="field"><label for="ac-email">Work email</label><input type="email" id="ac-email" name="email" required></div>
-          <div class="field"><label for="ac-org">University or provider</label><input type="text" id="ac-org" name="org" required></div>
-          <div class="field"><label for="ac-route">Route</label><select id="ac-route" name="route" required><option value="">Choose a route</option><option>University accreditation</option><option>AfDSP</option><option>Not sure</option></select></div>
-          <div class="field"><label for="ac-prog">Programme name and level (optional)</label><textarea id="ac-prog" name="programme" rows="3"></textarea></div>
-          <button class="btn" type="submit">Send</button>
-          <p class="form-success" hidden>Thank you. The accreditation team will reply within 10 working days.</p>
-          <div class="wf-note" data-note="3"><span class="wf-note-label">Behaviour</span>Spam protection and server-side validation on every public form, using a privacy-friendlier check (Cloudflare Turnstile or hidden honeypot fields) rather than reCAPTCHA. <span class="wf-req">REQ-191, REQ-085</span></div>
-        </form>
+
+        <!-- Expression of interest (REQ-191), as it runs today -->
+        <div class="panel">
+          <div data-show-for="guest" class="locked">
+            <h2>Expression of interest</h2>
+            <p>Sign in to your MyRSS account to complete it. If you do not have one, create one first: it is free and takes a minute.</p>
+            <p><a class="btn" href="~/pages/sign-in.html">Sign in</a> <a href="~/pages/sign-in.html?register=1&amp;for=accreditation">Create an account</a></p>
+          </div>
+          <form data-validate data-show-for="registered member lapsed" hidden novalidate>
+            <h2>Expression of interest</h2>
+            <p class="field-hint">Every field is needed before we can send you the full application form.</p>
+            <div class="field"><label for="eoi-inst">Name of institution</label><input type="text" id="eoi-inst" name="institution" required data-error="Enter the name of your institution"></div>
+            <div class="field"><label for="eoi-dept">Name of school or department</label><input type="text" id="eoi-dept" name="department" required data-error="Enter the school or department"></div>
+            <div class="field-row">
+              <div class="field"><label for="eoi-ctitle">Title</label><input type="text" id="eoi-ctitle" name="contact-title"></div>
+              <div class="field"><label for="eoi-cfore">Forename</label><input type="text" id="eoi-cfore" name="contact-forename" required data-error="Enter the lead contact’s forename"></div>
+              <div class="field"><label for="eoi-csur">Surname</label><input type="text" id="eoi-csur" name="contact-surname" required data-error="Enter the lead contact’s surname"></div>
+            </div>
+            {n("One field on the current form asks for title, forename and surname together, which makes the data unusable in Dynamics and in letters. Split into three.", "REQ-191, REQ-049", "Behaviour")}
+            <div class="field"><label for="eoi-email">Email address of lead contact</label><input type="email" id="eoi-email" name="contact-email" required data-error="Enter an email address in the correct format, like name@example.ac.uk"></div>
+            <div class="field"><label for="eoi-addr">Address for invoice</label><textarea id="eoi-addr" name="invoice-address" rows="3" required data-error="Enter the invoice address"></textarea></div>
+            <div class="field"><label for="eoi-addressee">Addressee for invoice renewals</label><input type="text" id="eoi-addressee" name="invoice-addressee" required data-error="Enter who the invoice should be addressed to"></div>
+            <div class="field"><label for="eoi-po">Purchase order number (optional)</label><input type="text" id="eoi-po" name="po"></div>
+            <div class="field"><label for="eoi-framework">Which framework are you applying under?</label>
+              <select id="eoi-framework" name="framework" required data-error="Choose a framework">
+                <option value="">Choose a framework</option><option>RSS accreditation</option><option>AfDSP (Alliance for Data Science Professionals)</option>
+              </select>
+              <p class="field-hint">To apply under both, complete this form twice, once for each.</p></div>
+            <div class="field"><label for="eoi-type">What are you applying for?</label>
+              <select id="eoi-type" name="acc-type" required data-error="Choose what you are applying for">
+                <option value="">Choose</option><option data-reveal="eoi-mod-block">RSS Quality Mark</option><option>Full RSS GradStat accreditation</option><option data-reveal="eoi-mod-block">A mixture of the two</option>
+              </select></div>
+            <div class="field reveal" id="eoi-mod-block" hidden><label for="eoi-modules">How many modules are you submitting for the Quality Mark?</label>
+              <select id="eoi-modules" name="modules"><option value="">Choose</option><option>1 to 5</option><option>6 to 10</option><option>11 or more</option></select></div>
+            <button class="btn" type="submit">Send expression of interest</button>
+            <div class="form-success panel surface" hidden>
+              <h2 class="h4">Thank you</h2>
+              <p>We will review this and send access to the full application form to your MyRSS account, usually within 10 working days.</p>
+              <p><a href="~/pages/myrss-accreditation.html">Your accreditation applications</a></p>
+            </div>
+          </form>
+          {n("The module-count question only applies to a Quality Mark submission, so it appears once that is chosen rather than being asked of everyone.", "REQ-191, REQ-254", "Behaviour")}
+          {n("The expression of interest and the full application both ask for the institution, the contact and the invoice details, and both ask what is being applied for. The second form should be filled in from the first, with the applicant confirming rather than retyping. Does anything change between the two in practice?", "REQ-191, REQ-190", "Open question")}
+          {n("Spam protection and server-side validation on every public form, using a privacy-friendlier check (Cloudflare Turnstile or hidden honeypot fields) rather than reCAPTCHA.", "REQ-191, REQ-085")}
+        </div>
       </div>
 
     </div>

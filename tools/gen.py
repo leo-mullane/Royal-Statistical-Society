@@ -9,7 +9,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import *  # noqa
-import pages_a, pages_b, pages_c, pages_d, pages_e, pages_f, pages_g  # noqa
+import pages_a, pages_b, pages_c, pages_d, pages_e, pages_f, pages_g, pages_h  # noqa
 
 
 # Contents hub: grouped by the proposed top-level navigation, so the hub doubles as the sitemap
@@ -310,6 +310,7 @@ if __name__ == '__main__':
     pages_e.build()
     pages_f.build()
     pages_g.build()
+    pages_h.build()
     hub()
     library()
     c = requirements()

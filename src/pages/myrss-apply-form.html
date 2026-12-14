@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apply for a professional award | Royal Statistical Society (prototype)</title>
+  <link rel="stylesheet" href="~/css/base.css">
+  <link rel="stylesheet" href="~/css/components.css">
+  <link rel="stylesheet" href="~/css/rss.css">
+  <link rel="stylesheet" href="~/css/theme.css">
+</head>
+<body data-section="">
+  <!-- @@include header.html -->
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><ul class="breadcrumb-list"><li class="breadcrumb-item"><a href="~/pages/home.html">Home</a></li><li class="breadcrumb-item"><a href="~/pages/myrss.html">MyRSS</a></li><li class="breadcrumb-item"><a href="~/pages/myrss-apply.html">Professional award applications</a></li><li class="breadcrumb-item" aria-current="page">Apply</li></ul></nav>
+
+      <div data-show-for="guest" class="locked">
+        <h1>MyRSS</h1>
+        <p>Sign in to manage your membership, bookings, payments and preferences.</p>
+        <p><a class="btn" href="~/pages/sign-in.html">Sign in</a> <a href="~/pages/sign-in.html">Create an account</a></p>
+        <div class="wf-note" data-note="18"><span class="wf-note-label">Behaviour</span>Signed-out visitors see what MyRSS is and how to get in, rather than being redirected. Use View as in the dark bar to see the signed-in versions. <span class="wf-req">REQ-178, REQ-280</span></div>
+      </div>
+      <div class="myrss-layout" data-show-for="registered member lapsed" hidden>
+        <nav class="sidenav" aria-label="MyRSS">
+          <h2>MyRSS</h2>
+          <ul><li><a href="~/pages/myrss.html">Dashboard</a></li><li><a href="~/pages/myrss-profile.html">Profile and directory listings</a></li><li><a href="~/pages/myrss-bookings.html">My events and training</a></li><li><a href="~/pages/myrss-payments.html">Payments and receipts</a></li><li><a href="~/pages/myrss-groups.html">Sections and groups</a></li><li><a href="~/pages/myrss-preferences.html">Newsletters and preferences</a></li><li><a href="~/pages/myrss-discounts.html">Member discounts</a></li><li><a href="~/pages/myrss-updates.html">Member Update</a></li><li><a href="~/pages/myrss-certificates.html">Certificates and proof of membership</a></li><li data-show-for="member lapsed" hidden><a href="~/pages/myrss-apply.html" aria-current="page">Professional award applications</a></li><li data-show-for="registered" hidden><a href="~/pages/myrss-accreditation.html">Accreditation applications</a></li><li><a href="~/pages/home.html" data-sign-out>Sign out</a></li></ul>
+        </nav>
+        <div>
+          <h1>Apply for a professional award</h1>
+
+          <p class="lead" data-app-route>Choose an award and a route to begin.</p>
+          <ol class="steps" aria-label="Application progress" data-app-steps></ol>
+          <div class="wf-note" data-note="1"><span class="wf-note-label">Behaviour</span>One page carries all thirteen blocks, and the award and route decide which of them an applicant sees. That is how the eleven applications are built in the current portal and how they would be built again: a block library plus configuration, not eleven forms. Change the award or route in the address bar to see a different application. <span class="wf-req">REQ-190, REQ-082, REQ-013</span></div>
+          <form data-steps data-cert-form novalidate>
+
+          <section class="form-step" data-block="consent">
+            <h2>About this application and data protection</h2>
+            <p>This form should be read and completed alongside the guidance notes for your award.</p>
+            <p class="panel surface">The information given in this form is used by the Royal Statistical Society to process your application and is shared with your nominated referees and members of the Professional Affairs Committee. It is retained and used by RSS staff in furtherance of the aims of the Society and in line with data protection law. If your application succeeds you agree to abide by the Code of Conduct, and only holders of a professional title can be listed in the public register of professionally qualified fellows. The Society will communicate with you by email about your application.</p>
+            <div class="field"><label class="check"><input type="checkbox" name="dp" required data-error="You must agree before you can continue"> I agree</label></div>
+            <div class="wf-note query" data-note="2"><span class="wf-note-label">Open question</span>Q: Wording taken from the current portal. It names the 1998 Act, which should be updated to UK GDPR and the Data Protection Act 2018 before launch, and it is the only place an applicant is told that referees and the committee will see their application. <span class="wf-req">REQ-064, REQ-071</span></div>
+            <div class="form-nav"><span></span><button class="btn" type="button" data-next>Save and continue</button></div>
+          </section>
+
+          <section class="form-step" data-block="qualitymark" hidden>
+            <h2>RSS Quality Marked training</h2>
+            <fieldset class="field"><legend>Have you completed any modules or training courses carrying the RSS Quality Mark?</legend>
+              <div class="radio-cards">
+                <label class="radio-card"><input type="radio" name="qm" value="yes"> <strong>Yes</strong></label>
+                <label class="radio-card"><input type="radio" name="qm" value="no"> <strong>No</strong></label>
+              </div>
+            </fieldset>
+            <div class="wf-note query" data-note="3"><span class="wf-note-label">Open question</span>Q: Asked on nine of the eleven applications in the current portal. It is missing from the Alliance accredited route and the equivalence route, which looks like an oversight rather than a decision. <span class="wf-req">REQ-190</span></div>
+            <div class="form-nav"><button class="btn btn-secondary" type="button" data-back>Back</button><button class="btn" type="button" data-next>Save and continue</button></div>
+          </section>
+
+          <section class="form-step" data-block="qualifications" hidden>
+            <h2>Academic qualifications</h2>
+            <p>Four entries, each one labelled. Only your bachelor’s degree is required.</p>
+            
+            <fieldset class="qual-entry">
+              <legend>Bachelor’s degree title</legend>
+              <p class="field-hint"><strong>You must show evidence of this qualification to proceed with the application.</strong></p>
+              <div class="field"><label for="q1-title">Bachelor’s degree title</label><input type="text" id="q1-title" name="q1-title" required data-error="Enter your bachelor’s degree title">
+                <p class="field-hint">For example BA or BSc.</p></div>
+              <div class="field"><label for="q1-subject">Main subject</label><input type="text" id="q1-subject" name="q1-subject"></div>
+              <div class="field"><label for="q1-level">Level of award</label><input type="text" id="q1-level" name="q1-level">
+                <p class="field-hint">For example Upper Second Class Honours.</p></div>
+              <div class="field"><label for="q1-inst">Awarding institution</label><input type="text" id="q1-inst" name="q1-inst"></div>
+              <div class="field"><label for="q1-year">Year awarded</label><select id="q1-year" name="q1-year"><option value="">Year</option><option>2026</option><option>2025</option><option>2024</option><option>2023</option><option>2022</option><option>2021</option><option>2020</option><option>2019</option><option>2018</option><option>2017</option><option>2016</option><option>2015</option><option>2014</option><option>2013</option><option>2012</option><option>2011</option><option>2010</option><option>2009</option><option>2008</option><option>2007</option><option>2006</option><option>2005</option><option>2004</option><option>2003</option><option>2002</option><option>2001</option><option>2000</option><option>1999</option><option>1998</option><option>1997</option><option>1996</option><option>1995</option><option>1994</option><option>1993</option><option>1992</option><option>1991</option><option>1990</option><option>1989</option><option>1988</option><option>1987</option><option>1986</option><option>1985</option><option>1984</option><option>1983</option><option>1982</option><option>1981</option><option>1980</option><option>1979</option><option>1978</option><option>1977</option><option>1976</option><option>1975</option><option>1974</option><option>1973</option><option>1972</option><option>1971</option><option>1970</option><option>1969</option><option>1968</option><option>1967</option><option>1966</option><option>1965</option><option>1964</option><option>1963</option><option>1962</option><option>1961</option><option>1960</option><option>1959</option><option>1958</option><option>1957</option><option>1956</option><option>1955</option><option>1954</option><option>1953</option><option>1952</option><option>1951</option><option>1950</option></select></div>
+              <div class="field"><label for="q1-courses">Relevant courses or options taken, with the year of the programme in which each was taken</label><textarea id="q1-courses" name="q1-courses" rows="3"></textarea></div>
+              <fieldset class="field"><legend>Mode of study</legend><div class="radio-cards">
+                <label class="radio-card"><input type="radio" name="q1-mode" value="ft"> <strong>Full time</strong></label>
+                <label class="radio-card"><input type="radio" name="q1-mode" value="pt"> <strong>Part time</strong></label>
+                <label class="radio-card"><input type="radio" name="q1-mode" value="sw"> <strong>Sandwich</strong></label>
+              </div></fieldset>
+              <fieldset class="field"><legend>Is this accredited by the Royal Statistical Society?</legend><div class="radio-cards">
+                <label class="radio-card"><input type="radio" name="q1-accred" value="yes"> <strong>Yes</strong></label>
+                <label class="radio-card"><input type="radio" name="q1-accred" value="no"> <strong>No</strong></label>
+                <label class="radio-card"><input type="radio" name="q1-accred" value="unsure"> <strong>I am not sure</strong></label>
+              </div><p class="field-hint"><a href="~/pages/accredited-courses.html">Check the list of accredited courses</a></p></fieldset>
+              <div class="field"><label for="q1-cert">Certificate</label><input type="file" id="q1-cert" name="q1-cert" required data-error="Upload the certificate for this qualification">
+                <p class="field-hint">PDF, Word or JPEG, up to 10MB each. Scans must be legible: admin and assessors open these directly.</p></div>
+              <div class="field"><label for="q1-trans">Transcript</label><input type="file" id="q1-trans" name="q1-trans">
+                <p class="field-hint">Required where the transcript forms part of the award.</p></div>
+              <div class="field"><label for="q1-extra">Syllabus or other supporting detail</label><input type="file" id="q1-extra" name="q1-extra"></div>
+            </fieldset>
+            
+            <fieldset class="qual-entry">
+              <legend>Master’s degree title <span class="wf-meta">(optional)</span></legend>
+              <p class="field-hint"><strong>You must show evidence of this qualification to proceed with the application.</strong></p>
+              <div class="field"><label for="q2-title">Master’s degree title</label><input type="text" id="q2-title" name="q2-title">
+                <p class="field-hint">For example MA, MSc or MMath.</p></div>
+              <div class="field"><label for="q2-subject">Main subject</label><input type="text" id="q2-subject" name="q2-subject"></div>
+              <div class="field"><label for="q2-level">Level of award</label><input type="text" id="q2-level" name="q2-level">
+                <p class="field-hint">For example Upper Second Class Honours.</p></div>
+              <div class="field"><label for="q2-inst">Awarding institution</label><input type="text" id="q2-inst" name="q2-inst"></div>
+              <div class="field"><label for="q2-year">Year awarded</label><select id="q2-year" name="q2-year"><option value="">Year</option><option>2026</option><option>2025</option><option>2024</option><option>2023</option><option>2022</option><option>2021</option><option>2020</option><option>2019</option><option>2018</option><option>2017</option><option>2016</option><option>2015</option><option>2014</option><option>2013</option><option>2012</option><option>2011</option><option>2010</option><option>2009</option><option>2008</option><option>2007</option><option>2006</option><option>2005</option><option>2004</option><option>2003</option><option>2002</option><option>2001</option><option>2000</option><option>1999</option><option>1998</option><option>1997</option><option>1996</option><option>1995</option><option>1994</option><option>1993</option><option>1992</option><option>1991</option><option>1990</option><option>1989</option><option>1988</option><option>1987</option><option>1986</option><option>1985</option><option>1984</option><option>1983</option><option>1982</option><option>1981</option><option>1980</option><option>1979</option><option>1978</option><option>1977</option><option>1976</option><option>1975</option><option>1974</option><option>1973</option><option>1972</option><option>1971</option><option>1970</option><option>1969</option><option>1968</option><option>1967</option><option>1966</option><option>1965</option><option>1964</option><option>1963</option><option>1962</option><option>1961</option><option>1960</option><option>1959</option><option>1958</option><option>1957</option><option>1956</option><option>1955</option><option>1954</option><option>1953</option><option>1952</option><option>1951</option><option>1950</option></select></div>
+              <div class="field"><label for="q2-courses">Relevant courses or options taken, with the year of the programme in which each was taken</label><textarea id="q2-courses" name="q2-courses" rows="3"></textarea></div>
+              <fieldset class="field"><legend>Mode of study</legend><div class="radio-cards">
+                <label class="radio-card"><input type="radio" name="q2-mode" value="ft"> <strong>Full time</strong></label>
+                <label class="radio-card"><input type="radio" name="q2-mode" value="pt"> <strong>Part time</strong></label>
+                <label class="radio-card"><input type="radio" name="q2-mode" value="sw"> <strong>Sandwich</strong></label>
+              </div></fieldset>
+              <fieldset class="field"><legend>Is this accredited by the Royal Statistical Society?</legend><div class="radio-cards">
+                <label class="radio-card"><input type="radio" name="q2-accred" value="yes"> <strong>Yes</strong></label>
+                <label class="radio-card"><input type="radio" name="q2-accred" value="no"> <strong>No</strong></label>
+                <label class="radio-card"><input type="radio" name="q2-accred" value="unsure"> <strong>I am not sure</strong></label>
+              </div><p class="field-hint"><a href="~/pages/accredited-courses.html">Check the list of accredited courses</a></p></fieldset>
+              <div class="field"><label for="q2-cert">Certificate</label><input type="file" id="q2-cert" name="q2-cert">
+                <p class="field-hint">PDF, Word or JPEG, up to 10MB each. Scans must be legible: admin and assessors open these directly.</p></div>
+              <div class="field"><label for="q2-trans">Transcript</label><input type="file" id="q2-trans" name="q2-trans">
+                <p class="field-hint">Required where the transcript forms part of the award.</p></div>
+              <div class="field"><label for="q2-extra">Syllabus or other supporting detail</label><input type="file" id="q2-extra" name="q2-extra"></div>
+            </fieldset>
+            
+            <fieldset class="qual-entry">
+              <legend>Doctorate title <span class="wf-meta">(optional)</span></legend>
+              <p class="field-hint"><strong>You must show evidence of this qualification to proceed with the application.</strong></p>
+              <div class="field"><label for="q3-title">Doctorate title</label><input type="text" id="q3-title" name="q3-title">
+                <p class="field-hint">For example PhD or DPhil.</p></div>
+              <div class="field"><label for="q3-subject">Main subject</label><input type="text" id="q3-subject" name="q3-subject"></div>
+              <div class="field"><label for="q3-level">Level of award</label><input type="text" id="q3-level" name="q3-level">
+                <p class="field-hint">For example Upper Second Class Honours.</p></div>
+              <div class="field"><label for="q3-inst">Awarding institution</label><input type="text" id="q3-inst" name="q3-inst"></div>
+              <div class="field"><label for="q3-year">Year awarded</label><select id="q3-year" name="q3-year"><option value="">Year</option><option>2026</option><option>2025</option><option>2024</option><option>2023</option><option>2022</option><option>2021</option><option>2020</option><option>2019</option><option>2018</option><option>2017</option><option>2016</option><option>2015</option><option>2014</option><option>2013</option><option>2012</option><option>2011</option><option>2010</option><option>2009</option><option>2008</option><option>2007</option><option>2006</option><option>2005</option><option>2004</option><option>2003</option><option>2002</option><option>2001</option><option>2000</option><option>1999</option><option>1998</option><option>1997</option><option>1996</option><option>1995</option><option>1994</option><option>1993</option><option>1992</option><option>1991</option><option>1990</option><option>1989</option><option>1988</option><option>1987</option><option>1986</option><option>1985</option><option>1984</option><option>1983</option><option>1982</option><option>1981</option><option>1980</option><option>1979</option><option>1978</option><option>1977</option><option>1976</option><option>1975</option><option>1974</option><option>1973</option><option>1972</option><option>1971</option><option>1970</option><option>1969</option><option>1968</option><option>1967</option><option>1966</option><option>1965</option><option>1964</option><option>1963</option><option>1962</option><option>1961</option><option>1960</option><option>1959</option><option>1958</option><option>1957</option><option>1956</option><option>1955</option><option>1954</option><option>1953</option><option>1952</option><option>1951</option><option>1950</option></select></div>
+              <div class="field"><label for="q3-courses">Relevant courses or options taken, with the year of the programme in which each was taken</label><textarea id="q3-courses" name="q3-courses" rows="3"></textarea></div>
+              <fieldset class="field"><legend>Mode of study</legend><div class="radio-cards">
+                <label class="radio-card"><input type="radio" name="q3-mode" value="ft"> <strong>Full time</strong></label>
+                <label class="radio-card"><input type="radio" name="q3-mode" value="pt"> <strong>Part time</strong></label>
+                <label class="radio-card"><input type="radio" name="q3-mode" value="sw"> <strong>Sandwich</strong></label>
+              </div></fieldset>
+              <fieldset class="field"><legend>Is this accredited by the Royal Statistical Society?</legend><div class="radio-cards">
+                <label class="radio-card"><input type="radio" name="q3-accred" value="yes"> <strong>Yes</strong></label>
+                <label class="radio-card"><input type="radio" name="q3-accred" value="no"> <strong>No</strong></label>
+                <label class="radio-card"><input type="radio" name="q3-accred" value="unsure"> <strong>I am not sure</strong></label>
+              </div><p class="field-hint"><a href="~/pages/accredited-courses.html">Check the list of accredited courses</a></p></fieldset>
+              <div class="field"><label for="q3-cert">Certificate</label><input type="file" id="q3-cert" name="q3-cert">
+                <p class="field-hint">PDF, Word or JPEG, up to 10MB each. Scans must be legible: admin and assessors open these directly.</p></div>
+              <div class="field"><label for="q3-trans">Transcript</label><input type="file" id="q3-trans" name="q3-trans">
+                <p class="field-hint">Required where the transcript forms part of the award.</p></div>
+              <div class="field"><label for="q3-extra">Syllabus or other supporting detail</label><input type="file" id="q3-extra" name="q3-extra"></div>
+            </fieldset>
+            
+            <fieldset class="qual-entry">
+              <legend>Training course title <span class="wf-meta">(optional)</span></legend>
+              <p class="field-hint"><strong>You must show evidence of this qualification to proceed with the application.</strong></p>
+              <div class="field"><label for="q4-title">Training course title</label><input type="text" id="q4-title" name="q4-title">
+                <p class="field-hint">Any further training you want assessed. Add the most relevant.</p></div>
+              <div class="field"><label for="q4-subject">Main subject</label><input type="text" id="q4-subject" name="q4-subject"></div>
+              <div class="field"><label for="q4-level">Level of award</label><input type="text" id="q4-level" name="q4-level">
+                <p class="field-hint">For example Upper Second Class Honours.</p></div>
+              <div class="field"><label for="q4-inst">Awarding institution</label><input type="text" id="q4-inst" name="q4-inst"></div>
+              <div class="field"><label for="q4-year">Year awarded</label><select id="q4-year" name="q4-year"><option value="">Year</option><option>2026</option><option>2025</option><option>2024</option><option>2023</option><option>2022</option><option>2021</option><option>2020</option><option>2019</option><option>2018</option><option>2017</option><option>2016</option><option>2015</option><option>2014</option><option>2013</option><option>2012</option><option>2011</option><option>2010</option><option>2009</option><option>2008</option><option>2007</option><option>2006</option><option>2005</option><option>2004</option><option>2003</option><option>2002</option><option>2001</option><option>2000</option><option>1999</option><option>1998</option><option>1997</option><option>1996</option><option>1995</option><option>1994</option><option>1993</option><option>1992</option><option>1991</option><option>1990</option><option>1989</option><option>1988</option><option>1987</option><option>1986</option><option>1985</option><option>1984</option><option>1983</option><option>1982</option><option>1981</option><option>1980</option><option>1979</option><option>1978</option><option>1977</option><option>1976</option><option>1975</option><option>1974</option><option>1973</option><option>1972</option><option>1971</option><option>1970</option><option>1969</option><option>1968</option><option>1967</option><option>1966</option><option>1965</option><option>1964</option><option>1963</option><option>1962</option><option>1961</option><option>1960</option><option>1959</option><option>1958</option><option>1957</option><option>1956</option><option>1955</option><option>1954</option><option>1953</option><option>1952</option><option>1951</option><option>1950</option></select></div>
+              <div class="field"><label for="q4-courses">Relevant courses or options taken, with the year of the programme in which each was taken</label><textarea id="q4-courses" name="q4-courses" rows="3"></textarea></div>
+              <fieldset class="field"><legend>Mode of study</legend><div class="radio-cards">
+                <label class="radio-card"><input type="radio" name="q4-mode" value="ft"> <strong>Full time</strong></label>
+                <label class="radio-card"><input type="radio" name="q4-mode" value="pt"> <strong>Part time</strong></label>
+                <label class="radio-card"><input type="radio" name="q4-mode" value="sw"> <strong>Sandwich</strong></label>
+              </div></fieldset>
+              <fieldset class="field"><legend>Is this accredited by the Royal Statistical Society?</legend><div class="radio-cards">
+                <label class="radio-card"><input type="radio" name="q4-accred" value="yes"> <strong>Yes</strong></label>
+                <label class="radio-card"><input type="radio" name="q4-accred" value="no"> <strong>No</strong></label>
+                <label class="radio-card"><input type="radio" name="q4-accred" value="unsure"> <strong>I am not sure</strong></label>
+              </div><p class="field-hint"><a href="~/pages/accredited-courses.html">Check the list of accredited courses</a></p></fieldset>
+              <div class="field"><label for="q4-cert">Certificate</label><input type="file" id="q4-cert" name="q4-cert">
+                <p class="field-hint">PDF, Word or JPEG, up to 10MB each. Scans must be legible: admin and assessors open these directly.</p></div>
+              <div class="field"><label for="q4-trans">Transcript</label><input type="file" id="q4-trans" name="q4-trans">
+                <p class="field-hint">Required where the transcript forms part of the award.</p></div>
+              <div class="field"><label for="q4-extra">Syllabus or other supporting detail</label><input type="file" id="q4-extra" name="q4-extra"></div>
+            </fieldset>
+            <div class="wf-note" data-note="4"><span class="wf-note-label">Behaviour</span>Every slot in the current portal reads “Degree title (e.g. BSc, MSc) or training course title”, so nothing tells an applicant what belongs where and nothing is mandatory. The four entries are now labelled by level, the bachelor’s degree and its certificate are required, and the instruction about evidence sits above the fields rather than below them. <span class="wf-req">REQ-190, REQ-082</span></div>
+            <div class="wf-note query" data-note="5"><span class="wf-note-label">Open question</span>Q: Permitted formats and a size limit are stated on every upload, and enforced. Assessors currently cannot open some attachments, and nothing on the form tells an applicant what to send. RSS still needs to confirm the formats and the limit; PDF, Word and JPEG at 10MB is our proposal. <span class="wf-req">REQ-190, REQ-083</span></div>
+            <div class="wf-note" data-note="6"><span class="wf-note-label">CMS</span>Assessors see every qualification and its evidence on one screen, rather than opening an accordion and a separate PDF for each. The application exports as a single PDF with the uploaded evidence attached or linked. <span class="wf-req">REQ-190</span></div>
+            <div class="form-nav"><button class="btn btn-secondary" type="button" data-back>Back</button><button class="btn" type="button" data-next>Save and continue</button></div>
+          </section>
+
+          <section class="form-step" data-block="experience" hidden>
+            <h2>Professional experience</h2>
+            <p>Add each post separately. Together they should cover the experience your award requires.</p>
+            <div class="field"><label for="x-emp">Employer name</label><input type="text" id="x-emp" name="x-emp" required data-error="Enter the employer name"></div>
+            <div class="field"><label for="x-rep">Position of the person you reported to</label><input type="text" id="x-rep" name="x-rep"></div>
+            <div class="field"><label for="x-addr">Employer&rsquo;s address</label><textarea id="x-addr" name="x-addr" rows="3"></textarea></div>
+            <div class="field-row">
+              <div class="field"><label for="x-pc">Postcode</label><input type="text" id="x-pc" name="x-pc"></div>
+              <div class="field"><label for="x-country">Country</label><select id="x-country" name="x-country"><option>United Kingdom</option><option>Ireland</option><option>United States</option><option>Australia</option><option>Canada</option><option>France</option><option>Germany</option><option>India</option><option>Kenya</option><option>Netherlands</option><option>New Zealand</option><option>Nigeria</option><option>Singapore</option><option>South Africa</option><option>Another country</option></select></div>
+            </div>
+            <fieldset class="field"><legend>Start date</legend><div class="field-row"><div class="field"><label for="x-from-m">Month</label><select id="x-from-m" name="x-from-m" required><option value="">Month</option><option>January</option><option>February</option><option>March</option><option>April</option><option>May</option><option>June</option><option>July</option><option>August</option><option>September</option><option>October</option><option>November</option><option>December</option></select></div><div class="field"><label for="x-from-y">Year</label><select id="x-from-y" name="x-from-y" required><option value="">Year</option><option>2026</option><option>2025</option><option>2024</option><option>2023</option><option>2022</option><option>2021</option><option>2020</option><option>2019</option><option>2018</option><option>2017</option><option>2016</option><option>2015</option><option>2014</option><option>2013</option><option>2012</option><option>2011</option><option>2010</option><option>2009</option><option>2008</option><option>2007</option><option>2006</option><option>2005</option><option>2004</option><option>2003</option><option>2002</option><option>2001</option><option>2000</option><option>1999</option><option>1998</option><option>1997</option><option>1996</option><option>1995</option><option>1994</option><option>1993</option><option>1992</option><option>1991</option><option>1990</option><option>1989</option><option>1988</option><option>1987</option><option>1986</option><option>1985</option><option>1984</option><option>1983</option><option>1982</option><option>1981</option><option>1980</option><option>1979</option><option>1978</option><option>1977</option><option>1976</option><option>1975</option><option>1974</option><option>1973</option><option>1972</option><option>1971</option><option>1970</option><option>1969</option><option>1968</option><option>1967</option><option>1966</option><option>1965</option><option>1964</option><option>1963</option><option>1962</option><option>1961</option><option>1960</option><option>1959</option><option>1958</option><option>1957</option><option>1956</option><option>1955</option><option>1954</option><option>1953</option><option>1952</option><option>1951</option><option>1950</option></select></div></div></fieldset>
+            <fieldset class="field"><legend>End date</legend><div class="field-row"><div class="field"><label for="x-to-m">Month</label><select id="x-to-m" name="x-to-m" required><option value="">Month</option><option>January</option><option>February</option><option>March</option><option>April</option><option>May</option><option>June</option><option>July</option><option>August</option><option>September</option><option>October</option><option>November</option><option>December</option></select></div><div class="field"><label for="x-to-y">Year</label><select id="x-to-y" name="x-to-y" required><option value="">Year</option><option>2026</option><option>2025</option><option>2024</option><option>2023</option><option>2022</option><option>2021</option><option>2020</option><option>2019</option><option>2018</option><option>2017</option><option>2016</option><option>2015</option><option>2014</option><option>2013</option><option>2012</option><option>2011</option><option>2010</option><option>2009</option><option>2008</option><option>2007</option><option>2006</option><option>2005</option><option>2004</option><option>2003</option><option>2002</option><option>2001</option><option>2000</option><option>1999</option><option>1998</option><option>1997</option><option>1996</option><option>1995</option><option>1994</option><option>1993</option><option>1992</option><option>1991</option><option>1990</option><option>1989</option><option>1988</option><option>1987</option><option>1986</option><option>1985</option><option>1984</option><option>1983</option><option>1982</option><option>1981</option><option>1980</option><option>1979</option><option>1978</option><option>1977</option><option>1976</option><option>1975</option><option>1974</option><option>1973</option><option>1972</option><option>1971</option><option>1970</option><option>1969</option><option>1968</option><option>1967</option><option>1966</option><option>1965</option><option>1964</option><option>1963</option><option>1962</option><option>1961</option><option>1960</option><option>1959</option><option>1958</option><option>1957</option><option>1956</option><option>1955</option><option>1954</option><option>1953</option><option>1952</option><option>1951</option><option>1950</option></select></div></div></fieldset>
+            <p class="field-hint">Enter this month if you are still in the post.</p>
+            <fieldset class="field"><legend>Full or part time</legend><div class="radio-cards">
+              <label class="radio-card"><input type="radio" name="x-ftpt" value="ft"> <strong>Full time</strong></label>
+              <label class="radio-card"><input type="radio" name="x-ftpt" value="pt"> <strong>Part time</strong></label>
+            </div></fieldset>
+            <div class="field"><label for="x-prop">If part time, give details including the proportion of full time</label><input type="text" id="x-prop" name="x-prop"></div>
+            <div class="field"><label for="x-job">Job title</label><input type="text" id="x-job" name="x-job" required data-error="Enter your job title"></div>
+            <div class="field"><label for="x-desc">An account of the statistical or data science work you undertook</label>
+              <p class="field-hint">Include the kind of analysis and procedures you used and their purpose, what autonomy you had to organise your work, what you delegated to others, what supervision or authority you worked under, and what you would refer to others for action or approval.</p>
+              <textarea id="x-desc" name="x-desc" rows="7"></textarea></div>
+            <p><button class="btn btn-secondary btn-small" type="button">Add another post</button></p>
+            <div class="wf-note" data-note="7"><span class="wf-note-label">Proposed</span>Dates in the current portal are month and year dropdowns with 78 years in each, three per post. Keeping the pattern here, but it is worth replacing with a single date entry at design. <span class="wf-req">REQ-190, REQ-049</span></div>
+            <div class="wf-note" data-note="8"><span class="wf-note-label">Behaviour</span>RSS asked that posts be ordered most recent first for assessors. We would do that in the assessor view rather than asking the applicant to sort them, which is what RSS’s own notes recommend. <span class="wf-req">REQ-190</span></div>
+            <div class="form-nav"><button class="btn btn-secondary" type="button" data-back>Back</button><button class="btn" type="button" data-next>Save and continue</button></div>
+          </section>
+
+          <section class="form-step" data-block="evidential" hidden>
+            <h2>Evidential criteria</h2>
+            <p>You need to evidence applied understanding and knowledge in three of the five areas, and limited understanding in the remaining two. Sections D and E are compulsory and already selected, so choose one more.</p>
+            <div class="panel surface">
+              <p><strong>Section D: Problem solving, analysis, statistical modelling, visualisation</strong><br><span class="wf-meta">Compulsory</span></p>
+              <p><strong>Section E: Evaluation and reflection</strong><br><span class="wf-meta">Compulsory</span></p>
+            </div>
+            <fieldset class="field"><legend>Choose one further section to evidence at depth</legend>
+              <div class="radio-cards"><label class="radio-card"><input type="radio" name="ev-section" value="a"> <strong>Section A: Data privacy and stewardship</strong></label><label class="radio-card"><input type="radio" name="ev-section" value="b"> <strong>Section B: Definition, acquisition, engineering, architecture, storage and curation</strong></label><label class="radio-card"><input type="radio" name="ev-section" value="c"> <strong>Section C: Problem definition and communication with stakeholders</strong></label></div>
+            </fieldset>
+            <div class="field"><label for="ev-support">Supporting statement</label>
+              <p class="field-hint">Evidence relating to the three sections you have selected, showing that you have worked in one or more challenging, multifaceted roles, perhaps under supervision or mentoring, and achieved results. Include any ethical issues you had to consider, resolve or act upon.</p>
+              <textarea id="ev-support" name="ev-support" rows="8"></textarea></div>
+            <div class="field"><label for="ev-limited">Limited knowledge</label>
+              <p class="field-hint">Evidence relating to the two sections you have not claimed at depth, showing how you gained some conceptual knowledge and understanding, perhaps through self-directed learning, formal training or practice with tools in a training environment.</p>
+              <textarea id="ev-limited" name="ev-limited" rows="6"></textarea></div>
+            <div class="wf-note" data-note="9"><span class="wf-note-label">Behaviour</span>The two definitions the portal gives applicants, applied understanding and limited understanding, are long and sit above the fields. They belong in help that opens rather than in standing text, which is what RSS asked for in its own issues log. <span class="wf-req">REQ-190, REQ-049</span></div>
+            <div class="form-nav"><button class="btn btn-secondary" type="button" data-back>Back</button><button class="btn" type="button" data-next>Save and continue</button></div>
+          </section>
+
+          <section class="form-step" data-block="ethical" hidden>
+            <h2>Ethical consideration</h2>
+            <div class="field"><label for="eth">Describe an ethical issue you have considered, resolved or acted upon in your data science practice</label>
+              <textarea id="eth" name="eth" rows="7"></textarea></div>
+            <div class="form-nav"><button class="btn btn-secondary" type="button" data-back>Back</button><button class="btn" type="button" data-next>Save and continue</button></div>
+          </section>
+
+          <section class="form-step" data-block="cpd" hidden>
+            <h2>Continuing professional development</h2>
+            <p>Upload a single summary of the professional training and development you have undertaken in <strong data-cpd-period>the required period</strong>.</p>
+            <p>We would normally expect activity in at least three of the five categories: work-based learning, professional activity, formal or educational, self-directed learning, and other. The categories are defined in Appendix 1 of the Society&rsquo;s CPD policy.</p>
+            <p><a href="#">Download the CPD activity summary template</a></p>
+            <div class="field"><label for="cpd-file">CPD summary</label><input type="file" id="cpd-file" name="cpd-file">
+              <p class="field-hint">Any format. One file.</p></div>
+            <div class="wf-note query" data-note="10"><span class="wf-note-label">Open question</span>Q: RSS’s own issues log settles this: the CPD tool is removed, and the spreadsheet template becomes the only way an applicant submits CPD. That is what is built here. Our scope baseline currently says CPD is simply out of scope, which would leave eight of the eleven applications with no way to submit the evidence the award requires. It needs correcting. <span class="wf-req">REQ-213, REQ-190</span></div>
+            <div class="form-nav"><button class="btn btn-secondary" type="button" data-back>Back</button><button class="btn" type="button" data-next>Save and continue</button></div>
+          </section>
+
+          <section class="form-step" data-block="additional" hidden>
+            <h2>Additional considerations</h2>
+            <div class="field"><label for="add-text">Anything else you would like taken into account</label><textarea id="add-text" name="add-text" rows="5"></textarea></div>
+            <div class="field"><label for="add-file">Supporting documentation (optional)</label><input type="file" id="add-file" name="add-file" multiple></div>
+            <div class="form-nav"><button class="btn btn-secondary" type="button" data-back>Back</button><button class="btn" type="button" data-next>Save and continue</button></div>
+          </section>
+
+          <section class="form-step" data-block="referees" hidden>
+            <h2>Referees</h2>
+            <p>You need at least two referees, of whom at least one must be a statistician or data scientist. Between them they must cover at least the last five years.</p>
+            <div class="field"><label for="r-name">Referee name</label><input type="text" id="r-name" name="r-name" required data-error="Enter the referee’s name"></div>
+            <fieldset class="field"><legend>Period of experience, start</legend><div class="field-row"><div class="field"><label for="r-from-m">Month</label><select id="r-from-m" name="r-from-m" required><option value="">Month</option><option>January</option><option>February</option><option>March</option><option>April</option><option>May</option><option>June</option><option>July</option><option>August</option><option>September</option><option>October</option><option>November</option><option>December</option></select></div><div class="field"><label for="r-from-y">Year</label><select id="r-from-y" name="r-from-y" required><option value="">Year</option><option>2026</option><option>2025</option><option>2024</option><option>2023</option><option>2022</option><option>2021</option><option>2020</option><option>2019</option><option>2018</option><option>2017</option><option>2016</option><option>2015</option><option>2014</option><option>2013</option><option>2012</option><option>2011</option><option>2010</option><option>2009</option><option>2008</option><option>2007</option><option>2006</option><option>2005</option><option>2004</option><option>2003</option><option>2002</option><option>2001</option><option>2000</option><option>1999</option><option>1998</option><option>1997</option><option>1996</option><option>1995</option><option>1994</option><option>1993</option><option>1992</option><option>1991</option><option>1990</option><option>1989</option><option>1988</option><option>1987</option><option>1986</option><option>1985</option><option>1984</option><option>1983</option><option>1982</option><option>1981</option><option>1980</option><option>1979</option><option>1978</option><option>1977</option><option>1976</option><option>1975</option><option>1974</option><option>1973</option><option>1972</option><option>1971</option><option>1970</option><option>1969</option><option>1968</option><option>1967</option><option>1966</option><option>1965</option><option>1964</option><option>1963</option><option>1962</option><option>1961</option><option>1960</option><option>1959</option><option>1958</option><option>1957</option><option>1956</option><option>1955</option><option>1954</option><option>1953</option><option>1952</option><option>1951</option><option>1950</option></select></div></div></fieldset>
+            <fieldset class="field"><legend>Period of experience, end</legend><div class="field-row"><div class="field"><label for="r-to-m">Month</label><select id="r-to-m" name="r-to-m" required><option value="">Month</option><option>January</option><option>February</option><option>March</option><option>April</option><option>May</option><option>June</option><option>July</option><option>August</option><option>September</option><option>October</option><option>November</option><option>December</option></select></div><div class="field"><label for="r-to-y">Year</label><select id="r-to-y" name="r-to-y" required><option value="">Year</option><option>2026</option><option>2025</option><option>2024</option><option>2023</option><option>2022</option><option>2021</option><option>2020</option><option>2019</option><option>2018</option><option>2017</option><option>2016</option><option>2015</option><option>2014</option><option>2013</option><option>2012</option><option>2011</option><option>2010</option><option>2009</option><option>2008</option><option>2007</option><option>2006</option><option>2005</option><option>2004</option><option>2003</option><option>2002</option><option>2001</option><option>2000</option><option>1999</option><option>1998</option><option>1997</option><option>1996</option><option>1995</option><option>1994</option><option>1993</option><option>1992</option><option>1991</option><option>1990</option><option>1989</option><option>1988</option><option>1987</option><option>1986</option><option>1985</option><option>1984</option><option>1983</option><option>1982</option><option>1981</option><option>1980</option><option>1979</option><option>1978</option><option>1977</option><option>1976</option><option>1975</option><option>1974</option><option>1973</option><option>1972</option><option>1971</option><option>1970</option><option>1969</option><option>1968</option><option>1967</option><option>1966</option><option>1965</option><option>1964</option><option>1963</option><option>1962</option><option>1961</option><option>1960</option><option>1959</option><option>1958</option><option>1957</option><option>1956</option><option>1955</option><option>1954</option><option>1953</option><option>1952</option><option>1951</option><option>1950</option></select></div></div></fieldset>
+            <div class="field"><label class="check"><input type="checkbox" name="r-character"> This is a character reference</label></div>
+            <div class="field"><label for="r-rel">Relationship to you</label><input type="text" id="r-rel" name="r-rel"></div>
+            <div class="field"><label for="r-email">Referee&rsquo;s email address</label><input type="email" id="r-email" name="r-email" required data-error="Enter an email address in the correct format, like name@example.com"></div>
+            <div class="field"><label class="check"><input type="checkbox" name="r-stat"> This person is a statistician or data scientist</label></div>
+            <div class="field"><label for="r-known">If you have changed your name, the name this referee knows you by</label><input type="text" id="r-known" name="r-known"></div>
+            <p><button class="btn btn-secondary btn-small" type="button">Add another referee</button></p>
+            <p class="wf-meta" aria-live="polite">1 referee added. Add at least one more.</p>
+            <div class="wf-note" data-note="11"><span class="wf-note-label">Behaviour</span>Two validation rules are stated on the current portal but not enforced in the markup: at least two referees with at least one statistician, and referees covering the last five years between them. Both should be checked before the step will continue. <span class="wf-req">REQ-082, REQ-190</span></div>
+            <div class="wf-note query" data-note="12"><span class="wf-note-label">Open question</span>Q: Whether referees complete their part inside the portal is REQ-292. RSS has said all actions should ideally happen there, and the current platform already gives assessors and the Professional Affairs Committee their own views, so this is replacement rather than new scope. <span class="wf-req">REQ-292, REQ-190</span></div>
+            <div class="form-nav"><button class="btn btn-secondary" type="button" data-back>Back</button><button class="btn" type="button" data-next>Save and continue</button></div>
+          </section>
+
+          <section class="form-step" data-block="competency" hidden>
+            <h2>Competence report</h2>
+            <p>Answer each of the four competences with examples from your own practice.</p>
+            <div class="field"><label for="comp-c1"><strong>C1:</strong> Use experiential knowledge and statistical understanding to optimise the application of existing and emerging statistical methods</label><p class="field-hint">Provide enough detail to show your experiential knowledge and how you have applied it, and include examples of where your broad statistical understanding is applied to your area of practice. Examples could include writing and presenting internal papers and reports, conducting research to facilitate the design and development of processes in your field, designing and delivering statistical teaching and training, or developing standards and processes for statistical work.</p><textarea id="comp-c1" name="comp-c1" rows="7"></textarea></div><div class="field"><label for="comp-c2"><strong>C2:</strong> Exercise sound judgement in the absence of complete information and in complex or unpredictable situations</label><p class="field-hint">Demonstrate appropriate handling of novel or unexpected situations. This includes being aware of the limits of your own knowledge and professional competence, managing your strengths and weaknesses, and recognising the level of risk attached to your actions. Examples could include applying an existing technique to a new situation, managing the interpretation of unexpected findings and assessing their impact, or decision making in a complex situation.</p><textarea id="comp-c2" name="comp-c2" rows="7"></textarea></div><div class="field"><label for="comp-c3"><strong>C3:</strong> Demonstrate critical statistical evaluation of information and concepts to propose solutions to problems</label><p class="field-hint">Think of this in terms of developing or selecting the best methodology: study design, the subsequent analysis, the conclusions you draw and their communication, and how you overcame any barriers. Examples could include developing experimental designs or approaches to statistical inference, survey design and interpretation, or making sure findings are understood by the target audience.</p><textarea id="comp-c3" name="comp-c3" rows="7"></textarea></div><div class="field"><label for="comp-c4"><strong>C4:</strong> Take responsibility for continuous performance improvement at both a personal level and in a wider context</label><p class="field-hint">Indicate what actions you take to reflect on your statistical practice with a view to improving your own performance or that of others. Examples could include identifying lessons learned from activities undertaken by you or by people you are responsible for, evaluating the effectiveness of the statistical methods and tools used, or developing recommendations for future changes to procedures or working practices.</p><textarea id="comp-c4" name="comp-c4" rows="7"></textarea></div>
+            <div class="form-nav"><button class="btn btn-secondary" type="button" data-back>Back</button><button class="btn" type="button" data-next>Save and continue</button></div>
+          </section>
+
+          <section class="form-step" data-block="equivalence" hidden>
+            <h2>Evidence of your existing award</h2>
+            <p>Upload evidence of your ASA Professional Statistician (PStat) award or your FenStats Accredited European Statistician (AEUStat) certificate, to prove existing membership.</p>
+            <div class="field"><label for="eq-file">Certificate</label><input type="file" id="eq-file" name="eq-file" required data-error="Upload your certificate"></div>
+            <div class="wf-note" data-note="13"><span class="wf-note-label">Behaviour</span>RSS’s routes document asks for the equivalence route to be separated out rather than reached only through CStat, and for the FenStats junior award (JEUStat, equivalent to GradStat) to be added and hidden at launch. Both are modelled here. <span class="wf-req">REQ-190</span></div>
+            <div class="form-nav"><button class="btn btn-secondary" type="button" data-back>Back</button><button class="btn" type="button" data-next>Save and continue</button></div>
+          </section>
+
+          <section class="form-step" data-block="payment" hidden>
+            <h2>Payment</h2>
+            <p>Your application fee is <strong>&pound;[fee]</strong>.</p>
+            <div class="field"><label class="check"><input type="checkbox" name="pay-other" data-reveal="pay-addr"> Send the invoice to a different address from the one on my record</label></div>
+            <div class="reveal" id="pay-addr" hidden>
+              <div class="field"><label for="pay-country">Billing country</label><select id="pay-country" name="pay-country"><option>United Kingdom</option><option>Ireland</option><option>United States</option><option>Australia</option><option>Canada</option><option>France</option><option>Germany</option><option>India</option><option>Kenya</option><option>Netherlands</option><option>New Zealand</option><option>Nigeria</option><option>Singapore</option><option>South Africa</option><option>Another country</option></select></div>
+              <div class="field"><label for="pay-a1">Address line 1</label><input type="text" id="pay-a1" name="pay-a1"></div>
+              <div class="field"><label for="pay-a2">Address line 2 (optional)</label><input type="text" id="pay-a2" name="pay-a2"></div>
+              <div class="field-row">
+                <div class="field"><label for="pay-city">Town or city</label><input type="text" id="pay-city" name="pay-city"></div>
+                <div class="field"><label for="pay-pc">Postcode</label><input type="text" id="pay-pc" name="pay-pc"></div>
+              </div>
+            </div>
+            <div class="wf-note query" data-note="14"><span class="wf-note-label">Open question</span>Q: Only the Data Analyst application takes a payment in the current portal. The other ten have no payment step at all. We need to know, for each award, whether there is a fee, how much it is and whether it is paid at submission or invoiced afterwards. <span class="wf-req">REQ-190, REQ-086, REQ-087</span></div>
+            <div class="wf-note" data-note="15"><span class="wf-note-label">Behaviour</span>The current billing address makes ”State (US only)“ a required field for every applicant, wherever they live. It is not reproduced here. <span class="wf-req">REQ-092</span></div>
+            <div class="form-nav"><button class="btn btn-secondary" type="button" data-back>Back</button><button class="btn" type="button" data-next>Save and continue</button></div>
+          </section>
+
+          <section class="form-step" data-block="declaration" hidden>
+            <h2>Check and submit</h2>
+            <div data-summary></div>
+            <p class="panel surface">I certify that all the details submitted in this application are correct. If I am elected I undertake to observe and be bound by the bye-laws and rules in force, to abide by the Code of Conduct, and to pay all subscriptions as they become due.</p>
+            <div class="field"><label class="check"><input type="checkbox" name="declare" required data-error="You must agree to the declaration before you can submit"> I agree</label></div>
+            <div class="form-nav"><button class="btn btn-secondary" type="button" data-back>Back</button><button class="btn" type="submit">Submit application</button></div>
+          </section>
+
+            <section class="form-success" data-complete hidden>
+              <h2>Application submitted</h2>
+              <p>Your reference is <strong>PA-2027-0418</strong>. We have emailed confirmation, and the Professional Services team will acknowledge it within 10 working days.</p>
+              <p>You can follow its progress under In progress on the applications page.</p>
+              <p><a class="btn" href="~/pages/myrss-apply.html">Back to your applications</a></p>
+            </section>
+          </form>
+          <div class="wf-note" data-note="16"><span class="wf-note-label">Behaviour</span>Each block saves on its own, as it does today, so an application is a series of short saves rather than one long form. That is what makes leaving and returning work. <span class="wf-req">REQ-082, REQ-190</span></div>
+          <div class="wf-note" data-note="17"><span class="wf-note-label">Behaviour</span>Almost nothing is enforced in the current portal: across all eleven applications only five fields are required. Here the fields RSS has said matter are required, and the step will not continue without them. <span class="wf-req">REQ-082</span></div>
+          <script type="application/json" id="cert-config">{"gradstat/standard": {"award": "Graduate Statistician", "letters": "GradStat", "route": "Academic achievement", "blocks": ["consent", "qualitymark", "qualifications", "declaration"], "steps": ["Data protection", "Quality Mark", "Qualifications", "Declaration"], "cpd": "the last year, with at least 60 hours of learning"}, "gradstat/competence": {"award": "Graduate Statistician", "letters": "GradStat", "route": "Professional competence", "blocks": ["consent", "qualitymark", "qualifications", "experience", "cpd", "competency", "declaration"], "steps": ["Data protection", "Quality Mark", "Qualifications", "Experience", "CPD", "Competence", "Declaration"], "cpd": "the last year, with at least 60 hours of learning"}, "cstat/standard": {"award": "Chartered Statistician", "letters": "CStat", "route": "Academic achievement", "blocks": ["consent", "qualitymark", "qualifications", "experience", "cpd", "additional", "referees", "declaration"], "steps": ["Data protection", "Quality Mark", "Qualifications", "Experience", "CPD", "Additional", "Referees", "Declaration"], "cpd": "the last two years, with at least 60 hours of learning in each year"}, "cstat/competence": {"award": "Chartered Statistician", "letters": "CStat", "route": "Professional competence", "blocks": ["consent", "qualitymark", "qualifications", "experience", "cpd", "additional", "referees", "competency", "declaration"], "steps": ["Data protection", "Quality Mark", "Qualifications", "Experience", "CPD", "Additional", "Referees", "Competence", "Declaration"], "cpd": "the last two years, with at least 60 hours of learning in each year"}, "cstat/equivalence": {"award": "Chartered Statistician", "letters": "CStat", "route": "Equivalence", "blocks": ["consent", "equivalence", "declaration"], "steps": ["Data protection", "Evidence", "Declaration"], "cpd": "the last two years, with at least 60 hours of learning in each year"}, "analyst/standard": {"award": "Data Analyst", "letters": "Data Analyst", "route": "Standard", "blocks": ["consent", "qualitymark", "qualifications", "experience", "cpd", "declaration", "payment"], "steps": ["Data protection", "Quality Mark", "Qualifications", "Experience", "CPD", "Declaration", "Payment"], "cpd": "the last year, with at least 30 hours of learning"}, "dsp/alliance": {"award": "Data Science Professional", "letters": "DSP", "route": "Alliance accredited", "blocks": ["consent", "qualifications", "declaration"], "steps": ["Data protection", "Qualifications", "Declaration"], "cpd": "the last year, with at least 60 hours of learning"}, "dsp/competence": {"award": "Data Science Professional", "letters": "DSP", "route": "Professional competence", "blocks": ["consent", "qualitymark", "qualifications", "experience", "evidential", "ethical", "cpd", "additional", "referees", "declaration"], "steps": ["Data protection", "Quality Mark", "Qualifications", "Experience", "Evidential criteria", "Ethics", "CPD", "Additional", "Referees", "Declaration"], "cpd": "the last year, with at least 60 hours of learning"}, "advdsp/standalone": {"award": "Advanced Data Science Professional", "letters": "AdvDSP", "route": "Advanced Data Science Professional on its own", "blocks": ["consent", "qualitymark", "qualifications", "experience", "evidential", "ethical", "cpd", "additional", "referees", "declaration"], "steps": ["Data protection", "Quality Mark", "Qualifications", "Experience", "Evidential criteria", "Ethics", "CPD", "Additional", "Referees", "Declaration"], "cpd": "the last two years, with at least 60 hours of learning in each year"}, "advdsp/cstat-standard": {"award": "Advanced Data Science Professional", "letters": "AdvDSP", "route": "With CStat, academic achievement", "blocks": ["consent", "qualitymark", "qualifications", "experience", "evidential", "ethical", "cpd", "additional", "referees", "declaration"], "steps": ["Data protection", "Quality Mark", "Qualifications", "Experience", "Evidential criteria", "Ethics", "CPD", "Additional", "Referees", "Declaration"], "cpd": "the last two years, with at least 60 hours of learning in each year"}, "advdsp/cstat-competence": {"award": "Advanced Data Science Professional", "letters": "AdvDSP", "route": "With CStat, professional competence", "blocks": ["consent", "qualitymark", "qualifications", "experience", "evidential", "ethical", "cpd", "additional", "referees", "competency", "declaration"], "steps": ["Data protection", "Quality Mark", "Qualifications", "Experience", "Evidential criteria", "Ethics", "CPD", "Additional", "Referees", "Competence", "Declaration"], "cpd": "the last two years, with at least 60 hours of learning in each year"}}</script>
+
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- @@include footer.html -->
+  <script src="~/js/data.js"></script>
+  <script src="~/js/search-engine.js"></script>
+  <script src="~/js/wireframe.js"></script>
+  <script src="~/js/rss.js"></script>
+  <script src="~/js/search-ui.js"></script>
+</body>
+</html>

@@ -657,6 +657,54 @@
     });
   }
 
+
+  /* --- Professional award applications (REQ-190) --------------------------
+     Eleven applications, thirteen blocks. The award and route in the address
+     decide which blocks are shown, so the prototype demonstrates a block
+     library plus configuration rather than eleven separate forms. Runs before
+     initForms so the step engine only ever sees the blocks that apply. */
+  function initCertApp() {
+    var form = $('[data-cert-form]');
+    var holder = $('#cert-config');
+    if (!form || !holder) return;
+    var cfg;
+    try { cfg = JSON.parse(holder.textContent); } catch (e) { return; }
+    var q = new URLSearchParams(location.search);
+    var key = (q.get('award') || 'cstat') + '/' + (q.get('route') || 'standard');
+    var app = cfg[key] || cfg['cstat/standard'];
+
+    var lead = $('[data-app-route]');
+    if (lead) {
+      lead.innerHTML = 'Applying for <strong>' + esc(app.award) + '</strong>. Route: ' + esc(app.route) +
+        '. Each section saves on its own, so you can leave and come back to it from MyRSS.';
+    }
+    document.title = app.award + ' application | Royal Statistical Society (prototype)';
+
+    /* Keep only this application's blocks, in the configured order. */
+    var want = app.blocks, pool = {};
+    $$('.form-step[data-block]', form).forEach(function (s) { pool[s.getAttribute('data-block')] = s; });
+    Object.keys(pool).forEach(function (k) {
+      if (want.indexOf(k) < 0) pool[k].parentNode.removeChild(pool[k]);
+    });
+    var anchor = $('[data-complete]', form);
+    want.forEach(function (k) {
+      if (pool[k]) { pool[k].hidden = false; form.insertBefore(pool[k], anchor); }
+    });
+
+    /* The last block is the one that reviews and submits. */
+    var last = pool[want[want.length - 1]];
+    if (last) last.setAttribute('data-review', '');
+
+    /* The step list is built from the blocks that survived. */
+    var ol = $('[data-app-steps]');
+    if (ol) {
+      ol.innerHTML = app.steps.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('');
+    }
+
+    /* CPD thresholds differ by award. */
+    $$('[data-cpd-period]').forEach(function (el) { el.textContent = app.cpd; });
+  }
+
   /* --- Basket (REQ-094) -------------------------------------------------- */
   function basket(items) {
     if (items === undefined) {
@@ -1283,6 +1331,7 @@
     initListings();
     initCalendar();
     initTabFromUrl();
+    initCertApp();
     initForms();
     initBasket();
     initCookies();

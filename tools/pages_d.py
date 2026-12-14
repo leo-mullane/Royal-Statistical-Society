@@ -413,7 +413,7 @@ def myrss():
             <article class="card" data-show-for="member lapsed"><h2 class="card-title">My publications</h2><p class="card-text" data-show-for="member">Series A, B and C online <span class="status-pill">Active</span></p><p class="card-text" data-show-for="lapsed" hidden>Access paused until you renew</p><a class="card-link" href="~/pages/publications.html">Read journals</a></article>
             <article class="card" data-show-for="member lapsed"><h2 class="card-title">My sections and groups</h2><p class="card-text">Medical Section, Merseyside Local Group</p><a class="card-link" href="~/pages/myrss-groups.html">Manage</a></article>
             <article class="card"><h2 class="card-title">Newsletters</h2><p class="card-text">2 newsletters</p><a class="card-link" href="~/pages/myrss-preferences.html">Preferences</a></article>
-            <article class="card" data-show-for="member" hidden id="applications"><h2 class="card-title">Professional awards</h2><div data-grade="cstat"><p class="card-text">You hold CStat. One application in progress.</p><a class="card-link" href="~/pages/myrss-apply.html">Manage your applications</a></div><div data-grade="other" hidden><p class="card-text">No applications in progress.</p><a class="card-link" href="~/pages/myrss-apply.html#apply-form">Apply for a professional award</a></div></article>
+            <article class="card" data-show-for="member" hidden id="applications"><h2 class="card-title">Professional awards</h2><div data-grade="cstat"><p class="card-text">You hold CStat. One application in progress.</p><a class="card-link" href="~/pages/myrss-apply.html">Manage your applications</a></div><div data-grade="other" hidden><p class="card-text">No applications in progress.</p><a class="card-link" href="~/pages/myrss-apply.html#start">Apply for a professional award</a></div></article>
           </div>
           {n("Existing MyRSS self-service functions, regrouped as a dashboard: profile, newsletter preferences, bookings, directory inclusion and payments. All read and write Dynamics in near real time.", "REQ-173, REQ-154, REQ-180")}
 
@@ -669,98 +669,6 @@ def accreditation_apps():
     page('myrss-accreditation.html', 'Accreditation applications', myrss_shell('myrss-accreditation.html', inner, n, 'Accreditation applications'), '', [('MyRSS', '~/pages/myrss.html'), ('Accreditation applications', None)])
 
 
-def myrss_apply():
-    """Professional award application, inside MyRSS (items 5, 13 and 25)."""
-    n = Notes()
-    inner = f'''
-          <p class="lead">Apply for a professional award, and follow an application you have already started.</p>
-          {n("RSS confirmed professional awards are applied for from MyRSS once you are a fellow, not chosen at joining. This page is the fellow route Stella asked for: non-members are sent to join first, fellows come straight here. It appears in the MyRSS menu for members and suspended members only.", "REQ-190, REQ-186, REQ-177", "Behaviour")}
-          <section class="panel">
-            <h2 class="h4">In progress</h2>
-            <table class="data-table">
-              <thead><tr><th scope="col">Award</th><th scope="col">Started</th><th scope="col">Status</th><th scope="col"></th></tr></thead>
-              <tbody>
-                <tr><td>Chartered Statistician (CStat)</td><td>14 November 2026</td><td><span class="status-pill warn">Draft, not submitted</span></td><td><a href="#apply-form">Continue</a></td></tr>
-              </tbody>
-            </table>
-            {n("Applications save as a draft at every step, so an applicant can leave and return. Status comes from Dynamics, where the Professional Services team and the Professional Affairs Committee record progress.", "REQ-082, REQ-190, REQ-154", "Integration")}
-          </section>
-          <section class="panel" data-grade="cstat">
-            <h2 class="h4">Awards you already hold</h2>
-            <p><span class="status-pill">CStat</span> awarded 3 March 2024. <a href="#">Download your certificate</a></p>
-            {n("Where are e-certificates generated today, the website or Dynamics, and does the template change?", "REQ-179", "Open question")}
-          </section>
-          <section id="apply-form">
-            <h2>Start an application</h2>
-            <ol class="steps" aria-label="Application progress"><li>Award</li><li>Your experience</li><li>Qualifications</li><li>Referees</li><li>Evidence</li><li>Check and submit</li></ol>
-            <form data-steps novalidate>
-              <section class="form-step">
-                <h3>Which award are you applying for?</h3>
-                <fieldset class="field"><legend class="visually-hidden">Award</legend>
-                  <div class="radio-cards">
-                    <label class="radio-card"><input type="radio" name="award" value="gradstat" required data-error="Choose an award"> <strong>Graduate Statistician (GradStat)</strong>A degree that meets our academic standard</label>
-                    <label class="radio-card"><input type="radio" name="award" value="cstat"> <strong>Chartered Statistician (CStat)</strong>Qualifications plus five years of experience</label>
-                    <label class="radio-card"><input type="radio" name="award" value="analyst"> <strong>Data Analyst</strong>For people working with data at any level</label>
-                    <label class="radio-card"><input type="radio" name="award" value="dsp"> <strong>Advanced Data Science Professional (AdvDSP)</strong>Through the Alliance for Data Science Professionals</label>
-                  </div>
-                </fieldset>
-                {n("Award names are editable labels, so AdvDSP becoming CDSP needs no development. RSS confirmed this applies to the register and the application portal.", "REQ-192", "CMS")}
-                {n("What is the application fee for each award, and is it paid at submission through the same payment page as everything else?", "REQ-190, REQ-086", "Open question")}
-                <div class="form-nav"><span></span><button class="btn" type="button" data-next>Continue</button></div>
-              </section>
-              <section class="form-step" hidden>
-                <h3>Your experience</h3>
-                <div class="field"><label for="ap-role">Current role and employer</label><input type="text" id="ap-role" name="role" required></div>
-                <div class="field"><label for="ap-years">Years of relevant experience</label><input type="number" id="ap-years" name="years" min="0" max="60" required></div>
-                <div class="field"><label for="ap-summary">How your work meets the standard</label><textarea id="ap-summary" name="summary" rows="5" required></textarea>
-                  <p class="field-hint">Your profile details are already filled in from your membership record, so you do not retype them.</p></div>
-                <div class="form-nav"><button class="btn btn-secondary" type="button" data-back>Back</button><button class="btn" type="button" data-next>Continue</button></div>
-              </section>
-              <section class="form-step" hidden>
-                <h3>Qualifications</h3>
-                <div class="field"><label for="ap-qual">Qualification</label><input type="text" id="ap-qual" name="qual" required></div>
-                <div class="field"><label for="ap-inst">Awarding institution</label><input type="text" id="ap-inst" name="inst" required></div>
-                <div class="field"><label for="ap-year">Year awarded</label><input type="number" id="ap-year" name="year" min="1950" max="2027" required></div>
-                <p><button class="btn btn-secondary btn-small" type="button">Add another qualification</button></p>
-                <div class="form-nav"><button class="btn btn-secondary" type="button" data-back>Back</button><button class="btn" type="button" data-next>Continue</button></div>
-              </section>
-              <section class="form-step" hidden>
-                <h3>Referees</h3>
-                <div class="field"><label for="ap-ref1">Referee name</label><input type="text" id="ap-ref1" name="ref1" required></div>
-                <div class="field"><label for="ap-ref1e">Referee email</label><input type="email" id="ap-ref1e" name="ref1e" required></div>
-                {n("Having referees, assessors and Professional Affairs Committee members complete their part inside the portal is REQ-292, a Could pending costing. Shown here as the point where it would attach: today the referee is emailed a form.", "REQ-292, REQ-190", "Proposed")}
-                <div class="form-nav"><button class="btn btn-secondary" type="button" data-back>Back</button><button class="btn" type="button" data-next>Continue</button></div>
-              </section>
-              <section class="form-step" hidden>
-                <h3>Evidence</h3>
-                <div class="field"><label for="ap-cv">Upload your CV</label><input type="file" id="ap-cv" name="cv"></div>
-                <div class="field"><label for="ap-evid">Supporting evidence (optional)</label><input type="file" id="ap-evid" name="evidence" multiple></div>
-                {n("Uploads are restricted to accepted file types, checked by file signature and scanned for malware before they are stored.", "REQ-254, REQ-258, REQ-259")}
-                <div class="form-nav"><button class="btn btn-secondary" type="button" data-back>Back</button><button class="btn" type="button" data-next>Continue</button></div>
-              </section>
-              <section class="form-step" hidden>
-                <h3>Check and submit</h3>
-                <p>Check your answers before you submit. You can change any section.</p>
-                <button class="btn" type="submit">Submit application</button>
-                <div class="form-nav"><button class="btn btn-secondary" type="button" data-back>Back</button><span></span></div>
-              </section>
-              <section class="form-success" data-complete hidden>
-                <h3>Application submitted</h3>
-                <p>Your reference is <strong>PA-2027-0418</strong>. We have emailed confirmation, and the Professional Services team will acknowledge it within 10 working days.</p>
-                <p>You can follow its progress under In progress at the top of this page.</p>
-                <p><a class="btn" href="~/pages/myrss.html">Back to MyRSS</a></p>
-              </section>
-            </form>
-            {n("Added after RSS\'s feedback: submitting now ends on a confirmation with a reference, rather than returning silently.", "REQ-190, REQ-082", "Behaviour")}
-            {n("One application template serves all four awards, with only the relevant questions shown for each. That is the simplification RSS asked for.", "REQ-190, REQ-082")}
-            {n("Which questions differ between the four awards? We need the application forms and assessment criteria to finish this step.", "REQ-190", "Open question")}
-          </section>
-'''
-    page('myrss-apply.html', 'Professional award applications',
-         myrss_shell('myrss-apply.html', inner, n, 'Professional award applications'), '',
-         [('MyRSS', '~/pages/myrss.html'), ('Professional award applications', None)])
-
-
 def myrss_discounts():
     """Member discounts (item 49)."""
     n = Notes()
@@ -876,7 +784,7 @@ def build():
     myrss_prefs()
     myrss_payments()
     accreditation_apps()
-    myrss_apply()
+    # myrss-apply.html is built by pages_h (block-assembled applications)
     myrss_discounts()
     myrss_updates()
     myrss_documents()

@@ -18,60 +18,123 @@
 
       <h1>Apply for accreditation</h1>
       <p class="lead">Your application saves as you go. You can leave and come back to it from MyRSS.</p>
-      <ol class="steps" aria-label="Application progress"><li>Route</li><li>Your organisation</li><li>The programme</li><li>Evidence</li><li>Check and submit</li></ol>
-      <div class="wf-note" data-note="1"><span class="wf-note-label">Behaviour</span>RSS asked for the two accreditation routes to be kept separate and each one simplified, so choosing a route here opens only that route's questions rather than a single long form covering both. Each step saves to a draft, so an applicant can leave and return. <span class="wf-req">REQ-190, REQ-082</span></div>
-      <div class="wf-note" data-note="2"><span class="wf-note-label">Behaviour</span>The contact applies from a registered account, not a membership: a limited MyRSS with the accreditation pages and nothing else. Use View as to see it. <span class="wf-req">REQ-190, REQ-177, REQ-178</span></div>
-      <div class="wf-note" data-note="3"><span class="wf-note-label">CMS</span>Status names such as AdvDSP are editable labels here and on the Professional Register, so the change to CDSP needs no development. RSS has no confirmed date for it. <span class="wf-req">REQ-192, REQ-190</span></div>
+      <ol class="steps" aria-label="Application progress"><li>Institution and contact</li><li>Course information</li><li>Learning outcomes and modules</li><li>Check and submit</li></ol>
+      {n("Rebuilt from RSS’s 2025 application pack, which is the RSS framework form. Each step saves to a draft. The Alliance (AfDSP) framework has its own separate form, which we have not seen: we need it before that route can be prototyped.", "REQ-190, REQ-082", "Open question")}
+      {n("Reached only once an expression of interest has been accepted and RSS has released the form to this account, which is how it works today.", "REQ-191, REQ-190, REQ-177", "Behaviour")}
+      {n("Help text opens where it is needed rather than sitting on the page. RSS’s issues log records applicants getting lost and asks for openable help on each field or section; wording is RSS’s to finalise.", "REQ-190, REQ-049", "Behaviour")}
       <div class="split">
         <form data-steps novalidate>
           <section class="form-step">
-            <h2>Which route are you applying for?</h2>
-            <fieldset class="field"><legend>Route</legend>
-              <label class="radio-card"><input type="radio" name="route" value="University accreditation" required data-error="Choose a route"> <strong>University accreditation</strong>Undergraduate and master's degrees with substantial statistical content</label>
-              <label class="radio-card"><input type="radio" name="route" value="AfDSP"> <strong>Alliance for Data Science Professionals (AfDSP)</strong>Programmes that lead to Data Science Professional status</label>
-            </fieldset>
-            <div class="form-nav"><span></span><button class="btn" type="button" data-next>Continue</button></div>
+            <h2>Institution and contact details</h2>
+            <p class="field-hint">Taken from your expression of interest. Change anything that is out of date.</p>
+            <div class="field"><label for="aa-inst">Name of institution</label><input type="text" id="aa-inst" name="institution" value="University of Eastwick" required data-error="Enter the name of the institution"></div>
+            <div class="field"><label for="aa-dept">Name of school or department</label><input type="text" id="aa-dept" name="department" required data-error="Enter the school or department"></div>
+            <div class="field-row">
+              <div class="field"><label for="aa-ctitle">Title</label><input type="text" id="aa-ctitle" name="contact-title" value="Dr"></div>
+              <div class="field"><label for="aa-cfore">Forename</label><input type="text" id="aa-cfore" name="contact-forename" value="Sam" required data-error="Enter the lead contact’s forename"></div>
+              <div class="field"><label for="aa-csur">Surname</label><input type="text" id="aa-csur" name="contact-surname" value="Green" required data-error="Enter the lead contact’s surname"></div>
+            </div>
+            <div class="field"><label for="aa-email">Email address of lead contact</label><input type="email" id="aa-email" name="contact-email" value="s.green@eastwick.example.ac.uk" required data-error="Enter an email address in the correct format, like name@example.ac.uk"></div>
+            <div class="field"><label for="aa-addr">Address</label><textarea id="aa-addr" name="address" rows="3" required data-error="Enter the address"></textarea></div>
+            <div class="field"><label for="aa-addressee">Addressee for invoice renewals</label><input type="text" id="aa-addressee" name="invoice-addressee" required data-error="Enter who the invoice should be addressed to"></div>
+            <div class="field"><label for="aa-po">Purchase order number (optional)</label><input type="text" id="aa-po" name="po"></div>
+            {n("Accreditation is renewed, so the invoice addressee is held against the institution and reused each year rather than asked for again. Who at RSS maintains that record, and does it belong in Dynamics?", "REQ-190, REQ-153", "Open question")}
+            <div class="form-nav"><span></span><button class="btn" type="button" data-next>Save and continue</button></div>
           </section>
+
           <section class="form-step" hidden>
-            <h2>Your organisation</h2>
-            <div class="field"><label for="aa-org">University or provider</label><input type="text" id="aa-org" name="org" value="University of Eastwick" required></div>
-            <div class="field"><label for="aa-dept">Department or school</label><input type="text" id="aa-dept" name="dept" required></div>
-            <div class="field-row"><div class="field"><label for="aa-contact">Main contact</label><input type="text" id="aa-contact" name="contact" value="Sam Green" required></div><div class="field"><label for="aa-email">Contact email</label><input type="email" id="aa-email" name="cemail" value="s.green@eastwick.example.ac.uk" required></div></div>
+            <h2>Course information</h2>
+            <div class="field"><label for="aa-type">Accreditation type</label>
+              <select id="aa-type" name="acc-type" required data-error="Choose an accreditation type">
+                <option value="">Choose</option><option>Full accreditation</option><option>Quality Mark</option><option>Both</option>
+              </select></div>
+            <div class="field"><label for="aa-prog">Title of programme</label><input type="text" id="aa-prog" name="programme" required data-error="Enter the programme title"></div>
+            <div class="field"><label for="aa-level">Level of programme</label><input type="text" id="aa-level" name="level" required data-error="Enter the level of the programme">
+              <p class="field-hint">For example BSc (Hons), MSc, integrated master’s.</p></div>
+            <div class="field"><label for="aa-multi">If this application covers several programmes with common module pathways, list every programme to be considered</label><textarea id="aa-multi" name="programmes" rows="3"></textarea></div>
+            <div class="field"><label for="aa-completion">What percentage of students have successfully completed the programme over the last three years?</label><textarea id="aa-completion" name="completion" rows="3" required data-error="Answer the question about completion rates"></textarea></div>
+            <div class="field"><label for="aa-qa">How do you comply with a relevant independent university quality assurance procedure?</label><textarea id="aa-qa" name="qa" rows="3" required data-error="Answer the question about quality assurance"></textarea></div>
+            <div class="field"><label for="aa-wp">What action is taken to ensure widening participation and diversity on the programme?</label><textarea id="aa-wp" name="wp" rows="3" required data-error="Answer the question about widening participation"></textarea></div>
+            <div class="field"><label for="aa-engage">How does the department engage with the RSS?</label><textarea id="aa-engage" name="engagement" rows="3"></textarea>
+              <p class="field-hint">For example how students are encouraged to take up e-membership.</p></div>
+            <div class="field"><label for="aa-res">How is the programme adequately resourced?</label><textarea id="aa-res" name="resourcing" rows="4" required data-error="Answer the question about resourcing"></textarea>
+              <p class="field-hint">For example staff to student ratios, staff time available to teach the module, and the library, computing or study resources available to students.</p></div>
+            <div class="field"><label for="aa-staff">How many teaching staff on the programme hold GradStat or CStat, and has the course been designed, delivered or reviewed by a GradStat or CStat holder or by a member of a university or college statistics department?</label><textarea id="aa-staff" name="staff" rows="4" required data-error="Answer the question about teaching staff"></textarea></div>
+            <div class="field"><label for="aa-extra">Additional information supporting your answers above</label><input type="file" id="aa-extra" name="additional" multiple required data-error="Upload the additional information supporting your answers">
+              <p class="field-hint">PDF, Word or JPEG, up to 10MB each. Marked as required on RSS’s own form.</p></div>
+            {n("Permitted formats and a size limit are now stated on every upload and enforced. RSS’s issues log records admin and assessors being unable to open some attachments, with nothing on the form telling an applicant what to send. The formats and the limit are RSS’s to confirm.", "REQ-190, REQ-083", "Open question")}
             <div class="form-nav"><button class="btn btn-secondary" type="button" data-back>Back</button><button class="btn" type="button" data-next>Save and continue</button></div>
           </section>
+
           <section class="form-step" hidden>
-            <h2>The programme</h2>
-            <div class="field"><label for="aa-prog">Programme title</label><input type="text" id="aa-prog" name="programme" required></div>
-            <div class="field-row"><div class="field"><label for="aa-level">Level</label><select id="aa-level" name="level" required><option value="">Choose</option><option>Undergraduate</option><option>Master's</option><option>Other</option></select></div><div class="field"><label for="aa-start">First intake</label><input type="text" id="aa-start" name="start" placeholder="e.g. September 2027"></div></div>
-            <div class="field"><label for="aa-mode">Mode of study</label><select id="aa-mode" name="mode"><option>Full time</option><option>Part time</option><option>Both</option></select></div>
-            <div class="field"><label for="aa-out">How does the programme meet the learning outcomes?</label><textarea id="aa-out" name="outcomes" rows="5" required></textarea><p class="field-hint">Summarise here; the full mapping goes in the evidence step.</p></div>
+            <h2>Learning outcomes, content and delivery, and assessment</h2>
+            <p>Accreditation is based on learning outcomes and depth of study delivered by modules or course units with Quality Marks. Achieving the full range of outcomes would usually require at least 180 credits in Quality Marked modules.</p>
+            <details class="field-help"><summary>What a graduate statistician can do</summary><div><p>{e(LO1)}</p><p>{e(LO2)}</p><p>They are aware of the implications of their work for the rights of individuals and maintain the highest ethical standards at all times.</p><p><a href="#">Full guidelines and standards</a></p></div></details>
+
+            <h3>1. Knowledge</h3>
+            <p>{e(LO1)}</p>
+            <div class="field"><label for="lo1-desc">Briefly describe how the programme delivers this outcome</label><textarea id="lo1-desc" name="lo1-desc" rows="5" required data-error="Describe how the programme delivers this outcome"></textarea>
+              <p class="field-hint">For example by indicating the Quality Marked modules in which students can demonstrate achievement.</p></div>
+            <h4>Modules that meet this learning outcome</h4>
+            
+            <table class="data-table">
+              <thead><tr><th scope="col">Module title</th><th scope="col">Compulsory in these programmes</th><th scope="col">Optional in these programmes</th><th scope="col">Designed, delivered or reviewed by a GradStat or CStat holder, or by a university statistics department</th><th scope="col">Module description</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td><label class="visually-hidden" for="lo1-m1-title">Module title</label><input type="text" id="lo1-m1-title" name="lo1-m1-title"></td>
+                  <td><label class="visually-hidden" for="lo1-m1-comp">Compulsory in</label><input type="text" id="lo1-m1-comp" name="lo1-m1-comp"></td>
+                  <td><label class="visually-hidden" for="lo1-m1-opt">Optional in</label><input type="text" id="lo1-m1-opt" name="lo1-m1-opt"></td>
+                  <td><label class="check"><input type="checkbox" name="lo1-m1-gradstat"> <span class="visually-hidden">Designed, delivered or reviewed by a GradStat or CStat holder</span>Yes</label></td>
+                  <td><label class="visually-hidden" for="lo1-m1-doc">Module description document</label><input type="file" id="lo1-m1-doc" name="lo1-m1-doc"></td>
+                </tr>
+              </tbody>
+            </table>
+            <p><button class="btn btn-secondary btn-small" type="button">Add another module</button></p>
+
+            <h3>2. Application and communication</h3>
+            <p>{e(LO2)}</p>
+            <div class="field"><label for="lo2-desc">Briefly describe how the programme delivers this outcome</label><textarea id="lo2-desc" name="lo2-desc" rows="5" required data-error="Describe how the programme delivers this outcome"></textarea></div>
+            <h4>Modules that meet this learning outcome</h4>
+            
+            <table class="data-table">
+              <thead><tr><th scope="col">Module title</th><th scope="col">Compulsory in these programmes</th><th scope="col">Optional in these programmes</th><th scope="col">Designed, delivered or reviewed by a GradStat or CStat holder, or by a university statistics department</th><th scope="col">Module description</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td><label class="visually-hidden" for="lo2-m1-title">Module title</label><input type="text" id="lo2-m1-title" name="lo2-m1-title"></td>
+                  <td><label class="visually-hidden" for="lo2-m1-comp">Compulsory in</label><input type="text" id="lo2-m1-comp" name="lo2-m1-comp"></td>
+                  <td><label class="visually-hidden" for="lo2-m1-opt">Optional in</label><input type="text" id="lo2-m1-opt" name="lo2-m1-opt"></td>
+                  <td><label class="check"><input type="checkbox" name="lo2-m1-gradstat"> <span class="visually-hidden">Designed, delivered or reviewed by a GradStat or CStat holder</span>Yes</label></td>
+                  <td><label class="visually-hidden" for="lo2-m1-doc">Module description document</label><input type="file" id="lo2-m1-doc" name="lo2-m1-doc"></td>
+                </tr>
+              </tbody>
+            </table>
+            <p><button class="btn btn-secondary btn-small" type="button">Add another module</button></p>
+
+            {n("RSS’s form sets out three things a graduate statistician does, including maintaining ethical standards and understanding the implications of the work for the rights of individuals, but only asks for evidence against the first two. Should there be a third outcome with its own modules, or is ethics evidenced within the other two?", "REQ-190", "Open question")}
+            {n("A module can serve both outcomes, and today it is entered twice. One module list, with a tick against each outcome it meets, would halve the typing and give assessors one place to look.", "REQ-190, REQ-049", "Proposed")}
             <div class="form-nav"><button class="btn btn-secondary" type="button" data-back>Back</button><button class="btn" type="button" data-next>Save and continue</button></div>
           </section>
-          <section class="form-step" hidden>
-            <h2>Evidence</h2>
-            <div class="field"><label for="aa-map">Learning outcomes mapping</label><input type="file" id="aa-map" name="mapping" accept=".pdf,.docx,.xlsx" required data-error="Upload the learning outcomes mapping"><p class="field-hint">PDF, Word or Excel, up to 20 MB. <a href="#">Download the mapping template</a></p></div>
-            <div class="field"><label for="aa-hand">Programme handbook and module descriptors</label><input type="file" id="aa-hand" name="handbook" accept=".pdf,.docx" multiple></div>
-            <div class="wf-note" data-note="4"><span class="wf-note-label">Behaviour</span>Uploads are restricted to accepted file types, checked by file signature and scanned for malware before they are stored. <span class="wf-req">REQ-254, REQ-258, REQ-259</span></div>
-            <div class="form-nav"><button class="btn btn-secondary" type="button" data-back>Back</button><button class="btn" type="button" data-next>Save and continue</button></div>
-          </section>
+
           <section class="form-step" hidden data-review>
             <h2>Check and submit</h2>
             <div data-summary></div>
-            <div class="field"><label class="check"><input type="checkbox" name="declare" required data-error="Confirm the declaration"> I confirm the information is accurate and I am authorised to apply on behalf of the organisation</label></div>
+            <div class="field"><label class="check"><input type="checkbox" name="declare" required data-error="Confirm the declaration"> I confirm the information is accurate and I am authorised to apply on behalf of the institution</label></div>
             <div class="form-nav"><button class="btn btn-secondary" type="button" data-back>Back</button><button class="btn" type="submit">Submit application</button></div>
           </section>
           <section class="form-success" data-complete hidden>
             <h2>Application submitted</h2>
-            <p>Your reference is <strong>ACC-2026-118</strong>. We have emailed a copy. The accreditation team will acknowledge it within 10 working days, and you can follow its progress in MyRSS.</p>
+            <p>Your reference is <strong>ACC-2027-118</strong>. We have emailed a copy and the accreditation team will acknowledge it within 10 working days. You can follow its progress, and download the application as a PDF, from MyRSS.</p>
             <p><a class="btn" href="~/pages/myrss-accreditation.html">Your applications</a></p>
           </section>
         </form>
         <aside class="panel surface">
           <h2 class="h4">Before you start</h2>
-          <p>You will need the programme handbook, module descriptors and a learning outcomes mapping.</p>
-          <p class="wf-meta">Draft saved 2 November 2026, 14:32</p>
-          <div class="wf-note query" data-note="5"><span class="wf-note-label">Open question</span>Q: Is there an application fee? If so, it is paid on the submit step through the same payment page as every other purchase. <span class="wf-req">REQ-190, REQ-086</span></div>
-          <div class="wf-note" data-note="6"><span class="wf-note-label">Proposed</span>RSS would like referees, assessors and Professional Affairs Committee members to do their part here too, rather than by email. That is new scope with a cost and timeline impact, so it is recorded as a Could pending costing (REQ-292). This prototype covers the applicant's side only. <span class="wf-req">REQ-292, REQ-190</span></div>
+          <p>You will need your module descriptions, completion rates for the last three years, and the names of teaching staff holding GradStat or CStat.</p>
+          <p class="wf-meta">Draft saved 2 December 2026, 14:32</p>
+          <p><a href="#" data-print-invoice>Download a copy as a PDF</a></p>
+          {n("Applicants and assessors can export the application, with its uploaded evidence attached, as a single PDF. RSS’s issues log asks for this on both sides: assessors currently open an accordion and a separate file for every entry.", "REQ-190, REQ-292", "Behaviour")}
+          {n("Is there an application fee, how much is it, and is it paid on submission or invoiced afterwards? Accreditation is income generating, and there is no payment step on the current form.", "REQ-190, REQ-086", "Open question")}
+          {n("Assessor and Professional Affairs Committee working is existing functionality in the current portal, not new scope: it already has an application list, assessor comments, colour coding and bulk status updates. REQ-292 should be re-rated accordingly, and the admin problems in RSS’s issues log fixed as part of rebuilding it: sortable columns defaulting to oldest first, status filters that work, a resubmission flag, an admin-only comments field held on the website rather than in Dynamics, and a reporting view for applications, awards and rejections.", "REQ-292, REQ-190, REQ-117", "CMS")}
         </aside>
       </div>
 
