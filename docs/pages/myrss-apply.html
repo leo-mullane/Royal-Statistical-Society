@@ -369,7 +369,7 @@
         <h1>MyRSS</h1>
         <p>Sign in to manage your membership, bookings, payments and preferences.</p>
         <p><a class="btn" href="../pages/sign-in.html">Sign in</a> <a href="../pages/sign-in.html">Create an account</a></p>
-        <div class="wf-note" data-note="11"><span class="wf-note-label">Behaviour</span>Signed-out visitors see what MyRSS is and how to get in, rather than being redirected. Use View as in the dark bar to see the signed-in versions. <span class="wf-req">REQ-178, REQ-280</span></div>
+        <div class="wf-note" data-note="6"><span class="wf-note-label">Behaviour</span>Signed-out visitors see what MyRSS is and how to get in, rather than being redirected. Use View as in the dark bar to see the signed-in versions. <span class="wf-req">REQ-178, REQ-280</span></div>
       </div>
       <div class="myrss-layout" data-show-for="registered member lapsed" hidden>
         <nav class="sidenav" aria-label="MyRSS">
@@ -380,86 +380,29 @@
           <h1>Professional award applications</h1>
 
           <p class="lead">Apply for a professional award, and follow an application you have already started.</p>
-          <div class="wf-note" data-note="1"><span class="wf-note-label">Behaviour</span>RSS confirmed professional awards are applied for from MyRSS once you are a fellow, not chosen at joining. This page is the fellow route Stella asked for: non-members are sent to join first, fellows come straight here. It appears in the MyRSS menu for members and suspended members only. <span class="wf-req">REQ-190, REQ-186, REQ-177</span></div>
+          <div class="wf-note" data-note="1"><span class="wf-note-label">Behaviour</span>RSS confirmed you must be a paid fellow to apply for any professional award. Non-members are sent to join first. Use View as to compare. <span class="wf-req">REQ-190, REQ-186, REQ-177</span></div>
           <section class="panel">
             <h2 class="h4">In progress</h2>
             <table class="data-table">
-              <thead><tr><th scope="col">Award</th><th scope="col">Started</th><th scope="col">Status</th><th scope="col"></th></tr></thead>
+              <thead><tr><th scope="col">Award</th><th scope="col">Route</th><th scope="col">Started</th><th scope="col">Status</th><th scope="col"></th></tr></thead>
               <tbody>
-                <tr><td>Chartered Statistician (CStat)</td><td>14 November 2026</td><td><span class="status-pill warn">Draft, not submitted</span></td><td><a href="#apply-form">Continue</a></td></tr>
+                <tr><td>Chartered Statistician</td><td>Academic achievement</td><td>14 November 2026</td><td><span class="status-pill warn">Draft, not submitted</span></td><td><a href="../pages/myrss-apply-form.html?award=cstat&amp;route=standard">Continue</a></td></tr>
+                <tr><td>Data Analyst</td><td>Standard</td><td>2 October 2026</td><td><span class="status-pill">More information needed</span></td><td><a href="../pages/myrss-apply-form.html?award=analyst&amp;route=standard">Add what is missing</a></td></tr>
               </tbody>
             </table>
-            <div class="wf-note" data-note="2"><span class="wf-note-label">Integration</span>Applications save as a draft at every step, so an applicant can leave and return. Status comes from Dynamics, where the Professional Services team and the Professional Affairs Committee record progress. <span class="wf-req">REQ-082, REQ-190, REQ-154</span></div>
+            <div class="wf-note" data-note="2"><span class="wf-note-label">Behaviour</span>RSS asked for a state between submitted and rejected. Today an applicant cannot edit after submitting, so staff reject the whole application to let someone add a missing document. ”More information needed“ returns the application to the applicant without rejecting it, and is the single biggest improvement available in this journey. <span class="wf-req">REQ-190, REQ-082</span></div>
+            <div class="wf-note query" data-note="3"><span class="wf-note-label">Open question</span>Q: What are the statuses, who sets each one, and which of them should the applicant see? The current portal filters on in progress, initial review, panel review, accepted and rejected, and colours applications orange when an assessor has commented. We need the full list before we can finish this table. <span class="wf-req">REQ-190</span></div>
           </section>
           <section class="panel" data-grade="cstat">
             <h2 class="h4">Awards you already hold</h2>
-            <p><span class="status-pill">CStat</span> awarded 3 March 2024. <a href="#">Download your certificate</a></p>
-            <div class="wf-note query" data-note="3"><span class="wf-note-label">Open question</span>Q: Where are e-certificates generated today, the website or Dynamics, and does the template change? <span class="wf-req">REQ-179</span></div>
+            <p><span class="status-pill">CStat</span> awarded 3 March 2024. <a href="../pages/myrss-certificates.html">Download your certificate</a></p>
           </section>
-          <section id="apply-form">
+          <section id="start">
             <h2>Start an application</h2>
-            <ol class="steps" aria-label="Application progress"><li>Award</li><li>Your experience</li><li>Qualifications</li><li>Referees</li><li>Evidence</li><li>Check and submit</li></ol>
-            <form data-steps novalidate>
-              <section class="form-step">
-                <h3>Which award are you applying for?</h3>
-                <fieldset class="field"><legend class="visually-hidden">Award</legend>
-                  <div class="radio-cards">
-                    <label class="radio-card"><input type="radio" name="award" value="gradstat" required data-error="Choose an award"> <strong>Graduate Statistician (GradStat)</strong>A degree that meets our academic standard</label>
-                    <label class="radio-card"><input type="radio" name="award" value="cstat"> <strong>Chartered Statistician (CStat)</strong>Qualifications plus five years of experience</label>
-                    <label class="radio-card"><input type="radio" name="award" value="analyst"> <strong>Data Analyst</strong>For people working with data at any level</label>
-                    <label class="radio-card"><input type="radio" name="award" value="dsp"> <strong>Advanced Data Science Professional (AdvDSP)</strong>Through the Alliance for Data Science Professionals</label>
-                  </div>
-                </fieldset>
-                <div class="wf-note" data-note="4"><span class="wf-note-label">CMS</span>Award names are editable labels, so AdvDSP becoming CDSP needs no development. RSS confirmed this applies to the register and the application portal. <span class="wf-req">REQ-192</span></div>
-                <div class="wf-note query" data-note="5"><span class="wf-note-label">Open question</span>Q: What is the application fee for each award, and is it paid at submission through the same payment page as everything else? <span class="wf-req">REQ-190, REQ-086</span></div>
-                <div class="form-nav"><span></span><button class="btn" type="button" data-next>Continue</button></div>
-              </section>
-              <section class="form-step" hidden>
-                <h3>Your experience</h3>
-                <div class="field"><label for="ap-role">Current role and employer</label><input type="text" id="ap-role" name="role" required></div>
-                <div class="field"><label for="ap-years">Years of relevant experience</label><input type="number" id="ap-years" name="years" min="0" max="60" required></div>
-                <div class="field"><label for="ap-summary">How your work meets the standard</label><textarea id="ap-summary" name="summary" rows="5" required></textarea>
-                  <p class="field-hint">Your profile details are already filled in from your membership record, so you do not retype them.</p></div>
-                <div class="form-nav"><button class="btn btn-secondary" type="button" data-back>Back</button><button class="btn" type="button" data-next>Continue</button></div>
-              </section>
-              <section class="form-step" hidden>
-                <h3>Qualifications</h3>
-                <div class="field"><label for="ap-qual">Qualification</label><input type="text" id="ap-qual" name="qual" required></div>
-                <div class="field"><label for="ap-inst">Awarding institution</label><input type="text" id="ap-inst" name="inst" required></div>
-                <div class="field"><label for="ap-year">Year awarded</label><input type="number" id="ap-year" name="year" min="1950" max="2027" required></div>
-                <p><button class="btn btn-secondary btn-small" type="button">Add another qualification</button></p>
-                <div class="form-nav"><button class="btn btn-secondary" type="button" data-back>Back</button><button class="btn" type="button" data-next>Continue</button></div>
-              </section>
-              <section class="form-step" hidden>
-                <h3>Referees</h3>
-                <div class="field"><label for="ap-ref1">Referee name</label><input type="text" id="ap-ref1" name="ref1" required></div>
-                <div class="field"><label for="ap-ref1e">Referee email</label><input type="email" id="ap-ref1e" name="ref1e" required></div>
-                <div class="wf-note" data-note="6"><span class="wf-note-label">Proposed</span>Having referees, assessors and Professional Affairs Committee members complete their part inside the portal is REQ-292, a Could pending costing. Shown here as the point where it would attach: today the referee is emailed a form. <span class="wf-req">REQ-292, REQ-190</span></div>
-                <div class="form-nav"><button class="btn btn-secondary" type="button" data-back>Back</button><button class="btn" type="button" data-next>Continue</button></div>
-              </section>
-              <section class="form-step" hidden>
-                <h3>Evidence</h3>
-                <div class="field"><label for="ap-cv">Upload your CV</label><input type="file" id="ap-cv" name="cv"></div>
-                <div class="field"><label for="ap-evid">Supporting evidence (optional)</label><input type="file" id="ap-evid" name="evidence" multiple></div>
-                <div class="wf-note" data-note="7"><span class="wf-note-label">Behaviour</span>Uploads are restricted to accepted file types, checked by file signature and scanned for malware before they are stored. <span class="wf-req">REQ-254, REQ-258, REQ-259</span></div>
-                <div class="form-nav"><button class="btn btn-secondary" type="button" data-back>Back</button><button class="btn" type="button" data-next>Continue</button></div>
-              </section>
-              <section class="form-step" hidden>
-                <h3>Check and submit</h3>
-                <p>Check your answers before you submit. You can change any section.</p>
-                <button class="btn" type="submit">Submit application</button>
-                <div class="form-nav"><button class="btn btn-secondary" type="button" data-back>Back</button><span></span></div>
-              </section>
-              <section class="form-success" data-complete hidden>
-                <h3>Application submitted</h3>
-                <p>Your reference is <strong>PA-2027-0418</strong>. We have emailed confirmation, and the Professional Services team will acknowledge it within 10 working days.</p>
-                <p>You can follow its progress under In progress at the top of this page.</p>
-                <p><a class="btn" href="../pages/myrss.html">Back to MyRSS</a></p>
-              </section>
-            </form>
-            <div class="wf-note" data-note="8"><span class="wf-note-label">Behaviour</span>Added after RSS's feedback: submitting now ends on a confirmation with a reference, rather than returning silently. <span class="wf-req">REQ-190, REQ-082</span></div>
-            <div class="wf-note" data-note="9"><span class="wf-note-label">Behaviour</span>One application template serves all four awards, with only the relevant questions shown for each. That is the simplification RSS asked for. <span class="wf-req">REQ-190, REQ-082</span></div>
-            <div class="wf-note query" data-note="10"><span class="wf-note-label">Open question</span>Q: Which questions differ between the four awards? We need the application forms and assessment criteria to finish this step. <span class="wf-req">REQ-190</span></div>
+            <p>Five awards, with eleven routes between them. Choose the route that fits your qualifications and experience.</p>
+            <div class="grid grid-2"><article class="card"><h3 class="card-title">Graduate Statistician (GradStat)</h3><ul class="stack"><li><a href="../pages/myrss-apply-form.html?award=gradstat&amp;route=standard">Academic achievement</a><p class="wf-meta">Your qualifications meet the Society’s academic standard for GradStat.</p></li><li><a href="../pages/myrss-apply-form.html?award=gradstat&amp;route=competence">Professional competence</a><p class="wf-meta">Your qualifications fall short of the academic standard and you can evidence how that has been addressed.</p></li></ul></article><article class="card"><h3 class="card-title">Chartered Statistician (CStat)</h3><ul class="stack"><li><a href="../pages/myrss-apply-form.html?award=cstat&amp;route=standard">Academic achievement</a><p class="wf-meta">You have held GradStat for five years, or hold a degree meeting the GradStat requirements, plus five years of professional experience.</p></li><li><a href="../pages/myrss-apply-form.html?award=cstat&amp;route=competence">Professional competence</a><p class="wf-meta">You do not meet the academic requirements but can evidence the shortfall has been addressed, with at least five years of experience and a competence report.</p></li><li><a href="../pages/myrss-apply-form.html?award=cstat&amp;route=equivalence">Equivalence</a><p class="wf-meta">You already hold the ASA Professional Statistician (PStat) award or the FenStats Accredited European Statistician (AEUStat) certificate.</p></li></ul></article><article class="card"><h3 class="card-title">Data Analyst</h3><ul class="stack"><li><a href="../pages/myrss-apply-form.html?award=analyst&amp;route=standard">Standard</a><p class="wf-meta">For people applying data analysis skills at work, whatever their route in.</p></li></ul></article><article class="card"><h3 class="card-title">Data Science Professional (DSP)</h3><ul class="stack"><li><a href="../pages/myrss-apply-form.html?award=dsp&amp;route=alliance">Alliance accredited</a><p class="wf-meta">You have completed a programme accredited by the Alliance for Data Science Professionals.</p></li><li><a href="../pages/myrss-apply-form.html?award=dsp&amp;route=competence">Professional competence</a><p class="wf-meta">You evidence your practice against the Alliance standard.</p></li></ul></article><article class="card"><h3 class="card-title">Advanced Data Science Professional (AdvDSP)</h3><ul class="stack"><li><a href="../pages/myrss-apply-form.html?award=advdsp&amp;route=standalone">Advanced Data Science Professional on its own</a><p class="wf-meta">Evidence your practice against the Alliance standard at advanced level.</p></li><li><a href="../pages/myrss-apply-form.html?award=advdsp&amp;route=cstat-standard">With CStat, academic achievement</a><p class="wf-meta">One application for both AdvDSP and CStat, where your qualifications meet the academic standard.</p></li><li><a href="../pages/myrss-apply-form.html?award=advdsp&amp;route=cstat-competence">With CStat, professional competence</a><p class="wf-meta">One application for both AdvDSP and CStat, evidencing professional competence.</p></li></ul></article></div>
+            <div class="wf-note" data-note="4"><span class="wf-note-label">Behaviour</span>Every route in the current portal is here, including the two combined applications for AdvDSP with CStat. RSS has asked that the combination be reachable from CStat as well as from AdvDSP, which it is here. <span class="wf-req">REQ-190</span></div>
+            <div class="wf-note" data-note="5"><span class="wf-note-label">Proposed</span>Two routes do not exist in the portal yet and are modelled from RSS’s routes document: the academic achievement routes for DSP and for AdvDSP, each a copy of the CStat and GradStat academic route. <span class="wf-req">REQ-190</span></div>
           </section>
 
         </div>
