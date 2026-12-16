@@ -150,17 +150,17 @@ def _blocks_html(n):
             <div class="reveal" id="qm-detail" hidden>
               <fieldset class="qual-entry">
                 <legend>Quality Marked module or course</legend>
-                <div class="field"><label for="qm1-title">Module or course title</label><input type="text" id="qm1-title" name="qm1-title"></div>
-                <div class="field"><label for="qm1-provider">Provider</label><input type="text" id="qm1-provider" name="qm1-provider">
-                  <p class="field-hint">The university, employer or training provider that delivered it.</p></div>
-                <div class="field"><label for="qm1-credits">Credits or hours</label><input type="text" id="qm1-credits" name="qm1-credits"></div>
+                <div class="field"><label for="qm1-title">Name of module or course</label><input type="text" id="qm1-title" name="qm1-title"></div>
+                <div class="field"><label for="qm1-provider">Name of provider or university</label><input type="text" id="qm1-provider" name="qm1-provider"></div>
+                <div class="field"><label for="qm1-degree">If it is part of a degree, the title and level of that degree</label><input type="text" id="qm1-degree" name="qm1-degree">
+                  <p class="field-hint">For example MSc in Psychology.</p></div>
                 {month_year('qm1-completed', 'Date completed')}
-                <div class="field"><label for="qm1-cert">Certificate or transcript</label><input type="file" id="qm1-cert" name="qm1-cert">
-                  <p class="field-hint">{UPLOAD_RULE}</p></div>
+                <div class="field"><label for="qm1-cert">Certificate or transcript</label><input type="file" id="qm1-cert" name="qm1-cert" required data-error="Upload the certificate or transcript for this course">
+                  <p class="field-hint">A copy of the certificate, or the transcript where the course is part of a degree. {UPLOAD_RULE}</p></div>
               </fieldset>
               <p><button class="btn btn-secondary btn-small" type="button" data-add="qm-detail">Add another Quality Marked course</button></p>
             </div>
-            {n("Answering Yes now opens the fields, as it does in the current system, rather than recording a bare yes. The fields here are modelled: RSS to confirm them against the live form, since they are not in the markup we could read.", "REQ-190", "Open question")}
+            {n("Answering Yes opens the fields, as it does in the current system, rather than recording a bare yes. Fields confirmed by RSS. The current form warns that an application will be rejected without the certificate; the upload is required here instead, so the step will not continue without it, and RSS\u2019s own wording change from rejected to unsuccessful applies wherever that warning survives.", "REQ-190, REQ-082", "Behaviour")}
             {n("Moved to sit after Qualifications, at Stella\u2019s request. Asked on nine of the eleven applications in the current portal, and missing from the Alliance accredited and equivalence routes, which looks like an oversight rather than a decision.", "REQ-190", "Behaviour")}
             <div class="form-nav"><button class="btn btn-secondary" type="button" data-back>Back</button><button class="btn" type="button" data-next>Save and continue</button></div>
           </section>
