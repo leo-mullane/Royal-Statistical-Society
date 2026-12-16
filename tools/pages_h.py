@@ -15,29 +15,34 @@ UPLOAD_RULE = ('PDF, Word or JPEG, up to 10MB each. Scans must be legible: admin
                'open these directly.')
 
 
-def _qual_entry(i, label, mandatory, hint):
-    req = ' required data-error="Enter your ' + label.lower() + '"' if mandatory else ''
-    star = '' if mandatory else ' <span class="wf-meta">(optional)</span>'
+def _qual_entry(i, heading, field_label, mandatory, hint):
+    """One qualification, collapsed into an openable section so the page stays short."""
+    req = ' required data-error="Enter your ' + field_label.lower() + '"' if mandatory else ''
     freq = ' required data-error="Upload the certificate for this qualification"' if mandatory else ''
+    star = '' if mandatory else ' <span class="wf-meta">(optional)</span>'
+    evid = ('<p class="field-hint"><strong>You must show evidence of this qualification to proceed with '
+            'the application.</strong></p>') if mandatory else ''
+    openattr = ' open' if mandatory else ''
     return f"""
-            <fieldset class="qual-entry">
-              <legend>{label}{star}</legend>
-              <p class="field-hint"><strong>You must show evidence of this qualification to proceed with the application.</strong></p>
-              <div class="field"><label for="q{i}-title">{label}</label><input type="text" id="q{i}-title" name="q{i}-title"{req}>
+            <details class="qual-entry"{openattr}>
+              <summary>{heading}{star}</summary>
+              <div>
+              {evid}
+              <div class="field"><label for="q{i}-title">{field_label}</label><input type="text" id="q{i}-title" name="q{i}-title"{req}>
                 <p class="field-hint">{hint}</p></div>
-              <div class="field"><label for="q{i}-subject">Main subject</label><input type="text" id="q{i}-subject" name="q{i}-subject"></div>
-              <div class="field"><label for="q{i}-level">Level of award</label><input type="text" id="q{i}-level" name="q{i}-level">
+              <div class="field"><label for="q{i}-subject">Main subject</label><input type="text" id="q{i}-subject" name="q{i}-subject"{req}></div>
+              <div class="field"><label for="q{i}-level">Level of award</label><input type="text" id="q{i}-level" name="q{i}-level"{req}>
                 <p class="field-hint">For example Upper Second Class Honours.</p></div>
-              <div class="field"><label for="q{i}-inst">Awarding institution</label><input type="text" id="q{i}-inst" name="q{i}-inst"></div>
-              {year_select(f'q{i}-year', 'Year awarded')}
-              <div class="field"><label for="q{i}-courses">Relevant courses or options taken, with the year of the programme in which each was taken</label><textarea id="q{i}-courses" name="q{i}-courses" rows="3"></textarea></div>
+              <div class="field"><label for="q{i}-inst">Awarding institution</label><input type="text" id="q{i}-inst" name="q{i}-inst"{req}></div>
+              {year_select(f'q{i}-year', 'Year awarded', mandatory)}
+              <div class="field"><label for="q{i}-courses">Relevant courses or options taken, with the year of the programme in which each was taken</label><textarea id="q{i}-courses" name="q{i}-courses" rows="3"{req}></textarea></div>
               <fieldset class="field"><legend>Mode of study</legend><div class="radio-cards">
-                <label class="radio-card"><input type="radio" name="q{i}-mode" value="ft"> <strong>Full time</strong></label>
+                <label class="radio-card"><input type="radio" name="q{i}-mode" value="ft"{req}> <strong>Full time</strong></label>
                 <label class="radio-card"><input type="radio" name="q{i}-mode" value="pt"> <strong>Part time</strong></label>
                 <label class="radio-card"><input type="radio" name="q{i}-mode" value="sw"> <strong>Sandwich</strong></label>
               </div></fieldset>
               <fieldset class="field"><legend>Is this accredited by the Royal Statistical Society?</legend><div class="radio-cards">
-                <label class="radio-card"><input type="radio" name="q{i}-accred" value="yes"> <strong>Yes</strong></label>
+                <label class="radio-card"><input type="radio" name="q{i}-accred" value="yes"{req}> <strong>Yes</strong></label>
                 <label class="radio-card"><input type="radio" name="q{i}-accred" value="no"> <strong>No</strong></label>
                 <label class="radio-card"><input type="radio" name="q{i}-accred" value="unsure"> <strong>I am not sure</strong></label>
               </div><p class="field-hint"><a href="~/pages/accredited-courses.html">Check the list of accredited courses</a></p></fieldset>
@@ -46,18 +51,22 @@ def _qual_entry(i, label, mandatory, hint):
               <div class="field"><label for="q{i}-trans">Transcript</label><input type="file" id="q{i}-trans" name="q{i}-trans">
                 <p class="field-hint">Required where the transcript forms part of the award.</p></div>
               <div class="field"><label for="q{i}-extra">Syllabus or other supporting detail</label><input type="file" id="q{i}-extra" name="q{i}-extra"></div>
-            </fieldset>"""
+              </div>
+            </details>"""
 
 
 # ---------------------------------------------------------------- the awards
 AWARDS = [
     dict(key='gradstat', title='Graduate Statistician', letters='GradStat',
          routes=[('standard', 'Academic achievement', 'Your qualifications meet the Society’s academic standard for GradStat.'),
-                 ('competence', 'Professional competence', 'Your qualifications fall short of the academic standard and you can evidence how that has been addressed.')]),
+                 ('competence', 'Professional competence', 'Your qualifications fall short of the academic standard and you can evidence how that has been addressed.'),
+                 ('equivalence', 'Equivalence', 'You already hold the FenStats Junior European Statistician (JEUStat) certificate.')]),
     dict(key='cstat', title='Chartered Statistician', letters='CStat',
          routes=[('standard', 'Academic achievement', 'You have held GradStat for five years, or hold a degree meeting the GradStat requirements, plus five years of professional experience.'),
                  ('competence', 'Professional competence', 'You do not meet the academic requirements but can evidence the shortfall has been addressed, with at least five years of experience and a competence report.'),
-                 ('equivalence', 'Equivalence', 'You already hold the ASA Professional Statistician (PStat) award or the FenStats Accredited European Statistician (AEUStat) certificate.')]),
+                 ('equivalence', 'Equivalence', 'You already hold the ASA Professional Statistician (PStat) award or the FenStats Accredited European Statistician (AEUStat) certificate.')],
+         also=[('advdsp', 'cstat-standard', 'With AdvDSP, academic achievement', 'One application for both CStat and Advanced Data Science Professional, where your qualifications meet the academic standard.'),
+               ('advdsp', 'cstat-competence', 'With AdvDSP, professional competence', 'One application for both CStat and Advanced Data Science Professional, evidencing professional competence.')]),
     dict(key='analyst', title='Data Analyst', letters='Data Analyst',
          routes=[('standard', 'Standard', 'For people applying data analysis skills at work, whatever their route in.')]),
     dict(key='dsp', title='Data Science Professional', letters='DSP',
@@ -71,17 +80,18 @@ AWARDS = [
 
 # Which blocks each application is made of, read from the portal.
 BLOCKS = {
-    'gradstat/standard': ['consent', 'qualitymark', 'qualifications', 'declaration'],
-    'gradstat/competence': ['consent', 'qualitymark', 'qualifications', 'experience', 'cpd', 'competency', 'declaration'],
-    'cstat/standard': ['consent', 'qualitymark', 'qualifications', 'experience', 'cpd', 'additional', 'referees', 'declaration'],
-    'cstat/competence': ['consent', 'qualitymark', 'qualifications', 'experience', 'cpd', 'additional', 'referees', 'competency', 'declaration'],
+    'gradstat/standard': ['consent', 'qualifications', 'qualitymark', 'declaration'],
+    'gradstat/competence': ['consent', 'qualifications', 'qualitymark', 'experience', 'cpd', 'competency', 'declaration'],
+    'cstat/standard': ['consent', 'qualifications', 'qualitymark', 'experience', 'cpd', 'additional', 'referees', 'declaration'],
+    'cstat/competence': ['consent', 'qualifications', 'qualitymark', 'experience', 'cpd', 'additional', 'referees', 'competency', 'declaration'],
     'cstat/equivalence': ['consent', 'equivalence', 'declaration'],
-    'analyst/standard': ['consent', 'qualitymark', 'qualifications', 'experience', 'cpd', 'declaration', 'payment'],
+    'gradstat/equivalence': ['consent', 'equivalence', 'declaration'],
+    'analyst/standard': ['consent', 'qualifications', 'qualitymark', 'experience', 'cpd', 'declaration', 'payment'],
     'dsp/alliance': ['consent', 'qualifications', 'declaration'],
-    'dsp/competence': ['consent', 'qualitymark', 'qualifications', 'experience', 'evidential', 'ethical', 'cpd', 'additional', 'referees', 'declaration'],
-    'advdsp/standalone': ['consent', 'qualitymark', 'qualifications', 'experience', 'evidential', 'ethical', 'cpd', 'additional', 'referees', 'declaration'],
-    'advdsp/cstat-standard': ['consent', 'qualitymark', 'qualifications', 'experience', 'evidential', 'ethical', 'cpd', 'additional', 'referees', 'declaration'],
-    'advdsp/cstat-competence': ['consent', 'qualitymark', 'qualifications', 'experience', 'evidential', 'ethical', 'cpd', 'additional', 'referees', 'competency', 'declaration'],
+    'dsp/competence': ['consent', 'qualifications', 'qualitymark', 'experience', 'evidential', 'ethical', 'cpd', 'additional', 'referees', 'declaration'],
+    'advdsp/standalone': ['consent', 'qualifications', 'qualitymark', 'experience', 'evidential', 'ethical', 'cpd', 'additional', 'referees', 'declaration'],
+    'advdsp/cstat-standard': ['consent', 'qualifications', 'qualitymark', 'experience', 'evidential', 'ethical', 'cpd', 'additional', 'referees', 'declaration'],
+    'advdsp/cstat-competence': ['consent', 'qualifications', 'qualitymark', 'experience', 'evidential', 'ethical', 'cpd', 'additional', 'referees', 'competency', 'declaration'],
 }
 
 STEP_NAMES = {
@@ -89,6 +99,13 @@ STEP_NAMES = {
     'experience': 'Experience', 'evidential': 'Evidential criteria', 'ethical': 'Ethics',
     'cpd': 'CPD', 'additional': 'Additional', 'referees': 'Referees', 'competency': 'Competence',
     'equivalence': 'Evidence', 'declaration': 'Declaration', 'payment': 'Payment',
+}
+
+EQUIV = {
+    'cstat/equivalence': 'Upload evidence of your ASA Professional Statistician (PStat) award or your '
+                         'FenStats Accredited European Statistician (AEUStat) certificate, to prove existing membership.',
+    'gradstat/equivalence': 'Upload evidence of your FenStats Junior European Statistician (JEUStat) '
+                            'certificate, to prove existing membership.',
 }
 
 CPD_HOURS = {
@@ -126,22 +143,40 @@ def _blocks_html(n):
             <h2>RSS Quality Marked training</h2>
             <fieldset class="field"><legend>Have you completed any modules or training courses carrying the RSS Quality Mark?</legend>
               <div class="radio-cards">
-                <label class="radio-card"><input type="radio" name="qm" value="yes"> <strong>Yes</strong></label>
+                <label class="radio-card"><input type="radio" name="qm" value="yes" data-reveal="qm-detail"> <strong>Yes</strong></label>
                 <label class="radio-card"><input type="radio" name="qm" value="no"> <strong>No</strong></label>
               </div>
             </fieldset>
-            {n("Asked on nine of the eleven applications in the current portal. It is missing from the Alliance accredited route and the equivalence route, which looks like an oversight rather than a decision.", "REQ-190", "Open question")}
+            <div class="reveal" id="qm-detail" hidden>
+              <fieldset class="qual-entry">
+                <legend>Quality Marked module or course</legend>
+                <div class="field"><label for="qm1-title">Module or course title</label><input type="text" id="qm1-title" name="qm1-title"></div>
+                <div class="field"><label for="qm1-provider">Provider</label><input type="text" id="qm1-provider" name="qm1-provider">
+                  <p class="field-hint">The university, employer or training provider that delivered it.</p></div>
+                <div class="field"><label for="qm1-credits">Credits or hours</label><input type="text" id="qm1-credits" name="qm1-credits"></div>
+                {month_year('qm1-completed', 'Date completed')}
+                <div class="field"><label for="qm1-cert">Certificate or transcript</label><input type="file" id="qm1-cert" name="qm1-cert">
+                  <p class="field-hint">{UPLOAD_RULE}</p></div>
+              </fieldset>
+              <p><button class="btn btn-secondary btn-small" type="button" data-add="qm-detail">Add another Quality Marked course</button></p>
+            </div>
+            {n("Answering Yes now opens the fields, as it does in the current system, rather than recording a bare yes. The fields here are modelled: RSS to confirm them against the live form, since they are not in the markup we could read.", "REQ-190", "Open question")}
+            {n("Moved to sit after Qualifications, at Stella\u2019s request. Asked on nine of the eleven applications in the current portal, and missing from the Alliance accredited and equivalence routes, which looks like an oversight rather than a decision.", "REQ-190", "Behaviour")}
             <div class="form-nav"><button class="btn btn-secondary" type="button" data-back>Back</button><button class="btn" type="button" data-next>Save and continue</button></div>
           </section>
 
           <section class="form-step" data-block="qualifications" hidden>
             <h2>Academic qualifications</h2>
-            <p>Four entries, each one labelled. Only your bachelor’s degree is required.</p>
-            {_qual_entry(1, "Bachelor’s degree title", True, "For example BA or BSc.")}
-            {_qual_entry(2, "Master’s degree title", False, "For example MA, MSc or MMath.")}
-            {_qual_entry(3, "Doctorate title", False, "For example PhD or DPhil.")}
-            {_qual_entry(4, "Training course title", False, "Any further training you want assessed. Add the most relevant.")}
-            {n("Every slot in the current portal reads “Degree title (e.g. BSc, MSc) or training course title”, so nothing tells an applicant what belongs where and nothing is mandatory. The four entries are now labelled by level, the bachelor’s degree and its certificate are required, and the instruction about evidence sits above the fields rather than below them.", "REQ-190, REQ-082", "Behaviour")}
+            <p>Start with your bachelor’s degree. Open a section to fill it in, and add another of the same kind if you hold more than one.</p>
+            <div data-qual-group>
+            {_qual_entry(1, "Bachelor\u2019s degree", "Bachelor\u2019s degree title", True, "For example BA or BSc.")}
+            {_qual_entry(2, "Master\u2019s degree", "Master\u2019s degree title", False, "For example MA, MSc or MMath.")}
+            {_qual_entry(3, "Doctorate", "Doctorate title", False, "For example PhD or DPhil.")}
+            {_qual_entry(4, "Training course", "Training course title", False, "Any further training you want assessed.")}
+            </div>
+            <p><button class="btn btn-secondary btn-small" type="button" data-add="qual-group">Add another qualification</button></p>
+            {n("Every slot in the current portal reads “Degree title (e.g. BSc, MSc) or training course title”, so nothing tells an applicant what belongs where. The sections are now named by level, and each collapses, so the page is short enough to reach the button at the foot of it. Add another qualification repeats a section for anyone holding, say, two master’s degrees.", "REQ-190, REQ-082", "Behaviour")}
+            {n("Every field on the bachelor’s degree is required and the optional sections are not, which is Stella’s steer. The full list of mandatory fields across all eleven applications is still to be confirmed, and field checking can be switched off in the dark bar while the prototype is being tested.", "REQ-082, REQ-190", "Open question")}
             {n("Permitted formats and a size limit are stated on every upload, and enforced. Assessors currently cannot open some attachments, and nothing on the form tells an applicant what to send. RSS still needs to confirm the formats and the limit; PDF, Word and JPEG at 10MB is our proposal.", "REQ-190, REQ-083", "Open question")}
             {n("Assessors see every qualification and its evidence on one screen, rather than opening an accordion and a separate PDF for each. The application exports as a single PDF with the uploaded evidence attached or linked.", "REQ-190", "CMS")}
             <div class="form-nav"><button class="btn btn-secondary" type="button" data-back>Back</button><button class="btn" type="button" data-next>Save and continue</button></div>
@@ -247,9 +282,9 @@ def _blocks_html(n):
 
           <section class="form-step" data-block="equivalence" hidden>
             <h2>Evidence of your existing award</h2>
-            <p>Upload evidence of your ASA Professional Statistician (PStat) award or your FenStats Accredited European Statistician (AEUStat) certificate, to prove existing membership.</p>
+            <p data-equiv-text>Upload evidence of your existing award, to prove existing membership.</p>
             <div class="field"><label for="eq-file">Certificate</label><input type="file" id="eq-file" name="eq-file" required data-error="Upload your certificate"></div>
-            {n("RSS’s routes document asks for the equivalence route to be separated out rather than reached only through CStat, and for the FenStats junior award (JEUStat, equivalent to GradStat) to be added and hidden at launch. Both are modelled here.", "REQ-190", "Behaviour")}
+            {n("Equivalence is its own route on each award rather than something reached only through CStat, and the FenStats junior award (JEUStat) now sits under GradStat, as Stella asked. Both JEUStat and the combined CStat and AdvDSP routes can be hidden at launch without removing them.", "REQ-190", "Behaviour")}
             <div class="form-nav"><button class="btn btn-secondary" type="button" data-back>Back</button><button class="btn" type="button" data-next>Save and continue</button></div>
           </section>
 
@@ -290,12 +325,15 @@ def cert_apply():
             key = f"{a['key']}/{rk}"
             cfg[key] = dict(award=a['title'], letters=a['letters'], route=rt,
                             blocks=BLOCKS[key], steps=[STEP_NAMES[b] for b in BLOCKS[key]],
-                            cpd=CPD_HOURS[a['key']])
+                            cpd=CPD_HOURS[a['key']], equiv=EQUIV.get(key, ''))
     chooser = ''
     for a in AWARDS:
         rows = ''.join(
             f'<li><a href="~/pages/myrss-apply-form.html?award={a["key"]}&amp;route={rk}">{e(rt)}</a>'
             f'<p class="wf-meta">{e(rd)}</p></li>' for rk, rt, rd in a['routes'])
+        rows += ''.join(
+            f'<li><a href="~/pages/myrss-apply-form.html?award={ak}&amp;route={rk}">{e(rt)}</a>'
+            f'<p class="wf-meta">{e(rd)}</p></li>' for ak, rk, rt, rd in a.get('also', []))
         suffix = '' if a['letters'] == a['title'] else ' (' + e(a['letters']) + ')'
         chooser += ('<article class="card"><h3 class="card-title">' + e(a['title']) + suffix
                     + '</h3><ul class="stack">' + rows + '</ul></article>')
