@@ -703,6 +703,107 @@
 
     /* CPD thresholds differ by award. */
     $$('[data-cpd-period]').forEach(function (el) { el.textContent = app.cpd; });
+    if (app.equiv) $$('[data-equiv-text]').forEach(function (el) { el.textContent = app.equiv; });
+  }
+
+
+  /* --- Testing aids (not part of the site) -------------------------------
+     Two controls in the dark bar, shown only on a page that has a form:
+     one fills the form with sample answers, the other turns off the field
+     checking so a reviewer can walk a long application quickly. Neither is
+     part of the proposed build; both live in the prototype bar with the
+     viewer switch and the annotations toggle. */
+  function initTestingAids() {
+    var forms = $$('form').filter(function (f) { return $$('input, select, textarea', f).length > 2; });
+    var fill = $('[data-fill-form]'), checks = $('[data-checks-toggle]');
+    if (!forms.length || !fill || !checks) return;
+    fill.hidden = false;
+    checks.hidden = false;
+
+    var SAMPLE = {
+      email: 'sam.green@example.ac.uk', tel: '020 7946 0100', url: 'https://example.ac.uk',
+      number: '12', date: '2027-03-01', search: 'statistics'
+    };
+    function sampleFor(el) {
+      if (SAMPLE[el.type]) return SAMPLE[el.type];
+      var label = (fieldLabel(el) || el.name || '').toLowerCase();
+      if (/post ?code/.test(label)) return 'EC1Y 8LX';
+      if (/first|forename/.test(label)) return 'Sam';
+      if (/surname|last name/.test(label)) return 'Green';
+      if (/name/.test(label)) return 'Sam Green';
+      if (/institution|employer|university|provider/.test(label)) return 'University of Eastwick';
+      if (el.tagName === 'TEXTAREA') return 'Sample answer for testing. Replace with real wording before launch.';
+      return 'Sample text';
+    }
+    fill.addEventListener('click', function () {
+      forms.forEach(function (form) {
+        var scope = $('.form-step:not([hidden])', form) || form;
+        var radios = {};
+        $$('input, select, textarea', scope).forEach(function (el) {
+          if (el.disabled || el.type === 'hidden' || el.type === 'file' || el.type === 'submit' || el.type === 'button') return;
+          if (el.closest('[hidden]') && el.closest('[hidden]') !== scope) return;
+          if (el.type === 'radio') { if (!radios[el.name]) { radios[el.name] = 1; el.checked = true; } return; }
+          if (el.type === 'checkbox') { el.checked = true; return; }
+          if (el.tagName === 'SELECT') { if (el.selectedIndex < 1 && el.options.length > 1) el.selectedIndex = 1; return; }
+          if (!el.value) el.value = sampleFor(el);
+        });
+        /* Uploads cannot be filled in by script, so the check is lifted on them. */
+        $$('input[type="file"][required]', scope).forEach(function (el) {
+          el.setAttribute('data-was-required', '1'); el.removeAttribute('required');
+        });
+        updateReveals(form); updateTotals(form);
+      });
+      fill.textContent = 'Filled';
+      setTimeout(function () { fill.textContent = 'Fill this form'; }, 1500);
+    });
+
+    function setChecks(on) {
+      checks.setAttribute('aria-checked', on ? 'true' : 'false');
+      $('.notes-label', checks).textContent = on ? 'Field checks on' : 'Field checks off';
+      store('rss-checks', on ? '' : 'off');
+      $$('form').forEach(function (form) {
+        $$('[required], [data-was-required]', form).forEach(function (el) {
+          if (on) { el.setAttribute('required', ''); el.removeAttribute('data-was-required'); }
+          else if (el.hasAttribute('required')) { el.setAttribute('data-was-required', '1'); el.removeAttribute('required'); }
+        });
+      });
+    }
+    checks.addEventListener('click', function () {
+      setChecks(checks.getAttribute('aria-checked') !== 'true');
+    });
+    if (store('rss-checks') === 'off') setChecks(false);
+  }
+
+  /* Repeat a block: used by Add another qualification and the Quality Mark list. */
+  function initRepeaters() {
+    document.addEventListener('click', function (ev) {
+      var b = ev.target.closest('[data-add]');
+      if (!b) return;
+      ev.preventDefault();
+      var group = document.querySelector('[data-' + b.getAttribute('data-add') + ']') ||
+                  document.getElementById(b.getAttribute('data-add'));
+      if (!group) return;
+      var last = group.querySelector('.qual-entry:last-of-type');
+      if (!last) return;
+      var copy = last.cloneNode(true);
+      var stamp = 'r' + Date.now().toString(36);
+      $$('input, select, textarea', copy).forEach(function (el) {
+        if (el.id) {
+          var lab = copy.querySelector('label[for="' + el.id + '"]');
+          el.id = el.id + '-' + stamp;
+          if (lab) lab.setAttribute('for', el.id);
+        }
+        if (el.name) el.name = el.name + '-' + stamp;
+        if (el.type === 'checkbox' || el.type === 'radio') el.checked = false; else el.value = '';
+        el.removeAttribute('required'); el.removeAttribute('data-was-required');
+      });
+      if (copy.tagName === 'DETAILS') copy.open = true;
+      var sum = copy.querySelector('summary');
+      if (sum) sum.textContent = sum.textContent.replace(/ \(optional\)$/, '') + ' (another)';
+      last.parentNode.insertBefore(copy, last.nextSibling);
+      var first = copy.querySelector('input, select, textarea');
+      if (first) first.focus();
+    });
   }
 
   /* --- Basket (REQ-094) -------------------------------------------------- */
@@ -1333,6 +1434,8 @@
     initTabFromUrl();
     initCertApp();
     initForms();
+    initRepeaters();
+    initTestingAids();
     initBasket();
     initCookies();
     initPayPage();

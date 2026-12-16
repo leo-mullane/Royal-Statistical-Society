@@ -24,6 +24,11 @@
           <option value="lapsed">Suspended member</option>
         </select>
       </label>
+      <button type="button" class="proto-tool" data-fill-form hidden>Fill this form</button>
+      <button type="button" class="notes-toggle" role="switch" aria-checked="true" data-checks-toggle hidden>
+        <span class="notes-track" aria-hidden="true"><span class="notes-thumb"></span></span>
+        <span class="notes-label">Field checks on</span>
+      </button>
       <button type="button" class="notes-toggle" role="switch" aria-checked="false" data-notes-toggle>
         <span class="notes-track" aria-hidden="true"><span class="notes-thumb"></span></span>
         <span class="notes-label">Annotations off</span>
@@ -369,7 +374,7 @@
         <h1>MyRSS</h1>
         <p>Sign in to manage your membership, bookings, payments and preferences.</p>
         <p><a class="btn" href="../pages/sign-in.html">Sign in</a> <a href="../pages/sign-in.html">Create an account</a></p>
-        <div class="wf-note" data-note="18"><span class="wf-note-label">Behaviour</span>Signed-out visitors see what MyRSS is and how to get in, rather than being redirected. Use View as in the dark bar to see the signed-in versions. <span class="wf-req">REQ-178, REQ-280</span></div>
+        <div class="wf-note" data-note="20"><span class="wf-note-label">Behaviour</span>Signed-out visitors see what MyRSS is and how to get in, rather than being redirected. Use View as in the dark bar to see the signed-in versions. <span class="wf-req">REQ-178, REQ-280</span></div>
       </div>
       <div class="myrss-layout" data-show-for="registered member lapsed" hidden>
         <nav class="sidenav" aria-label="MyRSS">
@@ -397,36 +402,52 @@
             <h2>RSS Quality Marked training</h2>
             <fieldset class="field"><legend>Have you completed any modules or training courses carrying the RSS Quality Mark?</legend>
               <div class="radio-cards">
-                <label class="radio-card"><input type="radio" name="qm" value="yes"> <strong>Yes</strong></label>
+                <label class="radio-card"><input type="radio" name="qm" value="yes" data-reveal="qm-detail"> <strong>Yes</strong></label>
                 <label class="radio-card"><input type="radio" name="qm" value="no"> <strong>No</strong></label>
               </div>
             </fieldset>
-            <div class="wf-note query" data-note="3"><span class="wf-note-label">Open question</span>Q: Asked on nine of the eleven applications in the current portal. It is missing from the Alliance accredited route and the equivalence route, which looks like an oversight rather than a decision. <span class="wf-req">REQ-190</span></div>
+            <div class="reveal" id="qm-detail" hidden>
+              <fieldset class="qual-entry">
+                <legend>Quality Marked module or course</legend>
+                <div class="field"><label for="qm1-title">Module or course title</label><input type="text" id="qm1-title" name="qm1-title"></div>
+                <div class="field"><label for="qm1-provider">Provider</label><input type="text" id="qm1-provider" name="qm1-provider">
+                  <p class="field-hint">The university, employer or training provider that delivered it.</p></div>
+                <div class="field"><label for="qm1-credits">Credits or hours</label><input type="text" id="qm1-credits" name="qm1-credits"></div>
+                <fieldset class="field"><legend>Date completed</legend><div class="field-row"><div class="field"><label for="qm1-completed-m">Month</label><select id="qm1-completed-m" name="qm1-completed-m"><option value="">Month</option><option>January</option><option>February</option><option>March</option><option>April</option><option>May</option><option>June</option><option>July</option><option>August</option><option>September</option><option>October</option><option>November</option><option>December</option></select></div><div class="field"><label for="qm1-completed-y">Year</label><select id="qm1-completed-y" name="qm1-completed-y"><option value="">Year</option><option>2026</option><option>2025</option><option>2024</option><option>2023</option><option>2022</option><option>2021</option><option>2020</option><option>2019</option><option>2018</option><option>2017</option><option>2016</option><option>2015</option><option>2014</option><option>2013</option><option>2012</option><option>2011</option><option>2010</option><option>2009</option><option>2008</option><option>2007</option><option>2006</option><option>2005</option><option>2004</option><option>2003</option><option>2002</option><option>2001</option><option>2000</option><option>1999</option><option>1998</option><option>1997</option><option>1996</option><option>1995</option><option>1994</option><option>1993</option><option>1992</option><option>1991</option><option>1990</option><option>1989</option><option>1988</option><option>1987</option><option>1986</option><option>1985</option><option>1984</option><option>1983</option><option>1982</option><option>1981</option><option>1980</option><option>1979</option><option>1978</option><option>1977</option><option>1976</option><option>1975</option><option>1974</option><option>1973</option><option>1972</option><option>1971</option><option>1970</option><option>1969</option><option>1968</option><option>1967</option><option>1966</option><option>1965</option><option>1964</option><option>1963</option><option>1962</option><option>1961</option><option>1960</option><option>1959</option><option>1958</option><option>1957</option><option>1956</option><option>1955</option><option>1954</option><option>1953</option><option>1952</option><option>1951</option><option>1950</option></select></div></div></fieldset>
+                <div class="field"><label for="qm1-cert">Certificate or transcript</label><input type="file" id="qm1-cert" name="qm1-cert">
+                  <p class="field-hint">PDF, Word or JPEG, up to 10MB each. Scans must be legible: admin and assessors open these directly.</p></div>
+              </fieldset>
+              <p><button class="btn btn-secondary btn-small" type="button" data-add="qm-detail">Add another Quality Marked course</button></p>
+            </div>
+            <div class="wf-note query" data-note="3"><span class="wf-note-label">Open question</span>Q: Answering Yes now opens the fields, as it does in the current system, rather than recording a bare yes. The fields here are modelled: RSS to confirm them against the live form, since they are not in the markup we could read. <span class="wf-req">REQ-190</span></div>
+            <div class="wf-note" data-note="4"><span class="wf-note-label">Behaviour</span>Moved to sit after Qualifications, at Stella’s request. Asked on nine of the eleven applications in the current portal, and missing from the Alliance accredited and equivalence routes, which looks like an oversight rather than a decision. <span class="wf-req">REQ-190</span></div>
             <div class="form-nav"><button class="btn btn-secondary" type="button" data-back>Back</button><button class="btn" type="button" data-next>Save and continue</button></div>
           </section>
 
           <section class="form-step" data-block="qualifications" hidden>
             <h2>Academic qualifications</h2>
-            <p>Four entries, each one labelled. Only your bachelor’s degree is required.</p>
+            <p>Start with your bachelor’s degree. Open a section to fill it in, and add another of the same kind if you hold more than one.</p>
+            <div data-qual-group>
             
-            <fieldset class="qual-entry">
-              <legend>Bachelor’s degree title</legend>
+            <details class="qual-entry" open>
+              <summary>Bachelor’s degree</summary>
+              <div>
               <p class="field-hint"><strong>You must show evidence of this qualification to proceed with the application.</strong></p>
               <div class="field"><label for="q1-title">Bachelor’s degree title</label><input type="text" id="q1-title" name="q1-title" required data-error="Enter your bachelor’s degree title">
                 <p class="field-hint">For example BA or BSc.</p></div>
-              <div class="field"><label for="q1-subject">Main subject</label><input type="text" id="q1-subject" name="q1-subject"></div>
-              <div class="field"><label for="q1-level">Level of award</label><input type="text" id="q1-level" name="q1-level">
+              <div class="field"><label for="q1-subject">Main subject</label><input type="text" id="q1-subject" name="q1-subject" required data-error="Enter your bachelor’s degree title"></div>
+              <div class="field"><label for="q1-level">Level of award</label><input type="text" id="q1-level" name="q1-level" required data-error="Enter your bachelor’s degree title">
                 <p class="field-hint">For example Upper Second Class Honours.</p></div>
-              <div class="field"><label for="q1-inst">Awarding institution</label><input type="text" id="q1-inst" name="q1-inst"></div>
-              <div class="field"><label for="q1-year">Year awarded</label><select id="q1-year" name="q1-year"><option value="">Year</option><option>2026</option><option>2025</option><option>2024</option><option>2023</option><option>2022</option><option>2021</option><option>2020</option><option>2019</option><option>2018</option><option>2017</option><option>2016</option><option>2015</option><option>2014</option><option>2013</option><option>2012</option><option>2011</option><option>2010</option><option>2009</option><option>2008</option><option>2007</option><option>2006</option><option>2005</option><option>2004</option><option>2003</option><option>2002</option><option>2001</option><option>2000</option><option>1999</option><option>1998</option><option>1997</option><option>1996</option><option>1995</option><option>1994</option><option>1993</option><option>1992</option><option>1991</option><option>1990</option><option>1989</option><option>1988</option><option>1987</option><option>1986</option><option>1985</option><option>1984</option><option>1983</option><option>1982</option><option>1981</option><option>1980</option><option>1979</option><option>1978</option><option>1977</option><option>1976</option><option>1975</option><option>1974</option><option>1973</option><option>1972</option><option>1971</option><option>1970</option><option>1969</option><option>1968</option><option>1967</option><option>1966</option><option>1965</option><option>1964</option><option>1963</option><option>1962</option><option>1961</option><option>1960</option><option>1959</option><option>1958</option><option>1957</option><option>1956</option><option>1955</option><option>1954</option><option>1953</option><option>1952</option><option>1951</option><option>1950</option></select></div>
-              <div class="field"><label for="q1-courses">Relevant courses or options taken, with the year of the programme in which each was taken</label><textarea id="q1-courses" name="q1-courses" rows="3"></textarea></div>
+              <div class="field"><label for="q1-inst">Awarding institution</label><input type="text" id="q1-inst" name="q1-inst" required data-error="Enter your bachelor’s degree title"></div>
+              <div class="field"><label for="q1-year">Year awarded</label><select id="q1-year" name="q1-year" required><option value="">Year</option><option>2026</option><option>2025</option><option>2024</option><option>2023</option><option>2022</option><option>2021</option><option>2020</option><option>2019</option><option>2018</option><option>2017</option><option>2016</option><option>2015</option><option>2014</option><option>2013</option><option>2012</option><option>2011</option><option>2010</option><option>2009</option><option>2008</option><option>2007</option><option>2006</option><option>2005</option><option>2004</option><option>2003</option><option>2002</option><option>2001</option><option>2000</option><option>1999</option><option>1998</option><option>1997</option><option>1996</option><option>1995</option><option>1994</option><option>1993</option><option>1992</option><option>1991</option><option>1990</option><option>1989</option><option>1988</option><option>1987</option><option>1986</option><option>1985</option><option>1984</option><option>1983</option><option>1982</option><option>1981</option><option>1980</option><option>1979</option><option>1978</option><option>1977</option><option>1976</option><option>1975</option><option>1974</option><option>1973</option><option>1972</option><option>1971</option><option>1970</option><option>1969</option><option>1968</option><option>1967</option><option>1966</option><option>1965</option><option>1964</option><option>1963</option><option>1962</option><option>1961</option><option>1960</option><option>1959</option><option>1958</option><option>1957</option><option>1956</option><option>1955</option><option>1954</option><option>1953</option><option>1952</option><option>1951</option><option>1950</option></select></div>
+              <div class="field"><label for="q1-courses">Relevant courses or options taken, with the year of the programme in which each was taken</label><textarea id="q1-courses" name="q1-courses" rows="3" required data-error="Enter your bachelor’s degree title"></textarea></div>
               <fieldset class="field"><legend>Mode of study</legend><div class="radio-cards">
-                <label class="radio-card"><input type="radio" name="q1-mode" value="ft"> <strong>Full time</strong></label>
+                <label class="radio-card"><input type="radio" name="q1-mode" value="ft" required data-error="Enter your bachelor’s degree title"> <strong>Full time</strong></label>
                 <label class="radio-card"><input type="radio" name="q1-mode" value="pt"> <strong>Part time</strong></label>
                 <label class="radio-card"><input type="radio" name="q1-mode" value="sw"> <strong>Sandwich</strong></label>
               </div></fieldset>
               <fieldset class="field"><legend>Is this accredited by the Royal Statistical Society?</legend><div class="radio-cards">
-                <label class="radio-card"><input type="radio" name="q1-accred" value="yes"> <strong>Yes</strong></label>
+                <label class="radio-card"><input type="radio" name="q1-accred" value="yes" required data-error="Enter your bachelor’s degree title"> <strong>Yes</strong></label>
                 <label class="radio-card"><input type="radio" name="q1-accred" value="no"> <strong>No</strong></label>
                 <label class="radio-card"><input type="radio" name="q1-accred" value="unsure"> <strong>I am not sure</strong></label>
               </div><p class="field-hint"><a href="../pages/accredited-courses.html">Check the list of accredited courses</a></p></fieldset>
@@ -435,11 +456,13 @@
               <div class="field"><label for="q1-trans">Transcript</label><input type="file" id="q1-trans" name="q1-trans">
                 <p class="field-hint">Required where the transcript forms part of the award.</p></div>
               <div class="field"><label for="q1-extra">Syllabus or other supporting detail</label><input type="file" id="q1-extra" name="q1-extra"></div>
-            </fieldset>
+              </div>
+            </details>
             
-            <fieldset class="qual-entry">
-              <legend>Master’s degree title <span class="wf-meta">(optional)</span></legend>
-              <p class="field-hint"><strong>You must show evidence of this qualification to proceed with the application.</strong></p>
+            <details class="qual-entry">
+              <summary>Master’s degree <span class="wf-meta">(optional)</span></summary>
+              <div>
+              
               <div class="field"><label for="q2-title">Master’s degree title</label><input type="text" id="q2-title" name="q2-title">
                 <p class="field-hint">For example MA, MSc or MMath.</p></div>
               <div class="field"><label for="q2-subject">Main subject</label><input type="text" id="q2-subject" name="q2-subject"></div>
@@ -463,11 +486,13 @@
               <div class="field"><label for="q2-trans">Transcript</label><input type="file" id="q2-trans" name="q2-trans">
                 <p class="field-hint">Required where the transcript forms part of the award.</p></div>
               <div class="field"><label for="q2-extra">Syllabus or other supporting detail</label><input type="file" id="q2-extra" name="q2-extra"></div>
-            </fieldset>
+              </div>
+            </details>
             
-            <fieldset class="qual-entry">
-              <legend>Doctorate title <span class="wf-meta">(optional)</span></legend>
-              <p class="field-hint"><strong>You must show evidence of this qualification to proceed with the application.</strong></p>
+            <details class="qual-entry">
+              <summary>Doctorate <span class="wf-meta">(optional)</span></summary>
+              <div>
+              
               <div class="field"><label for="q3-title">Doctorate title</label><input type="text" id="q3-title" name="q3-title">
                 <p class="field-hint">For example PhD or DPhil.</p></div>
               <div class="field"><label for="q3-subject">Main subject</label><input type="text" id="q3-subject" name="q3-subject"></div>
@@ -491,13 +516,15 @@
               <div class="field"><label for="q3-trans">Transcript</label><input type="file" id="q3-trans" name="q3-trans">
                 <p class="field-hint">Required where the transcript forms part of the award.</p></div>
               <div class="field"><label for="q3-extra">Syllabus or other supporting detail</label><input type="file" id="q3-extra" name="q3-extra"></div>
-            </fieldset>
+              </div>
+            </details>
             
-            <fieldset class="qual-entry">
-              <legend>Training course title <span class="wf-meta">(optional)</span></legend>
-              <p class="field-hint"><strong>You must show evidence of this qualification to proceed with the application.</strong></p>
+            <details class="qual-entry">
+              <summary>Training course <span class="wf-meta">(optional)</span></summary>
+              <div>
+              
               <div class="field"><label for="q4-title">Training course title</label><input type="text" id="q4-title" name="q4-title">
-                <p class="field-hint">Any further training you want assessed. Add the most relevant.</p></div>
+                <p class="field-hint">Any further training you want assessed.</p></div>
               <div class="field"><label for="q4-subject">Main subject</label><input type="text" id="q4-subject" name="q4-subject"></div>
               <div class="field"><label for="q4-level">Level of award</label><input type="text" id="q4-level" name="q4-level">
                 <p class="field-hint">For example Upper Second Class Honours.</p></div>
@@ -519,10 +546,14 @@
               <div class="field"><label for="q4-trans">Transcript</label><input type="file" id="q4-trans" name="q4-trans">
                 <p class="field-hint">Required where the transcript forms part of the award.</p></div>
               <div class="field"><label for="q4-extra">Syllabus or other supporting detail</label><input type="file" id="q4-extra" name="q4-extra"></div>
-            </fieldset>
-            <div class="wf-note" data-note="4"><span class="wf-note-label">Behaviour</span>Every slot in the current portal reads “Degree title (e.g. BSc, MSc) or training course title”, so nothing tells an applicant what belongs where and nothing is mandatory. The four entries are now labelled by level, the bachelor’s degree and its certificate are required, and the instruction about evidence sits above the fields rather than below them. <span class="wf-req">REQ-190, REQ-082</span></div>
-            <div class="wf-note query" data-note="5"><span class="wf-note-label">Open question</span>Q: Permitted formats and a size limit are stated on every upload, and enforced. Assessors currently cannot open some attachments, and nothing on the form tells an applicant what to send. RSS still needs to confirm the formats and the limit; PDF, Word and JPEG at 10MB is our proposal. <span class="wf-req">REQ-190, REQ-083</span></div>
-            <div class="wf-note" data-note="6"><span class="wf-note-label">CMS</span>Assessors see every qualification and its evidence on one screen, rather than opening an accordion and a separate PDF for each. The application exports as a single PDF with the uploaded evidence attached or linked. <span class="wf-req">REQ-190</span></div>
+              </div>
+            </details>
+            </div>
+            <p><button class="btn btn-secondary btn-small" type="button" data-add="qual-group">Add another qualification</button></p>
+            <div class="wf-note" data-note="5"><span class="wf-note-label">Behaviour</span>Every slot in the current portal reads “Degree title (e.g. BSc, MSc) or training course title”, so nothing tells an applicant what belongs where. The sections are now named by level, and each collapses, so the page is short enough to reach the button at the foot of it. Add another qualification repeats a section for anyone holding, say, two master’s degrees. <span class="wf-req">REQ-190, REQ-082</span></div>
+            <div class="wf-note query" data-note="6"><span class="wf-note-label">Open question</span>Q: Every field on the bachelor’s degree is required and the optional sections are not, which is Stella’s steer. The full list of mandatory fields across all eleven applications is still to be confirmed, and field checking can be switched off in the dark bar while the prototype is being tested. <span class="wf-req">REQ-082, REQ-190</span></div>
+            <div class="wf-note query" data-note="7"><span class="wf-note-label">Open question</span>Q: Permitted formats and a size limit are stated on every upload, and enforced. Assessors currently cannot open some attachments, and nothing on the form tells an applicant what to send. RSS still needs to confirm the formats and the limit; PDF, Word and JPEG at 10MB is our proposal. <span class="wf-req">REQ-190, REQ-083</span></div>
+            <div class="wf-note" data-note="8"><span class="wf-note-label">CMS</span>Assessors see every qualification and its evidence on one screen, rather than opening an accordion and a separate PDF for each. The application exports as a single PDF with the uploaded evidence attached or linked. <span class="wf-req">REQ-190</span></div>
             <div class="form-nav"><button class="btn btn-secondary" type="button" data-back>Back</button><button class="btn" type="button" data-next>Save and continue</button></div>
           </section>
 
@@ -549,8 +580,8 @@
               <p class="field-hint">Include the kind of analysis and procedures you used and their purpose, what autonomy you had to organise your work, what you delegated to others, what supervision or authority you worked under, and what you would refer to others for action or approval.</p>
               <textarea id="x-desc" name="x-desc" rows="7"></textarea></div>
             <p><button class="btn btn-secondary btn-small" type="button">Add another post</button></p>
-            <div class="wf-note" data-note="7"><span class="wf-note-label">Proposed</span>Dates in the current portal are month and year dropdowns with 78 years in each, three per post. Keeping the pattern here, but it is worth replacing with a single date entry at design. <span class="wf-req">REQ-190, REQ-049</span></div>
-            <div class="wf-note" data-note="8"><span class="wf-note-label">Behaviour</span>RSS asked that posts be ordered most recent first for assessors. We would do that in the assessor view rather than asking the applicant to sort them, which is what RSS’s own notes recommend. <span class="wf-req">REQ-190</span></div>
+            <div class="wf-note" data-note="9"><span class="wf-note-label">Proposed</span>Dates in the current portal are month and year dropdowns with 78 years in each, three per post. Keeping the pattern here, but it is worth replacing with a single date entry at design. <span class="wf-req">REQ-190, REQ-049</span></div>
+            <div class="wf-note" data-note="10"><span class="wf-note-label">Behaviour</span>RSS asked that posts be ordered most recent first for assessors. We would do that in the assessor view rather than asking the applicant to sort them, which is what RSS’s own notes recommend. <span class="wf-req">REQ-190</span></div>
             <div class="form-nav"><button class="btn btn-secondary" type="button" data-back>Back</button><button class="btn" type="button" data-next>Save and continue</button></div>
           </section>
 
@@ -570,7 +601,7 @@
             <div class="field"><label for="ev-limited">Limited knowledge</label>
               <p class="field-hint">Evidence relating to the two sections you have not claimed at depth, showing how you gained some conceptual knowledge and understanding, perhaps through self-directed learning, formal training or practice with tools in a training environment.</p>
               <textarea id="ev-limited" name="ev-limited" rows="6"></textarea></div>
-            <div class="wf-note" data-note="9"><span class="wf-note-label">Behaviour</span>The two definitions the portal gives applicants, applied understanding and limited understanding, are long and sit above the fields. They belong in help that opens rather than in standing text, which is what RSS asked for in its own issues log. <span class="wf-req">REQ-190, REQ-049</span></div>
+            <div class="wf-note" data-note="11"><span class="wf-note-label">Behaviour</span>The two definitions the portal gives applicants, applied understanding and limited understanding, are long and sit above the fields. They belong in help that opens rather than in standing text, which is what RSS asked for in its own issues log. <span class="wf-req">REQ-190, REQ-049</span></div>
             <div class="form-nav"><button class="btn btn-secondary" type="button" data-back>Back</button><button class="btn" type="button" data-next>Save and continue</button></div>
           </section>
 
@@ -588,7 +619,7 @@
             <p><a href="#">Download the CPD activity summary template</a></p>
             <div class="field"><label for="cpd-file">CPD summary</label><input type="file" id="cpd-file" name="cpd-file">
               <p class="field-hint">Any format. One file.</p></div>
-            <div class="wf-note query" data-note="10"><span class="wf-note-label">Open question</span>Q: RSS’s own issues log settles this: the CPD tool is removed, and the spreadsheet template becomes the only way an applicant submits CPD. That is what is built here. Our scope baseline currently says CPD is simply out of scope, which would leave eight of the eleven applications with no way to submit the evidence the award requires. It needs correcting. <span class="wf-req">REQ-213, REQ-190</span></div>
+            <div class="wf-note query" data-note="12"><span class="wf-note-label">Open question</span>Q: RSS’s own issues log settles this: the CPD tool is removed, and the spreadsheet template becomes the only way an applicant submits CPD. That is what is built here. Our scope baseline currently says CPD is simply out of scope, which would leave eight of the eleven applications with no way to submit the evidence the award requires. It needs correcting. <span class="wf-req">REQ-213, REQ-190</span></div>
             <div class="form-nav"><button class="btn btn-secondary" type="button" data-back>Back</button><button class="btn" type="button" data-next>Save and continue</button></div>
           </section>
 
@@ -612,8 +643,8 @@
             <div class="field"><label for="r-known">If you have changed your name, the name this referee knows you by</label><input type="text" id="r-known" name="r-known"></div>
             <p><button class="btn btn-secondary btn-small" type="button">Add another referee</button></p>
             <p class="wf-meta" aria-live="polite">1 referee added. Add at least one more.</p>
-            <div class="wf-note" data-note="11"><span class="wf-note-label">Behaviour</span>Two validation rules are stated on the current portal but not enforced in the markup: at least two referees with at least one statistician, and referees covering the last five years between them. Both should be checked before the step will continue. <span class="wf-req">REQ-082, REQ-190</span></div>
-            <div class="wf-note query" data-note="12"><span class="wf-note-label">Open question</span>Q: Whether referees complete their part inside the portal is REQ-292. RSS has said all actions should ideally happen there, and the current platform already gives assessors and the Professional Affairs Committee their own views, so this is replacement rather than new scope. <span class="wf-req">REQ-292, REQ-190</span></div>
+            <div class="wf-note" data-note="13"><span class="wf-note-label">Behaviour</span>Two validation rules are stated on the current portal but not enforced in the markup: at least two referees with at least one statistician, and referees covering the last five years between them. Both should be checked before the step will continue. <span class="wf-req">REQ-082, REQ-190</span></div>
+            <div class="wf-note query" data-note="14"><span class="wf-note-label">Open question</span>Q: Whether referees complete their part inside the portal is REQ-292. RSS has said all actions should ideally happen there, and the current platform already gives assessors and the Professional Affairs Committee their own views, so this is replacement rather than new scope. <span class="wf-req">REQ-292, REQ-190</span></div>
             <div class="form-nav"><button class="btn btn-secondary" type="button" data-back>Back</button><button class="btn" type="button" data-next>Save and continue</button></div>
           </section>
 
@@ -626,9 +657,9 @@
 
           <section class="form-step" data-block="equivalence" hidden>
             <h2>Evidence of your existing award</h2>
-            <p>Upload evidence of your ASA Professional Statistician (PStat) award or your FenStats Accredited European Statistician (AEUStat) certificate, to prove existing membership.</p>
+            <p data-equiv-text>Upload evidence of your existing award, to prove existing membership.</p>
             <div class="field"><label for="eq-file">Certificate</label><input type="file" id="eq-file" name="eq-file" required data-error="Upload your certificate"></div>
-            <div class="wf-note" data-note="13"><span class="wf-note-label">Behaviour</span>RSS’s routes document asks for the equivalence route to be separated out rather than reached only through CStat, and for the FenStats junior award (JEUStat, equivalent to GradStat) to be added and hidden at launch. Both are modelled here. <span class="wf-req">REQ-190</span></div>
+            <div class="wf-note" data-note="15"><span class="wf-note-label">Behaviour</span>Equivalence is its own route on each award rather than something reached only through CStat, and the FenStats junior award (JEUStat) now sits under GradStat, as Stella asked. Both JEUStat and the combined CStat and AdvDSP routes can be hidden at launch without removing them. <span class="wf-req">REQ-190</span></div>
             <div class="form-nav"><button class="btn btn-secondary" type="button" data-back>Back</button><button class="btn" type="button" data-next>Save and continue</button></div>
           </section>
 
@@ -645,8 +676,8 @@
                 <div class="field"><label for="pay-pc">Postcode</label><input type="text" id="pay-pc" name="pay-pc"></div>
               </div>
             </div>
-            <div class="wf-note query" data-note="14"><span class="wf-note-label">Open question</span>Q: Only the Data Analyst application takes a payment in the current portal. The other ten have no payment step at all. We need to know, for each award, whether there is a fee, how much it is and whether it is paid at submission or invoiced afterwards. <span class="wf-req">REQ-190, REQ-086, REQ-087</span></div>
-            <div class="wf-note" data-note="15"><span class="wf-note-label">Behaviour</span>The current billing address makes ”State (US only)“ a required field for every applicant, wherever they live. It is not reproduced here. <span class="wf-req">REQ-092</span></div>
+            <div class="wf-note query" data-note="16"><span class="wf-note-label">Open question</span>Q: Only the Data Analyst application takes a payment in the current portal. The other ten have no payment step at all. We need to know, for each award, whether there is a fee, how much it is and whether it is paid at submission or invoiced afterwards. <span class="wf-req">REQ-190, REQ-086, REQ-087</span></div>
+            <div class="wf-note" data-note="17"><span class="wf-note-label">Behaviour</span>The current billing address makes ”State (US only)“ a required field for every applicant, wherever they live. It is not reproduced here. <span class="wf-req">REQ-092</span></div>
             <div class="form-nav"><button class="btn btn-secondary" type="button" data-back>Back</button><button class="btn" type="button" data-next>Save and continue</button></div>
           </section>
 
@@ -665,9 +696,9 @@
               <p><a class="btn" href="../pages/myrss-apply.html">Back to your applications</a></p>
             </section>
           </form>
-          <div class="wf-note" data-note="16"><span class="wf-note-label">Behaviour</span>Each block saves on its own, as it does today, so an application is a series of short saves rather than one long form. That is what makes leaving and returning work. <span class="wf-req">REQ-082, REQ-190</span></div>
-          <div class="wf-note" data-note="17"><span class="wf-note-label">Behaviour</span>Almost nothing is enforced in the current portal: across all eleven applications only five fields are required. Here the fields RSS has said matter are required, and the step will not continue without them. <span class="wf-req">REQ-082</span></div>
-          <script type="application/json" id="cert-config">{"gradstat/standard": {"award": "Graduate Statistician", "letters": "GradStat", "route": "Academic achievement", "blocks": ["consent", "qualitymark", "qualifications", "declaration"], "steps": ["Data protection", "Quality Mark", "Qualifications", "Declaration"], "cpd": "the last year, with at least 60 hours of learning"}, "gradstat/competence": {"award": "Graduate Statistician", "letters": "GradStat", "route": "Professional competence", "blocks": ["consent", "qualitymark", "qualifications", "experience", "cpd", "competency", "declaration"], "steps": ["Data protection", "Quality Mark", "Qualifications", "Experience", "CPD", "Competence", "Declaration"], "cpd": "the last year, with at least 60 hours of learning"}, "cstat/standard": {"award": "Chartered Statistician", "letters": "CStat", "route": "Academic achievement", "blocks": ["consent", "qualitymark", "qualifications", "experience", "cpd", "additional", "referees", "declaration"], "steps": ["Data protection", "Quality Mark", "Qualifications", "Experience", "CPD", "Additional", "Referees", "Declaration"], "cpd": "the last two years, with at least 60 hours of learning in each year"}, "cstat/competence": {"award": "Chartered Statistician", "letters": "CStat", "route": "Professional competence", "blocks": ["consent", "qualitymark", "qualifications", "experience", "cpd", "additional", "referees", "competency", "declaration"], "steps": ["Data protection", "Quality Mark", "Qualifications", "Experience", "CPD", "Additional", "Referees", "Competence", "Declaration"], "cpd": "the last two years, with at least 60 hours of learning in each year"}, "cstat/equivalence": {"award": "Chartered Statistician", "letters": "CStat", "route": "Equivalence", "blocks": ["consent", "equivalence", "declaration"], "steps": ["Data protection", "Evidence", "Declaration"], "cpd": "the last two years, with at least 60 hours of learning in each year"}, "analyst/standard": {"award": "Data Analyst", "letters": "Data Analyst", "route": "Standard", "blocks": ["consent", "qualitymark", "qualifications", "experience", "cpd", "declaration", "payment"], "steps": ["Data protection", "Quality Mark", "Qualifications", "Experience", "CPD", "Declaration", "Payment"], "cpd": "the last year, with at least 30 hours of learning"}, "dsp/alliance": {"award": "Data Science Professional", "letters": "DSP", "route": "Alliance accredited", "blocks": ["consent", "qualifications", "declaration"], "steps": ["Data protection", "Qualifications", "Declaration"], "cpd": "the last year, with at least 60 hours of learning"}, "dsp/competence": {"award": "Data Science Professional", "letters": "DSP", "route": "Professional competence", "blocks": ["consent", "qualitymark", "qualifications", "experience", "evidential", "ethical", "cpd", "additional", "referees", "declaration"], "steps": ["Data protection", "Quality Mark", "Qualifications", "Experience", "Evidential criteria", "Ethics", "CPD", "Additional", "Referees", "Declaration"], "cpd": "the last year, with at least 60 hours of learning"}, "advdsp/standalone": {"award": "Advanced Data Science Professional", "letters": "AdvDSP", "route": "Advanced Data Science Professional on its own", "blocks": ["consent", "qualitymark", "qualifications", "experience", "evidential", "ethical", "cpd", "additional", "referees", "declaration"], "steps": ["Data protection", "Quality Mark", "Qualifications", "Experience", "Evidential criteria", "Ethics", "CPD", "Additional", "Referees", "Declaration"], "cpd": "the last two years, with at least 60 hours of learning in each year"}, "advdsp/cstat-standard": {"award": "Advanced Data Science Professional", "letters": "AdvDSP", "route": "With CStat, academic achievement", "blocks": ["consent", "qualitymark", "qualifications", "experience", "evidential", "ethical", "cpd", "additional", "referees", "declaration"], "steps": ["Data protection", "Quality Mark", "Qualifications", "Experience", "Evidential criteria", "Ethics", "CPD", "Additional", "Referees", "Declaration"], "cpd": "the last two years, with at least 60 hours of learning in each year"}, "advdsp/cstat-competence": {"award": "Advanced Data Science Professional", "letters": "AdvDSP", "route": "With CStat, professional competence", "blocks": ["consent", "qualitymark", "qualifications", "experience", "evidential", "ethical", "cpd", "additional", "referees", "competency", "declaration"], "steps": ["Data protection", "Quality Mark", "Qualifications", "Experience", "Evidential criteria", "Ethics", "CPD", "Additional", "Referees", "Competence", "Declaration"], "cpd": "the last two years, with at least 60 hours of learning in each year"}}</script>
+          <div class="wf-note" data-note="18"><span class="wf-note-label">Behaviour</span>Each block saves on its own, as it does today, so an application is a series of short saves rather than one long form. That is what makes leaving and returning work. <span class="wf-req">REQ-082, REQ-190</span></div>
+          <div class="wf-note" data-note="19"><span class="wf-note-label">Behaviour</span>Almost nothing is enforced in the current portal: across all eleven applications only five fields are required. Here the fields RSS has said matter are required, and the step will not continue without them. <span class="wf-req">REQ-082</span></div>
+          <script type="application/json" id="cert-config">{"gradstat/standard": {"award": "Graduate Statistician", "letters": "GradStat", "route": "Academic achievement", "blocks": ["consent", "qualifications", "qualitymark", "declaration"], "steps": ["Data protection", "Qualifications", "Quality Mark", "Declaration"], "cpd": "the last year, with at least 60 hours of learning", "equiv": ""}, "gradstat/competence": {"award": "Graduate Statistician", "letters": "GradStat", "route": "Professional competence", "blocks": ["consent", "qualifications", "qualitymark", "experience", "cpd", "competency", "declaration"], "steps": ["Data protection", "Qualifications", "Quality Mark", "Experience", "CPD", "Competence", "Declaration"], "cpd": "the last year, with at least 60 hours of learning", "equiv": ""}, "gradstat/equivalence": {"award": "Graduate Statistician", "letters": "GradStat", "route": "Equivalence", "blocks": ["consent", "equivalence", "declaration"], "steps": ["Data protection", "Evidence", "Declaration"], "cpd": "the last year, with at least 60 hours of learning", "equiv": "Upload evidence of your FenStats Junior European Statistician (JEUStat) certificate, to prove existing membership."}, "cstat/standard": {"award": "Chartered Statistician", "letters": "CStat", "route": "Academic achievement", "blocks": ["consent", "qualifications", "qualitymark", "experience", "cpd", "additional", "referees", "declaration"], "steps": ["Data protection", "Qualifications", "Quality Mark", "Experience", "CPD", "Additional", "Referees", "Declaration"], "cpd": "the last two years, with at least 60 hours of learning in each year", "equiv": ""}, "cstat/competence": {"award": "Chartered Statistician", "letters": "CStat", "route": "Professional competence", "blocks": ["consent", "qualifications", "qualitymark", "experience", "cpd", "additional", "referees", "competency", "declaration"], "steps": ["Data protection", "Qualifications", "Quality Mark", "Experience", "CPD", "Additional", "Referees", "Competence", "Declaration"], "cpd": "the last two years, with at least 60 hours of learning in each year", "equiv": ""}, "cstat/equivalence": {"award": "Chartered Statistician", "letters": "CStat", "route": "Equivalence", "blocks": ["consent", "equivalence", "declaration"], "steps": ["Data protection", "Evidence", "Declaration"], "cpd": "the last two years, with at least 60 hours of learning in each year", "equiv": "Upload evidence of your ASA Professional Statistician (PStat) award or your FenStats Accredited European Statistician (AEUStat) certificate, to prove existing membership."}, "analyst/standard": {"award": "Data Analyst", "letters": "Data Analyst", "route": "Standard", "blocks": ["consent", "qualifications", "qualitymark", "experience", "cpd", "declaration", "payment"], "steps": ["Data protection", "Qualifications", "Quality Mark", "Experience", "CPD", "Declaration", "Payment"], "cpd": "the last year, with at least 30 hours of learning", "equiv": ""}, "dsp/alliance": {"award": "Data Science Professional", "letters": "DSP", "route": "Alliance accredited", "blocks": ["consent", "qualifications", "declaration"], "steps": ["Data protection", "Qualifications", "Declaration"], "cpd": "the last year, with at least 60 hours of learning", "equiv": ""}, "dsp/competence": {"award": "Data Science Professional", "letters": "DSP", "route": "Professional competence", "blocks": ["consent", "qualifications", "qualitymark", "experience", "evidential", "ethical", "cpd", "additional", "referees", "declaration"], "steps": ["Data protection", "Qualifications", "Quality Mark", "Experience", "Evidential criteria", "Ethics", "CPD", "Additional", "Referees", "Declaration"], "cpd": "the last year, with at least 60 hours of learning", "equiv": ""}, "advdsp/standalone": {"award": "Advanced Data Science Professional", "letters": "AdvDSP", "route": "Advanced Data Science Professional on its own", "blocks": ["consent", "qualifications", "qualitymark", "experience", "evidential", "ethical", "cpd", "additional", "referees", "declaration"], "steps": ["Data protection", "Qualifications", "Quality Mark", "Experience", "Evidential criteria", "Ethics", "CPD", "Additional", "Referees", "Declaration"], "cpd": "the last two years, with at least 60 hours of learning in each year", "equiv": ""}, "advdsp/cstat-standard": {"award": "Advanced Data Science Professional", "letters": "AdvDSP", "route": "With CStat, academic achievement", "blocks": ["consent", "qualifications", "qualitymark", "experience", "evidential", "ethical", "cpd", "additional", "referees", "declaration"], "steps": ["Data protection", "Qualifications", "Quality Mark", "Experience", "Evidential criteria", "Ethics", "CPD", "Additional", "Referees", "Declaration"], "cpd": "the last two years, with at least 60 hours of learning in each year", "equiv": ""}, "advdsp/cstat-competence": {"award": "Advanced Data Science Professional", "letters": "AdvDSP", "route": "With CStat, professional competence", "blocks": ["consent", "qualifications", "qualitymark", "experience", "evidential", "ethical", "cpd", "additional", "referees", "competency", "declaration"], "steps": ["Data protection", "Qualifications", "Quality Mark", "Experience", "Evidential criteria", "Ethics", "CPD", "Additional", "Referees", "Competence", "Declaration"], "cpd": "the last two years, with at least 60 hours of learning in each year", "equiv": ""}}</script>
 
         </div>
       </div>
