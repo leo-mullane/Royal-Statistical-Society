@@ -38,7 +38,11 @@ SITEMAP = [
         ('data-analyst.html', 'Data Analyst', 'Same template', 'REQ-029'),
         ('data-science-professional.html', 'Data Science Professional', 'Same template', 'REQ-029'),
         ('accreditation.html', 'Accreditation', 'Expression of interest form, and the way into an application', 'REQ-190, REQ-191'),
-        ('accreditation-apply.html', 'Apply for accreditation', 'Multi-step application with save and return and document upload', 'REQ-190, REQ-082'),
+        ('accreditation-rss.html', 'RSS Statistics Accreditation', 'Guidance page for the RSS framework: Quality Mark and full GradStat accreditation', 'REQ-190, REQ-029'),
+        ('accreditation-afdsp.html', 'AfDSP Data Science Accreditation', 'Guidance page for the Alliance framework, with the AfDSP guide linked', 'REQ-190, REQ-029'),
+        ('accreditation-fees.html', 'Accreditation fees', 'Fees invoiced to the institution, by number of courses', 'REQ-190, REQ-086'),
+        ('accreditation-apply.html?framework=rss', 'Apply: RSS Statistics Accreditation', 'The full application, RSS framework: institution, course information, two learning outcomes and their modules', 'REQ-190, REQ-082'),
+        ('accreditation-apply.html?framework=afdsp', 'Apply: AfDSP Data Science Accreditation', 'The same form, Alliance framework: three foundations, mapping document and module fact sheets', 'REQ-190, REQ-082'),
         ('accredited-courses.html', 'Accredited degree courses', 'Listing template: accredited degrees, filterable by level', 'REQ-191, REQ-039'),
     ]),
     ('Events and training', [

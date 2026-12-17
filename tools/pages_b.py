@@ -35,7 +35,11 @@ QUALS = [
                ("Is AdvDSP being renamed?", "A change from AdvDSP to Chartered Data Science Professional (CDSP) is under discussion.")]),
 ]
 
-PD_NAV = [('professional-development.html', 'Overview')] + [(q['file'], q['title']) for q in QUALS] + [('accreditation.html', 'Accreditation')]
+PD_NAV = ([('professional-development.html', 'Overview')] + [(q['file'], q['title']) for q in QUALS] +
+          [('accreditation.html', 'Accreditation'),
+           ('accreditation-rss.html', 'RSS Statistics Accreditation'),
+           ('accreditation-afdsp.html', 'AfDSP Data Science Accreditation'),
+           ('accreditation-fees.html', 'Accreditation fees')])
 
 
 def pd_sidenav(current):
@@ -154,11 +158,11 @@ def accreditation():
           <p class="lead">We accredit university degrees and data science programmes that meet our standards, so that graduates can go on to GradStat or Data Science Professional status more easily.</p>
           <h2>What you can apply for</h2>
           <div class="grid grid-2">
-            <article class="card"><h3 class="card-title">RSS accreditation</h3><p class="card-text">The RSS Quality Mark for individual modules, Full RSS GradStat accreditation for a whole programme, or a mixture of the two. A programme usually needs at least 180 credits in Quality Marked modules.</p></article>
-            <article class="card"><h3 class="card-title">Alliance for Data Science Professionals (AfDSP)</h3><p class="card-text">For programmes that lead to Data Science Professional status. This is a separate framework with its own application form.</p></article>
+            <article class="card"><h3 class="card-title"><a href="~/pages/accreditation-rss.html">RSS Statistics Accreditation</a></h3><p class="card-text">The RSS Quality Mark for individual modules, Full RSS GradStat accreditation for a whole programme, or a mixture of the two. A programme usually needs at least 180 credits in Quality Marked modules.</p></article>
+            <article class="card"><h3 class="card-title"><a href="~/pages/accreditation-afdsp.html">AfDSP Data Science Accreditation</a></h3><p class="card-text">For degree programmes with a data component, assessed against the Alliance for Data Science Professionals standard. The RSS hosts the portal on behalf of the Alliance.</p></article>
           </div>
           <p><a href="#">Full guidelines and standards</a></p>
-          {{n("RSS\u2019s 2025 application pack confirms the two frameworks are separate, each with its own form, and that a provider applying under both applies twice. The page now says so rather than presenting them as two routes through one form.", "REQ-190, REQ-191", "Behaviour")}}
+          {n("RSS\u2019s 2025 application pack confirms the two frameworks are separate, each with its own form, and that a provider applying under both applies twice. The page now says so rather than presenting them as two routes through one form.", "REQ-190, REQ-191", "Behaviour")}
 
           <h2>How to apply</h2>
           <ol class="prose">
@@ -167,9 +171,12 @@ def accreditation():
             <li><strong>We send you access to the full application form</strong> in your MyRSS account, usually within 10 working days.</li>
             <li><strong>Complete and submit it</strong>, saving as you go, and follow its progress from MyRSS.</li>
           </ol>
+          <p>Reviewing the prototype? The full application form is at step 3 on the real site, so it is not in the MyRSS menu until we release it to your account. Open it directly here:
+            <a href="~/pages/accreditation-apply.html?framework=rss">RSS Statistics Accreditation form</a> or
+            <a href="~/pages/accreditation-apply.html?framework=afdsp">AfDSP Data Science Accreditation form</a>.</p>
           <p><a class="btn" href="~/pages/sign-in.html?register=1&amp;for=accreditation">Create an account</a> <a href="~/pages/myrss-accreditation.html">Already applying? Go to MyRSS</a></p>
-          {{n("Corrected after Stella\u2019s feedback. There is no eligibility checker: the expression of interest is the only way in, and it is completed by a signed-in user, not by an anonymous visitor. The page spells out how to create an account, because an institutional contact has no reason to know that an RSS account exists.", "REQ-191, REQ-190, REQ-177", "Behaviour")}}
-          {{n("The application is reached from a limited account rather than a membership: MyRSS shows the accreditation pages and nothing else. Use View as, set to Registered, to see it.", "REQ-190, REQ-177, REQ-178", "Behaviour")}}
+          {n("Corrected after Stella\u2019s feedback. There is no eligibility checker: the expression of interest is the only way in, and it is completed by a signed-in user, not by an anonymous visitor. The page spells out how to create an account, because an institutional contact has no reason to know that an RSS account exists.", "REQ-191, REQ-190, REQ-177", "Behaviour")}
+          {n("The application is reached from a limited account rather than a membership: MyRSS shows the accreditation pages and nothing else. Use View as, set to Registered, to see it.", "REQ-190, REQ-177, REQ-178", "Behaviour")}
         </article>
 
         <!-- Expression of interest (REQ-191), as it runs today -->
@@ -181,7 +188,7 @@ def accreditation():
           </div>
           <form data-validate data-show-for="registered member lapsed" hidden novalidate>
             <h2>Expression of interest</h2>
-            <p class="field-hint">Every field is needed before we can send you the full application form.</p>
+            <p class="field-hint">Please complete every field on this form. On receipt of your expression of interest you will be sent a link to the full application form.</p>
             <div class="field"><label for="eoi-inst">Name of institution</label><input type="text" id="eoi-inst" name="institution" required data-error="Enter the name of your institution"></div>
             <div class="field"><label for="eoi-dept">Name of school or department</label><input type="text" id="eoi-dept" name="department" required data-error="Enter the school or department"></div>
             <div class="field-row">
@@ -189,22 +196,29 @@ def accreditation():
               <div class="field"><label for="eoi-cfore">Forename</label><input type="text" id="eoi-cfore" name="contact-forename" required data-error="Enter the lead contact\u2019s forename"></div>
               <div class="field"><label for="eoi-csur">Surname</label><input type="text" id="eoi-csur" name="contact-surname" required data-error="Enter the lead contact\u2019s surname"></div>
             </div>
-            {{n("One field on the current form asks for title, forename and surname together, which makes the data unusable in Dynamics and in letters. Split into three.", "REQ-191, REQ-049", "Behaviour")}}
+            {n("One field on the current form asks for title, forename and surname together, which makes the data unusable in Dynamics and in letters. Split into three.", "REQ-191, REQ-049", "Behaviour")}
             <div class="field"><label for="eoi-email">Email address of lead contact</label><input type="email" id="eoi-email" name="contact-email" required data-error="Enter an email address in the correct format, like name@example.ac.uk"></div>
             <div class="field"><label for="eoi-addr">Address for invoice</label><textarea id="eoi-addr" name="invoice-address" rows="3" required data-error="Enter the invoice address"></textarea></div>
             <div class="field"><label for="eoi-addressee">Addressee for invoice renewals</label><input type="text" id="eoi-addressee" name="invoice-addressee" required data-error="Enter who the invoice should be addressed to"></div>
             <div class="field"><label for="eoi-po">Purchase order number (optional)</label><input type="text" id="eoi-po" name="po"></div>
             <div class="field"><label for="eoi-framework">Which framework are you applying under?</label>
               <select id="eoi-framework" name="framework" required data-error="Choose a framework">
-                <option value="">Choose a framework</option><option>RSS accreditation</option><option>AfDSP (Alliance for Data Science Professionals)</option>
+                <option value="">Choose a framework</option><option data-reveal="eoi-rss-block">RSS Statistics Accreditation</option><option data-reveal="eoi-afdsp-block">AfDSP Data Science Accreditation</option>
               </select>
               <p class="field-hint">To apply under both, complete this form twice, once for each.</p></div>
-            <div class="field"><label for="eoi-type">What are you applying for?</label>
+            <div class="field reveal" id="eoi-rss-block" hidden><label for="eoi-type">What are you applying for?</label>
               <select id="eoi-type" name="acc-type" required data-error="Choose what you are applying for">
                 <option value="">Choose</option><option data-reveal="eoi-mod-block">RSS Quality Mark</option><option>Full RSS GradStat accreditation</option><option data-reveal="eoi-mod-block">A mixture of the two</option>
               </select></div>
             <div class="field reveal" id="eoi-mod-block" hidden><label for="eoi-modules">How many modules are you submitting for the Quality Mark?</label>
               <select id="eoi-modules" name="modules"><option value="">Choose</option><option>1 to 5</option><option>6 to 10</option><option>11 or more</option></select></div>
+            <div class="reveal" id="eoi-afdsp-block" hidden>
+              <div class="field"><label for="eoi-courses">How many courses are you submitting?</label>
+                <select id="eoi-courses" name="courses"><option value="">Choose</option><option>1 to 5</option><option>6 to 10</option><option>11 or more</option></select>
+                <p class="field-hint">This sets the fee. See <a href="~/pages/accreditation-fees.html">accreditation fees</a>.</p></div>
+              <div class="field"><label for="eoi-supporter">Supporting Alliance member</label><input type="text" id="eoi-supporter" name="supporter">
+                <p class="field-hint">The Alliance member body supporting your application.</p></div>
+            </div>
             <button class="btn" type="submit">Send expression of interest</button>
             <div class="form-success panel surface" hidden>
               <h2 class="h4">Thank you</h2>
@@ -212,14 +226,103 @@ def accreditation():
               <p><a href="~/pages/myrss-accreditation.html">Your accreditation applications</a></p>
             </div>
           </form>
-          {{n("The module-count question only applies to a Quality Mark submission, so it appears once that is chosen rather than being asked of everyone.", "REQ-191, REQ-254", "Behaviour")}}
-          {{n("The expression of interest and the full application both ask for the institution, the contact and the invoice details, and both ask what is being applied for. The second form should be filled in from the first, with the applicant confirming rather than retyping. Does anything change between the two in practice?", "REQ-191, REQ-190", "Open question")}}
-          {{n("Spam protection and server-side validation on every public form, using a privacy-friendlier check (Cloudflare Turnstile or hidden honeypot fields) rather than reCAPTCHA.", "REQ-191, REQ-085")}}
+          {n("The module-count question only applies to a Quality Mark submission, so it appears once that is chosen rather than being asked of everyone.", "REQ-191, REQ-254", "Behaviour")}
+          {n("The expression of interest and the full application both ask for the institution, the contact and the invoice details, and both ask what is being applied for. The second form should be filled in from the first, with the applicant confirming rather than retyping. Does anything change between the two in practice?", "REQ-191, REQ-190", "Open question")}
+          {n("Spam protection and server-side validation on every public form, using a privacy-friendlier check (Cloudflare Turnstile or hidden honeypot fields) rather than reCAPTCHA.", "REQ-191, REQ-085")}
         </div>
       </div>
 '''
     page('accreditation.html', 'Accreditation', body, 'professional-development',
          [('Professional development', '~/pages/professional-development.html'), ('Accreditation', None)])
+
+
+def accreditation_routes():
+    """Guidance pages for the two frameworks, and the fee page Stella asked for."""
+    n = Notes()
+    body = f'''
+      <div class="with-sidenav">
+        {pd_sidenav('accreditation-rss.html')}
+        <article>
+          <h1>RSS Statistics Accreditation</h1>
+          <p class="lead">We accredit modules and degree programmes with substantial statistical content, so that graduates can go on to Graduate Statistician status more easily.</p>
+          <h2>What you can apply for</h2>
+          <p>The RSS Quality Mark recognises an individual module or course unit. Full RSS GradStat accreditation recognises a whole programme, and is built on Quality Marked modules: achieving the full range of graduate statistician outcomes would usually require at least 180 credits in them. You can apply for either, or for a mixture of the two.</p>
+          <h2>What a graduate statistician can do</h2>
+          <p>A graduate statistician has good knowledge of the frequentist and Bayesian methods for conducting data analyses, their logical foundations including relevant probability theory, and the principles of systematic data collection, management and curation.</p>
+          <p>They can use that knowledge, with software and programming skills, to build, assess and refine models appropriate to a wide variety of processes or problems, draw appropriate inferences from them, and communicate both the results and the uncertainty in them to expert or lay audiences.</p>
+          <p>They are aware of the implications of their work for the rights of individuals, and maintain the highest ethical standards at all times.</p>
+          <h2>What we assess</h2>
+          <p>Completion rates over the last three years, compliance with an independent university quality assurance procedure, action taken on widening participation and diversity, how the department engages with the Society, how the programme is resourced, and how many teaching staff hold GradStat or CStat.</p>
+          <h2>How to apply</h2>
+          <p>Create a free MyRSS account, complete the <a href="~/pages/accreditation.html">expression of interest</a>, and we will send you a link to the full application form. Fees are on the <a href="~/pages/accreditation-fees.html">accreditation fees</a> page.</p>
+          <p><a class="btn" href="~/pages/accreditation.html">Start an expression of interest</a> <a href="#">Full guidelines and standards (PDF)</a></p>
+          {n("A guidance page for each framework, as Stella expected: the expression of interest stays on one page and each route has its own page behind it. Content here is drawn from RSS\u2019s 2025 application pack and is for RSS to replace with its own wording.", "REQ-190, REQ-191, REQ-029", "Behaviour")}
+          {n("The link to the full guidelines and standards goes nowhere: we need the document, or the page it lives on.", "REQ-191", "Open question")}
+        </article>
+      </div>
+'''
+    page('accreditation-rss.html', 'RSS Statistics Accreditation', body, 'professional-development',
+         [('Professional development', '~/pages/professional-development.html'), ('Accreditation', '~/pages/accreditation.html'), ('RSS Statistics Accreditation', None)])
+
+    n = Notes()
+    body = f'''
+      <div class="with-sidenav">
+        {pd_sidenav('accreditation-afdsp.html')}
+        <article>
+          <h1>AfDSP Data Science Accreditation</h1>
+          <p class="lead">Degree accreditation against the standard of the Alliance for Data Science Professionals. The Society hosts the portal on behalf of the Alliance, so you apply here whichever Alliance member body supports your application.</p>
+          <h2>Who can apply</h2>
+          <p>Universities offering bachelor\u2019s (honours) or master\u2019s degrees with a data component. That includes cognate subjects such as statistics and computer science, and data-adjacent programmes in other areas.</p>
+          <h2>The three foundations</h2>
+          <p>Graduates must show secure knowledge of mathematics and statistics, of computing, and of ethics, values and responsibility. The programme must also let students study at least two of the five knowledge areas in greater depth.</p>
+          <p>Ethics is built into credit-bearing modules and assessed. A standalone ethics module is not required, and a statement of intent is not enough on its own.</p>
+          <h2>What you submit</h2>
+          <p>A mapping document aligning your modules to the learning outcomes across the three foundations, the module descriptors, and a module fact sheet for each module. Evidence such as pass rates, surveys and graduate data is strongly encouraged.</p>
+          <h2>How to apply</h2>
+          <p>Create a free MyRSS account, complete the <a href="~/pages/accreditation.html">expression of interest</a> naming the Alliance member supporting you and the number of courses, and we will send you a link to the full application form. Fees are invoiced and depend on the number of courses: see <a href="~/pages/accreditation-fees.html">accreditation fees</a>.</p>
+          <p><a class="btn" href="~/pages/accreditation.html">Start an expression of interest</a> <a href="#">AfDSP Degree Accreditation Application Guide (PDF)</a></p>
+          {n("Written from the AfDSP Degree Accreditation Application Guide 2026 that Stella sent. The guide itself is linked rather than reproduced, which is what she asked for: the guidance lives online beside our form.", "REQ-190, REQ-191", "Behaviour")}
+          {n("The guide describes assessors and administrators but no panel, where the RSS framework goes to the Professional Affairs Committee. Is the decision route genuinely different between the two frameworks?", "REQ-190, REQ-292", "Open question")}
+          {n("How long does accreditation last? The fee table runs to year five but the guide does not say, and the applicant needs to know before applying.", "REQ-190", "Open question")}
+        </article>
+      </div>
+'''
+    page('accreditation-afdsp.html', 'AfDSP Data Science Accreditation', body, 'professional-development',
+         [('Professional development', '~/pages/professional-development.html'), ('Accreditation', '~/pages/accreditation.html'), ('AfDSP Data Science Accreditation', None)])
+
+    n = Notes()
+    body = f'''
+      <div class="with-sidenav">
+        {pd_sidenav('accreditation-fees.html')}
+        <article>
+          <h1>Accreditation fees</h1>
+          <p class="lead">Accreditation fees are invoiced to the institution. There is no payment to make as part of the application: we raise the invoice once your full application is in, based on the number of courses you have listed.</p>
+
+          <h2>AfDSP Data Science Accreditation</h2>
+          <p>The application fee covers the first year. The annual fee is payable for each year after that.</p>
+          <div class="table-wrap"><table class="data-table">
+            <thead><tr><th scope="col">Number of courses</th><th scope="col">Application fee</th><th scope="col">Annual fee, years 2 to 5</th></tr></thead>
+            <tbody>
+              <tr><td>1 to 5</td><td>&pound;2,000</td><td>&pound;2,000</td></tr>
+              <tr><td>6 to 10</td><td>&pound;2,500</td><td>&pound;2,500</td></tr>
+              <tr><td>11 or more</td><td>&pound;3,000</td><td>&pound;3,000</td></tr>
+            </tbody>
+          </table></div>
+          <p>Fees are shared among Alliance member bodies according to the number of universities.</p>
+
+          <h2>RSS Statistics Accreditation</h2>
+          <p>Fees for the RSS Quality Mark and for Full RSS GradStat accreditation are confirmed with you after your expression of interest.</p>
+          {n("The AfDSP figures are the published ones from the AfDSP Degree Accreditation Application Guide 2026. We do not have the RSS Statistics Accreditation fees, so that section is a placeholder: please send the rates and whether they also work by number of modules.", "REQ-190, REQ-086", "Open question")}
+
+          <h2>How we invoice</h2>
+          <p>We invoice the addressee and purchase order number you give us, and reuse them each year unless you tell us otherwise. Tell us about a change at any time through your MyRSS account.</p>
+          {n("A fee page reached from the accreditation page, as Stella asked, rather than fees built into the form. Numbers are editable content rather than configuration, so RSS changes them without a developer.", "REQ-190, REQ-029", "CMS")}
+          {n("Fees for the five professional awards are a separate question and still open. Only the Data Analyst application takes a payment today.", "REQ-190, REQ-086", "Open question")}
+        </article>
+      </div>
+'''
+    page('accreditation-fees.html', 'Accreditation fees', body, 'professional-development',
+         [('Professional development', '~/pages/professional-development.html'), ('Accreditation', '~/pages/accreditation.html'), ('Fees', None)])
 
 
 def events_hub():
@@ -847,10 +950,11 @@ def accreditation_apply():
     body = f'''
       <h1>Apply for accreditation</h1>
       <p class="lead">Your application saves as you go. You can leave and come back to it from MyRSS.</p>
+      <p><a href="~/pages/accreditation-apply.html?framework=rss">RSS Statistics Accreditation</a> | <a href="~/pages/accreditation-apply.html?framework=afdsp">AfDSP Data Science Accreditation</a></p>
       <ol class="steps" aria-label="Application progress"><li>Institution and contact</li><li>Course information</li><li>Learning outcomes and modules</li><li>Check and submit</li></ol>
-      {{n("Rebuilt from RSS\u2019s 2025 application pack, which is the RSS framework form. Each step saves to a draft. The Alliance (AfDSP) framework has its own separate form, which we have not seen: we need it before that route can be prototyped.", "REQ-190, REQ-082", "Open question")}}
-      {{n("Reached only once an expression of interest has been accepted and RSS has released the form to this account, which is how it works today.", "REQ-191, REQ-190, REQ-177", "Behaviour")}}
-      {{n("Help text opens where it is needed rather than sitting on the page. RSS\u2019s issues log records applicants getting lost and asks for openable help on each field or section; wording is RSS\u2019s to finalise.", "REQ-190, REQ-049", "Behaviour")}}
+      {n("Rebuilt from RSS\u2019s 2025 application pack and the AfDSP Degree Accreditation Application Guide 2026. Each step saves to a draft. The two frameworks share most of the form and differ in the learning outcomes, the professional titles asked about and the evidence required, so the framework chosen at expression of interest decides what an applicant sees. Switch between them with the two links above.", "REQ-190, REQ-082", "Behaviour")}
+      {n("Reached only once an expression of interest has been accepted and RSS has released the form to this account, which is how it works today.", "REQ-191, REQ-190, REQ-177", "Behaviour")}
+      {n("Help text opens where it is needed rather than sitting on the page. RSS\u2019s issues log records applicants getting lost and asks for openable help on each field or section; wording is RSS\u2019s to finalise.", "REQ-190, REQ-049", "Behaviour")}
       <div class="split">
         <form data-steps novalidate>
           <section class="form-step">
@@ -867,13 +971,13 @@ def accreditation_apply():
             <div class="field"><label for="aa-addr">Address</label><textarea id="aa-addr" name="address" rows="3" required data-error="Enter the address"></textarea></div>
             <div class="field"><label for="aa-addressee">Addressee for invoice renewals</label><input type="text" id="aa-addressee" name="invoice-addressee" required data-error="Enter who the invoice should be addressed to"></div>
             <div class="field"><label for="aa-po">Purchase order number (optional)</label><input type="text" id="aa-po" name="po"></div>
-            {{n("Accreditation is renewed, so the invoice addressee is held against the institution and reused each year rather than asked for again. Who at RSS maintains that record, and does it belong in Dynamics?", "REQ-190, REQ-153", "Open question")}}
+            {n("Accreditation is invoiced annually, so the invoice addressee and purchase order are held against the institution and reused each year rather than asked for again. Who at RSS maintains that record, and does it belong in Dynamics?", "REQ-190, REQ-153", "Open question")}
             <div class="form-nav"><span></span><button class="btn" type="button" data-next>Save and continue</button></div>
           </section>
 
           <section class="form-step" hidden>
             <h2>Course information</h2>
-            <div class="field"><label for="aa-type">Accreditation type</label>
+            <div class="field" data-framework="rss"><label for="aa-type">Accreditation type</label>
               <select id="aa-type" name="acc-type" required data-error="Choose an accreditation type">
                 <option value="">Choose</option><option>Full accreditation</option><option>Quality Mark</option><option>Both</option>
               </select></div>
@@ -884,37 +988,70 @@ def accreditation_apply():
             <div class="field"><label for="aa-completion">What percentage of students have successfully completed the programme over the last three years?</label><textarea id="aa-completion" name="completion" rows="3" required data-error="Answer the question about completion rates"></textarea></div>
             <div class="field"><label for="aa-qa">How do you comply with a relevant independent university quality assurance procedure?</label><textarea id="aa-qa" name="qa" rows="3" required data-error="Answer the question about quality assurance"></textarea></div>
             <div class="field"><label for="aa-wp">What action is taken to ensure widening participation and diversity on the programme?</label><textarea id="aa-wp" name="wp" rows="3" required data-error="Answer the question about widening participation"></textarea></div>
-            <div class="field"><label for="aa-engage">How does the department engage with the RSS?</label><textarea id="aa-engage" name="engagement" rows="3"></textarea>
+            <div class="field" data-framework="rss"><label for="aa-engage">How does the department engage with the RSS?</label><textarea id="aa-engage" name="engagement" rows="3"></textarea>
+              <p class="field-hint">For example how students are encouraged to take up e-membership.</p></div>
+            <div class="field" data-framework="afdsp"><label for="aa-engage-a">How does the department engage with the AfDSP?</label><textarea id="aa-engage-a" name="engagement-afdsp" rows="3"></textarea>
               <p class="field-hint">For example how students are encouraged to take up e-membership.</p></div>
             <div class="field"><label for="aa-res">How is the programme adequately resourced?</label><textarea id="aa-res" name="resourcing" rows="4" required data-error="Answer the question about resourcing"></textarea>
               <p class="field-hint">For example staff to student ratios, staff time available to teach the module, and the library, computing or study resources available to students.</p></div>
-            <div class="field"><label for="aa-staff">How many teaching staff on the programme hold GradStat or CStat, and has the course been designed, delivered or reviewed by a GradStat or CStat holder or by a member of a university or college statistics department?</label><textarea id="aa-staff" name="staff" rows="4" required data-error="Answer the question about teaching staff"></textarea></div>
+            <div class="field" data-framework="rss"><label for="aa-staff">How many teaching staff on the programme hold GradStat or CStat, and has the course been designed, delivered or reviewed by a GradStat or CStat holder or by a member of a university or college statistics department?</label><textarea id="aa-staff" name="staff" rows="4" required data-error="Answer the question about teaching staff"></textarea></div>
+            <div class="field" data-framework="afdsp"><label for="aa-staff-a">How many teaching staff hold a professional title from an Alliance member body, and was the course designed, delivered or reviewed by one of them or by a university statistics department, subject area or group? Please name those involved.</label><textarea id="aa-staff-a" name="staff-afdsp" rows="4" required data-error="Answer the question about teaching staff"></textarea>
+              <p class="field-hint">For example GradStat, CStat, CMath, CITP or FORS.</p></div>
             <div class="field"><label for="aa-extra">Additional information supporting your answers above</label><input type="file" id="aa-extra" name="additional" multiple required data-error="Upload the additional information supporting your answers">
-              <p class="field-hint">PDF, Word or JPEG, up to 10MB each. Marked as required on RSS\u2019s own form.</p></div>
-            {{n("Permitted formats and a size limit are now stated on every upload and enforced. RSS\u2019s issues log records admin and assessors being unable to open some attachments, with nothing on the form telling an applicant what to send. The formats and the limit are RSS\u2019s to confirm.", "REQ-190, REQ-083", "Open question")}}
+              <p class="field-hint">PDF, Word or JPEG, up to 10MB each. Marked as required on RSS\u2019s own form. Evidence such as pass rates, surveys and graduate data is strongly encouraged.</p></div>
+            {n("Permitted formats and a size limit are now stated on every upload and enforced. RSS\u2019s issues log records admin and assessors being unable to open some attachments, with nothing on the form telling an applicant what to send. The formats and the limit are RSS\u2019s to confirm.", "REQ-190, REQ-083", "Open question")}
             <div class="form-nav"><button class="btn btn-secondary" type="button" data-back>Back</button><button class="btn" type="button" data-next>Save and continue</button></div>
           </section>
 
           <section class="form-step" hidden>
             <h2>Learning outcomes, content and delivery, and assessment</h2>
+
+            <div data-framework="rss">
             <p>Accreditation is based on learning outcomes and depth of study delivered by modules or course units with Quality Marks. Achieving the full range of outcomes would usually require at least 180 credits in Quality Marked modules.</p>
-            <details class="field-help"><summary>What a graduate statistician can do</summary><div><p>{{e(LO1)}}</p><p>{{e(LO2)}}</p><p>They are aware of the implications of their work for the rights of individuals and maintain the highest ethical standards at all times.</p><p><a href="#">Full guidelines and standards</a></p></div></details>
+            <details class="field-help"><summary>What a graduate statistician can do</summary><div><p>{e(LO1)}</p><p>{e(LO2)}</p><p>They are aware of the implications of their work for the rights of individuals and maintain the highest ethical standards at all times.</p><p><a href="~/pages/accreditation-rss.html">Full guidelines and standards</a></p></div></details>
 
             <h3>1. Knowledge</h3>
-            <p>{{e(LO1)}}</p>
+            <p>{e(LO1)}</p>
             <div class="field"><label for="lo1-desc">Briefly describe how the programme delivers this outcome</label><textarea id="lo1-desc" name="lo1-desc" rows="5" required data-error="Describe how the programme delivers this outcome"></textarea>
               <p class="field-hint">For example by indicating the Quality Marked modules in which students can demonstrate achievement.</p></div>
             <h4>Modules that meet this learning outcome</h4>
             {modules(1)}
 
             <h3>2. Application and communication</h3>
-            <p>{{e(LO2)}}</p>
+            <p>{e(LO2)}</p>
             <div class="field"><label for="lo2-desc">Briefly describe how the programme delivers this outcome</label><textarea id="lo2-desc" name="lo2-desc" rows="5" required data-error="Describe how the programme delivers this outcome"></textarea></div>
             <h4>Modules that meet this learning outcome</h4>
             {modules(2)}
 
-            {{n("RSS\u2019s form sets out three things a graduate statistician does, including maintaining ethical standards and understanding the implications of the work for the rights of individuals, but only asks for evidence against the first two. Should there be a third outcome with its own modules, or is ethics evidenced within the other two?", "REQ-190", "Open question")}}
-            {{n("A module can serve both outcomes, and today it is entered twice. One module list, with a tick against each outcome it meets, would halve the typing and give assessors one place to look.", "REQ-190, REQ-049", "Proposed")}}
+            {n("RSS\u2019s form sets out three things a graduate statistician does, including maintaining ethical standards and understanding the implications of the work for the rights of individuals, but only asks for evidence against the first two. Should there be a third outcome with its own modules, or is ethics evidenced within the other two?", "REQ-190", "Open question")}
+            </div>
+
+            <div data-framework="afdsp">
+            <p>Accreditation is assessed against the three foundations in the AfDSP guidance. Graduates must show secure knowledge of each, and the programme must let students study at least two of the five knowledge areas in greater depth. Ethics is built into credit-bearing modules and assessed, rather than left to a statement of intent.</p>
+            <div class="field"><label for="af-map">Mapping document</label><input type="file" id="af-map" name="af-map" accept=".xlsx,.xls" required data-error="Upload the mapping document">
+              <p class="field-hint">An Excel spreadsheet aligning modules to learning outcomes across the three foundations. A module can appear under more than one area. <a href="#">Download the template</a></p></div>
+
+            <h3>1. Mathematics and statistics</h3>
+            <div class="field"><label for="af1-desc">Briefly describe how the programme delivers this foundation</label><textarea id="af1-desc" name="af1-desc" rows="4" required data-error="Describe how the programme delivers this foundation"></textarea></div>
+            <h4>Modules that meet this foundation</h4>
+            {modules(4)}
+
+            <h3>2. Computing</h3>
+            <div class="field"><label for="af2-desc">Briefly describe how the programme delivers this foundation</label><textarea id="af2-desc" name="af2-desc" rows="4" required data-error="Describe how the programme delivers this foundation"></textarea></div>
+            <h4>Modules that meet this foundation</h4>
+            {modules(5)}
+
+            <h3>3. Ethics, values and responsibility</h3>
+            <div class="field"><label for="af3-desc">Briefly describe how ethics is built into credit-bearing modules and assessed</label><textarea id="af3-desc" name="af3-desc" rows="4" required data-error="Describe how ethics is delivered and assessed"></textarea>
+              <p class="field-hint">A standalone ethics module is not required, but the guidance is explicit that a statement of intent is not enough.</p></div>
+            <h4>Modules that meet this foundation</h4>
+            {modules(6)}
+
+            {n("Each module needs its descriptor and a Module Fact Sheet, which is why the module description upload sits on every row rather than being asked for once.", "REQ-190, REQ-083")}
+            {n("Modules below NQF level 6 still count where they support progression toward the graduate outcomes. Is that something an applicant records against the module, so assessors can see it without reading the descriptor?", "REQ-190", "Open question")}
+            </div>
+
+            {n("A module can serve more than one outcome, and today it is entered once per outcome. One module list, with a tick against each outcome it meets, would halve the typing and give assessors one place to look. That is what the AfDSP mapping spreadsheet already does, which is an argument for building it that way rather than asking for the spreadsheet.", "REQ-190, REQ-049", "Proposed")}
             <div class="form-nav"><button class="btn btn-secondary" type="button" data-back>Back</button><button class="btn" type="button" data-next>Save and continue</button></div>
           </section>
 
@@ -926,23 +1063,24 @@ def accreditation_apply():
           </section>
           <section class="form-success" data-complete hidden>
             <h2>Application submitted</h2>
-            <p>Your reference is <strong>ACC-2027-118</strong>. We have emailed a copy and the accreditation team will acknowledge it within 10 working days. You can follow its progress, and download the application as a PDF, from MyRSS.</p>
+            <p>Your reference is <strong>ACC-2027-118</strong>. We have emailed a copy and the accreditation team will acknowledge it within 10 working days. We will raise the invoice from the number of courses you have listed. You can follow progress, and download the application as a PDF, from MyRSS.</p>
             <p><a class="btn" href="~/pages/myrss-accreditation.html">Your applications</a></p>
           </section>
         </form>
         <aside class="panel surface">
           <h2 class="h4">Before you start</h2>
-          <p>You will need your module descriptions, completion rates for the last three years, and the names of teaching staff holding GradStat or CStat.</p>
+          <p>You will need your module descriptions, completion rates for the last three years, and the names of teaching staff holding a relevant professional title.</p>
           <p class="wf-meta">Draft saved 2 December 2026, 14:32</p>
           <p><a href="#" data-print-invoice>Download a copy as a PDF</a></p>
-          {{n("Applicants and assessors can export the application, with its uploaded evidence attached, as a single PDF. RSS\u2019s issues log asks for this on both sides: assessors currently open an accordion and a separate file for every entry.", "REQ-190, REQ-292", "Behaviour")}}
-          {{n("Is there an application fee, how much is it, and is it paid on submission or invoiced afterwards? Accreditation is income generating, and there is no payment step on the current form.", "REQ-190, REQ-086", "Open question")}}
-          {{n("Assessor and Professional Affairs Committee working is existing functionality in the current portal, not new scope: it already has an application list, assessor comments, colour coding and bulk status updates. REQ-292 should be re-rated accordingly, and the admin problems in RSS\u2019s issues log fixed as part of rebuilding it: sortable columns defaulting to oldest first, status filters that work, a resubmission flag, an admin-only comments field held on the website rather than in Dynamics, and a reporting view for applications, awards and rejections.", "REQ-292, REQ-190, REQ-117", "CMS")}}
+          {n("Applicants and assessors can export the application, with its uploaded evidence attached, as a single PDF. RSS\u2019s issues log asks for this on both sides: assessors currently open an accordion and a separate file for every entry.", "REQ-190", "Behaviour")}
+          {n("Fees are invoiced to the institution rather than paid online, so the application carries no payment step. Administrators raise the invoice once the full application is in, based on the number of courses listed. The rates are on the <a href=\"~/pages/accreditation-fees.html\">accreditation fees</a> page.", "REQ-190, REQ-086", "Behaviour")}
+          {n("Assessor and Professional Affairs Committee working is existing functionality in the current portal, not new scope: it already has an application list, assessor comments, colour coding and bulk status updates. REQ-292 should be re-rated accordingly, and the admin problems in RSS\u2019s issues log fixed as part of rebuilding it: sortable columns defaulting to oldest first, status filters that work, a resubmission flag, an admin-only comments field held on the website rather than in Dynamics, and a reporting view for applications, awards and rejections.", "REQ-190, REQ-117", "CMS")}
         </aside>
       </div>
 '''
     page('accreditation-apply.html', 'Apply for accreditation', body, 'professional-development',
          [('Professional development', '~/pages/professional-development.html'), ('Accreditation', '~/pages/accreditation.html'), ('Apply', None)])
+
 
 
 def book_event():
@@ -981,6 +1119,7 @@ def build():
     pd_hub()
     cstat()
     accreditation()
+    accreditation_routes()
     events_hub()
     finder()
     event()
