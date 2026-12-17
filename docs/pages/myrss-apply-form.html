@@ -665,7 +665,7 @@
 
           <section class="form-step" data-block="payment" hidden>
             <h2>Payment</h2>
-            <p>Your application fee is <strong>&pound;[fee]</strong>.</p>
+            <p>The Data Analyst application fee is <strong>&pound;75</strong>, paid once. Your annual Data Analyst fee is then part of your membership subscription.</p>
             <div class="field"><label class="check"><input type="checkbox" name="pay-other" data-reveal="pay-addr"> Send the invoice to a different address from the one on my record</label></div>
             <div class="reveal" id="pay-addr" hidden>
               <div class="field"><label for="pay-country">Billing country</label><select id="pay-country" name="pay-country"><option>United Kingdom</option><option>Ireland</option><option>United States</option><option>Australia</option><option>Canada</option><option>France</option><option>Germany</option><option>India</option><option>Kenya</option><option>Netherlands</option><option>New Zealand</option><option>Nigeria</option><option>Singapore</option><option>South Africa</option><option>Another country</option></select></div>
@@ -676,7 +676,7 @@
                 <div class="field"><label for="pay-pc">Postcode</label><input type="text" id="pay-pc" name="pay-pc"></div>
               </div>
             </div>
-            <div class="wf-note query" data-note="16"><span class="wf-note-label">Open question</span>Q: Only the Data Analyst application takes a payment in the current portal. The other ten have no payment step at all. We need to know, for each award, whether there is a fee, how much it is and whether it is paid at submission or invoiced afterwards. <span class="wf-req">REQ-190, REQ-086, REQ-087</span></div>
+            <div class="wf-note" data-note="16"><span class="wf-note-label">Behaviour</span>Data Analyst is the only award with an application fee, which is why it is the only application with a payment step. Every other award is charged at the next membership renewal, so its application takes no payment. Each award page now says what it will cost after certification and links to the fees page. <span class="wf-req">REQ-190, REQ-086, REQ-087</span></div>
             <div class="wf-note" data-note="17"><span class="wf-note-label">Behaviour</span>The current billing address makes ”State (US only)“ a required field for every applicant, wherever they live. It is not reproduced here. <span class="wf-req">REQ-092</span></div>
             <div class="form-nav"><button class="btn btn-secondary" type="button" data-back>Back</button><button class="btn" type="button" data-next>Save and continue</button></div>
           </section>
