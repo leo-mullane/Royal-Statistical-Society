@@ -806,6 +806,24 @@
     });
   }
 
+
+  /* --- Accreditation: one form, two frameworks (REQ-190) ------------------
+     The RSS and AfDSP frameworks share most of the application and differ in
+     the learning outcomes, the professional titles asked about and the
+     evidence required. The framework chosen at expression of interest decides
+     what the applicant sees; here it comes from the address. */
+  function initAccFramework() {
+    var marked = $$('[data-framework]');
+    if (!marked.length) return;
+    var want = params().get('framework') === 'afdsp' ? 'afdsp' : 'rss';
+    marked.forEach(function (el) {
+      if (el.getAttribute('data-framework') !== want) el.parentNode.removeChild(el);
+    });
+    var h = $('h1');
+    if (h) h.textContent = want === 'afdsp' ? 'Apply for AfDSP Data Science Accreditation'
+                                            : 'Apply for RSS Statistics Accreditation';
+  }
+
   /* --- Basket (REQ-094) -------------------------------------------------- */
   function basket(items) {
     if (items === undefined) {
@@ -1433,6 +1451,7 @@
     initCalendar();
     initTabFromUrl();
     initCertApp();
+    initAccFramework();
     initForms();
     initRepeaters();
     initTestingAids();
