@@ -290,7 +290,7 @@ def _blocks_html(n):
 
           <section class="form-step" data-block="payment" hidden>
             <h2>Payment</h2>
-            <p>Your application fee is <strong>&pound;[fee]</strong>.</p>
+            <p>The Data Analyst application fee is <strong>&pound;75</strong>, paid once. Your annual Data Analyst fee is then part of your membership subscription.</p>
             <div class="field"><label class="check"><input type="checkbox" name="pay-other" data-reveal="pay-addr"> Send the invoice to a different address from the one on my record</label></div>
             <div class="reveal" id="pay-addr" hidden>
               <div class="field"><label for="pay-country">Billing country</label><select id="pay-country" name="pay-country">{country_opts}</select></div>
@@ -301,7 +301,7 @@ def _blocks_html(n):
                 <div class="field"><label for="pay-pc">Postcode</label><input type="text" id="pay-pc" name="pay-pc"></div>
               </div>
             </div>
-            {n("Only the Data Analyst application takes a payment in the current portal. The other ten have no payment step at all. We need to know, for each award, whether there is a fee, how much it is and whether it is paid at submission or invoiced afterwards.", "REQ-190, REQ-086, REQ-087", "Open question")}
+            {n("Data Analyst is the only award with an application fee, which is why it is the only application with a payment step. Every other award is charged at the next membership renewal, so its application takes no payment. Each award page now says what it will cost after certification and links to the fees page.", "REQ-190, REQ-086, REQ-087", "Behaviour")}
             {n("The current billing address makes ”State (US only)“ a required field for every applicant, wherever they live. It is not reproduced here.", "REQ-092", "Behaviour")}
             <div class="form-nav"><button class="btn btn-secondary" type="button" data-back>Back</button><button class="btn" type="button" data-next>Save and continue</button></div>
           </section>
@@ -351,7 +351,7 @@ def cert_apply():
               </tbody>
             </table>
             {n("RSS asked for a state between submitted and rejected. Today an applicant cannot edit after submitting, so staff reject the whole application to let someone add a missing document. ”More information needed“ returns the application to the applicant without rejecting it, and is the single biggest improvement available in this journey.", "REQ-190, REQ-082", "Behaviour")}
-            {n("What are the statuses, who sets each one, and which of them should the applicant see? The current portal filters on in progress, initial review, panel review, accepted and rejected, and colours applications orange when an assessor has commented. We need the full list before we can finish this table.", "REQ-190", "Open question")}
+            {n("Our proposed status list, for sign-off. The applicant sees: draft, submitted, more information needed, under assessment, under panel review, successful, unsuccessful, withdrawn. Staff additionally see assessor assigned and assessor commented, which the current portal shows as an orange highlight. Draft and submitted are set by the applicant; more information needed, assessor assigned and the outcome by an administrator; under assessment and under panel review follow automatically when the stage is reached. Colour is dropped in favour of the status itself, so nobody has to remember what orange means.", "REQ-190, REQ-292", "Proposed")}
           </section>
           <section class="panel" data-grade="cstat">
             <h2 class="h4">Awards you already hold</h2>

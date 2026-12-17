@@ -5,31 +5,31 @@ from common import *
 QUALS = [
     dict(file='chartered-statistician.html', title='Chartered Statistician (CStat)', short='Chartered Statistician', grade='cstat',
          lead="CStat is the Society's highest professional award. It shows employers and clients that you have the qualifications, experience and commitment to professional development of a senior statistician.",
-         who='Statisticians with an approved degree and at least five years of professional experience', fee='£[fee] application fee, then the CStat annual fee',
+         who='Statisticians with an approved degree and at least five years of professional experience', fee='No application fee. If your application succeeds, the CStat fee is charged at your next membership renewal: £232 a year, £116 concessionary, £93 on a career break or the Equal Development Allowance.',
          time='Usually 8 to 12 weeks from a complete application', need='Degree certificate, CV and two referees',
          faqs=[("My degree is not in statistics. Can I still apply?", "Yes, if your degree has enough statistical content. We assess each case."),
                ("What counts as professional experience?", "Work in which you apply statistical methods and take responsibility for the results.")]),
     dict(file='graduate-statistician.html', title='Graduate Statistician (GradStat)', short='Graduate Statistician', grade='gradstat',
          lead='GradStat recognises a degree that meets our academic standard. It is the usual first step towards becoming a Chartered Statistician.',
-         who='Graduates of an accredited degree, or a degree with enough statistical content', fee='£[fee] application fee, then the GradStat annual fee',
+         who='Graduates of an accredited degree, or a degree with enough statistical content', fee='No application fee. If your application succeeds, the GradStat fee is charged at your next membership renewal: £194 a year, £97 concessionary, £78 on a career break or the Equal Development Allowance.',
          time='Usually 4 to 6 weeks', need='Degree certificate and transcript',
          faqs=[("Is my degree accredited?", "Check the list of accredited degrees. If yours is not on it, we can still assess your transcript."),
                ("How do I move from GradStat to CStat?", "Once you have five years of experience, apply for CStat from MyRSS.")]),
     dict(file='data-analyst.html', title='Data Analyst', short='Data Analyst', grade='analyst',
          lead='Data Analyst status recognises people who work with data professionally, whatever their route in, including apprenticeships.',
-         who='Analysts with relevant experience, or who have completed a Level 4 data analyst apprenticeship', fee='£[fee] application fee, then the Data Analyst annual fee',
+         who='Analysts with relevant experience, or who have completed a Level 4 data analyst apprenticeship', fee='A £75 one-off application fee. The annual fee is then part of your membership subscription: £175, £88 concessionary, £70 on a career break or the Equal Development Allowance.',
          time='Usually 4 to 6 weeks', need='CV, a short statement of your work, and one referee or your apprenticeship certificate',
          faqs=[("Do I need a degree?", "No. Experience or an apprenticeship is enough."),
                ("Can I go on to GradStat or CStat later?", "Yes. Your Data Analyst status and experience count towards it.")]),
     dict(file='data-science-professional.html', title='Data Science Professional (DSP)', short='Data Science Professional', grade='dsp',
          lead='DSP is awarded with the Alliance for Data Science Professionals, to a standard shared across the Alliance’s member bodies.',
-         who='Data scientists who meet the Alliance standard at practitioner level', fee='£[fee] application fee',
+         who='Data scientists who meet the Alliance standard at practitioner level', fee='No application fee. If your application succeeds, £15 a year is added to your membership subscription, £8 concessionary, £6 on a career break or the Equal Development Allowance.',
          time='Usually 8 to 12 weeks', need='Qualifications, experience, a CPD summary and, on the competence route, evidence against the Alliance standard',
          faqs=[("I completed an Alliance accredited programme. Is that enough?", "Yes. The Alliance accredited route is much shorter: your qualifications and the declaration."),
                ("What is the difference between DSP and AdvDSP?", "AdvDSP is for senior practitioners who lead data science work and set direction.")]),
     dict(file='advanced-data-science-professional.html', title='Advanced Data Science Professional (AdvDSP)', short='Advanced Data Science Professional', grade='advdsp',
          lead='AdvDSP recognises senior data science practice, and can be applied for on its own or in one application together with Chartered Statistician.',
-         who='Senior data scientists who lead work, set direction and meet the Alliance standard at advanced level', fee='£[fee] application fee',
+         who='Senior data scientists who lead work, set direction and meet the Alliance standard at advanced level', fee='No application fee. If your application succeeds, £50 a year is added to your membership subscription, £25 concessionary, £20 on a career break or the Equal Development Allowance.',
          time='Usually 8 to 12 weeks', need='Qualifications, experience, evidential criteria, an ethical statement, a CPD summary and two referees',
          faqs=[("Can I apply for AdvDSP and CStat together?", "Yes. One application covers both, by either the academic achievement or the professional competence route."),
                ("Is AdvDSP being renamed?", "A change from AdvDSP to Chartered Data Science Professional (CDSP) is under discussion.")]),
@@ -133,6 +133,17 @@ def qual_page(q):
           <p data-show-for="guest registered"><a class="btn" href="~/pages/join.html">Join as a fellow</a></p>
           {member_cta}
           {n("Stella asked for the two routes to be shown rather than implied. Both are now on the page for every reader, and the button below still changes with the viewer: non-members are sent to join, fellows go straight to the application in MyRSS, and someone who already holds the award is told so. Use View as to compare.", "REQ-109, REQ-177, REQ-186", "Behaviour")}
+          <h2>Requirements and guidance</h2>
+          <div class="prose">
+            <p>The criteria and standards for this award are set out in the guidance, and applied by peer assessors. Read it before you apply: it tells you what the assessors are looking for and what evidence satisfies them.</p>
+          </div>
+          <ul class="doc-list">
+            <li><a href="#">Guidance and criteria for {e(q['short'])}</a> <span class="wf-meta">Web page</span></li>
+            <li><a href="#">Guidance and criteria for {e(q['short'])} (PDF)</a> <span class="wf-meta">PDF, for printing</span></li>
+            <li><a href="~/pages/grades-fees.html">Membership grades and fees</a></li>
+          </ul>
+          {n("Stella asked that every award page be able to host its own guidance: text promoting the award, text setting out the requirements, and the criteria themselves. The criteria can be a page rather than a PDF, which is better for search, mobile and accessibility, and the PDF kept alongside for printing. Both are shown here so RSS can choose.", "REQ-029, REQ-013, REQ-190", "Behaviour")}
+          {n("Fees are cross-referenced rather than restated, so there is one place to change them. The figures in At a glance come from the published fees page and are editable content.", "REQ-029, REQ-086", "CMS")}
           <h2>Frequently asked questions</h2>
           <div class="accordion">{faqs}</div>
           <div class="share-row" style="margin-top:2rem"><span class="wf-meta">Last reviewed 12 September 2026 by Professional Affairs</span></div>
@@ -253,6 +264,8 @@ def accreditation_routes():
           <p>They are aware of the implications of their work for the rights of individuals, and maintain the highest ethical standards at all times.</p>
           <h2>What we assess</h2>
           <p>Completion rates over the last three years, compliance with an independent university quality assurance procedure, action taken on widening participation and diversity, how the department engages with the Society, how the programme is resourced, and how many teaching staff hold GradStat or CStat.</p>
+          <h2>How long it lasts</h2>
+          <p>Accreditation lasts five years, with an annual fee in each of years two to five, and reaccreditation at the end of it.</p>
           <h2>How to apply</h2>
           <p>Create a free MyRSS account, complete the <a href="~/pages/accreditation.html">expression of interest</a>, and we will send you a link to the full application form. Fees are on the <a href="~/pages/accreditation-fees.html">accreditation fees</a> page.</p>
           <p><a class="btn" href="~/pages/accreditation.html">Start an expression of interest</a> <a href="#">Full guidelines and standards (PDF)</a></p>
@@ -278,12 +291,14 @@ def accreditation_routes():
           <p>Ethics is built into credit-bearing modules and assessed. A standalone ethics module is not required, and a statement of intent is not enough on its own.</p>
           <h2>What you submit</h2>
           <p>A mapping document aligning your modules to the learning outcomes across the three foundations, the module descriptors, and a module fact sheet for each module. Evidence such as pass rates, surveys and graduate data is strongly encouraged.</p>
+          <h2>How long it lasts</h2>
+          <p>Accreditation lasts five years, with an annual fee in each of years two to five, and reaccreditation at the end of it.</p>
           <h2>How to apply</h2>
           <p>Create a free MyRSS account, complete the <a href="~/pages/accreditation.html">expression of interest</a> naming the Alliance member supporting you and the number of courses, and we will send you a link to the full application form. Fees are invoiced and depend on the number of courses: see <a href="~/pages/accreditation-fees.html">accreditation fees</a>.</p>
           <p><a class="btn" href="~/pages/accreditation.html">Start an expression of interest</a> <a href="#">AfDSP Degree Accreditation Application Guide (PDF)</a></p>
           {n("Written from the AfDSP Degree Accreditation Application Guide 2026 that Stella sent. The guide itself is linked rather than reproduced, which is what she asked for: the guidance lives online beside our form.", "REQ-190, REQ-191", "Behaviour")}
           {n("The guide describes assessors and administrators but no panel, where the RSS framework goes to the Professional Affairs Committee. Is the decision route genuinely different between the two frameworks?", "REQ-190, REQ-292", "Open question")}
-          {n("How long does accreditation last? The fee table runs to year five but the guide does not say, and the applicant needs to know before applying.", "REQ-190", "Open question")}
+          
         </article>
       </div>
 '''
@@ -296,10 +311,30 @@ def accreditation_routes():
         {pd_sidenav('accreditation-fees.html')}
         <article>
           <h1>Accreditation fees</h1>
-          <p class="lead">Accreditation fees are invoiced to the institution. There is no payment to make as part of the application: we raise the invoice once your full application is in, based on the number of courses you have listed.</p>
+          <p class="lead">Accreditation fees are invoiced to the institution. There is nothing to pay as part of the application itself: we invoice the application fee when we receive your expression of interest, and you can carry on working on the application meanwhile.</p>
+          <p>Accreditation lasts five years, with an annual fee in each of years two to five and reaccreditation at the end of it.</p>
+
+          <h2>RSS Statistics Accreditation</h2>
+          <h3>Full programme accreditation</h3>
+          <div class="table-wrap"><table class="data-table">
+            <thead><tr><th scope="col">Number of courses</th><th scope="col">Application fee</th><th scope="col">Year 1</th><th scope="col">Years 2 to 5, each</th></tr></thead>
+            <tbody>
+              <tr><td>1 to 5</td><td>&pound;2,000</td><td>Covered by the application fee</td><td>&pound;2,000</td></tr>
+              <tr><td>6 to 10</td><td>&pound;2,500</td><td>&pound;2,500</td><td>&pound;2,500</td></tr>
+              <tr><td>11 or more</td><td>&pound;3,000</td><td>&pound;3,000</td><td>&pound;3,000</td></tr>
+            </tbody>
+          </table></div>
+          <h3>Quality Mark, modules only</h3>
+          <div class="table-wrap"><table class="data-table">
+            <thead><tr><th scope="col">Number of modules</th><th scope="col">Application fee</th><th scope="col">Year 1</th><th scope="col">Years 2 to 5, each</th></tr></thead>
+            <tbody>
+              <tr><td>1 to 5</td><td>&pound;1,000</td><td>Covered by the application fee</td><td>&pound;1,000</td></tr>
+              <tr><td>6 to 10</td><td>&pound;1,500</td><td>&pound;1,500</td><td>&pound;1,500</td></tr>
+              <tr><td>11 or more</td><td>&pound;2,000</td><td>&pound;2,000</td><td>&pound;2,000</td></tr>
+            </tbody>
+          </table></div>
 
           <h2>AfDSP Data Science Accreditation</h2>
-          <p>The application fee covers the first year. The annual fee is payable for each year after that.</p>
           <div class="table-wrap"><table class="data-table">
             <thead><tr><th scope="col">Number of courses</th><th scope="col">Application fee</th><th scope="col">Annual fee, years 2 to 5</th></tr></thead>
             <tbody>
@@ -308,16 +343,16 @@ def accreditation_routes():
               <tr><td>11 or more</td><td>&pound;3,000</td><td>&pound;3,000</td></tr>
             </tbody>
           </table></div>
-          <p>Fees are shared among Alliance member bodies according to the number of universities.</p>
-
-          <h2>RSS Statistics Accreditation</h2>
-          <p>Fees for the RSS Quality Mark and for Full RSS GradStat accreditation are confirmed with you after your expression of interest.</p>
-          {n("The AfDSP figures are the published ones from the AfDSP Degree Accreditation Application Guide 2026. We do not have the RSS Statistics Accreditation fees, so that section is a placeholder: please send the rates and whether they also work by number of modules.", "REQ-190, REQ-086", "Open question")}
+          <p>AfDSP fees are shared among Alliance member bodies according to the number of universities.</p>
 
           <h2>How we invoice</h2>
-          <p>We invoice the addressee and purchase order number you give us, and reuse them each year unless you tell us otherwise. Tell us about a change at any time through your MyRSS account.</p>
-          {n("A fee page reached from the accreditation page, as Stella asked, rather than fees built into the form. Numbers are editable content rather than configuration, so RSS changes them without a developer.", "REQ-190, REQ-029", "CMS")}
-          {n("Fees for the five professional awards are a separate question and still open. Only the Data Analyst application takes a payment today.", "REQ-190, REQ-086", "Open question")}
+          <p>The application fee is based on how many courses or modules you submit. The annual fee is based on how many are successful, so anything that does not succeed is not charged from then on. Annual fees are invoiced each September.</p>
+          <p>Institutions outside the United Kingdom cover the costs of any visit. Travel and other visit costs are separate from the fees above.</p>
+          <p>We invoice the addressee and purchase order number you give us at expression of interest, and reuse them each year unless you tell us otherwise.</p>
+          {n("Figures taken from RSS\u2019s own published guidance: the RSS Accreditation and Quality Mark Guidelines and the AfDSP Degree Accreditation Application Guide 2026. They are editable content rather than configuration, so RSS changes them without a developer. RSS to confirm they are current.", "REQ-190, REQ-029", "CMS")}
+          {n("Fees are displayed here and nowhere in the application, which is what RSS asked for: the invoice is raised after the expression of interest and before assessment, so there is no payment step for the applicant to complete.", "REQ-190, REQ-086", "Behaviour")}
+          {n("The RSS guidance says the application fee is invoiced on receipt of the expression of interest; the AfDSP guide says the invoice is prepared once the full application is in. Which is right, and is it the same for both frameworks?", "REQ-190", "Open question")}
+          <p><a class="btn" href="~/pages/accreditation.html">Start an expression of interest</a></p>
         </article>
       </div>
 '''
@@ -999,7 +1034,7 @@ def accreditation_apply():
               <p class="field-hint">For example GradStat, CStat, CMath, CITP or FORS.</p></div>
             <div class="field"><label for="aa-extra">Additional information supporting your answers above</label><input type="file" id="aa-extra" name="additional" multiple required data-error="Upload the additional information supporting your answers">
               <p class="field-hint">PDF, Word or JPEG, up to 10MB each. Marked as required on RSS\u2019s own form. Evidence such as pass rates, surveys and graduate data is strongly encouraged.</p></div>
-            {n("Permitted formats and a size limit are now stated on every upload and enforced. RSS\u2019s issues log records admin and assessors being unable to open some attachments, with nothing on the form telling an applicant what to send. The formats and the limit are RSS\u2019s to confirm.", "REQ-190, REQ-083", "Open question")}
+            {n("Our upload recommendation, for sign-off. Accept PDF, Word, Excel, JPEG and PNG, and nothing else. 10MB a file and 100MB an application, which is generous for documents and still small enough to open quickly. Check the file signature rather than trusting the extension, since a renamed file is the usual reason an attachment will not open. Scan every upload for malware, convert nothing silently, and show the applicant each file with its size once uploaded so a 0KB file is obvious at the point it happens rather than at assessment.", "REQ-190, REQ-083, REQ-258, REQ-259", "Proposed")}
             <div class="form-nav"><button class="btn btn-secondary" type="button" data-back>Back</button><button class="btn" type="button" data-next>Save and continue</button></div>
           </section>
 
@@ -1071,6 +1106,13 @@ def accreditation_apply():
           <h2 class="h4">Before you start</h2>
           <p>You will need your module descriptions, completion rates for the last three years, and the names of teaching staff holding a relevant professional title.</p>
           <p class="wf-meta">Draft saved 2 December 2026, 14:32</p>
+          <h2 class="h4">Application guidance</h2>
+          <ul class="doc-list">
+            <li><a href="~/pages/accreditation-rss.html">RSS Statistics Accreditation guidance</a> <span class="wf-meta">Web page</span></li>
+            <li><a href="~/pages/accreditation-afdsp.html">AfDSP Data Science Accreditation guidance</a> <span class="wf-meta">Web page</span></li>
+            <li><a href="#">Guidelines and standards (PDF)</a> <span class="wf-meta">For printing</span></li>
+            <li><a href="~/pages/accreditation-fees.html">Accreditation fees</a></li>
+          </ul>
           <p><a href="#" data-print-invoice>Download a copy as a PDF</a></p>
           {n("Applicants and assessors can export the application, with its uploaded evidence attached, as a single PDF. RSS\u2019s issues log asks for this on both sides: assessors currently open an accordion and a separate file for every entry.", "REQ-190", "Behaviour")}
           {n("Fees are invoiced to the institution rather than paid online, so the application carries no payment step. Administrators raise the invoice once the full application is in, based on the number of courses listed. The rates are on the <a href=\"~/pages/accreditation-fees.html\">accreditation fees</a> page.", "REQ-190, REQ-086", "Behaviour")}

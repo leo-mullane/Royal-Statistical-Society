@@ -440,3 +440,5 @@ main nav a:hover, main .breadcrumb a:hover { text-decoration: underline; }
 .proto-tool { background: none; border: 1px solid currentColor; color: inherit; border-radius: var(--wf-radius); font: inherit; font-size: 0.8125rem; padding: 0.1875rem 0.625rem; cursor: pointer; }
 details.qual-entry > summary { font-weight: 700; cursor: pointer; padding: 0.25rem 0; }
 details.qual-entry > div { padding-top: 0.75rem; }
+.doc-list { list-style: none; padding: 0; margin: 0 0 1.5rem; }
+.doc-list li { border-bottom: 1px solid var(--wf-border); padding: 0.625rem 0; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
