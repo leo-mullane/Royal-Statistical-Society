@@ -232,7 +232,7 @@ def post_job():
         <aside class="panel surface"><h2 class="h4">How it works</h2><p>Send us your advert using this form, or email <a href="mailto:advertising@rss.org.uk">advertising@rss.org.uk</a>. We check it, publish it and invoice you. Adverts run for 30 days and come down on the closing date.</p></aside>
       </div>
 '''
-    page('post-job.html', 'Advertise a job', body, 'resources', [('Resources', '~/pages/resources.html'), ('Jobs', '~/pages/jobs.html'), ('Advertise a job', None)])
+    page('post-job.html', 'Advertise a job', body, 'jobs', [('Jobs', '~/pages/jobs.html'), ('Advertise a job', None)])
 
 
 def build():

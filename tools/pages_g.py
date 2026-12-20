@@ -263,7 +263,7 @@ def sponsorship():
             <h2 class="section-title" id="ad-title">Advertising</h2>
             <div class="grid grid-2">
               <article class="card"><h3 class="card-title">Jobs board</h3><p class="card-text">Standard and featured job adverts, with a listing in the monthly newsletter.</p><p><a class="card-link" href="~/pages/post-job.html">Advertise a job</a></p></article>
-              <article class="card"><h3 class="card-title">Newsletters and Significance</h3><p class="card-text">Advertising in our newsletters and in the magazine.</p><p><a class="card-link" href="~/pages/about.html#advertise">Advertise with us</a></p></article>
+              <article class="card"><h3 class="card-title">Newsletters and Significance</h3><p class="card-text">Advertising in our newsletters and in the magazine.</p><p><a class="card-link" href="~/pages/advertise.html">Advertise with us</a></p></article>
             </div>
           </section>
           <section id="enquiry" class="panel surface" aria-labelledby="se-title">
@@ -478,6 +478,78 @@ def myrss_certificates():
          [('MyRSS', '~/pages/myrss.html'), ('Certificates and proof of membership', None)])
 
 
+
+def advertise():
+    """Advertise with us: moved out of About at Teresa and Jack's request."""
+    n = Notes()
+    body = f'''
+      <h1>Advertise with us</h1>
+      <p class="lead">Reach statisticians and data scientists through the jobs board, the website and our newsletters.</p>
+      <div class="grid grid-3">
+        <article class="card"><h3 class="card-title"><a href="~/pages/post-job.html">Jobs board</a></h3><p class="card-text">Standard and featured adverts, with a listing in the monthly jobs newsletter.</p></article>
+        <article class="card"><h3 class="card-title">Website banners</h3><p class="card-text">Placements across the site, sold by position and period.</p></article>
+        <article class="card"><h3 class="card-title">Newsletter placements</h3><p class="card-text">Sponsored slots in Member Update and the topic newsletters.</p></article>
+      </div>
+      {n("Moved out of About, which Teresa and Jack said was carrying too much. It sits under Jobs, beside the other thing people pay us to advertise. If RSS would rather it lived somewhere else, say: it is a page move, not a rebuild.", "REQ-093, REQ-036", "Open question")}
+      <h2>Rates and audience</h2>
+      <p>Our media pack sets out audience figures, formats and rates.</p>
+      <ul class="doc-list"><li><a href="#">Media pack</a> <span class="wf-meta">PDF</span></li></ul>
+      <h2>Enquire</h2>
+      <form class="panel" data-validate novalidate>
+        <div class="field"><label for="ad-name">Name</label><input type="text" id="ad-name" name="name" required data-error="Enter your name"></div>
+        <div class="field"><label for="ad-org">Organisation</label><input type="text" id="ad-org" name="org" required data-error="Enter your organisation"></div>
+        <div class="field"><label for="ad-email">Email</label><input type="email" id="ad-email" name="email" required data-error="Enter an email address in the correct format, like name@example.com"></div>
+        <div class="field"><label for="ad-what">What are you interested in?</label><select id="ad-what" name="what"><option>Jobs board</option><option>Website banners</option><option>Newsletter placements</option><option>A combination</option></select></div>
+        <div class="field"><label for="ad-msg">Anything else</label><textarea id="ad-msg" name="msg" rows="4"></textarea></div>
+        <button class="btn" type="submit">Send enquiry</button>
+        <p class="form-success" hidden>Thank you. The commercial team will reply within three working days.</p>
+      </form>
+      {n("Advertising slots on the website and in newsletters, with impressions and click-throughs reported, and the income included in ecommerce reporting.", "REQ-093, REQ-116", "CMS")}
+'''
+    page('advertise.html', 'Advertise with us', body, 'jobs', [('Jobs', '~/pages/jobs.html'), ('Advertise with us', None)])
+
+
+def william_guy():
+    """William Guy Lectures, under Resources: a reminder from Teresa."""
+    n = Notes()
+    body = f'''
+      <div class="with-sidenav">
+        <nav class="sidenav" aria-label="Resources">
+          <h2>Resources</h2>
+          <ul>
+            <li><a href="~/pages/resources.html">Resources overview</a></li>
+            <li><a href="~/pages/for-educators.html">For educators</a></li>
+            <li><a href="~/pages/william-guy-lectures.html" aria-current="page">William Guy Lectures</a></li>
+            <li><a href="~/pages/for-journalists.html">For journalists</a></li>
+          </ul>
+        </nav>
+        <div>
+          <h1>William Guy Lectures</h1>
+          <p class="lead">Free lectures for school students, bringing statistics to life through real problems. Each lecture comes with teaching resources you can use before and after watching.</p>
+          {n("Teresa reminded us these belong under Resources, alongside the other material for educators. The content here is a placeholder: RSS supplies the real lectures and resources.", "REQ-253, REQ-288", "Behaviour")}
+          <h2>Watch the lectures</h2>
+          <div class="grid grid-3">
+            <article class="card"><div class="wf-placeholder ratio-16-9">Video 16:9</div><h3 class="card-title"><a href="#">How do we know what we know?</a></h3><p class="card-text">For ages 14 to 16. 45 minutes, with captions.</p></article>
+            <article class="card"><div class="wf-placeholder ratio-16-9">Video 16:9</div><h3 class="card-title"><a href="#">Counting the population</a></h3><p class="card-text">For ages 11 to 14. 40 minutes, with captions.</p></article>
+            <article class="card"><div class="wf-placeholder ratio-16-9">Video 16:9</div><h3 class="card-title"><a href="#">Chance, risk and everyday decisions</a></h3><p class="card-text">For ages 16 to 18. 50 minutes, with captions.</p></article>
+          </div>
+          {n("Lectures are a content type with an age range and a duration, so they can be filtered here and surfaced on the educators hub without being maintained twice.", "REQ-011, REQ-107", "CMS")}
+          <h2>Teaching resources</h2>
+          <ul class="doc-list">
+            <li><a href="#">Lesson plan and worksheets</a> <span class="wf-meta">PDF</span></li>
+            <li><a href="#">Data sets used in the lectures</a> <span class="wf-meta">Excel</span></li>
+            <li><a href="#">Discussion questions</a> <span class="wf-meta">Web page</span></li>
+          </ul>
+          <h2>Bring a lecture to your school</h2>
+          <p>Lectures are also delivered in person by RSS volunteers. Tell us about your school and we will see what we can arrange.</p>
+          <p><a class="btn" href="~/pages/for-educators.html">Resources for educators</a> <a href="~/pages/statistical-ambassadors.html">Statistical Ambassadors</a></p>
+        </div>
+      </div>
+'''
+    page('william-guy-lectures.html', 'William Guy Lectures', body, 'resources',
+         [('Resources', '~/pages/resources.html'), ('William Guy Lectures', None)])
+
+
 def build():
     for_educators()
     for_employers()
@@ -487,3 +559,5 @@ def build():
     accredited_courses()
     officers()
     myrss_certificates()
+    advertise()
+    william_guy()

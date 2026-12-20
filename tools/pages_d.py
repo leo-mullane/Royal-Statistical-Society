@@ -201,33 +201,90 @@ def job():
     page('job.html', j['title'], body, 'resources', [('Resources', '~/pages/resources.html'), ('Jobs', '~/pages/jobs.html'), (j['title'], None)])
 
 
+ABOUT_NAV = [('about.html', 'Who we are'),
+             ('about-strategy.html', 'Strategy and annual reports'),
+             ('about-governance.html', 'Governance'),
+             ('about.html#people', 'Our people'),
+             ('about.html#contact', 'Contact us')]
+
+
+def about_nav(current):
+    cur = ' aria-current="page"'
+    lis = ''.join(f'<li><a href="~/pages/{f}"{cur if f == current else ""}>{e(t)}</a></li>' for f, t in ABOUT_NAV)
+    return f'<nav class="sidenav" aria-label="About"><h2>About</h2><ul>{lis}</ul></nav>'
+
+
+def about_sections():
+    """Strategy and annual reports, and Governance, as sections of their own."""
+    n = Notes()
+    body = f'''
+      <div class="with-sidenav">
+        {about_nav('about-strategy.html')}
+        <div class="prose">
+          <h1>Strategy and annual reports</h1>
+          <p class="lead">Our strategy has four aims: to support statisticians and data scientists throughout their careers, to advance the discipline, to promote statistical literacy, and to influence policy.</p>
+          <h2>Our strategy</h2>
+          <p>Each aim has objectives and measures behind it, reviewed by Council each year. The full strategy is published, along with what we have done against it.</p>
+          <p><a href="#">Read the strategy in full</a></p>
+          <h2 id="reports">Annual reports and accounts</h2>
+          <ul class="doc-list">
+            <li><a href="#">Annual report and accounts 2025</a> <span class="wf-meta">PDF, 2.1 MB</span></li>
+            <li><a href="#">Annual report and accounts 2024</a> <span class="wf-meta">PDF, 1.9 MB</span></li>
+            <li><a href="#">Annual report and accounts 2023</a> <span class="wf-meta">PDF, 1.8 MB</span></li>
+          </ul>
+          {n("Reports are a document content type with a year, so the list builds itself and older reports fall into an archive rather than being unlinked by hand.", "REQ-029, REQ-011", "CMS")}
+          {n("Charity reporting is why people arrive here, often from outside the Society, so the page is public and the documents are named with their year and size.", "REQ-029")}
+        </div>
+      </div>
+'''
+    page('about-strategy.html', 'Strategy and annual reports', body, 'about',
+         [('About', '~/pages/about.html'), ('Strategy and annual reports', None)])
+
+    n = Notes()
+    body = f'''
+      <div class="with-sidenav">
+        {about_nav('about-governance.html')}
+        <div class="prose">
+          <h1>Governance</h1>
+          <p class="lead">The Society is a registered charity governed by its Council, elected by the membership, and supported by committees and staff. We were founded in 1834 and received our royal charter in 1887.</p>
+          <h2>Council and trustees</h2>
+          <p>Council is the Society\u2019s trustee body. Members are elected by the membership and serve fixed terms.</p>
+          <p><a href="#">Council members and their terms</a></p>
+          <h2>Committees</h2>
+          <p>Committees do the Society\u2019s standing work, each under terms of reference agreed by Council. They include the Professional Affairs Committee, which oversees professional awards and accreditation.</p>
+          <p><a href="#">Committees and their terms of reference</a></p>
+          <h2>Our royal charter and bye-laws</h2>
+          <ul class="doc-list">
+            <li><a href="#">Royal charter</a> <span class="wf-meta">PDF</span></li>
+            <li><a href="#">Bye-laws</a> <span class="wf-meta">PDF</span></li>
+            <li><a href="#">Standing orders</a> <span class="wf-meta">PDF</span></li>
+          </ul>
+          <h2>Elections</h2>
+          <p>Council elections are held each year. Members can stand and vote.</p>
+          <p><a href="~/pages/get-involved.html">Get involved</a></p>
+          {n("Council and committee members are people records, so a change of chair is one edit rather than several pages to find.", "REQ-011, REQ-017", "CMS")}
+        </div>
+      </div>
+'''
+    page('about-governance.html', 'Governance', body, 'about',
+         [('About', '~/pages/about.html'), ('Governance', None)])
+
+
 def about():
     n = Notes()
     body = f'''
       <div class="with-sidenav">
-        <nav class="sidenav" aria-label="About">
-          <h2>About</h2>
-          <ul>
-            <li><a href="~/pages/about.html" aria-current="page">Who we are</a></li>
-            <li><a href="#strategy">Strategy</a></li>
-            <li><a href="#governance">Governance</a></li>
-            <li><a href="#reports">Annual reports</a></li>
-            <li><a href="#people">Our people</a></li>
-            <li><a href="#advertise">Advertise with us</a></li>
-            <li><a href="#contact">Contact us</a></li>
-            <li><a href="#security">Report a security issue</a></li>
-          </ul>
-        </nav>
+{about_nav("about.html")}
         <div class="prose">
           <h1>About the Royal Statistical Society</h1>
           <p class="lead">We are a professional body for statisticians and data scientists, and a charity that promotes statistics for the public good. We were founded in 1834 and received our royal charter in 1887.</p>
-          <h2 id="strategy">Our strategy</h2>
-          <p>Our strategy has four aims: to support statisticians and data scientists throughout their careers, to advance the discipline, to promote statistical literacy, and to influence policy.</p>
-          <h2 id="governance">Governance</h2>
-          <p>The Society is governed by its Council, elected by the membership, and supported by committees and staff.</p>
-          <div class="accordion"><div class="accordion-item"><button class="accordion-title" type="button">Council and trustees <span class="accordion-icon" aria-hidden="true">&#9662;</span></button><div class="accordion-content"><p>List of trustees with roles and terms.</p></div></div><div class="accordion-item"><button class="accordion-title" type="button">Committees <span class="accordion-icon" aria-hidden="true">&#9662;</span></button><div class="accordion-content"><p>Committees and their terms of reference.</p></div></div></div>
-          <h2 id="reports">Annual reports</h2>
-          <ul><li><a href="#">Annual report and accounts 2025 (PDF, 2.1 MB)</a></li><li><a href="#">Annual report and accounts 2024 (PDF, 1.9 MB)</a></li></ul>
+          <h2>What we do</h2>
+          <p>We support statisticians and data scientists throughout their careers, advance the discipline, promote statistical literacy, and bring evidence to bear on policy. The pages in this section set out how.</p>
+          <div class="grid grid-2">
+            <article class="card"><h3 class="card-title"><a href="~/pages/about-strategy.html">Strategy and annual reports</a></h3><p class="card-text">Our aims, and how we report against them.</p></article>
+            <article class="card"><h3 class="card-title"><a href="~/pages/about-governance.html">Governance</a></h3><p class="card-text">Council, committees and our royal charter.</p></article>
+          </div>
+          {n("Teresa and Jack said About was carrying too much. Strategy, annual reports and governance are now sections in their own right, and Advertise with us has moved out of About altogether. What is left here is who we are, who to contact and how to reach us.", "REQ-029, REQ-036", "Behaviour")}
           <h2 id="people">Our people</h2>
           <p>Who to contact, by team. Every team has a named inbox, and staff profiles carry a role and a short description of what they cover.</p>
           <table class="data-table">
@@ -245,10 +302,6 @@ def about():
           {n("Added after RSS\'s feedback: there was no staff page and no contact details anywhere, only a form. This is a team-by-team directory with a named inbox and phone number for each, which is what most people want, plus a route into individual staff profiles. Addresses and numbers here are placeholders.", "REQ-029, REQ-011")}
           {n("Staff profiles are a content type, so the directory builds itself from them: add a person once, with a team and a role, and they appear here and anywhere else the team is listed.", "REQ-011, REQ-017", "CMS")}
           {n("Which staff should be listed individually, and which teams want a shared inbox only? We also need the real addresses and numbers.", "REQ-029", "Open question")}
-          <h2 id="advertise">Advertise with us</h2>
-          <p>Banner and sponsored placements on the website and in newsletters.</p>
-          {n("Advertising slots on the website and in newsletters, with impressions and click-throughs reported.", "REQ-093")}
-          {n("Banner advert income is included in ecommerce reporting.", "REQ-116")}
           <h2 id="contact">Contact us</h2>
           <p>Head office: Royal Statistical Society, 12 Errol Street, London EC1Y 8LX. Switchboard 020 7638 8998, Monday to Friday, 9am to 5pm. General enquiries <a href="mailto:rss@rss.org.uk">rss@rss.org.uk</a>. For a specific team, see <a href="#people">Our people</a>.</p>
           <p>Or send us a message and it will reach the right team:</p>
@@ -295,7 +348,7 @@ def sign_in():
               </form>
               <div class="sso-options">
                 <p class="wf-meta">Or sign in with</p>
-                <p class="chips"><a class="chip" href="#">Google</a> <a class="chip" href="#">Microsoft</a> <a class="chip" href="#">LinkedIn</a> <a class="chip" href="#">ORCID</a></p>
+                <p class="chips"><a class="chip" href="#">Google</a> <a class="chip" href="#">LinkedIn</a> <a class="chip" href="#">ORCID</a></p>
               </div>
               {n("Sign-in with a third-party identity provider is ClerksWell's recommendation for a later phase (REQ-081, a Could): none at launch, with ORCID the most likely candidate for RSS's audience. Shown here so the placement can be agreed.", "REQ-081", "Proposed")}
               {n("Which providers, if any, does RSS want after launch? Each one adds set-up and support.", "REQ-081", "Open question")}
@@ -324,7 +377,7 @@ def sign_in():
           </ul>
           <hr>
           <p><a href="#">RSS staff and volunteers: sign in with Microsoft</a></p>
-          {n("Staff and key volunteers sign in to the CMS and portal with their RSS Microsoft 365 account (Entra ID), with MFA.", "REQ-074, REQ-010")}
+          {n("Staff and key volunteers sign in to the CMS with their RSS Microsoft 365 account (Entra ID), with MFA. Teresa asked why Microsoft appeared as a member sign-in option: it should not, and it has gone. Section and group Microsoft accounts are used for Outlook and Teams, not for the website, so an officer signs in here like any other member. The only Microsoft route is this one, for staff reaching the CMS.", "REQ-074, REQ-010, REQ-148", "Behaviour")}
         </aside>
       </div>
       <div class="wf-modal" id="reset-modal" role="dialog" aria-modal="true" aria-labelledby="reset-title">
@@ -776,6 +829,7 @@ def build():
     jobs()
     job()
     about()
+    about_sections()
     sign_in()
     myrss()
     myrss_profile()

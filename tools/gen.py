@@ -79,16 +79,20 @@ SITEMAP = [
     ('Resources', [
         ('resources.html', 'Resources hub', 'Audience resource hubs', 'REQ-253'),
         ('for-journalists.html', 'For journalists', 'Audience hub example', 'REQ-253'),
+        ('william-guy-lectures.html', 'William Guy Lectures', 'Lectures for schools, with teaching resources, under Resources', 'REQ-253, REQ-288'),
         ('for-educators.html', 'For educators', 'Audience hub', 'REQ-253, REQ-288'),
         ('for-employers.html', 'For employers', 'Audience hub', 'REQ-253, REQ-288'),
         ('for-policymakers.html', 'For policymakers', 'Audience hub', 'REQ-253, REQ-288'),
         ('find-an-expert.html', 'Find an expert', 'Professional Register, Consultants and Fellows directories', 'REQ-192, REQ-193, REQ-194'),
         ('jobs.html', 'Jobs', 'Listing, featured posts, advertise', 'REQ-249, REQ-088, REQ-251'),
         ('job.html', 'Job page', 'Description and Apply now', 'REQ-250'),
-        ('post-job.html', 'Advertise a job', 'Submit and pay for a standard or featured advert', 'REQ-088, REQ-095'),
+        ('post-job.html', 'Advertise a job', 'Submit and pay for a standard or featured advert, now under Jobs', 'REQ-088, REQ-095'),
+        ('advertise.html', 'Advertise with us', 'Jobs board, website banners and newsletter placements, moved out of About', 'REQ-093, REQ-116'),
     ]),
     ('About', [
-        ('about.html', 'About the RSS', 'Content page, contact form, security reporting', 'REQ-029, REQ-069, REQ-093'),
+        ('about.html', 'About the RSS', 'Who we are, our people, contact and security reporting', 'REQ-029, REQ-069'),
+        ('about-strategy.html', 'Strategy and annual reports', 'A section of its own, after feedback that About held too much', 'REQ-029, REQ-011'),
+        ('about-governance.html', 'Governance', 'Council, committees, charter and elections', 'REQ-029, REQ-011'),
     ]),
     ('MyRSS', [
         ('myrss.html', 'Dashboard', 'Member banner, balance and renewal, bookings, publications', 'REQ-173, REQ-179, REQ-181, REQ-188'),

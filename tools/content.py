@@ -278,7 +278,7 @@ PAGES = [
          summary='News, press releases and statements from the Society.', kw='news press releases statements'),
     dict(title='Resources', url='resources.html', path='Resources', topics=[], aud=['public', 'educators', 'journalists'],
          summary='Resources for journalists, teachers, employers and policymakers.', kw='resources guides teachers'),
-    dict(title='Advertise a job', url='post-job.html', path='Resources', topics=[], aud=['employers'],
+    dict(title='Advertise a job', url='post-job.html', path='Jobs', topics=[], aud=['employers'],
          summary='Post a standard or featured job advert and pay online.', kw='advertise job advert recruit employer'),
     dict(title='Renew your membership', url='myrss.html#renew', path='MyRSS', topics=[], aud=['professionals'],
          summary='Renew online by card or Direct Debit. Sign in to MyRSS to see your renewal fee.', kw='renew renewal subscription myrss'),

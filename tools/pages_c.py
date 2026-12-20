@@ -87,6 +87,7 @@ def groups():
       </div>
       <div class="wf-placeholder embed">Map of local groups</div>
       {n("Groups listed by type, covering all 43. Local groups can be filtered by region, including international groups; sections are UK-wide, so their tab has no region filter.", "REQ-102, REQ-039")}
+      {n("Teresa confirmed there are no special interest groups at the moment, so the tab is empty at launch and hidden until one exists. The type stays, because creating a group of that kind is then an editing job rather than a development one. Shown here so the behaviour can be agreed.", "REQ-102", "Behaviour")}
       {n("A filterable group finder with a map is ClerksWell's suggestion REQ-285 (a Could), which RSS has agreed in principle. The filtering is built; the map is shown as a placeholder (REQ-241).", "REQ-285, REQ-241", "Proposed")}
       {n("A full 'Find a group' finder with map is ClerksWell's suggestion REQ-285 (a Could); this page shows the basic listing.", "REQ-285", "Proposed")}
 '''
@@ -103,7 +104,9 @@ def group():
           <h1>Medical Section</h1>
           <p class="lead">For statisticians working in clinical trials, epidemiology and health services research.</p>
           <p data-show-for="member" hidden><button class="btn" type="button">Join this section</button> <span class="wf-meta">Free for members. You'll get the section newsletter.</span></p>
-          <p data-show-for="guest registered lapsed"><a class="btn" href="~/pages/join.html">Join the RSS to join this section</a></p>
+          <p data-show-for="guest registered lapsed"><a class="btn" href="#subscribe">Subscribe to this group’s newsletter</a></p>
+          {n("Teresa corrected this: the button on the current pages subscribes you to the group’s newsletter, and you do not have to be a member to do it. Joining the RSS is a separate thing, offered below rather than as the main action.", "REQ-102, REQ-159, REQ-186", "Behaviour")}
+          <p data-show-for="guest registered lapsed" class="wf-meta">Not a member? <a href="~/pages/membership.html">What membership gives you</a></p>
           <p class="share-row"><a href="#">LinkedIn</a><a href="#">Bluesky</a><a href="#">YouTube</a></p>
         </div>
         <div class="wf-placeholder ratio-16-9">Image 16:9</div>
@@ -121,7 +124,15 @@ def group():
         </div>
         <aside class="stack">
           <div class="panel"><h2 class="h4">Committee</h2><ul class="stack"><li>Chair: Dr [Name]</li><li>Secretary: [Name]</li><li>Treasurer: [Name]</li></ul><p><a href="#">Contact the committee</a></p></div>
-          <div class="panel"><h2 class="h4">Section newsletter</h2><p>Sent four times a year to section members.</p></div>
+          <div class="panel" id="subscribe"><h2 class="h4">Section newsletter</h2><p>Sent four times a year. Anyone can subscribe, member or not.</p>
+            <form data-validate novalidate>
+              <div class="field"><label for="gn-email">Email address</label><input type="email" id="gn-email" name="email" required data-error="Enter an email address in the correct format, like name@example.com"></div>
+              <button class="btn btn-small" type="submit">Subscribe</button>
+              <p class="form-success" hidden>Thank you. Check your inbox to confirm.</p>
+            </form>
+            <p class="wf-meta">You can unsubscribe at any time, and manage every subscription in one place if you have an account.</p>
+          </div>
+          {n("Subscribing takes an email address and nothing else, with confirmation by email, because you do not have to be a member. Members manage the same subscriptions from MyRSS, so the two do not drift apart.", "REQ-159, REQ-160, REQ-102", "Behaviour")}
           {n("Group officers write and send their newsletter from the portal using a template that pulls in the group's news and events. Officers see only the minimum personal data about recipients.", "REQ-163, REQ-165, REQ-167")}
         </aside>
       </div>
@@ -437,14 +448,21 @@ def publications():
     n = Notes()
     body = f'''
       <h1>Journals and publications</h1>
-      <p class="lead">Four journals, published for the Society by Oxford University Press, plus Significance magazine and Real World Data Science.</p>
+      <p class="lead">Our journals, published for the Society by Oxford University Press, plus Significance magazine and Real World Data Science.</p>
       <!-- Journals with member access via SSO (REQ-198, REQ-033) -->
       <section class="grid grid-3" aria-label="Journals">
         <article class="card"><div class="wf-placeholder ratio-4-3">Journal cover</div><h2 class="card-title">Series A: Statistics in Society</h2><p class="card-text">Papers on statistics in public life, policy and society.</p><a class="card-link" href="#">Read Series A</a></article>
         <article class="card"><div class="wf-placeholder ratio-4-3">Journal cover</div><h2 class="card-title">Series B: Statistical Methodology</h2><p class="card-text">New statistical methods and theory.</p><a class="card-link" href="#">Read Series B</a></article>
         <article class="card"><div class="wf-placeholder ratio-4-3">Journal cover</div><h2 class="card-title">Series C: Applied Statistics</h2><p class="card-text">Statistics applied to real problems.</p><a class="card-link" href="#">Read Series C</a></article>
+        <article class="card"><div class="wf-placeholder ratio-4-3">Journal cover</div><h2 class="card-title">Data Science and Artificial Intelligence</h2><p class="card-text">Research across data science and artificial intelligence, and their application.</p><a class="card-link" href="#">Read Data Science and Artificial Intelligence</a></article>
       </section>
-      <div class="panel surface" data-show-for="member" hidden><p><strong>You have online access to Series A, B and C.</strong> Use 'Read' and you will be signed in at OUP automatically.</p></div>
+      <section aria-labelledby="series-d">
+        <h2 class="h4" id="series-d">Series D: The Statistician</h2>
+        <p>Series D is no longer published. Its archive remains available at Oxford University Press, and members keep their access to it.</p>
+        <p><a href="#">Read the Series D archive</a></p>
+      </section>
+      {n("Teresa flagged both: Data Science and Artificial Intelligence was missing, and Series D needs a mention even though it is discontinued. A journal is a content type with a status, so retiring one leaves the archive reachable and the page accurate rather than silently dropping it.", "REQ-198, REQ-020", "Behaviour")}
+      <div class="panel surface" data-show-for="member" hidden><p><strong>You have online access to every current journal.</strong> Use 'Read' and you will be signed in at OUP automatically.</p></div>
       <div class="panel surface" data-show-for="guest"><p>Members read every journal online free. <a href="~/pages/sign-in.html">Sign in</a> or <a href="~/pages/join.html">join</a>.</p></div>
       <div class="panel surface" data-show-for="registered" hidden><p>Members read every journal online free. <a href="~/pages/join.html">Become a member</a> to get access.</p></div>
       <div class="panel surface" data-show-for="lapsed" hidden><p>Your journal access is paused. <a href="~/pages/myrss.html#renew">Renew your membership</a> to read every journal online again.</p></div>
