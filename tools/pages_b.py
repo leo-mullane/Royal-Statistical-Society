@@ -320,7 +320,19 @@ def accreditation_routes():
           <p>Accreditation lasts five years, with an annual fee in each of years two to five, and reaccreditation at the end of it.</p>
           <h2>How to apply</h2>
           <p>Create a free MyRSS account, complete the <a href="~/pages/accreditation.html">expression of interest</a>, and we will send you a link to the full application form. Fees are on the <a href="~/pages/accreditation-fees.html">accreditation fees</a> page.</p>
-          <p><a class="btn" href="~/pages/accreditation.html">Start an expression of interest</a> <a href="#">Full guidelines and standards (PDF)</a></p>
+          <h2>Get started</h2>
+          <div class="grid grid-2">
+            <article class="card"><h3 class="card-title"><a href="~/pages/accreditation.html">Explore programme accreditation</a></h3><p class="card-text">Full RSS GradStat accreditation for a whole degree programme.</p></article>
+            <article class="card"><h3 class="card-title"><a href="~/pages/accreditation.html">Explore the RSS Quality Mark</a></h3><p class="card-text">For individual modules and short courses.</p></article>
+            <article class="card"><h3 class="card-title"><a href="#">Read our application guidance</a></h3><p class="card-text">What assessors look for, and what evidence satisfies them.</p></article>
+            <article class="card"><h3 class="card-title"><a href="~/pages/accreditation-afdsp.html">Accreditation of data science courses</a></h3><p class="card-text">The AfDSP framework, for degrees with a data component.</p></article>
+          </div>
+          <p><a class="btn" href="~/pages/accreditation.html">Start an expression of interest</a> <a href="~/pages/about.html#contact">Contact the Professional Affairs team</a></p>
+          <div class="grid grid-2">
+            <article class="card"><h3 class="card-title"><a href="~/pages/accredited-courses.html">Accredited courses</a></h3><p class="card-text">For students: which degrees already carry accreditation.</p></article>
+            <article class="card"><h3 class="card-title"><a href="~/pages/events-training.html">Training</a></h3><p class="card-text">Our own courses, for staff and students.</p></article>
+          </div>
+          {n("The cards at the foot match the promotional cards on the current page: students, the other framework and training. They are the standard card component, so RSS places and changes them itself.", "REQ-013, REQ-029", "CMS")}
           {n("A guidance page for each framework, as Stella expected: the expression of interest stays on one page and each route has its own page behind it. Content here is drawn from RSS\u2019s 2025 application pack and is for RSS to replace with its own wording.", "REQ-190, REQ-191, REQ-029", "Behaviour")}
           {n("The link to the full guidelines and standards goes nowhere: we need the document, or the page it lives on.", "REQ-191", "Open question")}
         </article>
@@ -354,7 +366,18 @@ def accreditation_routes():
           <p>Accreditation lasts five years, with an annual fee in each of years two to five, and reaccreditation at the end of it.</p>
           <h2>How to apply</h2>
           <p>Create a free MyRSS account, complete the <a href="~/pages/accreditation.html">expression of interest</a> naming the Alliance member supporting you and the number of courses, and we will send you a link to the full application form. Fees are invoiced and depend on the number of courses: see <a href="~/pages/accreditation-fees.html">accreditation fees</a>.</p>
-          <p><a class="btn" href="~/pages/accreditation.html">Start an expression of interest</a> <a href="#">AfDSP Degree Accreditation Application Guide (PDF)</a></p>
+          <h2>Get started</h2>
+          <div class="grid grid-2">
+            <article class="card"><h3 class="card-title"><a href="~/pages/accreditation.html">Apply for AfDSP accreditation</a></h3><p class="card-text">Start with an expression of interest naming your supporting Alliance member.</p></article>
+            <article class="card"><h3 class="card-title"><a href="#">Read the AfDSP application guide</a></h3><p class="card-text">The three foundations, the five knowledge areas and what evidence is expected.</p></article>
+            <article class="card"><h3 class="card-title"><a href="~/pages/accreditation-fees.html">Fees</a></h3><p class="card-text">By number of courses, invoiced to the institution.</p></article>
+            <article class="card"><h3 class="card-title"><a href="~/pages/accreditation-rss.html">RSS Statistics Accreditation</a></h3><p class="card-text">The Society\u2019s own framework, for programmes with substantial statistical content.</p></article>
+          </div>
+          <p><a class="btn" href="~/pages/accreditation.html">Start an expression of interest</a> <a href="~/pages/about.html#contact">Contact the Professional Affairs team</a></p>
+          <div class="grid grid-2">
+            <article class="card"><h3 class="card-title"><a href="~/pages/data-science-professional.html">Data Science Professional</a></h3><p class="card-text">For students: where an accredited programme leads.</p></article>
+            <article class="card"><h3 class="card-title"><a href="~/pages/accredited-courses.html">Accredited courses</a></h3><p class="card-text">Which degrees already carry accreditation.</p></article>
+          </div>
           {n("Written from the AfDSP Degree Accreditation Application Guide 2026 that Stella sent. The guide itself is linked rather than reproduced, which is what she asked for: the guidance lives online beside our form.", "REQ-190, REQ-191", "Behaviour")}
           {n("The guide describes assessors and administrators but no panel, where the RSS framework goes to the Professional Affairs Committee. Is the decision route genuinely different between the two frameworks?", "REQ-190, REQ-292", "Open question")}
           
