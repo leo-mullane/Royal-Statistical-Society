@@ -774,6 +774,32 @@
     if (store('rss-checks') === 'off') setChecks(false);
   }
 
+  /* Repeat a table row: used by Add another module on the accreditation forms. */
+  function initRowRepeaters() {
+    document.addEventListener('click', function (ev) {
+      var b = ev.target.closest('[data-add-row]');
+      if (!b) return;
+      ev.preventDefault();
+      var table = document.querySelector('[data-module-table="' + b.getAttribute('data-add-row') + '"]');
+      if (!table) return;
+      var body = table.tBodies[0], last = body.rows[body.rows.length - 1];
+      if (!last) return;
+      var copy = last.cloneNode(true), stamp = 'r' + Date.now().toString(36);
+      $$('input, select, textarea', copy).forEach(function (el) {
+        if (el.id) {
+          var lab = copy.querySelector('label[for="' + el.id + '"]');
+          el.id = el.id + '-' + stamp;
+          if (lab) lab.setAttribute('for', el.id);
+        }
+        if (el.name) el.name = el.name + '-' + stamp;
+        if (el.type === 'checkbox' || el.type === 'radio') el.checked = false; else el.value = '';
+      });
+      body.appendChild(copy);
+      var first = copy.querySelector('input, select, textarea');
+      if (first) first.focus();
+    });
+  }
+
   /* Repeat a block: used by Add another qualification and the Quality Mark list. */
   function initRepeaters() {
     document.addEventListener('click', function (ev) {
@@ -1454,6 +1480,7 @@
     initAccFramework();
     initForms();
     initRepeaters();
+    initRowRepeaters();
     initTestingAids();
     initBasket();
     initCookies();

@@ -49,7 +49,7 @@ Only Must and Should requirements are prototyped. "Shown in" lists the source fi
 | REQ-061 | N | Security & compliance | Pass vulnerability scans required for PCI DSS and Cyber Essentials Plus, adhering to all relevant requirements (e.g. PSD2/SCA). | not shown |
 | REQ-062 | N | Security & compliance | HTTPS/TLS everywhere, HSTS, secure cookies, and protection against SQLi, XSS and CSRF with a content security policy (nonce/hash for inline scripts). | not shown |
 | REQ-063 | N | Security & compliance | Rate limiting on forms and login pages. | not shown |
-| REQ-064 | N | Security & compliance | Full UK GDPR compliance: lawful basis tracking, consent management (cookies, newsletters) and separation of necessary from optional processing. Consent records are held in Dynamics; the website collects and passes them. | myrss-apply-form.html |
+| REQ-064 | N | Security & compliance | Full UK GDPR compliance: lawful basis tracking, consent management (cookies, newsletters) and separation of necessary from optional processing. Consent records are held in Dynamics; the website collects and passes them. | accreditation-apply.html, myrss-apply-form.html |
 | REQ-065 | N | Security & compliance / Payments | No raw credit card data stored in the CMS or CRM at any point. | not shown |
 | REQ-066 | N | Security & compliance | SPF, DKIM and DMARC configured for all email and newsletters, on RSS's sending domains, with a dedicated sending IP. | myrss-preferences.html |
 | REQ-067 | N | Security & compliance | Regular patching strategy; critical/high-risk patches (CVSS 7+) applied within 14 days of release (in line with Cyber Essentials/NCSC guidance). | not shown |
@@ -75,7 +75,7 @@ Only Must and Should requirements are prototyped. "Shown in" lists the source fi
 | REQ-100 | F | Templates | RSS creates and manages page templates by composing them from governed components in the CMS, without a developer, and edits header and footer content. Developers build the components and the page types they can sit in. | library.html |
 | REQ-101 | F | Homepage | Home page assembled from configurable components, including personalised blocks, rather than fixed features. | home.html, policy.html |
 | REQ-102 | F | Sections & Groups | Custom templates for sections, local groups and SIGs that dynamically pull through tagged news and events and link to social profiles (and could link to their newsletters). | get-involved.html, group.html, groups.html, myrss-groups.html, submit-event.html |
-| REQ-104 | F | Templates | Templates/functionality for campaigns, resource hubs, explainers and FAQs. | campaign.html, grades-fees.html, membership.html |
+| REQ-104 | F | Templates | Templates/functionality for campaigns, resource hubs, explainers and FAQs. | accreditation-rss.html, advanced-data-science-professional.html, campaign.html, chartered-statistician.html, data-analyst.html, data-science-professional.html, grades-fees.html, graduate-statistician.html, join.html, membership.html |
 | REQ-105 | F | Templates / Social | Share-to-social with a default share image per content type, which editors can override per page, plus auto-generated title and summary. | article.html, event.html |
 | REQ-106 | F | Templates | Pagination where the editor sets the default page size and the visitor can change it. | news.html, search.html |
 | REQ-109 | F | Personalisation | Personalised front-end content based on MyRSS preferences, member grade and class, length of membership and country, using a rules-based approach with member data read from Dynamics. | advanced-data-science-professional.html, chartered-statistician.html, data-analyst.html, data-science-professional.html, graduate-statistician.html, home.html, myrss-profile.html, myrss.html |
@@ -189,7 +189,7 @@ Only Must and Should requirements are prototyped. "Shown in" lists the source fi
 | REQ-046 | F | Search | Helpful zero-results messaging when no matches are found. | search.html |
 | REQ-058 | N | Performance | Image optimisation (responsive images, modern formats), client-side caching and server-side/edge caching via CDN. | not shown |
 | REQ-059 | F | SEO | Broken-link monitoring and inline content quality checks (readability, metadata completeness) in the CMS. | not shown |
-| REQ-071 | F | Security & compliance | Subject access request form on the website, and the ability for RSS to find personal data held in the CMS but not in Dynamics. | myrss-apply-form.html |
+| REQ-071 | F | Security & compliance | Subject access request form on the website, and the ability for RSS to find personal data held in the CMS but not in Dynamics. | accreditation-apply.html, myrss-apply-form.html |
 | REQ-095 | F | Jobs | Employers submit a job advert through a form or by email; RSS checks and publishes it and raises an invoice in Dynamics. | jobs.html, post-job.html |
 | REQ-097 | F | Forms | Progressive disclosure on forms (e.g. 'show more'). | join.html |
 | REQ-098 | F | Forms | Reusable form templates that RSS can create and save. | join.html |
