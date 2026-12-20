@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Advertise with us | Royal Statistical Society (prototype)</title>
+  <link rel="stylesheet" href="~/css/base.css">
+  <link rel="stylesheet" href="~/css/components.css">
+  <link rel="stylesheet" href="~/css/rss.css">
+  <link rel="stylesheet" href="~/css/theme.css">
+</head>
+<body data-section="jobs">
+  <!-- @@include header.html -->
+
+  <main id="main">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><ul class="breadcrumb-list"><li class="breadcrumb-item"><a href="~/pages/home.html">Home</a></li><li class="breadcrumb-item"><a href="~/pages/jobs.html">Jobs</a></li><li class="breadcrumb-item" aria-current="page">Advertise with us</li></ul></nav>
+
+      <h1>Advertise with us</h1>
+      <p class="lead">Reach statisticians and data scientists through the jobs board, the website and our newsletters.</p>
+      <div class="grid grid-3">
+        <article class="card"><h3 class="card-title"><a href="~/pages/post-job.html">Jobs board</a></h3><p class="card-text">Standard and featured adverts, with a listing in the monthly jobs newsletter.</p></article>
+        <article class="card"><h3 class="card-title">Website banners</h3><p class="card-text">Placements across the site, sold by position and period.</p></article>
+        <article class="card"><h3 class="card-title">Newsletter placements</h3><p class="card-text">Sponsored slots in Member Update and the topic newsletters.</p></article>
+      </div>
+      <div class="wf-note query" data-note="1"><span class="wf-note-label">Open question</span>Q: Moved out of About, which Teresa and Jack said was carrying too much. It sits under Jobs, beside the other thing people pay us to advertise. If RSS would rather it lived somewhere else, say: it is a page move, not a rebuild. <span class="wf-req">REQ-093, REQ-036</span></div>
+      <h2>Rates and audience</h2>
+      <p>Our media pack sets out audience figures, formats and rates.</p>
+      <ul class="doc-list"><li><a href="#">Media pack</a> <span class="wf-meta">PDF</span></li></ul>
+      <h2>Enquire</h2>
+      <form class="panel" data-validate novalidate>
+        <div class="field"><label for="ad-name">Name</label><input type="text" id="ad-name" name="name" required data-error="Enter your name"></div>
+        <div class="field"><label for="ad-org">Organisation</label><input type="text" id="ad-org" name="org" required data-error="Enter your organisation"></div>
+        <div class="field"><label for="ad-email">Email</label><input type="email" id="ad-email" name="email" required data-error="Enter an email address in the correct format, like name@example.com"></div>
+        <div class="field"><label for="ad-what">What are you interested in?</label><select id="ad-what" name="what"><option>Jobs board</option><option>Website banners</option><option>Newsletter placements</option><option>A combination</option></select></div>
+        <div class="field"><label for="ad-msg">Anything else</label><textarea id="ad-msg" name="msg" rows="4"></textarea></div>
+        <button class="btn" type="submit">Send enquiry</button>
+        <p class="form-success" hidden>Thank you. The commercial team will reply within three working days.</p>
+      </form>
+      <div class="wf-note" data-note="2"><span class="wf-note-label">CMS</span>Advertising slots on the website and in newsletters, with impressions and click-throughs reported, and the income included in ecommerce reporting. <span class="wf-req">REQ-093, REQ-116</span></div>
+
+    </div>
+  </main>
+
+  <!-- @@include footer.html -->
+  <script src="~/js/data.js"></script>
+  <script src="~/js/search-engine.js"></script>
+  <script src="~/js/wireframe.js"></script>
+  <script src="~/js/rss.js"></script>
+  <script src="~/js/search-ui.js"></script>
+</body>
+</html>

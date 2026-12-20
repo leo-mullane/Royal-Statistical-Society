@@ -22,12 +22,14 @@
           <h1>Medical Section</h1>
           <p class="lead">For statisticians working in clinical trials, epidemiology and health services research.</p>
           <p data-show-for="member" hidden><button class="btn" type="button">Join this section</button> <span class="wf-meta">Free for members. You'll get the section newsletter.</span></p>
-          <p data-show-for="guest registered lapsed"><a class="btn" href="~/pages/join.html">Join the RSS to join this section</a></p>
+          <p data-show-for="guest registered lapsed"><a class="btn" href="#subscribe">Subscribe to this group’s newsletter</a></p>
+          <div class="wf-note" data-note="1"><span class="wf-note-label">Behaviour</span>Teresa corrected this: the button on the current pages subscribes you to the group’s newsletter, and you do not have to be a member to do it. Joining the RSS is a separate thing, offered below rather than as the main action. <span class="wf-req">REQ-102, REQ-159, REQ-186</span></div>
+          <p data-show-for="guest registered lapsed" class="wf-meta">Not a member? <a href="~/pages/membership.html">What membership gives you</a></p>
           <p class="share-row"><a href="#">LinkedIn</a><a href="#">Bluesky</a><a href="#">YouTube</a></p>
         </div>
         <div class="wf-placeholder ratio-16-9">Image 16:9</div>
       </section>
-      <div class="wf-note" data-note="1"><span class="wf-note-label">Behaviour</span>Section, SIG and local group template. News and events tagged with the group are pulled through automatically, with the group's social links. <span class="wf-req">REQ-102</span></div>
+      <div class="wf-note" data-note="2"><span class="wf-note-label">Behaviour</span>Section, SIG and local group template. News and events tagged with the group are pulled through automatically, with the group's social links. <span class="wf-req">REQ-102</span></div>
       <div class="split">
         <div>
           <section aria-labelledby="g-events"><h2 class="section-title" id="g-events">Upcoming events</h2>
@@ -40,8 +42,16 @@
         </div>
         <aside class="stack">
           <div class="panel"><h2 class="h4">Committee</h2><ul class="stack"><li>Chair: Dr [Name]</li><li>Secretary: [Name]</li><li>Treasurer: [Name]</li></ul><p><a href="#">Contact the committee</a></p></div>
-          <div class="panel"><h2 class="h4">Section newsletter</h2><p>Sent four times a year to section members.</p></div>
-          <div class="wf-note" data-note="2"><span class="wf-note-label">Behaviour</span>Group officers write and send their newsletter from the portal using a template that pulls in the group's news and events. Officers see only the minimum personal data about recipients. <span class="wf-req">REQ-163, REQ-165, REQ-167</span></div>
+          <div class="panel" id="subscribe"><h2 class="h4">Section newsletter</h2><p>Sent four times a year. Anyone can subscribe, member or not.</p>
+            <form data-validate novalidate>
+              <div class="field"><label for="gn-email">Email address</label><input type="email" id="gn-email" name="email" required data-error="Enter an email address in the correct format, like name@example.com"></div>
+              <button class="btn btn-small" type="submit">Subscribe</button>
+              <p class="form-success" hidden>Thank you. Check your inbox to confirm.</p>
+            </form>
+            <p class="wf-meta">You can unsubscribe at any time, and manage every subscription in one place if you have an account.</p>
+          </div>
+          <div class="wf-note" data-note="3"><span class="wf-note-label">Behaviour</span>Subscribing takes an email address and nothing else, with confirmation by email, because you do not have to be a member. Members manage the same subscriptions from MyRSS, so the two do not drift apart. <span class="wf-req">REQ-159, REQ-160, REQ-102</span></div>
+          <div class="wf-note" data-note="4"><span class="wf-note-label">Behaviour</span>Group officers write and send their newsletter from the portal using a template that pulls in the group's news and events. Officers see only the minimum personal data about recipients. <span class="wf-req">REQ-163, REQ-165, REQ-167</span></div>
         </aside>
       </div>
 

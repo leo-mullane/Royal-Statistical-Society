@@ -17,29 +17,17 @@
       <nav class="breadcrumb" aria-label="Breadcrumb"><ul class="breadcrumb-list"><li class="breadcrumb-item"><a href="~/pages/home.html">Home</a></li><li class="breadcrumb-item" aria-current="page">About</li></ul></nav>
 
       <div class="with-sidenav">
-        <nav class="sidenav" aria-label="About">
-          <h2>About</h2>
-          <ul>
-            <li><a href="~/pages/about.html" aria-current="page">Who we are</a></li>
-            <li><a href="#strategy">Strategy</a></li>
-            <li><a href="#governance">Governance</a></li>
-            <li><a href="#reports">Annual reports</a></li>
-            <li><a href="#people">Our people</a></li>
-            <li><a href="#advertise">Advertise with us</a></li>
-            <li><a href="#contact">Contact us</a></li>
-            <li><a href="#security">Report a security issue</a></li>
-          </ul>
-        </nav>
+<nav class="sidenav" aria-label="About"><h2>About</h2><ul><li><a href="~/pages/about.html" aria-current="page">Who we are</a></li><li><a href="~/pages/about-strategy.html">Strategy and annual reports</a></li><li><a href="~/pages/about-governance.html">Governance</a></li><li><a href="~/pages/about.html#people">Our people</a></li><li><a href="~/pages/about.html#contact">Contact us</a></li></ul></nav>
         <div class="prose">
           <h1>About the Royal Statistical Society</h1>
           <p class="lead">We are a professional body for statisticians and data scientists, and a charity that promotes statistics for the public good. We were founded in 1834 and received our royal charter in 1887.</p>
-          <h2 id="strategy">Our strategy</h2>
-          <p>Our strategy has four aims: to support statisticians and data scientists throughout their careers, to advance the discipline, to promote statistical literacy, and to influence policy.</p>
-          <h2 id="governance">Governance</h2>
-          <p>The Society is governed by its Council, elected by the membership, and supported by committees and staff.</p>
-          <div class="accordion"><div class="accordion-item"><button class="accordion-title" type="button">Council and trustees <span class="accordion-icon" aria-hidden="true">&#9662;</span></button><div class="accordion-content"><p>List of trustees with roles and terms.</p></div></div><div class="accordion-item"><button class="accordion-title" type="button">Committees <span class="accordion-icon" aria-hidden="true">&#9662;</span></button><div class="accordion-content"><p>Committees and their terms of reference.</p></div></div></div>
-          <h2 id="reports">Annual reports</h2>
-          <ul><li><a href="#">Annual report and accounts 2025 (PDF, 2.1 MB)</a></li><li><a href="#">Annual report and accounts 2024 (PDF, 1.9 MB)</a></li></ul>
+          <h2>What we do</h2>
+          <p>We support statisticians and data scientists throughout their careers, advance the discipline, promote statistical literacy, and bring evidence to bear on policy. The pages in this section set out how.</p>
+          <div class="grid grid-2">
+            <article class="card"><h3 class="card-title"><a href="~/pages/about-strategy.html">Strategy and annual reports</a></h3><p class="card-text">Our aims, and how we report against them.</p></article>
+            <article class="card"><h3 class="card-title"><a href="~/pages/about-governance.html">Governance</a></h3><p class="card-text">Council, committees and our royal charter.</p></article>
+          </div>
+          <div class="wf-note" data-note="1"><span class="wf-note-label">Behaviour</span>Teresa and Jack said About was carrying too much. Strategy, annual reports and governance are now sections in their own right, and Advertise with us has moved out of About altogether. What is left here is who we are, who to contact and how to reach us. <span class="wf-req">REQ-029, REQ-036</span></div>
           <h2 id="people">Our people</h2>
           <p>Who to contact, by team. Every team has a named inbox, and staff profiles carry a role and a short description of what they cover.</p>
           <table class="data-table">
@@ -54,13 +42,9 @@
             </tbody>
           </table>
           <p><a href="#">Staff directory, by team</a> &middot; <a href="#">Council and committee members</a></p>
-          <div class="wf-note" data-note="1"><span class="wf-note-label">Behaviour</span>Added after RSS's feedback: there was no staff page and no contact details anywhere, only a form. This is a team-by-team directory with a named inbox and phone number for each, which is what most people want, plus a route into individual staff profiles. Addresses and numbers here are placeholders. <span class="wf-req">REQ-029, REQ-011</span></div>
-          <div class="wf-note" data-note="2"><span class="wf-note-label">CMS</span>Staff profiles are a content type, so the directory builds itself from them: add a person once, with a team and a role, and they appear here and anywhere else the team is listed. <span class="wf-req">REQ-011, REQ-017</span></div>
-          <div class="wf-note query" data-note="3"><span class="wf-note-label">Open question</span>Q: Which staff should be listed individually, and which teams want a shared inbox only? We also need the real addresses and numbers. <span class="wf-req">REQ-029</span></div>
-          <h2 id="advertise">Advertise with us</h2>
-          <p>Banner and sponsored placements on the website and in newsletters.</p>
-          <div class="wf-note" data-note="4"><span class="wf-note-label">Behaviour</span>Advertising slots on the website and in newsletters, with impressions and click-throughs reported. <span class="wf-req">REQ-093</span></div>
-          <div class="wf-note" data-note="5"><span class="wf-note-label">Behaviour</span>Banner advert income is included in ecommerce reporting. <span class="wf-req">REQ-116</span></div>
+          <div class="wf-note" data-note="2"><span class="wf-note-label">Behaviour</span>Added after RSS's feedback: there was no staff page and no contact details anywhere, only a form. This is a team-by-team directory with a named inbox and phone number for each, which is what most people want, plus a route into individual staff profiles. Addresses and numbers here are placeholders. <span class="wf-req">REQ-029, REQ-011</span></div>
+          <div class="wf-note" data-note="3"><span class="wf-note-label">CMS</span>Staff profiles are a content type, so the directory builds itself from them: add a person once, with a team and a role, and they appear here and anywhere else the team is listed. <span class="wf-req">REQ-011, REQ-017</span></div>
+          <div class="wf-note query" data-note="4"><span class="wf-note-label">Open question</span>Q: Which staff should be listed individually, and which teams want a shared inbox only? We also need the real addresses and numbers. <span class="wf-req">REQ-029</span></div>
           <h2 id="contact">Contact us</h2>
           <p>Head office: Royal Statistical Society, 12 Errol Street, London EC1Y 8LX. Switchboard 020 7638 8998, Monday to Friday, 9am to 5pm. General enquiries <a href="mailto:rss@rss.org.uk">rss@rss.org.uk</a>. For a specific team, see <a href="#people">Our people</a>.</p>
           <p>Or send us a message and it will reach the right team:</p>
@@ -72,10 +56,10 @@
             <button class="btn" type="submit">Send</button>
             <p class="form-success" hidden>Thank you. We have emailed you a copy and will reply within three working days.</p>
           </form>
-          <div class="wf-note" data-note="6"><span class="wf-note-label">Behaviour</span>Each topic goes to the right team. A confirmation email is sent automatically. <span class="wf-req">REQ-150, REQ-082, REQ-085</span></div>
+          <div class="wf-note" data-note="5"><span class="wf-note-label">Behaviour</span>Each topic goes to the right team. A confirmation email is sent automatically. <span class="wf-req">REQ-150, REQ-082, REQ-085</span></div>
           <h2 id="security">Report a security issue</h2>
           <p>If you think you have found a vulnerability in our website, <a href="mailto:security@rss.org.uk">email security@rss.org.uk</a>. Please do not disclose it publicly until we have responded.</p>
-          <div class="wf-note" data-note="7"><span class="wf-note-label">Behaviour</span>Vulnerability reporting form, linked from the footer. <span class="wf-req">REQ-069</span></div>
+          <div class="wf-note" data-note="6"><span class="wf-note-label">Behaviour</span>Vulnerability reporting form, linked from the footer. <span class="wf-req">REQ-069</span></div>
         </div>
       </div>
 

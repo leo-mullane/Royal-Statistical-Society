@@ -17,18 +17,25 @@
       <nav class="breadcrumb" aria-label="Breadcrumb"><ul class="breadcrumb-list"><li class="breadcrumb-item"><a href="~/pages/home.html">Home</a></li><li class="breadcrumb-item"><a href="~/pages/news.html">News and publications</a></li><li class="breadcrumb-item" aria-current="page">Journals and publications</li></ul></nav>
 
       <h1>Journals and publications</h1>
-      <p class="lead">Four journals, published for the Society by Oxford University Press, plus Significance magazine and Real World Data Science.</p>
+      <p class="lead">Our journals, published for the Society by Oxford University Press, plus Significance magazine and Real World Data Science.</p>
       <!-- Journals with member access via SSO (REQ-198, REQ-033) -->
       <section class="grid grid-3" aria-label="Journals">
         <article class="card"><div class="wf-placeholder ratio-4-3">Journal cover</div><h2 class="card-title">Series A: Statistics in Society</h2><p class="card-text">Papers on statistics in public life, policy and society.</p><a class="card-link" href="#">Read Series A</a></article>
         <article class="card"><div class="wf-placeholder ratio-4-3">Journal cover</div><h2 class="card-title">Series B: Statistical Methodology</h2><p class="card-text">New statistical methods and theory.</p><a class="card-link" href="#">Read Series B</a></article>
         <article class="card"><div class="wf-placeholder ratio-4-3">Journal cover</div><h2 class="card-title">Series C: Applied Statistics</h2><p class="card-text">Statistics applied to real problems.</p><a class="card-link" href="#">Read Series C</a></article>
+        <article class="card"><div class="wf-placeholder ratio-4-3">Journal cover</div><h2 class="card-title">Data Science and Artificial Intelligence</h2><p class="card-text">Research across data science and artificial intelligence, and their application.</p><a class="card-link" href="#">Read Data Science and Artificial Intelligence</a></article>
       </section>
-      <div class="panel surface" data-show-for="member" hidden><p><strong>You have online access to Series A, B and C.</strong> Use 'Read' and you will be signed in at OUP automatically.</p></div>
+      <section aria-labelledby="series-d">
+        <h2 class="h4" id="series-d">Series D: The Statistician</h2>
+        <p>Series D is no longer published. Its archive remains available at Oxford University Press, and members keep their access to it.</p>
+        <p><a href="#">Read the Series D archive</a></p>
+      </section>
+      <div class="wf-note" data-note="1"><span class="wf-note-label">Behaviour</span>Teresa flagged both: Data Science and Artificial Intelligence was missing, and Series D needs a mention even though it is discontinued. A journal is a content type with a status, so retiring one leaves the archive reachable and the page accurate rather than silently dropping it. <span class="wf-req">REQ-198, REQ-020</span></div>
+      <div class="panel surface" data-show-for="member" hidden><p><strong>You have online access to every current journal.</strong> Use 'Read' and you will be signed in at OUP automatically.</p></div>
       <div class="panel surface" data-show-for="guest"><p>Members read every journal online free. <a href="~/pages/sign-in.html">Sign in</a> or <a href="~/pages/join.html">join</a>.</p></div>
       <div class="panel surface" data-show-for="registered" hidden><p>Members read every journal online free. <a href="~/pages/join.html">Become a member</a> to get access.</p></div>
       <div class="panel surface" data-show-for="lapsed" hidden><p>Your journal access is paused. <a href="~/pages/myrss.html#renew">Renew your membership</a> to read every journal online again.</p></div>
-      <div class="wf-note" data-note="1"><span class="wf-note-label">Integration</span>Members reach the publisher (OUP) through its Third Party Subscription script, which passes entitlement from the member record, so content unlocks according to member type or paid subscription without a second sign-in. Links out carry the referrer OUP needs. Active subscriptions show in MyRSS. <span class="wf-req">REQ-198, REQ-173</span></div>
+      <div class="wf-note" data-note="2"><span class="wf-note-label">Integration</span>Members reach the publisher (OUP) through its Third Party Subscription script, which passes entitlement from the member record, so content unlocks according to member type or paid subscription without a second sign-in. Links out carry the referrer OUP needs. Active subscriptions show in MyRSS. <span class="wf-req">REQ-198, REQ-173</span></div>
       <section id="significance" class="content-highlight">
         <div class="wf-placeholder ratio-16-9">Significance cover</div>
         <div><h2>Significance</h2><p>Our magazine for anyone interested in statistics and data, published with the American Statistical Association.</p><ul class="stack"><li><a href="#">The statistics of extreme heat</a></li><li><a href="#">How many people really live in London?</a></li></ul><a href="#">Go to significancemagazine.com</a></div>
@@ -37,7 +44,7 @@
         <div class="wf-placeholder ratio-16-9">Real World Data Science</div>
         <div><h2>Real World Data Science</h2><p>Case studies and tutorials for data science practitioners.</p><ul class="stack"><li><a href="#">Validating clinical prediction models</a></li><li><a href="#">A field guide to synthetic data</a></li></ul><a href="#">Go to realworlddatascience.net</a></div>
       </section>
-      <div class="wf-note" data-note="2"><span class="wf-note-label">Behaviour</span>Latest items from each site are pulled through and styled as native content. <span class="wf-req">REQ-020, REQ-033</span></div>
+      <div class="wf-note" data-note="3"><span class="wf-note-label">Behaviour</span>Latest items from each site are pulled through and styled as native content. <span class="wf-req">REQ-020, REQ-033</span></div>
 
     </div>
   </main>
