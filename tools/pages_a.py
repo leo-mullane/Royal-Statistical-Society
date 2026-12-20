@@ -531,6 +531,8 @@ def join():
       {n("A signed-in member or suspended member who reaches the join page is told so and sent to MyRSS or renewal, rather than being offered the form. Use View as to compare.", "REQ-178, REQ-188")}
       <div data-show-for="guest registered">
       <p class="lead">It takes about 10 minutes. You can save your application and come back to it.</p>
+      <p>Not sure which class is right for you? Read <a href="~/pages/membership.html">what membership gives you</a>, or compare <a href="~/pages/grades-fees.html">grades and fees</a>, then come back.</p>
+      {n("Stella asked for a way back to the membership information from the form. The link out sits above the first step rather than inside it, so it cannot be mistaken for part of the application, and the draft is kept if someone follows it.", "REQ-186, REQ-104", "Behaviour")}
       <ol class="steps" aria-label="Application progress">
         <li>Membership</li><li>Your details</li><li>Journals and newsletters</li><li>Payment</li><li>Check and confirm</li>
       </ol>

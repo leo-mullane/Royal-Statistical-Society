@@ -65,9 +65,13 @@
             <div class="field" data-framework="rss"><label for="aa-staff">How many teaching staff on the programme hold GradStat or CStat, and has the course been designed, delivered or reviewed by a GradStat or CStat holder or by a member of a university or college statistics department?</label><textarea id="aa-staff" name="staff" rows="4" required data-error="Answer the question about teaching staff"></textarea></div>
             <div class="field" data-framework="afdsp"><label for="aa-staff-a">How many teaching staff hold a professional title from an Alliance member body, and was the course designed, delivered or reviewed by one of them or by a university statistics department, subject area or group? Please name those involved.</label><textarea id="aa-staff-a" name="staff-afdsp" rows="4" required data-error="Answer the question about teaching staff"></textarea>
               <p class="field-hint">For example GradStat, CStat, CMath, CITP or FORS.</p></div>
+            <div class="field"><label for="aa-integrity">Statement on integrity of assessment processes</label><textarea id="aa-integrity" name="integrity" rows="4"></textarea>
+              <p class="field-hint">How the programme ensures that assessment is secure and that the work assessed is the student’s own.</p></div>
+            <div class="wf-note" data-note="5"><span class="wf-note-label">Behaviour</span>Added at Stella’s request, on both frameworks, ahead of an expected recommendation to require evidence here. It is free text for now, so adding an upload or a structured answer later changes the field rather than the form. <span class="wf-req">REQ-190, REQ-082</span></div>
             <div class="field"><label for="aa-extra">Additional information supporting your answers above</label><input type="file" id="aa-extra" name="additional" multiple required data-error="Upload the additional information supporting your answers">
               <p class="field-hint">PDF, Word or JPEG, up to 10MB each. Marked as required on RSS’s own form. Evidence such as pass rates, surveys and graduate data is strongly encouraged.</p></div>
-            <div class="wf-note" data-note="5"><span class="wf-note-label">Proposed</span>Our upload recommendation, for sign-off. Accept PDF, Word, Excel, JPEG and PNG, and nothing else. 10MB a file and 100MB an application, which is generous for documents and still small enough to open quickly. Check the file signature rather than trusting the extension, since a renamed file is the usual reason an attachment will not open. Scan every upload for malware, convert nothing silently, and show the applicant each file with its size once uploaded so a 0KB file is obvious at the point it happens rather than at assessment. <span class="wf-req">REQ-190, REQ-083, REQ-258, REQ-259</span></div>
+            <div class="wf-note" data-note="6"><span class="wf-note-label">Proposed</span>Our upload recommendation, for sign-off. Accept PDF, Word, Excel, JPEG and PNG, and nothing else. 10MB a file and 100MB an application, which is generous for documents and still small enough to open quickly. Check the file signature rather than trusting the extension, since a renamed file is the usual reason an attachment will not open. Scan every upload for malware, convert nothing silently, and show the applicant each file with its size once uploaded so a 0KB file is obvious at the point it happens rather than at assessment. To be written up in the specification. <span class="wf-req">REQ-190, REQ-083, REQ-258, REQ-259</span></div>
+            <div class="wf-note" data-note="7"><span class="wf-note-label">Proposed</span>Admin and assessors read uploads in the browser rather than downloading them, so applicants’ documents are not left sitting in people’s Downloads folders outside the system. Access is logged, links expire, and printing or saving is a deliberate act rather than the default. This belongs in the specification alongside retention, and should be covered by the DPIA. <span class="wf-req">REQ-190, REQ-064, REQ-071</span></div>
             <div class="form-nav"><button class="btn btn-secondary" type="button" data-back>Back</button><button class="btn" type="button" data-next>Save and continue</button></div>
           </section>
 
@@ -84,7 +88,7 @@
               <p class="field-hint">For example by indicating the Quality Marked modules in which students can demonstrate achievement.</p></div>
             <h4>Modules that meet this learning outcome</h4>
             
-            <table class="data-table">
+            <table class="data-table" data-module-table="lo1">
               <thead><tr><th scope="col">Module title</th><th scope="col">Compulsory in these programmes</th><th scope="col">Optional in these programmes</th><th scope="col">Designed, delivered or reviewed by a GradStat or CStat holder, or by a university statistics department</th><th scope="col">Module description</th></tr></thead>
               <tbody>
                 <tr>
@@ -96,14 +100,14 @@
                 </tr>
               </tbody>
             </table>
-            <p><button class="btn btn-secondary btn-small" type="button">Add another module</button></p>
+            <p><button class="btn btn-secondary btn-small" type="button" data-add-row="lo1">Add another module</button></p>
 
             <h3>2. Application and communication</h3>
             <p>They can use this knowledge, together with software and programming skills, to build, assess and refine models appropriate for describing and understanding a wide variety of processes or problems, draw appropriate inferences from them, and effectively communicate both substantive results and the nature of the uncertainty inherent in them, to expert or lay audiences.</p>
             <div class="field"><label for="lo2-desc">Briefly describe how the programme delivers this outcome</label><textarea id="lo2-desc" name="lo2-desc" rows="5" required data-error="Describe how the programme delivers this outcome"></textarea></div>
             <h4>Modules that meet this learning outcome</h4>
             
-            <table class="data-table">
+            <table class="data-table" data-module-table="lo2">
               <thead><tr><th scope="col">Module title</th><th scope="col">Compulsory in these programmes</th><th scope="col">Optional in these programmes</th><th scope="col">Designed, delivered or reviewed by a GradStat or CStat holder, or by a university statistics department</th><th scope="col">Module description</th></tr></thead>
               <tbody>
                 <tr>
@@ -115,9 +119,12 @@
                 </tr>
               </tbody>
             </table>
-            <p><button class="btn btn-secondary btn-small" type="button">Add another module</button></p>
+            <p><button class="btn btn-secondary btn-small" type="button" data-add-row="lo2">Add another module</button></p>
 
-            <div class="wf-note query" data-note="6"><span class="wf-note-label">Open question</span>Q: RSS’s form sets out three things a graduate statistician does, including maintaining ethical standards and understanding the implications of the work for the rights of individuals, but only asks for evidence against the first two. Should there be a third outcome with its own modules, or is ethics evidenced within the other two? <span class="wf-req">REQ-190</span></div>
+            <h3>3. Ethics</h3>
+            <p>Graduates are aware of the implications of their work for the rights of individuals, and maintain the highest ethical standards at all times.</p>
+            <div class="field"><label for="lo3-desc">Briefly describe how the programme delivers this outcome</label><textarea id="lo3-desc" name="lo3-desc" rows="5"></textarea></div>
+            <div class="wf-note query" data-note="8"><span class="wf-note-label">Open question</span>Q: RSS’s form sets out three things a graduate statistician does, but asks for evidence against only the first two. A free text field is here while RSS decides whether ethics becomes a full third outcome with its own module list, as it is on the AfDSP form, or stays a statement. Adding the module table later is a small change. <span class="wf-req">REQ-190</span></div>
             </div>
 
             <div data-framework="afdsp">
@@ -129,7 +136,7 @@
             <div class="field"><label for="af1-desc">Briefly describe how the programme delivers this foundation</label><textarea id="af1-desc" name="af1-desc" rows="4" required data-error="Describe how the programme delivers this foundation"></textarea></div>
             <h4>Modules that meet this foundation</h4>
             
-            <table class="data-table">
+            <table class="data-table" data-module-table="lo4">
               <thead><tr><th scope="col">Module title</th><th scope="col">Compulsory in these programmes</th><th scope="col">Optional in these programmes</th><th scope="col">Designed, delivered or reviewed by a GradStat or CStat holder, or by a university statistics department</th><th scope="col">Module description</th></tr></thead>
               <tbody>
                 <tr>
@@ -141,13 +148,13 @@
                 </tr>
               </tbody>
             </table>
-            <p><button class="btn btn-secondary btn-small" type="button">Add another module</button></p>
+            <p><button class="btn btn-secondary btn-small" type="button" data-add-row="lo4">Add another module</button></p>
 
             <h3>2. Computing</h3>
             <div class="field"><label for="af2-desc">Briefly describe how the programme delivers this foundation</label><textarea id="af2-desc" name="af2-desc" rows="4" required data-error="Describe how the programme delivers this foundation"></textarea></div>
             <h4>Modules that meet this foundation</h4>
             
-            <table class="data-table">
+            <table class="data-table" data-module-table="lo5">
               <thead><tr><th scope="col">Module title</th><th scope="col">Compulsory in these programmes</th><th scope="col">Optional in these programmes</th><th scope="col">Designed, delivered or reviewed by a GradStat or CStat holder, or by a university statistics department</th><th scope="col">Module description</th></tr></thead>
               <tbody>
                 <tr>
@@ -159,14 +166,14 @@
                 </tr>
               </tbody>
             </table>
-            <p><button class="btn btn-secondary btn-small" type="button">Add another module</button></p>
+            <p><button class="btn btn-secondary btn-small" type="button" data-add-row="lo5">Add another module</button></p>
 
             <h3>3. Ethics, values and responsibility</h3>
             <div class="field"><label for="af3-desc">Briefly describe how ethics is built into credit-bearing modules and assessed</label><textarea id="af3-desc" name="af3-desc" rows="4" required data-error="Describe how ethics is delivered and assessed"></textarea>
               <p class="field-hint">A standalone ethics module is not required, but the guidance is explicit that a statement of intent is not enough.</p></div>
             <h4>Modules that meet this foundation</h4>
             
-            <table class="data-table">
+            <table class="data-table" data-module-table="lo6">
               <thead><tr><th scope="col">Module title</th><th scope="col">Compulsory in these programmes</th><th scope="col">Optional in these programmes</th><th scope="col">Designed, delivered or reviewed by a GradStat or CStat holder, or by a university statistics department</th><th scope="col">Module description</th></tr></thead>
               <tbody>
                 <tr>
@@ -178,13 +185,13 @@
                 </tr>
               </tbody>
             </table>
-            <p><button class="btn btn-secondary btn-small" type="button">Add another module</button></p>
+            <p><button class="btn btn-secondary btn-small" type="button" data-add-row="lo6">Add another module</button></p>
 
-            <div class="wf-note" data-note="7"><span class="wf-note-label">Behaviour</span>Each module needs its descriptor and a Module Fact Sheet, which is why the module description upload sits on every row rather than being asked for once. <span class="wf-req">REQ-190, REQ-083</span></div>
-            <div class="wf-note query" data-note="8"><span class="wf-note-label">Open question</span>Q: Modules below NQF level 6 still count where they support progression toward the graduate outcomes. Is that something an applicant records against the module, so assessors can see it without reading the descriptor? <span class="wf-req">REQ-190</span></div>
+            <div class="wf-note" data-note="9"><span class="wf-note-label">Behaviour</span>Each module needs its descriptor and a Module Fact Sheet, which is why the module description upload sits on every row rather than being asked for once. <span class="wf-req">REQ-190, REQ-083</span></div>
+            <div class="wf-note query" data-note="10"><span class="wf-note-label">Open question</span>Q: Modules below NQF level 6 still count where they support progression toward the graduate outcomes. Is that something an applicant records against the module, so assessors can see it without reading the descriptor? <span class="wf-req">REQ-190</span></div>
             </div>
 
-            <div class="wf-note" data-note="9"><span class="wf-note-label">Proposed</span>A module can serve more than one outcome, and today it is entered once per outcome. One module list, with a tick against each outcome it meets, would halve the typing and give assessors one place to look. That is what the AfDSP mapping spreadsheet already does, which is an argument for building it that way rather than asking for the spreadsheet. <span class="wf-req">REQ-190, REQ-049</span></div>
+            <div class="wf-note" data-note="11"><span class="wf-note-label">Proposed</span>A module can serve more than one outcome, and today it is entered once per outcome. One module list, with a tick against each outcome it meets, would halve the typing and give assessors one place to look. That is what the AfDSP mapping spreadsheet already does, which is an argument for building it that way rather than asking for the spreadsheet. <span class="wf-req">REQ-190, REQ-049</span></div>
             <div class="form-nav"><button class="btn btn-secondary" type="button" data-back>Back</button><button class="btn" type="button" data-next>Save and continue</button></div>
           </section>
 
@@ -212,9 +219,9 @@
             <li><a href="~/pages/accreditation-fees.html">Accreditation fees</a></li>
           </ul>
           <p><a href="#" data-print-invoice>Download a copy as a PDF</a></p>
-          <div class="wf-note" data-note="10"><span class="wf-note-label">Behaviour</span>Applicants and assessors can export the application, with its uploaded evidence attached, as a single PDF. RSS’s issues log asks for this on both sides: assessors currently open an accordion and a separate file for every entry. <span class="wf-req">REQ-190</span></div>
-          <div class="wf-note" data-note="11"><span class="wf-note-label">Behaviour</span>Fees are invoiced to the institution rather than paid online, so the application carries no payment step. Administrators raise the invoice once the full application is in, based on the number of courses listed. The rates are on the <a href="~/pages/accreditation-fees.html">accreditation fees</a> page. <span class="wf-req">REQ-190, REQ-086</span></div>
-          <div class="wf-note" data-note="12"><span class="wf-note-label">CMS</span>Assessor and Professional Affairs Committee working is existing functionality in the current portal, not new scope: it already has an application list, assessor comments, colour coding and bulk status updates. REQ-292 should be re-rated accordingly, and the admin problems in RSS’s issues log fixed as part of rebuilding it: sortable columns defaulting to oldest first, status filters that work, a resubmission flag, an admin-only comments field held on the website rather than in Dynamics, and a reporting view for applications, awards and rejections. <span class="wf-req">REQ-190, REQ-117</span></div>
+          <div class="wf-note" data-note="12"><span class="wf-note-label">Behaviour</span>Applicants and assessors can export the application, with its uploaded evidence attached, as a single PDF. RSS’s issues log asks for this on both sides: assessors currently open an accordion and a separate file for every entry. <span class="wf-req">REQ-190</span></div>
+          <div class="wf-note" data-note="13"><span class="wf-note-label">Behaviour</span>Fees are invoiced to the institution rather than paid online, so the application carries no payment step. Administrators raise the invoice once the full application is in, based on the number of courses listed. The rates are on the <a href="~/pages/accreditation-fees.html">accreditation fees</a> page. <span class="wf-req">REQ-190, REQ-086</span></div>
+          <div class="wf-note" data-note="14"><span class="wf-note-label">CMS</span>Assessor and Professional Affairs Committee working is existing functionality in the current portal, not new scope: it already has an application list, assessor comments, colour coding and bulk status updates. REQ-292 should be re-rated accordingly, and the admin problems in RSS’s issues log fixed as part of rebuilding it: sortable columns defaulting to oldest first, status filters that work, a resubmission flag, an admin-only comments field held on the website rather than in Dynamics, and a reporting view for applications, awards and rejections. <span class="wf-req">REQ-190, REQ-117</span></div>
         </aside>
       </div>
 
