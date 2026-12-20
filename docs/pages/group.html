@@ -289,7 +289,18 @@
             </li>
 
             <li class="nav-item" data-section="jobs">
-              <a class="nav-link" href="../pages/jobs.html">Jobs</a>
+              <button class="nav-link" type="button" aria-expanded="false">Jobs <span class="nav-caret" aria-hidden="true">&#9662;</span></button>
+              <div class="mega">
+                <div class="container mega-inner">
+                  <p class="mega-title">Jobs</p>
+                  <a class="mega-overview" href="../pages/jobs.html">Jobs board &rarr;</a>
+                  <ul class="mega-list">
+                    <li><a href="../pages/jobs.html">Find a job</a></li>
+                    <li><a href="../pages/post-job.html">Advertise a job</a></li>
+                    <li><a href="../pages/advertise.html">Advertise with us</a></li>
+                  </ul>
+                </div>
+              </div>
             </li>
 
             <li class="nav-item" data-section="about">
@@ -303,12 +314,12 @@
                 <div class="mega-cols">
                   <ul>
                     <li><a href="../pages/about.html">Who we are</a></li>
-                    <li><a href="../pages/about.html#strategy">Strategy</a></li>
-                    <li><a href="../pages/about.html#governance">Governance</a></li>
+                    <li><a href="../pages/about-strategy.html">Strategy</a></li>
+                    <li><a href="../pages/about-governance.html">Governance</a></li>
                   </ul>
                   <ul>
-                    <li><a href="../pages/about.html#reports">Annual reports</a></li>
-                    <li><a href="../pages/about.html#advertise">Advertise with us</a></li>
+                    <li><a href="../pages/about-strategy.html#reports">Annual reports</a></li>
+                    <li><a href="../pages/advertise.html">Advertise with us</a></li>
                     <li><a href="../pages/about.html#contact">Contact us</a></li>
                   </ul>
                 </div>
@@ -361,7 +372,7 @@
       <div class="wf-note" data-note="S1"><span class="wf-note-label">Behaviour</span>Suggestions start at two characters, in a set order: topics, sections and groups first, then experts, then pages, events and documents. They match the start of a word, understand synonyms (try "ml" or "gradstat") and always end with "Search everything". Arrow keys, Enter and Escape work. <span class="wf-req">REQ-037, REQ-043, REQ-041</span></div>
       <div class="wf-note" data-note="S2"><span class="wf-note-label">CMS</span>Suggested searches are curated by editors, informed by search analytics (click-through, not raw query counts), with a review and override screen. Never automatic, and never the names of people. <span class="wf-req">REQ-117</span></div>
       <div class="wf-note" data-note="S3"><span class="wf-note-label">Behaviour</span>The search boxes in the Events and training and Resources menus are section searches: the same search, with a scope applied that shows as a chip and can be removed to search the whole site. <span class="wf-req">REQ-037, REQ-038</span></div>
-      <div class="wf-note" data-note="S4"><span class="wf-note-label">Behaviour</span>Jobs and careers is now a top-level entry, which RSS agreed: it draws search traffic and paying advertisers, and it was hard to find under Resources. Resources keeps a link to it. It is a plain link rather than a menu, because there is one page behind it. <span class="wf-req">REQ-088, REQ-029, REQ-036</span></div>
+      <div class="wf-note" data-note="S4"><span class="wf-note-label">Behaviour</span>Jobs is a top-level entry, which RSS agreed: it draws search traffic and paying advertisers, and it was hard to find under Resources. Teresa asked for Advertise a job to sit here rather than under Resources, so Jobs is now a short menu with the board, the advertiser route and the wider advertising page. Resources keeps a link to the board. <span class="wf-req">REQ-088, REQ-029, REQ-036, REQ-093</span></div>
     </div>
   </div>
 
@@ -376,12 +387,14 @@
           <h1>Medical Section</h1>
           <p class="lead">For statisticians working in clinical trials, epidemiology and health services research.</p>
           <p data-show-for="member" hidden><button class="btn" type="button">Join this section</button> <span class="wf-meta">Free for members. You'll get the section newsletter.</span></p>
-          <p data-show-for="guest registered lapsed"><a class="btn" href="../pages/join.html">Join the RSS to join this section</a></p>
+          <p data-show-for="guest registered lapsed"><a class="btn" href="#subscribe">Subscribe to this group’s newsletter</a></p>
+          <div class="wf-note" data-note="1"><span class="wf-note-label">Behaviour</span>Teresa corrected this: the button on the current pages subscribes you to the group’s newsletter, and you do not have to be a member to do it. Joining the RSS is a separate thing, offered below rather than as the main action. <span class="wf-req">REQ-102, REQ-159, REQ-186</span></div>
+          <p data-show-for="guest registered lapsed" class="wf-meta">Not a member? <a href="../pages/membership.html">What membership gives you</a></p>
           <p class="share-row"><a href="#">LinkedIn</a><a href="#">Bluesky</a><a href="#">YouTube</a></p>
         </div>
         <div class="wf-placeholder ratio-16-9">Image 16:9</div>
       </section>
-      <div class="wf-note" data-note="1"><span class="wf-note-label">Behaviour</span>Section, SIG and local group template. News and events tagged with the group are pulled through automatically, with the group's social links. <span class="wf-req">REQ-102</span></div>
+      <div class="wf-note" data-note="2"><span class="wf-note-label">Behaviour</span>Section, SIG and local group template. News and events tagged with the group are pulled through automatically, with the group's social links. <span class="wf-req">REQ-102</span></div>
       <div class="split">
         <div>
           <section aria-labelledby="g-events"><h2 class="section-title" id="g-events">Upcoming events</h2>
@@ -394,8 +407,16 @@
         </div>
         <aside class="stack">
           <div class="panel"><h2 class="h4">Committee</h2><ul class="stack"><li>Chair: Dr [Name]</li><li>Secretary: [Name]</li><li>Treasurer: [Name]</li></ul><p><a href="#">Contact the committee</a></p></div>
-          <div class="panel"><h2 class="h4">Section newsletter</h2><p>Sent four times a year to section members.</p></div>
-          <div class="wf-note" data-note="2"><span class="wf-note-label">Behaviour</span>Group officers write and send their newsletter from the portal using a template that pulls in the group's news and events. Officers see only the minimum personal data about recipients. <span class="wf-req">REQ-163, REQ-165, REQ-167</span></div>
+          <div class="panel" id="subscribe"><h2 class="h4">Section newsletter</h2><p>Sent four times a year. Anyone can subscribe, member or not.</p>
+            <form data-validate novalidate>
+              <div class="field"><label for="gn-email">Email address</label><input type="email" id="gn-email" name="email" required data-error="Enter an email address in the correct format, like name@example.com"></div>
+              <button class="btn btn-small" type="submit">Subscribe</button>
+              <p class="form-success" hidden>Thank you. Check your inbox to confirm.</p>
+            </form>
+            <p class="wf-meta">You can unsubscribe at any time, and manage every subscription in one place if you have an account.</p>
+          </div>
+          <div class="wf-note" data-note="3"><span class="wf-note-label">Behaviour</span>Subscribing takes an email address and nothing else, with confirmation by email, because you do not have to be a member. Members manage the same subscriptions from MyRSS, so the two do not drift apart. <span class="wf-req">REQ-159, REQ-160, REQ-102</span></div>
+          <div class="wf-note" data-note="4"><span class="wf-note-label">Behaviour</span>Group officers write and send their newsletter from the portal using a template that pulls in the group's news and events. Officers see only the minimum personal data about recipients. <span class="wf-req">REQ-163, REQ-165, REQ-167</span></div>
         </aside>
       </div>
 
@@ -410,9 +431,9 @@
           <h2 class="footer-title">About the RSS</h2>
           <ul>
             <li><a href="../pages/about.html">Who we are</a></li>
-            <li><a href="../pages/about.html#governance">Governance</a></li>
-            <li><a href="../pages/about.html#reports">Annual reports</a></li>
-            <li><a href="../pages/about.html#advertise">Advertise with us</a></li>
+            <li><a href="../pages/about-governance.html">Governance</a></li>
+            <li><a href="../pages/about-strategy.html#reports">Annual reports</a></li>
+            <li><a href="../pages/advertise.html">Advertise with us</a></li>
             <li><a href="../pages/about.html#contact">Contact us</a></li>
           </ul>
         </div>

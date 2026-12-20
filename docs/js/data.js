@@ -1103,9 +1103,9 @@ window.RSS_INDEX = [
   "summary": "Post a standard or featured job advert and pay online.",
   "meta": [
    "Page",
-   "Resources"
+   "Jobs"
   ],
-  "tags": "advertise job advert recruit employer Resources",
+  "tags": "advertise job advert recruit employer Jobs",
   "body": "",
   "facets": {
    "ctype": [
